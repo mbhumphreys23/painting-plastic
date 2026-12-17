@@ -90,7 +90,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </header>
 <div class="addrow"><input id="q" type="search" placeholder="Search shades" aria-label="Search shades"><button id="addBtn" class="pri">+ Add polish</button></div>
 <section class="intro" aria-labelledby="hTitle">
-  <div><h1 id="hTitle">Your polish shelf</h1><p id="count">Loading your shelf…</p></div>
+  <div><h1 id="hTitle">My Shelf</h1><p id="count">Loading your shelf…</p></div>
   <div class="figs" id="figs"></div>
   <div id="spec" role="img" aria-label="Every shade in the collection, arranged by color"></div>
 </section>
@@ -359,7 +359,6 @@ button:hover{border-color:var(--acc)}
 .figs span:first-child b{color:var(--acc)}
 /* the swatch stroke: every shade as one glossy swipe of polish */
 #spec{position:relative;border-radius:999px;height:clamp(54px,7vw,78px);border:5px solid var(--card);box-shadow:0 22px 40px -24px var(--sh),0 2px 0 var(--line);margin-top:clamp(10px,2vw,22px)}
-#spec::after{content:"";position:absolute;left:3%;right:3%;top:12%;height:30%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0));pointer-events:none}
 #spec span:first-child{border-radius:999px 0 0 999px}
 @media(max-width:760px){.figs{justify-content:flex-start}}
 #groups button{background:var(--card);font-weight:600}
