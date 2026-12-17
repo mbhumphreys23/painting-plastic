@@ -210,6 +210,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #picker[hidden]{display:none}
 .pks{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;transform-origin:50% 0;background:var(--bg);background-image:radial-gradient(60vw 40vw at 100% 0,light-dark(#ffe0ec,#2c1329),transparent 70%),radial-gradient(50vw 36vw at 0 30vw,light-dark(#fff1d6,#22121f),transparent 70%);background-repeat:no-repeat}
 .pks[hidden]{display:none}
+#pkTop{position:fixed;right:max(16px,3vw);bottom:max(16px,3vw);z-index:6;width:52px;height:52px;padding:0;border-radius:50%;background:var(--acc);border:1px solid var(--acc);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 14px 28px -12px color-mix(in srgb,var(--acc) 80%,transparent);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
+#pkTop.on{opacity:1;transform:none;pointer-events:auto}
+#pkTop:hover{background:var(--ink);border-color:var(--ink);color:var(--card)}
+#pkTop:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .pktop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:10px var(--gut);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .pktop button{background:var(--card)}
 .pkin{max-width:1240px;margin:0 auto;padding:clamp(10px,3vw,30px) var(--gut) 96px}
@@ -280,6 +284,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <div class="pktop"><button class="pkBack" id="pkSetBack">← Back</button></div>
     <div class="pkin setw"><div id="setHero"></div><div id="setInfo"></div></div>
   </div>
+  <button id="pkTop" aria-label="Back to top">↑</button>
 </section>
 
 <style>
@@ -869,6 +874,11 @@ $('setInfo').addEventListener('click',async e=>{
 });
 function pkRefresh(){drawBrands();if(pkStack.includes('pkList'))drawList();if(pkStack[pkStack.length-1]==='pkSet'&&!$('setAdd')?.textContent.startsWith('Adding'))drawSet()}
 $('pkClose').onclick=closePicker;
+// back to top inside a brand's shop list
+const pkTopTick=()=>$('pkTop').classList.toggle('on',pkStack[pkStack.length-1]==='pkList'&&$('pkList').scrollTop>700);
+$('pkList').addEventListener('scroll',pkTopTick,{passive:true});
+$('picker').addEventListener('click',()=>setTimeout(pkTopTick,60));
+$('pkTop').onclick=()=>{$('pkList').scrollTo({top:0,behavior:reduce?'auto':'smooth'});$('pkQ').focus({preventScroll:true})};
 $('picker').addEventListener('click',e=>{if(e.target.closest('.pkBack'))pkPop()});
 addEventListener('keydown',e=>{if($('dlg').open||$('picker').hidden)return;if(e.key==='Escape'){e.preventDefault();pkPop()}});
 
