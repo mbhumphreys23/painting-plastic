@@ -757,6 +757,7 @@ body:not(.coll) #vbar,body.scr #vbar{display:none}
 .wheel.dragging{cursor:grabbing}
 .wheel.dragging .dot{pointer-events:none}
 .wheel svg.gap path{transition:d .08s linear}
+#dlg:focus{outline:none}
 </style>
 <script>
 {
@@ -1580,7 +1581,7 @@ function openForm(p,photo,draft){
   $('photoNote').textContent=assets?(p?.photo?'Your own photo is attached; choose another to replace it.':src&&(okImg(src.img)||src.img2)?'Showing the brand photo; add your own to replace it.':''):'Photo upload is only available to the page owner or editors.';
   $('fPhoto').disabled=!assets;
   $('brandList').innerHTML=brandOrder.map(b=>`<option value="${esc(b)}">`).join('');
-  showBuy($('fBuy'),src,()=>true);preview();openDlg();(photo&&assets?$('fPhoto'):$('fName')).focus();
+  showBuy($('fBuy'),src,()=>true);preview();openDlg();
 }
 ['fName','fBrand','fColor'].forEach(i=>$(i).addEventListener('input',preview));$('fins').addEventListener('change',preview);
 $('fPhoto').onchange=e=>{const f=e.target.files[0];if(pendingURL)URL.revokeObjectURL(pendingURL);pendingPhoto=f||null;pendingURL=f?URL.createObjectURL(f):'';preview()};
@@ -1608,7 +1609,7 @@ $('form').onsubmit=async e=>{
 
 // add / edit sheet: same layering as the screens
 let underAnim=null;
-function openDlg(){const g=$('dlg');g.getAnimations({subtree:true}).forEach(a=>a.cancel());delete g.dataset.closing;if(!g.open)hPush();g.showModal();if(reduce)return;
+function openDlg(){const g=$('dlg');g.getAnimations({subtree:true}).forEach(a=>a.cancel());delete g.dataset.closing;if(!g.open)hPush();g.tabIndex=-1;g.autofocus=true;g.showModal();if(document.activeElement!==g){document.activeElement?.blur?.();g.focus({preventScroll:true})}if(reduce)return;
   g.animate(FROM_ABOVE,{duration:440,easing:EASE});
   try{g.animate([{opacity:0},{opacity:1}],{duration:440,pseudoElement:'::backdrop'})}catch{}
   const u=!$('picker').hidden?$(pkStack[pkStack.length-1]):$('detail').hidden?$('app'):$('detail');origin(u);underAnim=u.animate([{transform:'none'},{transform:'scale(.95)'}],{duration:440,easing:EASE,fill:'forwards',composite:'add'})}
