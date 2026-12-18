@@ -132,28 +132,28 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .dtop div{display:flex;gap:8px}
 .dtop #dPrev,.dtop #dNext{width:44px;padding:0;font-size:20px}
 .dwrap{max-width:1240px;margin:0 auto;padding:clamp(8px,2vw,24px) var(--gut) 80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,5vw,72px);align-items:start}
-#hero{aspect-ratio:1;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 18%,var(--stage),var(--well));display:grid;place-items:center;box-shadow:0 50px 80px -40px color-mix(in srgb,var(--pc,#000) 70%,transparent)}
-#hero img{width:100%;height:100%;object-fit:cover;display:block}
-#hero{position:relative;cursor:pointer}
-#hero:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-#hero .hcap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .2s}
-#hero:hover .hcap,#hero:focus-visible .hcap,#hero.busy .hcap{opacity:1}
-#hero.busy::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 45%,transparent)}
-#hero.busy .hcap{z-index:1}
-@media(hover:none){#hero .hcap{opacity:1}}
+:is(#hero,#shHero){aspect-ratio:1;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 18%,var(--stage),var(--well));display:grid;place-items:center;box-shadow:0 50px 80px -40px color-mix(in srgb,var(--pc,#000) 70%,transparent)}
+:is(#hero,#shHero) img{width:100%;height:100%;object-fit:cover;display:block}
+:is(#hero,#shHero){position:relative;cursor:pointer}
+:is(#hero,#shHero):focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+:is(#hero,#shHero) .hcap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .2s}
+:is(#hero,#shHero):hover .hcap,:is(#hero,#shHero):focus-visible .hcap,:is(#hero,#shHero).busy .hcap{opacity:1}
+:is(#hero,#shHero).busy::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 45%,transparent)}
+:is(#hero,#shHero).busy .hcap{z-index:1}
+@media(hover:none){:is(#hero,#shHero) .hcap{opacity:1}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:30;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 18px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);box-shadow:0 20px 40px -12px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease);font-size:15px}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast button{background:transparent;color:inherit;border-color:color-mix(in srgb,var(--bg) 40%,transparent);min-height:38px}
 #toast button[hidden]{display:none}
-#hero svg{height:86%;width:auto}
-#hero .hp{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .4s var(--ease)}
-#hero .hp.on{opacity:1}
-#hero .hsw{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;min-height:44px;padding:0;font-size:24px;line-height:1;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:transparent}
-#hero .hsw.l{left:12px}#hero .hsw.r{right:12px}
-#hero .hsw:hover{border-color:var(--acc);color:var(--acc)}
-#hero .hdots{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
-#hero .hdots i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
-#hero .hdots i.on{background:var(--acc)}
+:is(#hero,#shHero) svg{height:86%;width:auto}
+:is(#hero,#shHero) .hp{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .4s var(--ease)}
+:is(#hero,#shHero) .hp.on{opacity:1}
+:is(#hero,#shHero) .hsw{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;min-height:44px;padding:0;font-size:24px;line-height:1;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:transparent}
+:is(#hero,#shHero) .hsw.l{left:12px}:is(#hero,#shHero) .hsw.r{right:12px}
+:is(#hero,#shHero) .hsw:hover{border-color:var(--acc);color:var(--acc)}
+:is(#hero,#shHero) .hdots{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+:is(#hero,#shHero) .hdots i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--card) 70%,transparent);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+:is(#hero,#shHero) .hdots i.on{background:var(--acc)}
 .info{opacity:0;transform:translateY(14px);transition:opacity .4s .15s,transform .4s .15s;padding-top:clamp(0px,2vw,24px)}
 #detail.ready .info{opacity:1;transform:none}
 .info .br{font-weight:600;color:var(--soft);font-size:15px}
@@ -167,6 +167,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .buy:hover{background:var(--ink);color:var(--card)}
 .buy:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .palhead .buy{padding:7px 14px;font-size:14px}
+.addc{display:inline-flex;align-items:center;gap:6px;min-height:0;padding:10px 18px;border-radius:999px;background:var(--ink);border-color:var(--ink);color:var(--card);font:700 15px Figtree,system-ui,sans-serif;white-space:nowrap}
+.addc:hover{background:var(--card);color:var(--ink)}
+.addc:disabled{background:var(--card);border-color:transparent;color:var(--soft);cursor:default}
+.chip.still{cursor:default}
+.buys{display:flex;gap:10px;flex-wrap:wrap}
 .chip small{display:block;color:var(--acc);font-size:13px;font-weight:600;margin-top:2px}
 .worn{background:var(--card);border-radius:14px;padding:18px;margin:-8px 0 30px}
 .worn h4{margin:0 0 4px;font:500 21px/1.15 Shrikhand,Georgia,serif}
@@ -203,8 +208,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .sug:hover .th img,.sug:hover .th svg{transform:scale(1.05)}
 .sug b{font-weight:600;font-size:14px}
 .sug span{color:var(--soft)}
-@media(min-width:761px){#hero{position:sticky;top:84px}}
-@media(max-width:760px){.dwrap{grid-template-columns:1fr}#hero{max-width:460px;width:100%;margin:0 auto}.mani{display:none}}
+@media(min-width:761px){:is(#hero,#shHero){position:sticky;top:84px}}
+@media(max-width:760px){.dwrap{grid-template-columns:1fr}:is(#hero,#shHero){max-width:460px;width:100%;margin:0 auto}.mani{display:none}}
 </style>
 <section id="detail" hidden aria-modal="true" role="dialog" aria-labelledby="dName">
   <div class="dtop"><button id="dBack">← My shelf</button><div><button id="dPrev" aria-label="Previous polish">‹</button><button id="dNext" aria-label="Next polish">›</button></div></div>
@@ -290,6 +295,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div class="pks" id="pkSet" hidden>
     <div class="pktop"><button class="pkBack" id="pkSetBack">← Back</button></div>
     <div class="pkin setw"><div id="setHero"></div><div id="setInfo"></div></div>
+  </div>
+  <div class="pks" id="pkShade" hidden>
+    <div class="pktop"><button class="pkBack" id="pkShadeBack">← Back</button></div>
+    <div class="dwrap"><div id="shHero"></div><div class="info" id="shInfo"></div></div>
   </div>
   <button id="pkTop" aria-label="Back to top">↑</button>
 </section>
@@ -395,10 +404,13 @@ button:hover{border-color:var(--acc)}
 .card.hit .th{outline:0}
 #status{font-weight:500}
 /* polish screen */
+#pkShade{background:linear-gradient(180deg,color-mix(in srgb,var(--pc,#888) 30%,var(--bg)) 0,color-mix(in srgb,var(--pc,#888) 8%,var(--bg)) 70vh,var(--bg) 140vh)}
+#pkShade .info{opacity:1;transform:none}
+#shHero{cursor:default}
 #detail{background:linear-gradient(180deg,color-mix(in srgb,var(--pc,#888) 30%,var(--bg)) 0,color-mix(in srgb,var(--pc,#888) 8%,var(--bg)) 70vh,var(--bg) 140vh)}
 .dtop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .dtop button{background:var(--card)}
-#hero{border-radius:32px;border:8px solid var(--card);box-shadow:0 40px 70px -36px color-mix(in srgb,var(--pc,#000) 80%,transparent)}
+:is(#hero,#shHero){border-radius:32px;border:8px solid var(--card);box-shadow:0 40px 70px -36px color-mix(in srgb,var(--pc,#000) 80%,transparent)}
 .info .br{font-weight:700;color:var(--ink);opacity:.7}
 .info h2{font-size:clamp(38px,5.4vw,64px);line-height:1.08;margin:6px 0 18px}
 .chip{background:var(--card);padding:6px 18px 6px 6px;box-shadow:0 10px 24px -16px var(--sh)}
@@ -540,7 +552,22 @@ const fixedSort=()=>S.view==='recent'||S.view==='used';
 function drawMenu(){
   $('menu').innerHTML='<h6>View</h6>'+VIEWS.map(([k,l])=>`<button role="menuitemradio" aria-checked="${S.view===k}" data-v="${k}">${l}<small>${k==='favorites'?all.filter(p=>p.fav).length:k==='nophoto'?all.filter(p=>!hasPic(p)).length:''}</small></button>`).join('')+'<hr><h6>Sort by</h6>'+SORTS.map(([k,l])=>`<button role="menuitemradio" aria-checked="${S.sort===k&&!fixedSort()}" data-s="${k}"${fixedSort()?' disabled':''}>${l}</button>`).join('')+'<hr><button role="menuitem" class="add" data-v="add">+ Add new polish</button><hr><h6>Your data</h6><button role="menuitem" data-v="backup">Save a backup file</button><button role="menuitem" data-v="restore">Restore from a backup</button>';
 }
-const menuOpen=o=>{$('menu').hidden=!o;$('viewBtn').setAttribute('aria-expanded',o);if(o)$('menu').querySelector('[aria-checked=true],button')?.focus()};
+// phone back button: every screen that opens adds a history step, so back closes one layer at a time,
+// ending on the shelf; back on the shelf leaves the app. Off inside an embedded frame.
+const HIST=(()=>{try{return window.top===window}catch{return false}})();
+let hDepth=0,hSkip=0,hPend=0,hFromPop=false;
+if(HIST&&history.state?.pl)history.replaceState(null,'');
+function hPush(){if(!HIST)return;hDepth++;history.pushState({pl:hDepth},'')}
+function hPopped(){if(!HIST)return;if(hFromPop){hFromPop=false;return}if(hDepth<1)return;hDepth--;
+  if(++hPend===1)queueMicrotask(()=>{const n=hPend;hPend=0;hSkip++;history.go(-n)})}
+addEventListener('popstate',()=>{if(!HIST)return;if(hSkip){hSkip--;return}hDepth=Math.max(0,hDepth-1);hFromPop=true;
+  const g=$('dlg'),d=$('detail'),P=$('picker');
+  if(g.open&&!g.dataset.closing)closeDlg();
+  else if(!$('menu').hidden)menuOpen(false);
+  else if(!P.hidden&&!P.dataset.closing)pkPop();
+  else if(!d.hidden&&!d.dataset.closing)closeDetail();
+  hFromPop=false});
+const menuOpen=o=>{const was=!$('menu').hidden;if(o&&!was)hPush();if(!o&&was)hPopped();$('menu').hidden=!o;$('viewBtn').setAttribute('aria-expanded',o);if(o)$('menu').querySelector('[aria-checked=true],button')?.focus()};
 $('viewBtn').onclick=()=>menuOpen($('menu').hidden);
 $('menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;menuOpen(false);if(b.dataset.v==='add'){openPicker();return}if(b.dataset.v==='backup'){backup();return}if(b.dataset.v==='restore'){$('restoreFile').value='';$('restoreFile').click();return}if(b.dataset.s)S.sort=b.dataset.s;else S.view=b.dataset.v;S.group='All';keep();render();$('viewBtn').focus()};
 $('menu').addEventListener('keydown',e=>{const bs=[...$('menu').querySelectorAll('button')],i=bs.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();bs[(i+1)%bs.length].focus()}if(e.key==='ArrowUp'){e.preventDefault();bs[(i-1+bs.length)%bs.length].focus()}if(e.key==='Escape'){menuOpen(false);$('viewBtn').focus()}});
@@ -678,19 +705,19 @@ function flipHero(){const ps=[...$('hero').querySelectorAll('.hp')];if(ps.length
 $('hero').addEventListener('click',e=>{const a=e.target.closest('.hsw');if(a){e.stopPropagation();flipHero();return}if($('hero').classList.contains('busy'))return;$('heroFile').value='';$('heroFile').click()});
 $('hero').addEventListener('keydown',e=>{if(e.target.closest('.hsw'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();$('hero').click()}});
 $('heroFile').onchange=e=>newPhoto(e.target.files[0]);
+const pairsHTML=(p,c,tag)=>{const gs=pairs(p);return gs.length?`<div class="pairs"><h3>Pairs well with</h3><p>From your own collection, chosen by color.</p>${gs.map(g=>`<div class="pg"><div class="pgh"><div><b>${esc(g.t)}</b><small>${esc(g.d)}</small></div>${mani(c,g.it.map(pcol))}</div><div class="sugs">${g.it.map((x,i)=>`<${tag} class="sug" data-id="${esc(x.id)}"><div class="th">${art(x,'s'+tag[0]+g.t.length+i)}</div><b>${esc(x.name)}</b><span>${esc(x.brand)}</span></${tag}>`).join('')}</div></div>`).join('')}</div>`:''};
 function fillDetail(p){
   cur=p.id;const c=pcol(p);
   $('detail').style.setProperty('--pc',c);
   const two=pic2(p);
   $('hero').innerHTML=(two?`<div class="hp on">${art(p,'h')}</div><div class="hp">${two}</div><button class="hsw l" aria-label="Show the other photo">‹</button><button class="hsw r" aria-label="Show the other photo">›</button><span class="hdots" aria-hidden="true"><i class="on"></i><i></i></span>`:art(p,'h'))+`<span class="hcap">${heroBusy===p.id?esc(heroMsg):'Change photo'}</span>`;$('hero').classList.toggle('busy',heroBusy===p.id);
-  const gs=pairs(p);
   $('info').innerHTML=`<div class="br">${esc(p.brand)}</div><h2 id="dName">${esc(p.name)}</h2>
 <div class="palrow"><button class="chip" id="aPal" aria-label="Change color palette"><i style="background:${c}"></i><code><b>${esc(fams(p).map(f=>FAML[f]?.[1]||f).join(' · '))}</b>${esc(okHex(p.color).toUpperCase())}<small>Change palette</small></code></button><a class="buy" id="aBuy" target="_blank" rel="noopener" hidden>Purchase</a></div>
 <div class="tags">${p.coll?`<span>From the ${esc(p.coll)} collection</span>`:''}${fins(p).map(f=>`<span>${esc(FINL[f]||f)}</span>`).join('')}${(p.qty||1)>1?`<span>${p.qty|0} bottles</span>`:''}</div>
 <div class="acts"><button id="aFav" class="${p.fav?'on':''}" aria-pressed="${!!p.fav}">${p.fav?'♥ Favorite':'♡ Favorite'}</button><button id="aEdit">Edit</button><button id="aPhoto">${p.photo?'Change photo':'Add my photo'}</button></div>
 ${!hasPic(p)?`<a class="find" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.brand+' '+p.name+' nail polish')}" target="_blank" rel="noopener">Find a photo on the brand's site ↗</a>`:''}
 ${(()=>{const w=worn(p);return`<div class="worn"><h4>${w.length?`Last used ${esc(ago(w[0]))}`:'Not used yet'}</h4><p>${w.length?`Used ${w.length} time${w.length>1?'s':''}, most recently ${esc(fmtD(w[0]))}.`:'Mark it when you wear it to keep track.'}</p><div class="wrow"><button class="pri" id="aWorn"${w.includes(today())?' disabled':''}>${w.includes(today())?'Used today ✓':'Used it today'}</button><input type="date" id="wDate" max="${today()}" aria-label="Pick another date"><button id="aWornD">Add date</button></div>${w.length?`<div class="dates">${w.slice(0,12).map(d=>`<span>${esc(fmtD(d))}<button data-d="${d}" aria-label="Remove ${esc(fmtD(d))}">×</button></span>`).join('')}${w.length>12?`<span style="padding-right:12px">+${w.length-12} more</span>`:''}</div>`:''}</div>`})()}
-<div class="pairs"><h3>Pairs well with</h3><p>From your own collection, chosen by color.</p>${gs.map(g=>`<div class="pg"><div class="pgh"><div><b>${esc(g.t)}</b><small>${esc(g.d)}</small></div>${mani(c,g.it.map(pcol))}</div><div class="sugs">${g.it.map((x,i)=>`<button class="sug" data-id="${esc(x.id)}"><div class="th">${art(x,'s'+g.t.length+i)}</div><b>${esc(x.name)}</b><span>${esc(x.brand)}</span></button>`).join('')}</div></div>`).join('')}</div>`;showBuy($('aBuy'),p,()=>cur===p.id);
+${pairsHTML(p,c,'button')}`;showBuy($('aBuy'),p,()=>cur===p.id);
 }
 $('info').addEventListener('click',async e=>{
   const s=e.target.closest('.sug');if(s){swap(s.dataset.id);return}
@@ -725,7 +752,7 @@ function appBack(){const a=$('app');origin(a);appAnim?.cancel();appAnim=a.animat
 // and comes forward again when that screen leaves
 function appFront(){const a=$('app');a.inert=false;origin(a);const an=a.animate([...BACK].reverse(),{duration:reduce?1:DUR,easing:EASE,fill:'forwards'});appAnim?.cancel();appAnim=an;an.onfinish=()=>{if(appAnim===an){an.cancel();appAnim=null}}}
 function openDetail(id){
-  const p=byId[id];if(!p)return;lastFocus=document.activeElement;menuOpen(false);
+  const p=byId[id];if(!p)return;lastFocus=document.activeElement;menuOpen(false);hPush();
   fillDetail(p);
   const d=$('detail');d.getAnimations().forEach(a=>a.cancel());delete d.dataset.closing;
   d.hidden=false;d.scrollTop=0;d.style.transformOrigin='50% 0';
@@ -734,7 +761,7 @@ function openDetail(id){
   requestAnimationFrame(()=>d.classList.add('ready'));
 }
 function closeDetail(){
-  const d=$('detail');if(d.hidden||d.dataset.closing)return;d.dataset.closing='1';
+  const d=$('detail');if(d.hidden||d.dataset.closing)return;d.dataset.closing='1';hPopped();
   if(!shown.some(x=>x.id===cur)){S.group='All';S.q='';if(['favorites','used','nophoto'].includes(S.view))S.view='all';keep();render()}
   document.body.style.overflow='';
   const target=$('grid').querySelector(`.card[data-id="${CSS.escape(cur)}"]`);
@@ -764,6 +791,7 @@ const asPolish=(x,brand)=>{const c=okHex(x.c||'#ff2e88');return{name:tc(x.n),url
 const packs={};
 const getPack=(k,n)=>packs[k+'-'+n]??=fetch(`catalog/${k}-${n}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete packs[k+'-'+n];throw e});
 const cpic=(x,brand,uid)=>art(asPolish(x,brand),uid);
+const cpic2=x=>okImg(x.img2)?`<img src="${x.img2}" alt="${esc(tc(x.n))} on painted nails">`:null;
 const fillPic=im=>{const[k,n,id]=im.dataset.pk.split('|');getPack(k,+n).then(P=>{if(P[id])im.src=P[id]}).catch(()=>{})};
 const pkIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pkIO.unobserve(e.target);fillPic(e.target)}}),{rootMargin:'900px 0px'});
 const watchPics=el=>el.querySelectorAll('img[data-pk]:not([src])').forEach(i=>pkIO.observe(i));
@@ -782,22 +810,22 @@ function pkItems(){
   items.forEach(x=>{if(x.s){x.mem=(x.m||[]).map(id=>byI[id]).filter(Boolean);x.left=x.mem.filter(m=>!m.own).length}});
   return items}
 function pkGo(id){
-  const nxt=$(id),prev=$(pkStack[pkStack.length-1]);pkStack.push(id);
+  const nxt=$(id),prev=$(pkStack[pkStack.length-1]);pkStack.push(id);hPush();
   nxt.getAnimations().forEach(a=>a.cancel());nxt.hidden=false;nxt.inert=false;nxt.scrollTop=0;nxt.style.transformOrigin='50% 0';
   if(prev){origin(prev);prev.getAnimations().forEach(a=>a.cancel());prev.animate(BACK,{duration:reduce?1:DUR,easing:EASE,fill:'forwards'});prev.inert=true}
   nxt.animate(FROM_ABOVE,{duration:reduce?1:DUR,easing:EASE}).onfinish=()=>nxt.querySelector('.pkBack')?.focus({preventScroll:true});
 }
 function pkPop(){
   if(pkStack.length<2){closePicker();return}
-  const top=$(pkStack.pop()),prev=$(pkStack[pkStack.length-1]);
+  const top=$(pkStack.pop()),prev=$(pkStack[pkStack.length-1]);hPopped();
   origin(top);top.getAnimations().forEach(a=>a.cancel());
   const an=top.animate(UP_AWAY,{duration:reduce?1:DUR*.9,easing:EASE,fill:'forwards'});an.onfinish=()=>{top.hidden=true;an.cancel()};
   prev.inert=false;origin(prev);prev.getAnimations().forEach(a=>a.cancel());
   const bk=prev.animate([...BACK].reverse(),{duration:reduce?1:DUR,easing:EASE});bk.onfinish=()=>(prev.querySelector('.pkBack')||$('pkClose')).focus({preventScroll:true});
 }
 async function openPicker(){
-  menuOpen(false);lastFocus=document.activeElement;const P=$('picker');
-  ['pkList','pkSet'].forEach(i=>{$(i).getAnimations().forEach(a=>a.cancel());$(i).hidden=true});
+  menuOpen(false);lastFocus=document.activeElement;const P=$('picker');hPush();
+  ['pkList','pkSet','pkShade'].forEach(i=>{$(i).getAnimations().forEach(a=>a.cancel());$(i).hidden=true});
   const b=$('pkBrands');b.getAnimations().forEach(a=>a.cancel());b.hidden=false;b.inert=false;b.scrollTop=0;pkStack=['pkBrands'];
   P.getAnimations().forEach(a=>a.cancel());delete P.dataset.closing;P.hidden=false;
   drawBrands();appBack();document.body.style.overflow='hidden';
@@ -805,7 +833,7 @@ async function openPicker(){
   await loadIndex();drawBrands();
 }
 function closePicker(){
-  const P=$('picker');if(P.hidden||P.dataset.closing)return;P.dataset.closing='1';
+  const P=$('picker');if(P.hidden||P.dataset.closing)return;P.dataset.closing='1';hPopped();
   document.body.style.overflow='';appFront();
   const an=P.animate(UP_AWAY,{duration:reduce?1:DUR*.9,easing:EASE,fill:'forwards'});
   an.onfinish=()=>{P.hidden=true;an.cancel();delete P.dataset.closing;($('addBtn')||lastFocus)?.focus?.({preventScroll:true})};
@@ -853,8 +881,32 @@ $('pkChips').onclick=e=>{const b=e.target.closest('button');if(b){pk.chip=b.data
 let pkT;$('pkQ').oninput=e=>{clearTimeout(pkT);pkT=setTimeout(()=>{pk.q=e.target.value;drawList()},120)};
 $('pkGrid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const d=catCache[pk.key],x=pkItems().find(i=>i.id===c.dataset.i);if(!x)return;
   if(x.s){pk.set=x.id;drawSet();pkGo('pkSet');return}
-  if(x.own){openForm(x.own);return}
-  openForm(null,null,asPolish(x,d.brand))};
+  pk.shade=x.id;$('pkShadeBack').textContent='← '+d.brand;drawShade();pkGo('pkShade')};
+// a shade from the shop, laid out like a polish on your shelf, with Purchase and Add to collection
+function drawShade(){
+  const d=catCache[pk.key],x=pkItems().find(i=>i.id===pk.shade);if(!d||!x)return;
+  const p=x.own||asPolish(x,d.brand),c=pcol(p),own=!!x.own;
+  $('pkShade').style.setProperty('--pc',c);
+  const h1=own?art(x.own,'sx'):cpic(x,d.brand,'sx'),h2=own?pic2(x.own):cpic2(x);
+  $('shHero').innerHTML=h2?`<div class="hp on">${h1}</div><div class="hp">${h2}</div><button class="hsw l" aria-label="Show the other photo">‹</button><button class="hsw r" aria-label="Show the other photo">›</button><span class="hdots" aria-hidden="true"><i class="on"></i><i></i></span>`:h1;
+  $('shHero').querySelectorAll('img[data-pk]').forEach(fillPic);
+  const co=own?(x.own.coll?[x.own.coll]:[]):(x.co||[]);
+  $('shInfo').innerHTML=`<div class="br">${esc(d.brand)}</div><h2 id="shName">${esc(own?x.own.name:tc(x.n))}</h2>
+<div class="palrow"><div class="chip still"><i style="background:${c}"></i><code><b>${esc(fams(p).map(f=>FAML[f]?.[1]||f).join(' · '))}</b>${esc(okHex(p.color).toUpperCase())}</code></div><span class="buys"><a class="buy" id="shBuy" target="_blank" rel="noopener"${x.url?` href="${esc(x.url)}"`:' hidden'}>Purchase</a><button class="addc" id="shAdd"${own?' disabled':''}>${own?'On your shelf ✓':'+ Add to collection'}</button></span></div>
+<div class="tags">${co.map(n=>`<span>From the ${esc(n)} collection</span>`).join('')}${fins(p).map(f=>`<span>${esc(FINL[f]||f)}</span>`).join('')}${x.a?'':'<span>No longer sold</span>'}${own&&(x.own.qty||1)>1?`<span>${x.own.qty|0} bottles</span>`:''}</div>
+${pairsHTML(p,c,'div')}`;
+  if(own&&!x.url)showBuy($('shBuy'),x.own,()=>pk.shade===x.id);
+}
+$('shHero').addEventListener('click',e=>{if(!e.target.closest('.hsw'))return;const ps=[...$('shHero').querySelectorAll('.hp')];if(ps.length<2)return;const i=ps.findIndex(q=>q.classList.contains('on'));ps.forEach((q,j)=>q.classList.toggle('on',j!==i));[...$('shHero').querySelector('.hdots').children].forEach((q,j)=>q.classList.toggle('on',j!==i))});
+async function addShade(m,brand,coll,i=0){const p=asPolish(m,brand);
+  const now=Date.now()+i,order=Math.max(0,...all.map(q=>q.order||0))+1+i,id=(p.brand+'-'+p.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+now.toString(36);
+  await db.doc('polishes/'+id).set({name:p.name,brand:p.brand,color:p.color,finishes:p.finishes,finish:p.finishes[0],families:p.families,worn:[],qty:1,photo:null,img:p.img,img2:p.img2,coll:coll||p.coll,cat:p.cat,fav:false,order,added:now});return id}
+$('shInfo').addEventListener('click',async e=>{const b=e.target.closest('#shAdd');if(!b||b.disabled)return;
+  if(!db){toast('The collection is not connected.');return}
+  const d=catCache[pk.key],x=d.byId[pk.shade];if(!x)return;b.disabled=true;b.textContent='Adding…';
+  try{const id=await addShade(x,d.brand);S.view='recent';S.group='All';S.q='';keep();render();b.textContent='';drawShade();
+    toast(`Added ${tc(x.n)} to your shelf.`,()=>db.doc('polishes/'+id).delete())}
+  catch(err){toast('Could not add it: '+(err?.message||err));b.disabled=false;b.textContent='+ Add to collection'}});
 function drawSet(){
   const d=catCache[pk.key],x=pkItems().find(i=>i.id===pk.set);if(!x)return;
   $('setHero').innerHTML=x.img?cpic(x,d.brand,'sh'):'';
@@ -872,17 +924,15 @@ $('setInfo').addEventListener('click',async e=>{
   if(!db){toast('The collection is not connected.');return}
   const d=catCache[pk.key],x=d.byId[pk.set],ids=[...$('setInfo').querySelectorAll('.mem input:checked')].map(i=>i.value);
   b.disabled=true;b.textContent='Adding…';
-  let order=Math.max(0,...all.map(p=>p.order||0));const now=Date.now(),coll=setColl(x);
+  const coll=setColl(x);
   try{
-    await Promise.all(ids.map(async(id,i)=>{const m=d.byId[id];if(!m)return null;const p=asPolish(m,d.brand);
-      const data={name:p.name,brand:p.brand,color:p.color,finishes:p.finishes,finish:p.finishes[0],families:p.families,worn:[],qty:1,photo:null,img:p.img,img2:p.img2,coll:coll||p.coll,cat:p.cat,fav:false,order:++order,added:now+i};
-      return db.doc('polishes/'+(p.brand+'-'+p.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+(now+i).toString(36)).set(data)}));
+    await Promise.all(ids.map((id,i)=>d.byId[id]?addShade(d.byId[id],d.brand,coll,i):null));
     S.view='recent';S.group='All';S.q='';keep();render();
     toast(`Added ${ids.length} polish${ids.length>1?'es':''} from ${coll||tc(x.n)} to your shelf.`);
     pkPop();
   }catch(err){toast('Could not add them: '+(err?.message||err));updSet()}
 });
-function pkRefresh(){drawBrands();if(pkStack.includes('pkList'))drawList();if(pkStack[pkStack.length-1]==='pkSet'&&!$('setAdd')?.textContent.startsWith('Adding'))drawSet()}
+function pkRefresh(){drawBrands();if(pkStack.includes('pkList'))drawList();if(pkStack[pkStack.length-1]==='pkSet'&&!$('setAdd')?.textContent.startsWith('Adding'))drawSet();if(pkStack.includes('pkShade')&&$('shAdd')?.textContent!=='Adding…')drawShade()}
 $('pkClose').onclick=closePicker;
 // back to top inside a brand's shop list
 const pkTopTick=()=>$('pkTop').classList.toggle('on',pkStack[pkStack.length-1]==='pkList'&&$('pkList').scrollTop>700);
@@ -941,11 +991,11 @@ $('form').onsubmit=async e=>{
 
 // add / edit sheet: same layering as the screens
 let underAnim=null;
-function openDlg(){const g=$('dlg');g.getAnimations({subtree:true}).forEach(a=>a.cancel());delete g.dataset.closing;g.showModal();if(reduce)return;
+function openDlg(){const g=$('dlg');g.getAnimations({subtree:true}).forEach(a=>a.cancel());delete g.dataset.closing;if(!g.open)hPush();g.showModal();if(reduce)return;
   g.animate(FROM_ABOVE,{duration:440,easing:EASE});
   try{g.animate([{opacity:0},{opacity:1}],{duration:440,pseudoElement:'::backdrop'})}catch{}
   const u=!$('picker').hidden?$(pkStack[pkStack.length-1]):$('detail').hidden?$('app'):$('detail');origin(u);underAnim=u.animate([{transform:'none'},{transform:'scale(.95)'}],{duration:440,easing:EASE,fill:'forwards',composite:'add'})}
-function closeDlg(){const g=$('dlg');if(!g.open||g.dataset.closing)return;
+function closeDlg(){const g=$('dlg');if(!g.open||g.dataset.closing)return;hPopped();
   const ua=underAnim;underAnim=null;if(ua){ua.reverse();ua.onfinish=()=>ua.cancel()}
   if(reduce){g.close();return}
   g.dataset.closing='1';
