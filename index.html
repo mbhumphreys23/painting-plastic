@@ -79,18 +79,22 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </style>
 <div id="app">
 <header class="bar">
+  <button id="homeBack" aria-label="Back to my shelf" hidden>←</button>
   <div class="vw">
     <button id="viewBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" aria-label="Views and sorting"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
     <div id="menu" role="menu" hidden></div>
   </div>
-  <div class="mark"><svg class="logo" viewBox="0 0 40 56" width="26" height="36" aria-hidden="true"><rect class="cap" x="13" y="2" width="14" height="21" rx="4"/><rect class="cap" x="9" y="19" width="22" height="6" rx="3"/><rect x="3" y="23" width="34" height="31" rx="11" fill="#ff5c9d"/><rect x="9" y="29" width="4.5" height="16" rx="2.25" fill="#ffd45c"/><path d="M27 33.5l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" fill="#ffd45c"/></svg><span>Polishelf</span></div>
+  <h1 id="hTitle">My Shelf</h1>
+  <svg class="logo" viewBox="0 0 40 56" width="26" height="36" aria-hidden="true"><rect class="cap" x="13" y="2" width="14" height="21" rx="4"/><rect class="cap" x="9" y="19" width="22" height="6" rx="3"/><rect x="3" y="23" width="34" height="31" rx="11" fill="#ff5c9d"/><rect x="9" y="29" width="4.5" height="16" rx="2.25" fill="#ffd45c"/><path d="M27 33.5l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" fill="#ffd45c"/></svg>
 </header>
-<div class="addrow"><input id="q" type="search" placeholder="Search shades" aria-label="Search shades"><button id="addBtn" class="pri">+ Add polish</button></div>
-<section class="intro" aria-labelledby="hTitle">
-  <div><h1 id="hTitle">My Shelf</h1><p id="count">Loading your shelf…</p></div>
-  <div class="figs" id="figs"></div>
-  <div class="shelf" id="shelf"><div class="srow" id="shelfRow" role="list" aria-label="Favorites shelf"></div><div class="plank" aria-hidden="true"><span>Favorites</span></div><i class="brk l" aria-hidden="true"></i><i class="brk r" aria-hidden="true"></i></div>
+<section id="wall" aria-label="Favorites">
+  <div class="shelf" id="shelf"><div class="srow" id="shelfRow" role="list" aria-label="Favorites, top shelf"></div><div class="plank" aria-hidden="true"><span>Favorites</span></div><i class="brk l" aria-hidden="true"></i><i class="brk r" aria-hidden="true"></i></div>
+  <div class="shelf" id="shelf2"><div class="srow" id="shelfRow2" role="list" aria-label="Favorites, bottom shelf"></div><div class="plank" aria-hidden="true"></div><i class="brk l" aria-hidden="true"></i><i class="brk r" aria-hidden="true"></i></div>
 </section>
+<div class="addrow"><input id="q" type="search" placeholder="Search my polishes" aria-label="Search my polishes"><button id="addBtn" class="pri">+ Add polish</button></div>
+<nav id="tiles" aria-label="Browse my polishes"></nav>
+<section id="coll" aria-labelledby="hTitle">
+<p id="count">Loading your shelf…</p>
 <div class="gwrap" id="gwrap"><button class="garr" id="gPrev" aria-label="Scroll filters left">‹</button><nav id="groups" aria-label="Filter"></nav><button class="garr" id="gNext" aria-label="Scroll filters right">›</button></div>
 
 <style>
@@ -114,6 +118,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </style>
 <main id="grid" aria-label="Polishes"></main>
 <div id="status" hidden></div>
+</section>
 </div>
 <button id="topBtn" aria-label="Back to top">↑</button>
 <input type="file" id="heroFile" accept="image/*" hidden>
@@ -384,6 +389,31 @@ button:hover{border-color:var(--acc)}
 .figs span{margin:0;display:inline-flex;align-items:baseline;gap:5px;background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--soft);box-shadow:0 1px 0 var(--line),0 8px 18px -14px var(--sh)}
 .figs b{font:800 17px/1 Figtree,system-ui,sans-serif;color:var(--ink)}
 .figs span:first-child b{color:var(--acc)}
+/* home: favorites wall, search, browse tiles; the collection opens as its own screen */
+#hTitle{flex:1;min-width:0;font-size:clamp(30px,7vw,46px);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:4px}
+.bar .logo{flex:none;width:26px;height:36px;transform:rotate(-8deg)}
+#homeBack{flex:none;width:44px;padding:0;display:grid;place-items:center;font-size:20px}
+#homeBack[hidden]{display:none}
+body.coll #wall,body.coll #tiles{display:none}
+body:not(.coll) #coll{display:none}
+body:not(.coll) #topBtn{display:none}
+#coll #count{max-width:1440px;margin:4px auto 0;padding:0 var(--gut)}
+#wall{position:relative;isolation:isolate;max-width:1440px;margin:12px auto 0;padding:clamp(22px,4vw,36px) calc(var(--gut) + 4px) clamp(30px,4vw,44px)}
+#wall::before{content:"";position:absolute;z-index:-1;inset:0 calc(var(--gut) - 6px);border-radius:30px;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 13%,transparent) 1.6px,transparent 2.2px) 0 0/20px 20px,linear-gradient(180deg,light-dark(#ffe1ec,#2d1429),light-dark(#fff4f8,#21101e));box-shadow:inset 0 0 0 1px var(--line),0 24px 40px -34px var(--sh)}
+#wall .shelf{margin:0 0 40px}
+#wall .shelf:last-child{margin-bottom:10px}
+#wall .srow{height:clamp(132px,34vw,178px)}
+#wall .plank:empty::after{content:"";display:block;height:6px}
+#tiles{max-width:1440px;margin:16px auto 70px;padding:0 var(--gut);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,40vw),1fr));gap:12px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:24px;padding:16px 16px 15px;display:grid;gap:4px;align-content:start;box-shadow:0 1px 0 var(--line),0 14px 28px -22px var(--sh);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.tile:hover{transform:translateY(-2px);box-shadow:0 1px 0 var(--line),0 18px 30px -20px var(--sh)}
+.tile:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.tile .tdots{display:flex;margin-bottom:10px}
+.tile .tdots i{width:28px;height:28px;border-radius:50%;border:3px solid var(--card);margin-left:-9px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.tile .tdots i:first-child{margin-left:0}
+.tile b{font:400 21px/1.1 Shrikhand,Georgia,serif;color:var(--ink)}
+.tile small{color:var(--soft);font-weight:600;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile.new{background:linear-gradient(135deg,light-dark(#ffe3ee,#3a1734),light-dark(#fff5d6,#33240f))}
 /* a little wall shelf holding the favorites */
 .shelf{grid-column:1/-1;position:relative;margin:clamp(14px,2.4vw,26px) 0 30px;padding:0 clamp(10px,2vw,22px)}
 .srow{display:flex;align-items:flex-end;justify-content:safe center;gap:clamp(2px,.8vw,8px);height:clamp(92px,12vw,124px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:8px 10px 0;margin-bottom:-5px;position:relative;z-index:1}
@@ -502,7 +532,7 @@ const FIN=[['holo','Holographic'],['magnetic','Magnetic'],['matte','Matte'],['to
 const FINL=Object.fromEntries(FIN);
 const FAM=[['red','Reds','#d0213b'],['pink','Pinks','#ff5fa2'],['orange','Oranges','#ff7a1f'],['yellow','Yellows & golds','#f2c12e'],['green','Greens','#3fa34d'],['teal','Teals','#13a89e'],['blue','Blues','#2f62d8'],['purple','Purples','#7b3fc4'],['neutral','Neutrals & browns','#a07856'],['dark','Blacks & greys','#2a2a2e'],['light','Whites & clears','#ece8f0']];
 const FAMI=Object.fromEntries(FAM.map((f,i)=>[f[0],i])),FAML=Object.fromEntries(FAM.map(f=>[f[0],f]));
-const VIEWS=[['brands','Brands'],['finishes','Finishes'],['palettes','Palettes'],['favorites','Favorites'],['used','Recently used'],['recent','Recently added'],['nophoto','Needs a photo'],['all','Everything']];
+const VIEWS=[['brands','Brands'],['finishes','Finishes'],['palettes','Palettes'],['favorites','Favorites'],['used','Recently used'],['recent','Recently added'],['nophoto','Needs a photo'],['all','All polishes']];
 
 // colour helpers
 const rgb=h=>{h=okHex(h);return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))};
@@ -585,10 +615,11 @@ addEventListener('popstate',()=>{if(!HIST)return;if(hSkip){hSkip--;return}hDepth
   else if(!$('menu').hidden)menuOpen(false);
   else if(!P.hidden&&!P.dataset.closing)pkPop();
   else if(!d.hidden&&!d.dataset.closing)closeDetail();
+  else if(COLL)showColl(false);
   hFromPop=false});
 const menuOpen=o=>{const was=!$('menu').hidden;if(o&&!was)hPush();if(!o&&was)hPopped();$('menu').hidden=!o;$('viewBtn').setAttribute('aria-expanded',o);if(o)$('menu').querySelector('[aria-checked=true],button')?.focus()};
 $('viewBtn').onclick=()=>menuOpen($('menu').hidden);
-$('menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;menuOpen(false);if(b.dataset.v==='add'){openPicker();return}if(b.dataset.v==='backup'){backup();return}if(b.dataset.v==='restore'){$('restoreFile').value='';$('restoreFile').click();return}if(b.dataset.v==='newp'){openPicker('pkNew');return}if(b.dataset.s)S.sort=b.dataset.s;else S.view=b.dataset.v;S.group='All';keep();render();$('viewBtn').focus()};
+$('menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;menuOpen(false);if(b.dataset.v==='add'){openPicker();return}if(b.dataset.v==='backup'){backup();return}if(b.dataset.v==='restore'){$('restoreFile').value='';$('restoreFile').click();return}if(b.dataset.v==='newp'){openPicker('pkNew');return}if(b.dataset.s)S.sort=b.dataset.s;else S.view=b.dataset.v;S.group='All';keep();if(COLL)render();else showColl(true);$('viewBtn').focus()};
 $('menu').addEventListener('keydown',e=>{const bs=[...$('menu').querySelectorAll('button')],i=bs.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();bs[(i+1)%bs.length].focus()}if(e.key==='ArrowUp'){e.preventDefault();bs[(i-1+bs.length)%bs.length].focus()}if(e.key==='Escape'){menuOpen(false);$('viewBtn').focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('.vw'))menuOpen(false)});
 
@@ -637,10 +668,12 @@ function render(){
   shown=list();
   const bottles=all.reduce((s,p)=>s+(p.qty||1),0);
   $('count').textContent=!all.length?$('count').textContent:`${(VIEWS.find(v=>v[0]===S.view)||VIEWS[0])[1]}${S.group!=='All'?': '+((groups().find(g=>g.k===S.group)||{}).l||S.group):''}, ${fixedSort()?(S.view==='used'?'last used first':'newest first'):'sorted by '+SORTS.find(x=>x[0]===S.sort)[1].toLowerCase()}.`+(shown.length!==all.length?` Showing ${num(shown.length)} of ${num(all.length)}.`:'');
-  $('figs').innerHTML=all.length?[[all.length,'shades'],[bottles,'bottles'],[brandOrder.length,'brands'],[all.filter(p=>p.fav).length,'favorites']].map(([n,l])=>`<span><b>${num(n)}</b> ${n===1?l.slice(0,-1):l}</span>`).join(''):'';
   if(CUT===null){CUT=undefined;fetch('cut.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{CUT=j;render()})}
   const favs=all.filter(p=>p.fav).sort((a,b)=>cmp(rainbow(a),rainbow(b)));
-  $('shelfRow').innerHTML=favs.length?favs.map((p,i)=>`<button role="listitem" data-id="${esc(p.id)}" title="${esc(p.name)}, ${esc(p.brand)}" aria-label="${esc(p.name)}, ${esc(p.brand)}">${CUT?.[p.id]?`<img src="${CUT[p.id]}" alt="">`:bottle({...p,finish:fins(p)[0]},'fv'+i).replace(/viewBox="[^"]*"/,'viewBox="26 40 128 238"')}</button>`).join(''):'<i class="ghost"></i><i class="ghost"></i><p>Tap ♡ on a polish to put it up here.</p>';
+  const bot=(p,i)=>`<button role="listitem" data-id="${esc(p.id)}" title="${esc(p.name)}, ${esc(p.brand)}" aria-label="${esc(p.name)}, ${esc(p.brand)}">${CUT?.[p.id]?`<img src="${CUT[p.id]}" alt="">`:bottle({...p,finish:fins(p)[0]},'fv'+i).replace(/viewBox="[^"]*"/,'viewBox="26 40 128 238"')}</button>`,half=Math.ceil(favs.length/2);
+  $('shelfRow').innerHTML=favs.length?favs.slice(0,half).map(bot).join(''):'<i class="ghost"></i><i class="ghost"></i><p>Tap ♡ on a polish to put it up here.</p>';
+  $('shelfRow2').innerHTML=favs.slice(half).map((p,i)=>bot(p,i+half)).join('');
+  drawTiles();$('hTitle').textContent=COLL?(VIEWS.find(v=>v[0]===S.view)||VIEWS[0])[1]:'My Shelf';
   $('shelf').hidden=!all.length;
   let h='';
   const head=S.group==='All'&&S.sort==='brand'&&S.view==='brands';
@@ -652,8 +685,29 @@ function render(){
   if(all.length&&!shown.length)$('status').textContent=S.view==='used'?'Nothing marked as used yet. Open a polish and tap “Used it today”.':S.view==='favorites'?'No favorites yet. Open a polish and tap the heart.':'Nothing matches that.';
 }
 $('groups').onclick=e=>{const b=e.target.closest('button');if(b){S.group=b.dataset.g;keep();render()}};
-let qt;$('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;keep();render()},120)};
-$('shelfRow').onclick=e=>{const s=e.target.closest('button[data-id]');if(s)openDetail(s.dataset.id,null)};
+let qt;$('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;keep();if(!COLL&&S.q.trim()){S.view='all';S.group='All';showColl(true)}else render()},120)};
+$('wall').onclick=e=>{const s=e.target.closest('button[data-id]');if(s)openDetail(s.dataset.id,null)};
+// home tiles: each opens the collection in one view (New in the shops opens that screen)
+function drawTiles(){
+  const pick=(l,n=5)=>{if(l.length<=n)return l;const st=l.length/n;return Array.from({length:n},(_,i)=>l[Math.floor(i*st)])},dots=cs=>`<span class="tdots" aria-hidden="true">${cs.map(c=>`<i style="background:${okHex(c)}"></i>`).join('')}</span>`;
+  const rb=[...all].sort((a,b)=>cmp(rainbow(a),rainbow(b))),usedL=all.filter(p=>worn(p).length).sort((a,b)=>worn(b)[0].localeCompare(worn(a)[0])),nf=new Set(all.flatMap(p=>fins(p))).size;
+  const T=[['all','All polishes',`${num(all.length)} shades`,pick(rb).map(pcol)],
+    ['brands','Brands',`${brandOrder.length} brands`,brandOrder.slice(0,5).map(b=>pcol(all.find(p=>p.brand===b)))],
+    ['palettes','Palettes','By color family',pick(FAM.map(f=>f[2]))],
+    ['finishes','Finishes',`${nf} finishes`,pick(rb.filter((p,i)=>i%7===3)).map(pcol)],
+    ['used','Recently used',usedL.length?`${usedL[0].name}, ${ago(worn(usedL[0])[0])}`:'Nothing marked yet',usedL.slice(0,5).map(pcol)],
+    ['newp','New in the shops','Just added by the brands',['#ff5c9d','#ffd45c','#33112f']]];
+  $('tiles').innerHTML=T.map(([k,l,sub,cs])=>`<button class="tile${k==='newp'?' new':''}" data-v="${k}">${dots(cs.length?cs:['#f4d3e0'])}<b>${esc(l)}</b><small>${esc(sub)}</small></button>`).join('')}
+$('tiles').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;if(t.dataset.v==='newp'){openPicker('pkNew');return}S.view=t.dataset.v;S.group='All';S.q='';keep();showColl(true)};
+let COLL=false;
+function showColl(on){
+  if(on===COLL){render();return}COLL=on;document.body.classList.toggle('coll',on);$('homeBack').hidden=!on;
+  if(on)hPush();else{hPopped();if(S.q){S.q='';keep()}}
+  render();scrollTo({top:0,behavior:'instant'});
+  if(reduce)return;
+  if(on)$('coll').animate(FROM_ABOVE,{duration:DUR,easing:EASE});
+  else['wall','tiles'].forEach(i=>{const el=$(i);el.style.transformOrigin='50% 0';el.animate([...BACK].reverse(),{duration:DUR,easing:EASE})})}
+$('homeBack').onclick=()=>showColl(false);
 $('addBtn').onclick=()=>openPicker();
 const randomPolish=()=>{const l=shown.length?shown:all;if(!l.length)return;let p=l[Math.floor(Math.random()*l.length)];if(l.length>1&&p.id===cur)p=l[(l.indexOf(p)+1)%l.length];if(!$('detail').hidden){swap(p.id);return}const c=$('grid').querySelector(`.card[data-id="${CSS.escape(p.id)}"] .th`);openDetail(p.id,c&&c.getBoundingClientRect().bottom>0&&c.getBoundingClientRect().top<innerHeight?c:null)};
 const arrows=()=>{const g=$('groups');$('gPrev').disabled=g.scrollLeft<4;$('gNext').disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;const over=g.scrollWidth>g.clientWidth+4;$('gPrev').hidden=$('gNext').hidden=!over};
@@ -793,7 +847,7 @@ function closeDetail(){
   const d=$('detail');if(d.hidden||d.dataset.closing)return;d.dataset.closing='1';hPopped();
   if(!shown.some(x=>x.id===cur)){S.group='All';S.q='';if(['favorites','used','nophoto'].includes(S.view))S.view='all';keep();render()}
   document.body.style.overflow='';
-  const target=$('grid').querySelector(`.card[data-id="${CSS.escape(cur)}"]`);
+  const target=!COLL?null:$('grid').querySelector(`.card[data-id="${CSS.escape(cur)}"]`);
   if(target){const r=target.getBoundingClientRect();scrollTo({top:scrollY+r.top-(innerHeight-r.height)/2,behavior:'instant'});target.classList.add('hit');setTimeout(()=>target.classList.remove('hit'),1800)}
   appFront();
   d.style.transformOrigin='50% '+(d.scrollTop+innerHeight*.45)+'px';
