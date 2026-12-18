@@ -1,4 +1,4 @@
-# Polishelf
+# Swatchbook
 
 A nail polish collection app you can install on your phone from GitHub Pages.
 
