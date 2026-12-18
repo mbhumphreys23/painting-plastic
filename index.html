@@ -60,9 +60,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .figs div{display:grid}
 .figs b{font:500 clamp(28px,3.6vw,44px)/1 Shrikhand,Georgia,serif}
 .figs span{color:var(--soft);font-size:13px;margin-top:6px}
-#spec{grid-column:1/-1;display:flex;height:clamp(44px,6vw,72px);border-radius:6px;overflow:hidden;margin-top:clamp(8px,2vw,20px)}
-#spec span{flex:1 1 0;cursor:pointer;transition:flex-grow .25s var(--ease)}
-#spec span:hover{flex-grow:5}
 @media(max-width:760px){.intro{grid-template-columns:1fr}.figs{justify-content:space-between}}
 .gwrap{position:relative;max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 var(--gut)}
 .gwrap[hidden]{display:none}
@@ -92,7 +89,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <section class="intro" aria-labelledby="hTitle">
   <div><h1 id="hTitle">My Shelf</h1><p id="count">Loading your shelf…</p></div>
   <div class="figs" id="figs"></div>
-  <div id="spec" role="img" aria-label="Every shade in the collection, arranged by color"></div>
+  <div class="shelf" id="shelf"><div class="srow" id="shelfRow" role="list" aria-label="Favorites shelf"></div><div class="plank" aria-hidden="true"><span>Favorites</span></div><i class="brk l" aria-hidden="true"></i><i class="brk r" aria-hidden="true"></i></div>
 </section>
 <div class="gwrap" id="gwrap"><button class="garr" id="gPrev" aria-label="Scroll filters left">‹</button><nav id="groups" aria-label="Filter"></nav><button class="garr" id="gNext" aria-label="Scroll filters right">›</button></div>
 
@@ -380,9 +377,21 @@ button:hover{border-color:var(--acc)}
 .figs span{margin:0;display:inline-flex;align-items:baseline;gap:5px;background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--soft);box-shadow:0 1px 0 var(--line),0 8px 18px -14px var(--sh)}
 .figs b{font:800 17px/1 Figtree,system-ui,sans-serif;color:var(--ink)}
 .figs span:first-child b{color:var(--acc)}
-/* the swatch stroke: every shade as one glossy swipe of polish */
-#spec{position:relative;border-radius:999px;height:clamp(54px,7vw,78px);border:5px solid var(--card);box-shadow:0 22px 40px -24px var(--sh),0 2px 0 var(--line);margin-top:clamp(10px,2vw,22px)}
-#spec span:first-child{border-radius:999px 0 0 999px}
+/* a little wall shelf holding the favorites */
+.shelf{grid-column:1/-1;position:relative;margin:clamp(14px,2.4vw,26px) 0 30px;padding:0 clamp(10px,2vw,22px)}
+.srow{display:flex;align-items:flex-end;justify-content:safe center;gap:clamp(2px,.8vw,8px);height:clamp(92px,12vw,124px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:8px 10px 0;margin-bottom:-5px;position:relative;z-index:1}
+.srow::-webkit-scrollbar{display:none}
+.srow button{all:unset;flex:none;height:100%;cursor:pointer;transform-origin:50% 100%;transition:transform .25s var(--ease)}
+.srow button svg{height:100%;width:auto;display:block;filter:drop-shadow(0 3px 2px rgba(51,17,47,.18))}
+.srow button:hover,.srow button:focus-visible{transform:translateY(-6px) rotate(-4deg)}
+.srow button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+.srow .ghost{flex:none;width:clamp(34px,4.4vw,46px);height:62%;border:2px dashed color-mix(in srgb,var(--acc) 40%,transparent);border-radius:10px 10px 14px 14px;opacity:.7}
+.srow .ghost:nth-child(2){height:74%}
+.srow p{margin:0 0 14px 10px;align-self:flex-end;color:var(--soft);font-weight:600;font-size:15px}
+.plank{position:relative;z-index:2;height:24px;border-radius:7px;background:linear-gradient(180deg,light-dark(#ffd7e6,#7a3a68) 0 7px,light-dark(#f39bbf,#5c2a4f) 7px);box-shadow:0 16px 22px -14px var(--sh),inset 0 -2px 0 rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center}
+.plank span{font:400 13px/1 Shrikhand,cursive;color:light-dark(#fff6fa,#ffd7e6);letter-spacing:.04em;padding-top:6px;opacity:.95}
+.brk{position:absolute;top:calc(100% - 6px);width:22px;height:26px;background:light-dark(#e57fa9,#4a2140);clip-path:polygon(0 0,100% 0,100% 18%,18% 100%,0 100%)}
+.brk.l{left:clamp(34px,8vw,90px)}.brk.r{right:clamp(34px,8vw,90px);transform:scaleX(-1)}
 @media(max-width:760px){.figs{justify-content:flex-start}}
 #groups button{background:var(--card);font-weight:600}
 #groups button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
@@ -619,8 +628,9 @@ function render(){
   const bottles=all.reduce((s,p)=>s+(p.qty||1),0);
   $('count').textContent=!all.length?$('count').textContent:`${(VIEWS.find(v=>v[0]===S.view)||VIEWS[0])[1]}${S.group!=='All'?': '+((groups().find(g=>g.k===S.group)||{}).l||S.group):''}, ${fixedSort()?(S.view==='used'?'last used first':'newest first'):'sorted by '+SORTS.find(x=>x[0]===S.sort)[1].toLowerCase()}.`+(shown.length!==all.length?` Showing ${num(shown.length)} of ${num(all.length)}.`:'');
   $('figs').innerHTML=all.length?[[all.length,'shades'],[bottles,'bottles'],[brandOrder.length,'brands'],[all.filter(p=>p.fav).length,'favorites']].map(([n,l])=>`<span><b>${num(n)}</b> ${n===1?l.slice(0,-1):l}</span>`).join(''):'';
-  $('spec').innerHTML=[...all].sort((a,b)=>cmp(rainbow(a),rainbow(b))).map(p=>`<span data-id="${esc(p.id)}" title="${esc(p.name)}, ${esc(p.brand)}" style="background:${pcol(p)}"></span>`).join('');
-  $('spec').hidden=!all.length;
+  const favs=all.filter(p=>p.fav).sort((a,b)=>cmp(rainbow(a),rainbow(b)));
+  $('shelfRow').innerHTML=favs.length?favs.map((p,i)=>`<button role="listitem" data-id="${esc(p.id)}" title="${esc(p.name)}, ${esc(p.brand)}" aria-label="${esc(p.name)}, ${esc(p.brand)}">${bottle({...p,finish:fins(p)[0]},'fv'+i).replace(/viewBox="[^"]*"/,'viewBox="26 40 128 238"')}</button>`).join(''):'<i class="ghost"></i><i class="ghost"></i><p>Tap ♡ on a polish to put it up here.</p>';
+  $('shelf').hidden=!all.length;
   let h='';
   const head=S.group==='All'&&S.sort==='brand'&&S.view==='brands';
   let last=null;
@@ -632,7 +642,7 @@ function render(){
 }
 $('groups').onclick=e=>{const b=e.target.closest('button');if(b){S.group=b.dataset.g;keep();render()}};
 let qt;$('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;keep();render()},120)};
-$('spec').onclick=e=>{const s=e.target.closest('span[data-id]');if(s)openDetail(s.dataset.id,null)};
+$('shelfRow').onclick=e=>{const s=e.target.closest('button[data-id]');if(s)openDetail(s.dataset.id,null)};
 $('addBtn').onclick=()=>openPicker();
 const randomPolish=()=>{const l=shown.length?shown:all;if(!l.length)return;let p=l[Math.floor(Math.random()*l.length)];if(l.length>1&&p.id===cur)p=l[(l.indexOf(p)+1)%l.length];if(!$('detail').hidden){swap(p.id);return}const c=$('grid').querySelector(`.card[data-id="${CSS.escape(p.id)}"] .th`);openDetail(p.id,c&&c.getBoundingClientRect().bottom>0&&c.getBoundingClientRect().top<innerHeight?c:null)};
 const arrows=()=>{const g=$('groups');$('gPrev').disabled=g.scrollLeft<4;$('gNext').disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;const over=g.scrollWidth>g.clientWidth+4;$('gPrev').hidden=$('gNext').hidden=!over};
