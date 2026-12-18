@@ -382,7 +382,8 @@ button:hover{border-color:var(--acc)}
 .srow{display:flex;align-items:flex-end;justify-content:safe center;gap:clamp(2px,.8vw,8px);height:clamp(92px,12vw,124px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:8px 10px 0;margin-bottom:-5px;position:relative;z-index:1}
 .srow::-webkit-scrollbar{display:none}
 .srow button{all:unset;flex:none;height:100%;cursor:pointer;transform-origin:50% 100%;transition:transform .25s var(--ease)}
-.srow button svg{height:100%;width:auto;display:block;filter:drop-shadow(0 3px 2px rgba(51,17,47,.18))}
+.srow button svg,.srow button img{height:100%;width:auto;display:block;filter:drop-shadow(0 3px 2px rgba(51,17,47,.18))}
+.srow button img{object-fit:contain}
 .srow button:hover,.srow button:focus-visible{transform:translateY(-6px) rotate(-4deg)}
 .srow button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
 .srow .ghost{flex:none;width:clamp(34px,4.4vw,46px);height:62%;border:2px dashed color-mix(in srgb,var(--acc) 40%,transparent);border-radius:10px 10px 14px 14px;opacity:.7}
@@ -617,6 +618,8 @@ function list(){
 let shown=[];
 const card=(p,i)=>`<button class="card" data-id="${esc(p.id)}" style="--sw:${pcol(p)}" aria-label="${esc(p.name)}, ${esc(p.brand)}"><div class="th">${art(p,'g'+i)}${p.fav?'<span class="fav" aria-label="Favorite">♥</span>':''}</div><div><div class="cn"><i style="background:${pcol(p)}"></i><span>${esc(p.name)}${(p.qty||1)>1?` <em>×${p.qty|0}</em>`:''}</span></div><div class="cb">${esc(p.brand)} · ${S.view==='used'&&worn(p)[0]?'Used '+esc(fmtD(worn(p)[0])):esc(FINL[fins(p)[0]]||fins(p)[0])}</div></div></button>`;
 const num=n=>n.toLocaleString();
+// real bottles cut out of the shop photos (cut.json: polish id -> picture); drawn bottles fill in the rest
+let CUT=null;
 function render(){
   drawMenu();
   const gs=groups();
@@ -628,8 +631,9 @@ function render(){
   const bottles=all.reduce((s,p)=>s+(p.qty||1),0);
   $('count').textContent=!all.length?$('count').textContent:`${(VIEWS.find(v=>v[0]===S.view)||VIEWS[0])[1]}${S.group!=='All'?': '+((groups().find(g=>g.k===S.group)||{}).l||S.group):''}, ${fixedSort()?(S.view==='used'?'last used first':'newest first'):'sorted by '+SORTS.find(x=>x[0]===S.sort)[1].toLowerCase()}.`+(shown.length!==all.length?` Showing ${num(shown.length)} of ${num(all.length)}.`:'');
   $('figs').innerHTML=all.length?[[all.length,'shades'],[bottles,'bottles'],[brandOrder.length,'brands'],[all.filter(p=>p.fav).length,'favorites']].map(([n,l])=>`<span><b>${num(n)}</b> ${n===1?l.slice(0,-1):l}</span>`).join(''):'';
+  if(CUT===null){CUT=undefined;fetch('cut.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{CUT=j;render()})}
   const favs=all.filter(p=>p.fav).sort((a,b)=>cmp(rainbow(a),rainbow(b)));
-  $('shelfRow').innerHTML=favs.length?favs.map((p,i)=>`<button role="listitem" data-id="${esc(p.id)}" title="${esc(p.name)}, ${esc(p.brand)}" aria-label="${esc(p.name)}, ${esc(p.brand)}">${bottle({...p,finish:fins(p)[0]},'fv'+i).replace(/viewBox="[^"]*"/,'viewBox="26 40 128 238"')}</button>`).join(''):'<i class="ghost"></i><i class="ghost"></i><p>Tap ♡ on a polish to put it up here.</p>';
+  $('shelfRow').innerHTML=favs.length?favs.map((p,i)=>`<button role="listitem" data-id="${esc(p.id)}" title="${esc(p.name)}, ${esc(p.brand)}" aria-label="${esc(p.name)}, ${esc(p.brand)}">${CUT?.[p.id]?`<img src="${CUT[p.id]}" alt="">`:bottle({...p,finish:fins(p)[0]},'fv'+i).replace(/viewBox="[^"]*"/,'viewBox="26 40 128 238"')}</button>`).join(''):'<i class="ghost"></i><i class="ghost"></i><p>Tap ♡ on a polish to put it up here.</p>';
   $('shelf').hidden=!all.length;
   let h='';
   const head=S.group==='All'&&S.sort==='brand'&&S.view==='brands';
