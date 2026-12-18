@@ -256,6 +256,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .bdg{position:absolute;left:8px;top:8px;background:var(--ink);color:var(--card);font-size:12px;font-weight:700;line-height:1;border-radius:999px;padding:6px 10px;box-shadow:0 4px 10px -6px var(--sh)}
 .bdg.set{background:var(--pop);color:#33112f}
 .bdg.gone{top:auto;bottom:8px;background:var(--card);color:var(--soft)}
+.newgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,42vw),1fr));gap:clamp(14px,2vw,22px);margin:12px 0 34px}
+#newList h2{font-size:clamp(26px,3vw,34px);margin:8px 0 0;display:flex;align-items:baseline;gap:10px}
+#newList h2 small{font:600 15px Figtree,system-ui,sans-serif;color:var(--soft)}
 #pkEmpty{color:var(--soft);font-weight:500;padding:40px 0;text-align:center}
 .setw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,4vw,60px);align-items:start}
 #setHero{aspect-ratio:1;border-radius:32px;overflow:hidden;border:8px solid var(--card);background:var(--well);box-shadow:0 40px 70px -36px var(--sh)}
@@ -294,6 +297,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div class="pks" id="pkSet" hidden>
     <div class="pktop"><button class="pkBack" id="pkSetBack">← Back</button></div>
     <div class="pkin setw"><div id="setHero"></div><div id="setInfo"></div></div>
+  </div>
+  <div class="pks" id="pkNew" hidden>
+    <div class="pktop"><button id="pkNewClose">← My shelf</button></div>
+    <div class="pkin"><h1>New polishes</h1><p class="lead" id="newLead">Checking the shop lists…</p><div id="newList"></div></div>
   </div>
   <div class="pks" id="pkShade" hidden>
     <div class="pktop"><button class="pkBack" id="pkShadeBack">← Back</button></div>
@@ -562,7 +569,7 @@ const keep=()=>{try{localStorage.setItem('polish-ui',JSON.stringify(S))}catch{}}
 const SORTS=[['color','Color'],['az','Name'],['brand','Brand'],['new','Newest first']];
 const fixedSort=()=>S.view==='recent'||S.view==='used';
 function drawMenu(){
-  $('menu').innerHTML='<h6>View</h6>'+VIEWS.map(([k,l])=>`<button role="menuitemradio" aria-checked="${S.view===k}" data-v="${k}">${l}<small>${k==='favorites'?all.filter(p=>p.fav).length:k==='nophoto'?all.filter(p=>!hasPic(p)).length:''}</small></button>`).join('')+'<hr><h6>Sort by</h6>'+SORTS.map(([k,l])=>`<button role="menuitemradio" aria-checked="${S.sort===k&&!fixedSort()}" data-s="${k}"${fixedSort()?' disabled':''}>${l}</button>`).join('')+'<hr><button role="menuitem" class="add" data-v="add">+ Add new polish</button><hr><h6>Your data</h6><button role="menuitem" data-v="backup">Save a backup file</button><button role="menuitem" data-v="restore">Restore from a backup</button>';
+  $('menu').innerHTML='<h6>View</h6>'+VIEWS.map(([k,l])=>`<button role="menuitemradio" aria-checked="${S.view===k}" data-v="${k}">${l}<small>${k==='favorites'?all.filter(p=>p.fav).length:k==='nophoto'?all.filter(p=>!hasPic(p)).length:''}</small></button>`).join('')+'<hr><h6>Sort by</h6>'+SORTS.map(([k,l])=>`<button role="menuitemradio" aria-checked="${S.sort===k&&!fixedSort()}" data-s="${k}"${fixedSort()?' disabled':''}>${l}</button>`).join('')+'<hr><button role="menuitem" data-v="newp">New polishes<small>From the shops</small></button>'+'<hr><button role="menuitem" class="add" data-v="add">+ Add new polish</button><hr><h6>Your data</h6><button role="menuitem" data-v="backup">Save a backup file</button><button role="menuitem" data-v="restore">Restore from a backup</button>';
 }
 // phone back button: every screen that opens adds a history step, so back closes one layer at a time,
 // ending on the shelf; back on the shelf leaves the app. Off inside an embedded frame.
@@ -581,7 +588,7 @@ addEventListener('popstate',()=>{if(!HIST)return;if(hSkip){hSkip--;return}hDepth
   hFromPop=false});
 const menuOpen=o=>{const was=!$('menu').hidden;if(o&&!was)hPush();if(!o&&was)hPopped();$('menu').hidden=!o;$('viewBtn').setAttribute('aria-expanded',o);if(o)$('menu').querySelector('[aria-checked=true],button')?.focus()};
 $('viewBtn').onclick=()=>menuOpen($('menu').hidden);
-$('menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;menuOpen(false);if(b.dataset.v==='add'){openPicker();return}if(b.dataset.v==='backup'){backup();return}if(b.dataset.v==='restore'){$('restoreFile').value='';$('restoreFile').click();return}if(b.dataset.s)S.sort=b.dataset.s;else S.view=b.dataset.v;S.group='All';keep();render();$('viewBtn').focus()};
+$('menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;menuOpen(false);if(b.dataset.v==='add'){openPicker();return}if(b.dataset.v==='backup'){backup();return}if(b.dataset.v==='restore'){$('restoreFile').value='';$('restoreFile').click();return}if(b.dataset.v==='newp'){openPicker('pkNew');return}if(b.dataset.s)S.sort=b.dataset.s;else S.view=b.dataset.v;S.group='All';keep();render();$('viewBtn').focus()};
 $('menu').addEventListener('keydown',e=>{const bs=[...$('menu').querySelectorAll('button')],i=bs.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();bs[(i+1)%bs.length].focus()}if(e.key==='ArrowUp'){e.preventDefault();bs[(i-1+bs.length)%bs.length].focus()}if(e.key==='Escape'){menuOpen(false);$('viewBtn').focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('.vw'))menuOpen(false)});
 
@@ -847,13 +854,14 @@ function pkPop(){
   prev.inert=false;origin(prev);prev.getAnimations().forEach(a=>a.cancel());
   const bk=prev.animate([...BACK].reverse(),{duration:reduce?1:DUR,easing:EASE});bk.onfinish=()=>(prev.querySelector('.pkBack')||$('pkClose')).focus({preventScroll:true});
 }
-async function openPicker(){
+async function openPicker(start='pkBrands'){
   menuOpen(false);lastFocus=document.activeElement;const P=$('picker');hPush();
-  ['pkList','pkSet','pkShade'].forEach(i=>{$(i).getAnimations().forEach(a=>a.cancel());$(i).hidden=true});
-  const b=$('pkBrands');b.getAnimations().forEach(a=>a.cancel());b.hidden=false;b.inert=false;b.scrollTop=0;pkStack=['pkBrands'];
+  ['pkBrands','pkList','pkSet','pkShade','pkNew'].forEach(i=>{$(i).getAnimations().forEach(a=>a.cancel());$(i).hidden=true});
+  const b=$(start);b.hidden=false;b.inert=false;b.scrollTop=0;pkStack=[start];
   P.getAnimations().forEach(a=>a.cancel());delete P.dataset.closing;P.hidden=false;
-  drawBrands();appBack();document.body.style.overflow='hidden';
-  P.animate(FROM_ABOVE,{duration:reduce?1:DUR,easing:EASE}).onfinish=()=>$('pkClose').focus({preventScroll:true});
+  if(start==='pkBrands')drawBrands();appBack();document.body.style.overflow='hidden';
+  P.animate(FROM_ABOVE,{duration:reduce?1:DUR,easing:EASE}).onfinish=()=>(start==='pkNew'?$('pkNewClose'):$('pkClose')).focus({preventScroll:true});
+  if(start==='pkNew'){drawNew();return}
   await loadIndex();drawBrands();
 }
 function closePicker(){
@@ -956,8 +964,26 @@ $('setInfo').addEventListener('click',async e=>{
     pkPop();
   }catch(err){toast('Could not add them: '+(err?.message||err));updSet()}
 });
-function pkRefresh(){drawBrands();if(pkStack.includes('pkList'))drawList();if(pkStack[pkStack.length-1]==='pkSet'&&!$('setAdd')?.textContent.startsWith('Adding'))drawSet();if(pkStack.includes('pkShade')&&$('shAdd')?.textContent!=='Adding…')drawShade()}
-$('pkClose').onclick=closePicker;
+function pkRefresh(){drawBrands();if(pkStack.includes('pkNew'))drawNew();if(pkStack.includes('pkList'))drawList();if(pkStack[pkStack.length-1]==='pkSet'&&!$('setAdd')?.textContent.startsWith('Adding'))drawSet();if(pkStack.includes('pkShade')&&$('shAdd')?.textContent!=='Adding…')drawShade()}
+$('pkClose').onclick=closePicker;$('pkNewClose').onclick=closePicker;
+// shades the shops added recently (each shade keeps the date it first showed up in a weekly check)
+const NEWDAYS=60;let newBusy=false;
+async function drawNew(){
+  if(newBusy)return;newBusy=true;
+  try{const idx=await loadIndex(),cut=new Date(Date.now()-NEWDAYS*864e5).toISOString().slice(0,10);let h='',n=0;const keep=pk.key;
+    for(const b of idx){let d;try{d=await loadCat(b.key)}catch{continue}
+      const base=d.items.reduce((m,x)=>x.first&&x.first<m?x.first:m,'9999');
+      const l=d.items.filter(x=>!x.s&&x.first&&x.first>base&&x.first>=cut).sort((a,c)=>c.first.localeCompare(a.first)||a.n.localeCompare(c.n));
+      if(!l.length)continue;n+=l.length;pk.key=b.key;
+      const own=all.filter(p=>p.brand===d.brand),mine=x=>own.find(p=>p.cat===x.id||nk(p.name)===nk(x.n));
+      h+=`<h2>${esc(d.brand)}<small>${l.length} new</small></h2><div class="newgrid">${l.map((x,i)=>{const o=mine(x),p=o||asPolish(x,d.brand);return`<button class="card" data-k="${esc(b.key)}" data-i="${esc(x.id)}" style="--sw:${pcol(p)}" aria-label="${esc(tc(x.n))}${o?', on your shelf':''}"><div class="th">${o?art(o,'nw'+b.key+i):cpic(x,d.brand,'nw'+b.key+i)}${o?'<span class="bdg">On your shelf</span>':''}</div><div><div class="cn"><i style="background:${pcol(p)}"></i><span>${esc(tc(x.n))}</span></div><div class="cb">Added ${esc(fmtD(x.first))}</div></div></button>`}).join('')}</div>`}
+    pk.key=keep;
+    $('newList').innerHTML=h;watchPics($('newList'));
+    $('newLead').textContent=n?`${num(n)} shade${n>1?'s':''} the shops added in the last ${NEWDAYS} days, newest first. The shop lists are checked every Monday.`:'Nothing new in the shops lately. The shop lists are checked every Monday, and new shades show up here.';
+  }catch(e){$('newLead').textContent='Could not check the shop lists: '+(e?.message||e)}
+  newBusy=false}
+$('newList').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const d=catCache[c.dataset.k];if(!d)return;
+  pk={key:c.dataset.k,chip:'all',q:'',set:null,shade:c.dataset.i};$('pkShadeBack').textContent='← New polishes';drawShade();pkGo('pkShade')};
 // back to top inside a brand's shop list
 const pkTopTick=()=>$('pkTop').classList.toggle('on',pkStack[pkStack.length-1]==='pkList'&&$('pkList').scrollTop>700);
 $('pkList').addEventListener('scroll',pkTopTick,{passive:true});
