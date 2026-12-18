@@ -146,8 +146,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #toast button{background:transparent;color:inherit;border-color:color-mix(in srgb,var(--bg) 40%,transparent);min-height:38px}
 #toast button[hidden]{display:none}
 :is(#hero,#shHero) svg{height:86%;width:auto}
-:is(#hero,#shHero) .hp{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .4s var(--ease)}
-:is(#hero,#shHero) .hp.on{opacity:1}
+:is(#hero,#shHero) .hstrip{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+:is(#hero,#shHero) .hstrip::-webkit-scrollbar{display:none}
+:is(#hero,#shHero) .hp{flex:0 0 100%;height:100%;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden}
+:is(#hero,#shHero) .hsw[hidden],:is(#hero,#shHero) .hdots[hidden]{display:none}
 :is(#hero,#shHero) .hsw{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;min-height:44px;padding:0;font-size:24px;line-height:1;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:transparent}
 :is(#hero,#shHero) .hsw.l{left:12px}:is(#hero,#shHero) .hsw.r{right:12px}
 :is(#hero,#shHero) .hsw:hover{border-color:var(--acc);color:var(--acc)}
@@ -701,8 +703,13 @@ async function newPhoto(file){
 }
 // two photos (bottle, then in hand): either arrow just flips to the other one
 const pic2=p=>psrc(p.photo)?null:okImg(p.img2)?`<img src="${p.img2}" alt="${esc(p.name)} on painted nails">`:null;
-function flipHero(){const ps=[...$('hero').querySelectorAll('.hp')];if(ps.length<2)return;const i=ps.findIndex(x=>x.classList.contains('on'));ps.forEach((x,j)=>x.classList.toggle('on',j!==i));const n=$('hero').querySelector('.hdots');if(n)[...n.children].forEach((d,j)=>d.classList.toggle('on',j!==i))}
-$('hero').addEventListener('click',e=>{const a=e.target.closest('.hsw');if(a){e.stopPropagation();flipHero();return}if($('hero').classList.contains('busy'))return;$('heroFile').value='';$('heroFile').click()});
+// photo gallery: photos side by side, swipe or tap the arrows; the dots show which one is up
+const gallery=sl=>`<div class="hstrip">${sl.map(x=>`<div class="hp">${x}</div>`).join('')}</div><button class="hsw l" aria-label="Previous photo"${sl.length<2?' hidden':''}>‹</button><button class="hsw r" aria-label="Next photo"${sl.length<2?' hidden':''}>›</button><span class="hdots" aria-hidden="true"${sl.length<2?' hidden':''}>${sl.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span>`;
+function galAdd(el,ex){const s=el.querySelector('.hstrip');if(!s||!ex.length)return;s.insertAdjacentHTML('beforeend',ex.map(x=>`<div class="hp">${x}</div>`).join(''));el.querySelector('.hdots').insertAdjacentHTML('beforeend',ex.map(()=>'<i></i>').join(''));el.querySelectorAll('.hsw,.hdots').forEach(q=>q.hidden=false);s.querySelectorAll('img[data-pk]:not([src])').forEach(fillPic)}
+function galStep(el,d){const s=el.querySelector('.hstrip');if(!s)return;const n=s.children.length,i=Math.round(s.scrollLeft/s.clientWidth);s.scrollTo({left:((i+d+n)%n)*s.clientWidth,behavior:reduce?'auto':'smooth'})}
+const galDots=el=>{const s=el.querySelector('.hstrip'),dd=el.querySelector('.hdots');if(!s||!dd)return;const i=Math.round(s.scrollLeft/s.clientWidth);[...dd.children].forEach((q,j)=>q.classList.toggle('on',j===i))};
+['hero','shHero'].forEach(id=>$(id).addEventListener('scroll',()=>galDots($(id)),{capture:true,passive:true}));
+$('hero').addEventListener('click',e=>{const a=e.target.closest('.hsw');if(a){e.stopPropagation();galStep($('hero'),a.classList.contains('l')?-1:1);return}if($('hero').classList.contains('busy'))return;$('heroFile').value='';$('heroFile').click()});
 $('hero').addEventListener('keydown',e=>{if(e.target.closest('.hsw'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();$('hero').click()}});
 $('heroFile').onchange=e=>newPhoto(e.target.files[0]);
 const pairsHTML=(p,c,tag)=>{const gs=pairs(p);return gs.length?`<div class="pairs"><h3>Pairs well with</h3><p>From your own collection, chosen by color.</p>${gs.map(g=>`<div class="pg"><div class="pgh"><div><b>${esc(g.t)}</b><small>${esc(g.d)}</small></div>${mani(c,g.it.map(pcol))}</div><div class="sugs">${g.it.map((x,i)=>`<${tag} class="sug" data-id="${esc(x.id)}"><div class="th">${art(x,'s'+tag[0]+g.t.length+i)}</div><b>${esc(x.name)}</b><span>${esc(x.brand)}</span></${tag}>`).join('')}</div></div>`).join('')}</div>`:''};
@@ -710,7 +717,7 @@ function fillDetail(p){
   cur=p.id;const c=pcol(p);
   $('detail').style.setProperty('--pc',c);
   const two=pic2(p);
-  $('hero').innerHTML=(two?`<div class="hp on">${art(p,'h')}</div><div class="hp">${two}</div><button class="hsw l" aria-label="Show the other photo">‹</button><button class="hsw r" aria-label="Show the other photo">›</button><span class="hdots" aria-hidden="true"><i class="on"></i><i></i></span>`:art(p,'h'))+`<span class="hcap">${heroBusy===p.id?esc(heroMsg):'Change photo'}</span>`;$('hero').classList.toggle('busy',heroBusy===p.id);
+  $('hero').innerHTML=gallery(two?[art(p,'h'),two]:[art(p,'h')])+`<span class="hcap">${heroBusy===p.id?esc(heroMsg):'Change photo'}</span>`;$('hero').classList.toggle('busy',heroBusy===p.id);
   $('info').innerHTML=`<div class="br">${esc(p.brand)}</div><h2 id="dName">${esc(p.name)}</h2>
 <div class="palrow"><button class="chip" id="aPal" aria-label="Change color palette"><i style="background:${c}"></i><code><b>${esc(fams(p).map(f=>FAML[f]?.[1]||f).join(' · '))}</b>${esc(okHex(p.color).toUpperCase())}<small>Change palette</small></code></button><a class="buy" id="aBuy" target="_blank" rel="noopener" hidden>Purchase</a></div>
 <div class="tags">${p.coll?`<span>From the ${esc(p.coll)} collection</span>`:''}${fins(p).map(f=>`<span>${esc(FINL[f]||f)}</span>`).join('')}${(p.qty||1)>1?`<span>${p.qty|0} bottles</span>`:''}</div>
@@ -718,6 +725,7 @@ function fillDetail(p){
 ${!hasPic(p)?`<a class="find" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.brand+' '+p.name+' nail polish')}" target="_blank" rel="noopener">Find a photo on the brand's site ↗</a>`:''}
 ${(()=>{const w=worn(p);return`<div class="worn"><h4>${w.length?`Last used ${esc(ago(w[0]))}`:'Not used yet'}</h4><p>${w.length?`Used ${w.length} time${w.length>1?'s':''}, most recently ${esc(fmtD(w[0]))}.`:'Mark it when you wear it to keep track.'}</p><div class="wrow"><button class="pri" id="aWorn"${w.includes(today())?' disabled':''}>${w.includes(today())?'Used today ✓':'Used it today'}</button><input type="date" id="wDate" max="${today()}" aria-label="Pick another date"><button id="aWornD">Add date</button></div>${w.length?`<div class="dates">${w.slice(0,12).map(d=>`<span>${esc(fmtD(d))}<button data-d="${d}" aria-label="Remove ${esc(fmtD(d))}">×</button></span>`).join('')}${w.length>12?`<span style="padding-right:12px">+${w.length-12} more</span>`:''}</div>`:''}</div>`})()}
 ${pairsHTML(p,c,'button')}`;showBuy($('aBuy'),p,()=>cur===p.id);
+  shopItem(p).then(r=>{if(r&&cur===p.id)galAdd($('hero'),xpics(r.k,r.x))});
 }
 $('info').addEventListener('click',async e=>{
   const s=e.target.closest('.sug');if(s){swap(s.dataset.id);return}
@@ -777,8 +785,9 @@ addEventListener('keydown',e=>{if($('dlg').open||$('detail').hidden)return;if(e.
 // add from a brand's shop. Catalogs are files saved with this page (catalog/*.json, photos in img/c-*.webp);
 // shades a shop stops selling stay in its file, marked a:0, so they never drop off this list.
 let CAT=null,catCache={},pk={key:null,chip:'all',q:'',set:null},pkStack=['pkBrands'];
-async function buyFor(p){try{if(!p)return null;if(p.url)return p.url;const idx=await loadIndex(),b=idx.find(x=>nk(x.brand)===nk(p.brand));if(!b)return null;
-  const d=await loadCat(b.key),x=(p.cat&&d.byId[p.cat])||d.items.find(i=>!i.s&&nk(i.n)===nk(p.name));return x?.url||null}catch(e){console.log('shop link',e);return null}}
+async function shopItem(p){try{if(!p)return null;const idx=await loadIndex(),b=idx.find(x=>nk(x.brand)===nk(p.brand));if(!b)return null;
+  const d=await loadCat(b.key),x=(p.cat&&d.byId[p.cat])||d.items.find(i=>!i.s&&nk(i.n)===nk(p.name));return x?{k:b.key,x}:null}catch(e){console.log('shop item',e);return null}}
+async function buyFor(p){if(p?.url)return p.url;return(await shopItem(p))?.x.url||null}
 const showBuy=(el,p,still)=>{el.hidden=true;buyFor(p).then(u=>{if(u&&still()){el.href=u;el.hidden=false}})};
 const nk=s=>String(s||'').toLowerCase().replace(/&/g,'and').normalize('NFD').replace(/[^a-z0-9]/g,'');
 async function loadIndex(){if(CAT)return CAT;try{const r=await fetch('catalog/index.json');if(!r.ok)throw new Error(r.status);CAT=(await r.json()).brands}catch(e){console.log('catalog index',e);CAT=[]}return CAT}
@@ -791,8 +800,9 @@ const asPolish=(x,brand)=>{const c=okHex(x.c||'#ff2e88');return{name:tc(x.n),url
 const packs={};
 const getPack=(k,n)=>packs[k+'-'+n]??=fetch(`catalog/${k}-${n}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete packs[k+'-'+n];throw e});
 const cpic=(x,brand,uid)=>art(asPolish(x,brand),uid);
+const xpics=(k,x)=>(x.x||[]).map(s=>`<img src="${s}" alt="" loading="lazy" decoding="async">`);
 const cpic2=x=>okImg(x.img2)?`<img src="${x.img2}" alt="${esc(tc(x.n))} on painted nails">`:null;
-const fillPic=im=>{const[k,n,id]=im.dataset.pk.split('|');getPack(k,+n).then(P=>{if(P[id])im.src=P[id]}).catch(()=>{})};
+const fillPic=im=>{const[k,n,id]=im.dataset.pk.split('|');getPack(k,/^\d+$/.test(n)?+n:n).then(P=>{if(P[id])im.src=P[id]}).catch(()=>{})};
 const pkIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pkIO.unobserve(e.target);fillPic(e.target)}}),{rootMargin:'900px 0px'});
 const watchPics=el=>el.querySelectorAll('img[data-pk]:not([src])').forEach(i=>pkIO.observe(i));
 // a shop photo saved with the polish, so the shelf never depends on the shop list
@@ -888,7 +898,7 @@ function drawShade(){
   const p=x.own||asPolish(x,d.brand),c=pcol(p),own=!!x.own;
   $('pkShade').style.setProperty('--pc',c);
   const h1=own?art(x.own,'sx'):cpic(x,d.brand,'sx'),h2=own?pic2(x.own):cpic2(x);
-  $('shHero').innerHTML=h2?`<div class="hp on">${h1}</div><div class="hp">${h2}</div><button class="hsw l" aria-label="Show the other photo">‹</button><button class="hsw r" aria-label="Show the other photo">›</button><span class="hdots" aria-hidden="true"><i class="on"></i><i></i></span>`:h1;
+  $('shHero').innerHTML=gallery([h1,...(h2?[h2]:[]),...(x.mine?[]:xpics(pk.key,x))]);
   $('shHero').querySelectorAll('img[data-pk]').forEach(fillPic);
   const co=own?(x.own.coll?[x.own.coll]:[]):(x.co||[]);
   $('shInfo').innerHTML=`<div class="br">${esc(d.brand)}</div><h2 id="shName">${esc(own?x.own.name:tc(x.n))}</h2>
@@ -897,7 +907,7 @@ function drawShade(){
 ${pairsHTML(p,c,'div')}`;
   if(own&&!x.url)showBuy($('shBuy'),x.own,()=>pk.shade===x.id);
 }
-$('shHero').addEventListener('click',e=>{if(!e.target.closest('.hsw'))return;const ps=[...$('shHero').querySelectorAll('.hp')];if(ps.length<2)return;const i=ps.findIndex(q=>q.classList.contains('on'));ps.forEach((q,j)=>q.classList.toggle('on',j!==i));[...$('shHero').querySelector('.hdots').children].forEach((q,j)=>q.classList.toggle('on',j!==i))});
+$('shHero').addEventListener('click',e=>{const a=e.target.closest('.hsw');if(a)galStep($('shHero'),a.classList.contains('l')?-1:1)});
 async function addShade(m,brand,coll,i=0){const p=asPolish(m,brand);
   const now=Date.now()+i,order=Math.max(0,...all.map(q=>q.order||0))+1+i,id=(p.brand+'-'+p.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+now.toString(36);
   await db.doc('polishes/'+id).set({name:p.name,brand:p.brand,color:p.color,finishes:p.finishes,finish:p.finishes[0],families:p.families,worn:[],qty:1,photo:null,img:p.img,img2:p.img2,coll:coll||p.coll,cat:p.cat,fav:false,order,added:now});return id}
