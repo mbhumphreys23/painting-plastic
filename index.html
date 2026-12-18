@@ -160,6 +160,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .info h2{font-size:clamp(40px,6vw,72px);margin:8px 0 18px;overflow-wrap:anywhere}
 .chip{all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;margin-bottom:20px;border-radius:999px;padding-right:14px}
 .chip:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.palrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.palrow .chip{margin-bottom:0}
+.palhead{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:14px;margin-bottom:6px}
+.buy{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:var(--acc);color:#fff;font:700 15px Figtree,system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 22px -12px color-mix(in srgb,var(--acc) 80%,transparent);white-space:nowrap}
+.buy::after{content:"↗";font-weight:600}
+.buy:hover{background:var(--ink);color:var(--card)}
+.buy:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.palhead .buy{padding:7px 14px;font-size:14px}
 .chip small{display:block;color:var(--acc);font-size:13px;font-weight:600;margin-top:2px}
 .worn{background:var(--card);border-radius:14px;padding:18px;margin:-8px 0 30px}
 .worn h4{margin:0 0 4px;font:500 21px/1.15 Shrikhand,Georgia,serif}
@@ -325,7 +332,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <label>Collection (optional)<input id="fColl" autocomplete="off" placeholder="For example, Spooky Sweets"></label>
     <label>Shade<span style="display:flex;gap:10px;align-items:center"><input id="fColor" type="color" value="#ff2e88"><span id="hex">#ff2e88</span></span></label>
     <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Finish (pick all that apply)</div><div id="fins"></div></div>
-    <div id="famBox"><div style="font-weight:600;font-size:14px;margin-bottom:6px">Color palette (pick all that apply)</div><div id="fams"></div><span style="font-size:13px;color:var(--soft)">These decide which palette the polish shows up under.</span></div>
+    <div id="famBox"><div class="palhead"><span>Color palette (pick all that apply)</span><a class="buy" id="fBuy" target="_blank" rel="noopener" hidden>Purchase</a></div><div id="fams"></div><span style="font-size:13px;color:var(--soft)">These decide which palette the polish shows up under.</span></div>
     <label>Photo of the bottle (optional)<input id="fPhoto" type="file" accept="image/*"></label>
     <span id="photoNote" style="font-size:13px;color:var(--soft)"></span>
     <div id="confirm" role="alert"><span>Delete this polish for good?</span><button type="button" id="yesDel">Delete</button><button type="button" id="noDel">Keep</button></div>
@@ -678,12 +685,12 @@ function fillDetail(p){
   $('hero').innerHTML=(two?`<div class="hp on">${art(p,'h')}</div><div class="hp">${two}</div><button class="hsw l" aria-label="Show the other photo">‹</button><button class="hsw r" aria-label="Show the other photo">›</button><span class="hdots" aria-hidden="true"><i class="on"></i><i></i></span>`:art(p,'h'))+`<span class="hcap">${heroBusy===p.id?esc(heroMsg):'Change photo'}</span>`;$('hero').classList.toggle('busy',heroBusy===p.id);
   const gs=pairs(p);
   $('info').innerHTML=`<div class="br">${esc(p.brand)}</div><h2 id="dName">${esc(p.name)}</h2>
-<button class="chip" id="aPal" aria-label="Change color palette"><i style="background:${c}"></i><code><b>${esc(fams(p).map(f=>FAML[f]?.[1]||f).join(' · '))}</b>${esc(okHex(p.color).toUpperCase())}<small>Change palette</small></code></button>
+<div class="palrow"><button class="chip" id="aPal" aria-label="Change color palette"><i style="background:${c}"></i><code><b>${esc(fams(p).map(f=>FAML[f]?.[1]||f).join(' · '))}</b>${esc(okHex(p.color).toUpperCase())}<small>Change palette</small></code></button><a class="buy" id="aBuy" target="_blank" rel="noopener" hidden>Purchase</a></div>
 <div class="tags">${p.coll?`<span>From the ${esc(p.coll)} collection</span>`:''}${fins(p).map(f=>`<span>${esc(FINL[f]||f)}</span>`).join('')}${(p.qty||1)>1?`<span>${p.qty|0} bottles</span>`:''}</div>
 <div class="acts"><button id="aFav" class="${p.fav?'on':''}" aria-pressed="${!!p.fav}">${p.fav?'♥ Favorite':'♡ Favorite'}</button><button id="aEdit">Edit</button><button id="aPhoto">${p.photo?'Change photo':'Add my photo'}</button></div>
 ${!hasPic(p)?`<a class="find" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.brand+' '+p.name+' nail polish')}" target="_blank" rel="noopener">Find a photo on the brand's site ↗</a>`:''}
 ${(()=>{const w=worn(p);return`<div class="worn"><h4>${w.length?`Last used ${esc(ago(w[0]))}`:'Not used yet'}</h4><p>${w.length?`Used ${w.length} time${w.length>1?'s':''}, most recently ${esc(fmtD(w[0]))}.`:'Mark it when you wear it to keep track.'}</p><div class="wrow"><button class="pri" id="aWorn"${w.includes(today())?' disabled':''}>${w.includes(today())?'Used today ✓':'Used it today'}</button><input type="date" id="wDate" max="${today()}" aria-label="Pick another date"><button id="aWornD">Add date</button></div>${w.length?`<div class="dates">${w.slice(0,12).map(d=>`<span>${esc(fmtD(d))}<button data-d="${d}" aria-label="Remove ${esc(fmtD(d))}">×</button></span>`).join('')}${w.length>12?`<span style="padding-right:12px">+${w.length-12} more</span>`:''}</div>`:''}</div>`})()}
-<div class="pairs"><h3>Pairs well with</h3><p>From your own collection, chosen by color.</p>${gs.map(g=>`<div class="pg"><div class="pgh"><div><b>${esc(g.t)}</b><small>${esc(g.d)}</small></div>${mani(c,g.it.map(pcol))}</div><div class="sugs">${g.it.map((x,i)=>`<button class="sug" data-id="${esc(x.id)}"><div class="th">${art(x,'s'+g.t.length+i)}</div><b>${esc(x.name)}</b><span>${esc(x.brand)}</span></button>`).join('')}</div></div>`).join('')}</div>`;
+<div class="pairs"><h3>Pairs well with</h3><p>From your own collection, chosen by color.</p>${gs.map(g=>`<div class="pg"><div class="pgh"><div><b>${esc(g.t)}</b><small>${esc(g.d)}</small></div>${mani(c,g.it.map(pcol))}</div><div class="sugs">${g.it.map((x,i)=>`<button class="sug" data-id="${esc(x.id)}"><div class="th">${art(x,'s'+g.t.length+i)}</div><b>${esc(x.name)}</b><span>${esc(x.brand)}</span></button>`).join('')}</div></div>`).join('')}</div>`;showBuy($('aBuy'),p,()=>cur===p.id);
 }
 $('info').addEventListener('click',async e=>{
   const s=e.target.closest('.sug');if(s){swap(s.dataset.id);return}
@@ -743,13 +750,16 @@ addEventListener('keydown',e=>{if($('dlg').open||$('detail').hidden)return;if(e.
 // add from a brand's shop. Catalogs are files saved with this page (catalog/*.json, photos in img/c-*.webp);
 // shades a shop stops selling stay in its file, marked a:0, so they never drop off this list.
 let CAT=null,catCache={},pk={key:null,chip:'all',q:'',set:null},pkStack=['pkBrands'];
+async function buyFor(p){try{if(!p)return null;if(p.url)return p.url;const idx=await loadIndex(),b=idx.find(x=>nk(x.brand)===nk(p.brand));if(!b)return null;
+  const d=await loadCat(b.key),x=(p.cat&&d.byId[p.cat])||d.items.find(i=>!i.s&&nk(i.n)===nk(p.name));return x?.url||null}catch(e){console.log('shop link',e);return null}}
+const showBuy=(el,p,still)=>{el.hidden=true;buyFor(p).then(u=>{if(u&&still()){el.href=u;el.hidden=false}})};
 const nk=s=>String(s||'').toLowerCase().replace(/&/g,'and').normalize('NFD').replace(/[^a-z0-9]/g,'');
 async function loadIndex(){if(CAT)return CAT;try{const r=await fetch('catalog/index.json');if(!r.ok)throw new Error(r.status);CAT=(await r.json()).brands}catch(e){console.log('catalog index',e);CAT=[]}return CAT}
 async function loadCat(k){if(catCache[k])return catCache[k];const r=await fetch('catalog/'+k+'.json');if(!r.ok)throw new Error('the shop list did not load ('+r.status+')');const d=await r.json();d.byId=Object.fromEntries(d.items.map(x=>[x.id,x]));return catCache[k]=d}
 // a catalog entry as a polish, ready for the form or the shelf
 // a set's collection name; curated bundles (best sellers, mystery, starter kits) aren't a collection
 const setColl=x=>/best ?sell|mystery|random|essential|starter|sampler|advent|favou?rite|top \d/i.test(x.n)?null:x.cn||tc(x.n);
-const asPolish=(x,brand)=>{const c=okHex(x.c||'#ff2e88');return{name:tc(x.n),brand,color:c,finishes:x.f?.length?x.f.slice(0,4):['creme'],families:[famOf(c)],img:okImg(x.img)?x.img:null,img2:okImg(x.img2)?x.img2:null,coll:(x.co||[]).join(', ')||null,cat:x.id}};
+const asPolish=(x,brand)=>{const c=okHex(x.c||'#ff2e88');return{name:tc(x.n),url:x.url||null,brand,color:c,finishes:x.f?.length?x.f.slice(0,4):['creme'],families:[famOf(c)],img:okImg(x.img)?x.img:null,img2:okImg(x.img2)?x.img2:null,coll:(x.co||[]).join(', ')||null,cat:x.id}};
 // shop photos come in packs of 80 (catalog/<brand>-<n>.json, id -> data URI), fetched as they scroll into view
 const packs={};
 const getPack=(k,n)=>packs[k+'-'+n]??=fetch(`catalog/${k}-${n}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete packs[k+'-'+n];throw e});
@@ -903,7 +913,7 @@ function openForm(p,photo,draft){
   $('photoNote').textContent=assets?(p?.photo?'Your own photo is attached; choose another to replace it.':src&&(okImg(src.img)||src.img2)?'Showing the brand photo; add your own to replace it.':''):'Photo upload is only available to the page owner or editors.';
   $('fPhoto').disabled=!assets;
   $('brandList').innerHTML=brandOrder.map(b=>`<option value="${esc(b)}">`).join('');
-  preview();openDlg();(photo&&assets?$('fPhoto'):$('fName')).focus();
+  showBuy($('fBuy'),src,()=>true);preview();openDlg();(photo&&assets?$('fPhoto'):$('fName')).focus();
 }
 ['fName','fBrand','fColor'].forEach(i=>$(i).addEventListener('input',preview));$('fins').addEventListener('change',preview);
 $('fPhoto').onchange=e=>{const f=e.target.files[0];if(pendingURL)URL.revokeObjectURL(pendingURL);pendingPhoto=f||null;pendingURL=f?URL.createObjectURL(f):'';preview()};
