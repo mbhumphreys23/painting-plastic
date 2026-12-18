@@ -11,7 +11,7 @@ os.makedirs('out/img', exist_ok=True)
 def fetch(u):
     if 'cdn.shopify.com' in u:
         u += ('&' if '?' in u else '?') + 'width=560'
-    r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 Polishelf-catalog'})
+    r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 Painting-Plastic-catalog'})
     return urllib.request.urlopen(r, timeout=60).read()
 
 

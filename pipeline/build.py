@@ -1,4 +1,4 @@
-"""Build Polishelf brand catalogs from raw/*.json.
+"""Build Painting Plastic brand catalogs from raw/*.json.
 Merges with out/catalog/<key>.json from the last run so nothing ever drops off:
 items no longer listed are kept and marked a=0 (no longer sold).
 Run fetch.py first, then this, then imgs.py."""

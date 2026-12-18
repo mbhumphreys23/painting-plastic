@@ -10,7 +10,7 @@ def base(u):
     return re.sub(r'(-scaled|-\d+x\d+)(?=\.\w+$)', '', u)
 def fetch(u):
     if 'cdn.shopify.com' in u: u += ('&' if '?' in u else '?') + 'width=640'
-    r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 Polishelf-catalog'})
+    r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 Painting-Plastic-catalog'})
     return urllib.request.urlopen(r, timeout=60).read()
 def pics(key, p):
     out = []

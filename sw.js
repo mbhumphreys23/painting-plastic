@@ -1,6 +1,6 @@
-// Varnish Vault: keeps only the app itself on the phone. Photos are fetched while you look at them and never saved.
+// Painting Plastic: keeps only the app itself on the phone. Photos are fetched while you look at them and never saved.
 const VERSION = "33";
-const CACHE = "polishelf-" + VERSION;
+const CACHE = "painting-plastic-" + VERSION;
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
@@ -8,7 +8,7 @@ self.addEventListener("install", (e) => {
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.startsWith("polishelf-") && k !== CACHE).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith("painting-plastic-") && k !== CACHE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

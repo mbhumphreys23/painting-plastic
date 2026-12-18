@@ -1,9 +1,9 @@
 #!/bin/bash
-# Weekly shop-list refresh for Polishelf. Run from anywhere: bash pipeline/refresh.sh
+# Weekly shop-list refresh for Painting Plastic. Run from anywhere: bash pipeline/refresh.sh
 # Updates catalog/*.json + catalog/img in the repo (phone app), pipeline/state, and builds the artifact
 # files in $W/out/pub/catalog; the list of artifact files to upload is written to $W/changed.txt.
 set -euo pipefail
-REPO=$(cd "$(dirname "$0")/.." && pwd); W=${WORK:-/tmp/polishelf-refresh}
+REPO=$(cd "$(dirname "$0")/.." && pwd); W=${WORK:-/tmp/painting-plastic-refresh}
 python3 -c "import PIL" 2>/dev/null || pip install -q pillow
 rm -rf "$W"; mkdir -p "$W/out" "$W/raw"
 cp "$REPO"/pipeline/*.py "$W/"; cp -r "$REPO/pipeline/state/catalog" "$W/out/catalog"; cp -r "$REPO/pipeline/state/catalog" "$W/before"

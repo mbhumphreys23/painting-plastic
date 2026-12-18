@@ -1,6 +1,6 @@
 import json,urllib.request,sys,time
 def get(u):
-    r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 Polishelf-catalog'})
+    r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 Painting-Plastic-catalog'})
     return json.load(urllib.request.urlopen(r,timeout=60))
 shops={'cirque':'https://www.cirquecolors.com','holotaco':'https://holotaco.com','mooncat':'https://mooncat.com','maniology':'https://maniology.com','atomic':'https://atomicpolish.com'}
 for k,b in shops.items():
