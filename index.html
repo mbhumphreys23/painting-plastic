@@ -7,16 +7,16 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 56%22%3E%3Crect x=%2213%22 y=%222%22 width=%2214%22 height=%2221%22 rx=%224%22 fill=%22%2333112f%22/%3E%3Crect x=%229%22 y=%2219%22 width=%2222%22 height=%226%22 rx=%223%22 fill=%22%2333112f%22/%3E%3Crect x=%223%22 y=%2223%22 width=%2234%22 height=%2231%22 rx=%2211%22 fill=%22%23ff5c9d%22/%3E%3Crect x=%229%22 y=%2229%22 width=%224.5%22 height=%2216%22 rx=%222.25%22 fill=%22%23ffd45c%22/%3E%3C/svg%3E">
 <meta name="claude:search" content="Swatchbook, a cute nail polish collection app: a shelf of polish bottles on a blush pink background, browsable by brand, finish or color palette, with search, a glossy rainbow swatch stroke of every shade, and a bubblegum pink nail polish bottle logo. Tapping a bottle fades its close-up in from above while the shelf sinks back; it shows details, dates you wore it, and shades from your collection that pair with it. Adding a polish opens big brand buttons, then that brand's whole shop list with bottle photos, collections and sets that add every shade at once; retired shades stay listed. You can add polishes, change palettes and replace photos, with Claude reading the color from the new photo. Playful chunky display lettering, like a cosmetics shop or swatch diary.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#fff2f6">
+<meta name="theme-color" content="#f6f2fb">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff2f6,#1d0f1b);--ink:light-dark(#33112f,#ffe9f1);--soft:light-dark(#86607c,#c9a6bb);--card:light-dark(#ffffff,#2a1627);--well:light-dark(#fde6ee,#371d33);--stage:light-dark(#fff8fb,#42263d);--line:light-dark(#f4d3e0,#4a2a44);--acc:light-dark(#d81f6e,#ff6fa8);--pop:#ffd45c;--sh:light-dark(rgba(170,30,95,.16),rgba(0,0,0,.4));--accInk:#fff;--ease:cubic-bezier(.2,.8,.2,1);--gut:max(16px,4vw)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f2fb,#16112a);--ink:light-dark(#241640,#f3ecff);--soft:light-dark(#685b88,#b7aad8);--card:light-dark(#ffffff,#211a3b);--well:light-dark(#eee8f8,#2b2248);--stage:light-dark(#fbf9fe,#342a58);--line:light-dark(#e3daf2,#3b2f60);--acc:light-dark(#dc1f5b,#ff6b98);--lil:#b9a3f5;--pop:#ffd45c;--sh:light-dark(rgba(60,30,120,.16),rgba(0,0,0,.45));--accInk:#fff;--ease:cubic-bezier(.2,.8,.2,1);--gut:max(16px,4vw)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Gabarito,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bagel Fat One",Georgia,serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
 button,input,select{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 18px;font-weight:500;transition:background .2s,border-color .2s,color .2s}
 button:hover{border-color:var(--ink)}
@@ -30,7 +30,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);display:flex;gap:14px;align-items:center;padding:10px var(--gut);border-bottom:1px solid var(--line)}
 .bar .mark{flex:none}.bar .vw{flex:none}
-.mark{font:500 22px/1 Shrikhand,Georgia,serif;letter-spacing:-.01em;white-space:nowrap}
+.mark{font:500 22px/1 "Bagel Fat One",Georgia,serif;letter-spacing:-.01em;white-space:nowrap}
 .mark em{font-style:italic;color:var(--acc)}
 .vw{position:relative;justify-self:start}
 #viewBtn{display:grid;place-items:center;width:44px;padding:0}
@@ -43,7 +43,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #menu button small{color:var(--soft);font-weight:500}
 #menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
 #menu .add{color:var(--acc);font-weight:700}
-#menu h6{margin:8px 12px 4px;font:600 13px/1.2 Figtree,system-ui,sans-serif;color:var(--soft)}
+#menu h6{margin:8px 12px 4px;font:600 13px/1.2 Gabarito,system-ui,sans-serif;color:var(--soft)}
 #menu button:disabled{opacity:.4;cursor:default}
 #q{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--well);padding:0 18px;width:100%;transition:border-color .2s,background .2s}
 #q:focus{background:var(--card);border-color:var(--ink)}
@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #count{margin:12px 0 0;color:var(--soft);font-size:16px}
 .figs{display:flex;gap:clamp(20px,3vw,44px)}
 .figs div{display:grid}
-.figs b{font:500 clamp(28px,3.6vw,44px)/1 Shrikhand,Georgia,serif}
+.figs b{font:500 clamp(28px,3.6vw,44px)/1 "Bagel Fat One",Georgia,serif}
 .figs span{color:var(--soft);font-size:13px;margin-top:6px}
 @media(max-width:760px){.intro{grid-template-columns:1fr}.figs{justify-content:space-between}}
 .gwrap{position:relative;max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 var(--gut)}
@@ -100,7 +100,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <style>
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(168px,42vw),1fr));gap:clamp(26px,3vw,40px) clamp(12px,2vw,24px);padding:10px var(--gut) 80px;max-width:1440px;margin:0 auto;transition:opacity .35s,filter .35s}
 #grid h2{grid-column:1/-1;font-size:clamp(26px,3vw,36px);padding-top:18px;margin-top:10px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-#grid h2 small{font:500 14px Figtree,system-ui,sans-serif;color:var(--soft)}
+#grid h2 small{font:500 14px Gabarito,system-ui,sans-serif;color:var(--soft)}
 .card{all:unset;cursor:pointer;display:grid;gap:12px;border-radius:12px}
 .card:focus-visible{outline:2px solid var(--acc);outline-offset:6px}
 .th{aspect-ratio:1;border-radius:10px;overflow:hidden;background:radial-gradient(120% 90% at 50% 18%,var(--stage),var(--well));display:grid;place-items:center;position:relative}
@@ -166,19 +166,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .chip:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 .palrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.palrow .chip{margin-bottom:0}
 .palhead{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:14px;margin-bottom:6px}
-.buy{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:var(--acc);color:#fff;font:700 15px Figtree,system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 22px -12px color-mix(in srgb,var(--acc) 80%,transparent);white-space:nowrap}
+.buy{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:var(--acc);color:#fff;font:700 15px Gabarito,system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 22px -12px color-mix(in srgb,var(--acc) 80%,transparent);white-space:nowrap}
 .buy::after{content:"↗";font-weight:600}
 .buy:hover{background:var(--ink);color:var(--card)}
 .buy:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .palhead .buy{padding:7px 14px;font-size:14px}
-.addc{display:inline-flex;align-items:center;gap:6px;min-height:0;padding:10px 18px;border-radius:999px;background:var(--ink);border-color:var(--ink);color:var(--card);font:700 15px Figtree,system-ui,sans-serif;white-space:nowrap}
+.addc{display:inline-flex;align-items:center;gap:6px;min-height:0;padding:10px 18px;border-radius:999px;background:var(--ink);border-color:var(--ink);color:var(--card);font:700 15px Gabarito,system-ui,sans-serif;white-space:nowrap}
 .addc:hover{background:var(--card);color:var(--ink)}
 .addc:disabled{background:var(--card);border-color:transparent;color:var(--soft);cursor:default}
 .chip.still{cursor:default}
 .buys{display:flex;gap:10px;flex-wrap:wrap}
 .chip small{display:block;color:var(--acc);font-size:13px;font-weight:600;margin-top:2px}
 .worn{background:var(--card);border-radius:14px;padding:18px;margin:-8px 0 30px}
-.worn h4{margin:0 0 4px;font:500 21px/1.15 Shrikhand,Georgia,serif}
+.worn h4{margin:0 0 4px;font:500 21px/1.15 "Bagel Fat One",Georgia,serif}
 .worn p{margin:0 0 12px;color:var(--soft);font-size:14px}
 .wrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .wrow input{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 14px}
@@ -189,7 +189,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .find{display:inline-block;margin:-14px 0 24px;color:var(--acc);font-weight:600;font-size:14px}
 .card.hit .th{outline:2px solid var(--acc);outline-offset:4px;transition:outline-color 1.2s}
 .chip i{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 10px 22px -10px var(--pc)}
-.chip code{font:500 14px/1.3 Figtree,system-ui,sans-serif;color:var(--soft)}
+.chip code{font:500 14px/1.3 Gabarito,system-ui,sans-serif;color:var(--soft)}
 .chip code b{display:block;color:var(--ink);font-size:16px;font-weight:600}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
 .tags span{border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:999px;padding:5px 13px;font-size:14px;display:flex;align-items:center;gap:7px}
@@ -203,7 +203,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .pairs>p{margin:0 0 20px;color:var(--soft);font-size:15px}
 .pg{background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px}
 .pgh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.pgh b{font:500 21px/1.15 Shrikhand,Georgia,serif}.pgh small{color:var(--soft);font:400 14px/1.4 Figtree,system-ui,sans-serif;display:block;margin-top:3px}
+.pgh b{font:500 21px/1.15 "Bagel Fat One",Georgia,serif}.pgh small{color:var(--soft);font:400 14px/1.4 Gabarito,system-ui,sans-serif;display:block;margin-top:3px}
 .mani{flex:none}
 .sugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .sug{all:unset;cursor:pointer;display:grid;gap:6px;font-size:13px;line-height:1.25}
@@ -239,14 +239,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .bbtn{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:28px;padding:20px 22px 20px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px;min-height:104px;box-shadow:0 1px 0 var(--line),0 16px 30px -22px var(--sh);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .bbtn:hover{transform:translateY(-3px) rotate(-.5deg);box-shadow:0 1px 0 var(--line),0 24px 40px -22px var(--sh)}
 .bbtn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.bbtn b{font:400 clamp(26px,3vw,31px)/1.1 Shrikhand,Georgia,serif;font-weight:400}
+.bbtn b{font:400 clamp(26px,3vw,31px)/1.1 "Bagel Fat One",Georgia,serif;font-weight:400}
 .bbtn small{grid-column:1;color:var(--soft);font-weight:600;font-size:14px;line-height:1.35}
 .bbtn small em{font-style:normal;color:var(--acc)}
 .dots{grid-row:1/3;grid-column:2;display:flex;padding-left:8px}
 .dots i{width:30px;height:30px;border-radius:50%;margin-left:-10px;border:3px solid var(--card);box-shadow:0 4px 10px -6px var(--sh)}
 .bbtn.other{background:transparent;box-shadow:inset 0 0 0 2px var(--line)}
 .bbtn.other:hover{box-shadow:inset 0 0 0 2px var(--acc)}
-.bbtn.other .dots{font:400 30px/1 Shrikhand,Georgia,serif;color:var(--acc);align-items:center}
+.bbtn.other .dots{font:400 30px/1 "Bagel Fat One",Georgia,serif;color:var(--acc);align-items:center}
 .pkhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 6px}
 #pkQ{flex:1 1 260px;min-height:44px;border-radius:999px;border:1px solid transparent;background:var(--card);padding:0 18px;box-shadow:0 1px 0 var(--line),0 6px 16px -12px var(--sh)}
 #pkQ:focus{border-color:var(--acc)}
@@ -263,7 +263,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .bdg.gone{top:auto;bottom:8px;background:var(--card);color:var(--soft)}
 .newgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,42vw),1fr));gap:clamp(14px,2vw,22px);margin:12px 0 34px}
 #wishList h2,#newList h2{font-size:clamp(26px,3vw,34px);margin:8px 0 0;display:flex;align-items:baseline;gap:10px}
-#wishList h2 small,#newList h2 small{font:600 15px Figtree,system-ui,sans-serif;color:var(--soft)}
+#wishList h2 small,#newList h2 small{font:600 15px Gabarito,system-ui,sans-serif;color:var(--soft)}
 #pkEmpty{color:var(--soft);font-weight:500;padding:40px 0;text-align:center}
 .setw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,4vw,60px);align-items:start}
 #setHero{aspect-ratio:1;border-radius:32px;overflow:hidden;border:8px solid var(--card);background:var(--well);box-shadow:0 40px 70px -36px var(--sh)}
@@ -375,7 +375,7 @@ button:hover{border-color:var(--acc)}
 .pri:hover{background:color-mix(in srgb,var(--acc) 86%,#000);border-color:transparent;color:#fff}
 #app{transform-origin:50% 0}
 .bar{border-bottom:0;box-shadow:0 1px 0 var(--line)}
-.mark{display:flex;align-items:center;gap:8px;font:400 25px/1 Shrikhand,Georgia,serif;color:var(--ink);letter-spacing:.01em}
+.mark{display:flex;align-items:center;gap:8px;font:400 25px/1 "Bagel Fat One",Georgia,serif;color:var(--ink);letter-spacing:.01em}
 .mark .logo{flex:none;width:24px;height:33px;transform:rotate(-8deg)}
 .logo .cap{fill:light-dark(#33112f,#ffe9f1)}
 #viewBtn[aria-expanded=true]{background:var(--ink);color:var(--card)}
@@ -391,7 +391,7 @@ button:hover{border-color:var(--acc)}
 #count{font-size:15px;font-weight:500;margin-top:8px}
 .figs{flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .figs span{margin:0;display:inline-flex;align-items:baseline;gap:5px;background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--soft);box-shadow:0 1px 0 var(--line),0 8px 18px -14px var(--sh)}
-.figs b{font:800 17px/1 Figtree,system-ui,sans-serif;color:var(--ink)}
+.figs b{font:800 17px/1 Gabarito,system-ui,sans-serif;color:var(--ink)}
 .figs span:first-child b{color:var(--acc)}
 /* focus rings show for keyboard use only (taps and script focus stay clean) */
 html[data-input=pointer] :focus-visible{outline:none!important}
@@ -401,7 +401,7 @@ html[data-input=pointer] :focus-visible{outline:none!important}
 #tiles .tile.new{grid-column:1/-1;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
 #tiles .tile.new .tdots{grid-row:1/3;margin:0}
 #tiles .tile.new b,#tiles .tile.new small{grid-column:2}
-.wishb{display:inline-flex;align-items:center;gap:6px;min-height:0;padding:10px 16px;border-radius:999px;background:var(--card);border-color:transparent;color:var(--acc);font:700 15px Figtree,system-ui,sans-serif;white-space:nowrap;box-shadow:0 1px 0 var(--line)}
+.wishb{display:inline-flex;align-items:center;gap:6px;min-height:0;padding:10px 16px;border-radius:999px;background:var(--card);border-color:transparent;color:var(--acc);font:700 15px Gabarito,system-ui,sans-serif;white-space:nowrap;box-shadow:0 1px 0 var(--line)}
 .wishb[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 /* home: favorites wall, search, browse tiles; the collection opens as its own screen */
 #hTitle{flex:1;min-width:0;font-size:clamp(30px,7vw,46px);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:4px}
@@ -425,7 +425,7 @@ body:not(.coll) #topBtn{display:none}
 .tile .tdots{display:flex;margin-bottom:10px}
 .tile .tdots i{width:28px;height:28px;border-radius:50%;border:3px solid var(--card);margin-left:-9px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
 .tile .tdots i:first-child{margin-left:0}
-.tile b{font:400 21px/1.1 Shrikhand,Georgia,serif;color:var(--ink)}
+.tile b{font:400 21px/1.1 "Bagel Fat One",Georgia,serif;color:var(--ink)}
 .tile small{color:var(--soft);font-weight:600;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tile.new{background:linear-gradient(135deg,light-dark(#ffe3ee,#3a1734),light-dark(#fff5d6,#33240f))}
 /* a little wall shelf holding the favorites */
@@ -441,7 +441,7 @@ body:not(.coll) #topBtn{display:none}
 .srow .ghost:nth-child(2){height:74%}
 .srow p{margin:0 0 14px 10px;align-self:flex-end;color:var(--soft);font-weight:600;font-size:15px}
 .plank{position:relative;z-index:2;height:24px;border-radius:7px;background:linear-gradient(180deg,light-dark(#ffd7e6,#7a3a68) 0 7px,light-dark(#f39bbf,#5c2a4f) 7px);box-shadow:0 16px 22px -14px var(--sh),inset 0 -2px 0 rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center}
-.plank span{font:400 13px/1 Shrikhand,cursive;color:light-dark(#fff6fa,#ffd7e6);letter-spacing:.04em;padding-top:6px;opacity:.95}
+.plank span{font:400 13px/1 "Bagel Fat One",cursive;color:light-dark(#fff6fa,#ffd7e6);letter-spacing:.04em;padding-top:6px;opacity:.95}
 .brk{position:absolute;top:calc(100% - 6px);width:22px;height:26px;background:light-dark(#e57fa9,#4a2140);clip-path:polygon(0 0,100% 0,100% 18%,18% 100%,0 100%)}
 .brk.l{left:clamp(34px,8vw,90px)}.brk.r{right:clamp(34px,8vw,90px);transform:scaleX(-1)}
 @media(max-width:760px){.figs{justify-content:flex-start}}
@@ -486,8 +486,8 @@ body:not(.coll) #topBtn{display:none}
 .acts #aFav.on{background:var(--acc);color:#fff}
 .worn,.pg{background:var(--card);border-radius:24px;box-shadow:0 18px 36px -26px var(--sh)}
 .worn{margin:6px 0 34px}
-.worn h4{font:800 19px/1.2 Figtree,system-ui,sans-serif}
-.pgh b{font:800 17px/1.2 Figtree,system-ui,sans-serif}
+.worn h4{font:800 19px/1.2 Gabarito,system-ui,sans-serif}
+.pgh b{font:800 17px/1.2 Gabarito,system-ui,sans-serif}
 .pairs h3{font-size:clamp(28px,3vw,34px)}
 .dates span{background:var(--well);border-color:transparent;font-weight:600}
 .dates button{box-shadow:none}
@@ -508,6 +508,76 @@ body:not(.coll) #topBtn{display:none}
 #del,#yesDel{background:var(--card)}
 @media(max-width:760px){.intro{grid-template-columns:1fr}.intro h1{font-size:clamp(34px,10vw,46px)}}
 
+/* ===== Swatchbook revamp (v20): lilac basecoat paper, cherry lacquer, painted-nail browse swatches ===== */
+body{background-image:radial-gradient(80vw 46vw at 100% 0,light-dark(#ece3ff,#241a42),transparent 70%);background-repeat:no-repeat}
+h1,h2,h3{font-family:"Bagel Fat One",Georgia,serif;font-weight:400;letter-spacing:-.005em}
+button{border:1px solid var(--line);box-shadow:none;font-weight:600}
+button:hover{border-color:var(--ink)}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;box-shadow:0 8px 18px -10px color-mix(in srgb,var(--acc) 85%,transparent)}
+.pri:hover{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.bar{box-shadow:none;border-bottom:1px solid transparent;transition:border-color .2s}
+#hTitle{font-size:clamp(30px,7.4vw,46px);line-height:1.1;padding-top:2px}
+#q{background:var(--card);border:1px solid var(--line);box-shadow:none}
+#q:focus{border-color:var(--ink)}
+#menu{border-radius:18px;box-shadow:0 24px 50px -18px var(--sh),0 0 0 1px var(--line)}
+#menu button{border:0}
+/* favorites wall: lilac pegboard, lacquered planks */
+#wall::before{background:radial-gradient(circle,color-mix(in srgb,var(--lil) 55%,transparent) 1.5px,transparent 2.1px) 0 0/18px 18px,light-dark(#efe8fc,#211938);border:0;box-shadow:inset 0 0 0 1px var(--line)}
+.plank{background:linear-gradient(180deg,light-dark(#e4d9ff,#6d58b8) 0 7px,light-dark(#b9a3f5,#4f3d94) 7px);box-shadow:0 16px 22px -14px var(--sh),inset 0 -2px 0 rgba(0,0,0,.08)}
+.plank span{font:400 13px/1 "Bagel Fat One",Georgia,serif;color:#fff;letter-spacing:.03em}
+.brk{background:light-dark(#9d86e6,#3b2d72)}
+.srow button svg,.srow button img{filter:drop-shadow(0 4px 3px rgba(36,22,64,.2))}
+.srow .ghost{border-color:color-mix(in srgb,var(--lil) 70%,transparent)}
+/* browse: each way in is a painted nail swatch */
+#tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px;margin:26px auto 80px}
+@media(min-width:760px){#tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.tile .nail{width:min(100%,104px)}.tile b{font-size:21px}}
+.tile,.tile:hover{background:none;box-shadow:none;border-radius:18px;padding:4px 2px;justify-items:center;text-align:center;gap:2px;transform:none}
+.tile .nail{position:relative;display:block;width:min(100%,80px);aspect-ratio:5/7.4;margin-bottom:12px;border-radius:50% 50% 40% 40%/50% 50% 20% 20%;background:var(--c1);box-shadow:inset 0 -7px 12px -4px rgba(0,0,0,.18),inset 0 0 0 1px rgba(0,0,0,.06),0 14px 20px -14px color-mix(in srgb,var(--c3) 90%,#000);transition:transform .35s var(--ease);transform-origin:50% 100%}
+.tile .nail::after{content:"";position:absolute;left:17%;top:13%;width:13%;height:44%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));opacity:.8}
+.tile:hover .nail,.tile:focus-visible .nail{transform:rotate(-6deg) translateY(-3px)}
+.tile b{font:400 19px/1.1 "Bagel Fat One",Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+.tile small{font-weight:500;font-size:13px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%}
+.nail-all .nail{background:linear-gradient(90deg,var(--c1) 0 20%,var(--c2) 20% 40%,var(--c3) 40% 60%,var(--c4) 60% 80%,var(--c5) 80%)}
+.nail-brands .nail{background:linear-gradient(145deg,var(--c1) 0 34%,var(--c2) 34% 52%,var(--c3) 52%)}
+.nail-palettes .nail{background:linear-gradient(180deg,var(--c1),var(--c2) 30%,var(--c3) 55%,var(--c4) 78%,var(--c5))}
+.nail-finishes .nail{background:radial-gradient(circle,rgba(255,255,255,.95) 0 1.3px,transparent 2px) 3px 4px/19px 23px,radial-gradient(circle,var(--c3) 0 2.6px,transparent 3.2px) 11px 13px/23px 19px,radial-gradient(circle,rgba(255,255,255,.6) 0 1px,transparent 1.6px) 14px 2px/13px 17px,linear-gradient(160deg,var(--c1),var(--c4))}
+.nail-used .nail{background:var(--c1)}
+.nail-used.bare .nail{background:var(--well);box-shadow:inset 0 0 0 2px var(--line)}
+.nail-used.bare .nail::after{opacity:.35}
+.nail-wish .nail{background:radial-gradient(ellipse 62% 26% at 50% 100%,rgba(255,255,255,.88) 0 98%,transparent 100%),var(--c1)}
+#tiles .tile.new{grid-column:1/-1;grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 18px;margin-top:6px}
+#tiles .tile.new .nail{grid-row:1/3;width:42px;margin:0;background:radial-gradient(ellipse 85% 46% at 50% 0,#fff 0 98%,transparent 100%),var(--c1)}
+#tiles .tile.new b,#tiles .tile.new small{grid-column:2}
+#tiles .tile.new:hover{border-color:var(--ink)}
+/* collection: photos sit on the page, no card boxes */
+#grid{gap:26px clamp(12px,2vw,22px)}
+#grid h2{font-size:clamp(26px,3vw,34px);padding-top:26px}
+.card,.card:hover{background:none;box-shadow:none;padding:0;border-radius:20px;gap:10px;transform:none}
+.th{border-radius:20px;background:var(--well)}
+.card .th{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.card:hover .th{transform:translateY(-3px);box-shadow:0 18px 28px -18px color-mix(in srgb,var(--sw,#000) 75%,transparent)}
+.card:hover .th img,.card:hover .th svg{transform:none}
+.cn{padding:0 2px;font-weight:700;font-size:15px}
+.cb{padding-left:20px;font-weight:500}
+#groups button{border:1px solid var(--line);background:var(--card)}
+#groups button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.garr{border:1px solid var(--line)}
+/* polish screen */
+:is(#hero,#shHero){border-radius:30px;border:6px solid var(--card)}
+.info .br{opacity:1;color:var(--soft)}
+.info h2{line-height:1.04}
+.chip{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.tags span{background:var(--card);border:1px solid var(--line)}
+.acts button,.dtop button{background:var(--card);border:1px solid var(--line)}
+.acts #aFav{color:var(--acc)}
+.acts #aFav.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.worn,.pg{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.worn h4,.pgh b{font-family:Gabarito,system-ui,sans-serif}
+.wishb{border:1px solid var(--line)}
+.addc{border:1px solid var(--ink)}
+#fins label:has(input:checked),#fams label:has(input:checked){background:var(--ink);color:var(--card)}
+#dlg::backdrop{background:light-dark(rgba(36,22,64,.32),rgba(0,0,0,.6))}
+.pri{color:light-dark(#fff,#2a0d1f)}.pri:hover{color:var(--card)}
 </style>
 <script>
 {
@@ -706,7 +776,7 @@ let qt;$('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value
 $('wall').onclick=e=>{const s=e.target.closest('button[data-id]');if(s)openDetail(s.dataset.id,null)};
 // home tiles: each opens the collection in one view (New in the shops opens that screen)
 function drawTiles(){
-  const pick=(l,n=5)=>{if(l.length<=n)return l;const st=l.length/n;return Array.from({length:n},(_,i)=>l[Math.floor(i*st)])},dots=cs=>`<span class="tdots" aria-hidden="true">${cs.map(c=>`<i style="background:${okHex(c)}"></i>`).join('')}</span>`;
+  const pick=(l,n=5)=>{if(l.length<=n)return l;const st=l.length/n;return Array.from({length:n},(_,i)=>l[Math.floor(i*st)])},nail=cs=>{const c=cs.map(okHex).filter(Boolean);if(!c.length)c.push('#e3daf2');return`<span class="nail" aria-hidden="true" style="${[1,2,3,4,5].map(i=>`--c${i}:${c[(i-1)%c.length]}`).join(';')}"></span>`};
   const rb=[...all].sort((a,b)=>cmp(rainbow(a),rainbow(b))),usedL=all.filter(p=>worn(p).length).sort((a,b)=>worn(b)[0].localeCompare(worn(a)[0])),nf=new Set(all.flatMap(p=>fins(p))).size;
   const T=[['all','All polishes',`${num(all.length)} shades`,pick(rb).map(pcol)],
     ['brands','Brands',`${brandOrder.length} brands`,brandOrder.slice(0,5).map(b=>pcol(all.find(p=>p.brand===b)))],
@@ -714,8 +784,8 @@ function drawTiles(){
     ['finishes','Finishes',`${nf} finishes`,pick(rb.filter((p,i)=>i%7===3)).map(pcol)],
     ['used','Recently used',usedL.length?`${usedL[0].name}, ${ago(worn(usedL[0])[0])}`:'Nothing marked yet',usedL.slice(0,5).map(pcol)],
     ['wish','Wishlist',WISH.length?`${WISH.length} shade${WISH.length>1?'s':''} you want`:'Tap ♡ Wishlist on a shop shade',WISH.slice(0,5).map(p=>p.color)],
-    ['newp','New in the shops','Just added by the brands',['#ff5c9d','#ffd45c','#33112f']]];
-  $('tiles').innerHTML=T.map(([k,l,sub,cs])=>`<button class="tile${k==='newp'?' new':''}" data-v="${k}">${dots(cs.length?cs:['#f4d3e0'])}<b>${esc(l)}</b><small>${esc(sub)}</small></button>`).join('')}
+    ['newp','New in the shops','Just added by the brands',['#f38bb4']]];
+  $('tiles').innerHTML=T.map(([k,l,sub,cs])=>`<button class="tile nail-${k}${k==='newp'?' new':''}${cs.length?'':' bare'}" data-v="${k}">${nail(cs)}<b>${esc(l)}</b><small>${esc(sub)}</small></button>`).join('')}
 $('tiles').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;if(t.dataset.v==='newp'){openPicker('pkNew');return}if(t.dataset.v==='wish'){openPicker('pkWish');return}S.view=t.dataset.v;S.group='All';S.q='';keep();showColl(true)};
 let COLL=false;
 function showColl(on){
