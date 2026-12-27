@@ -64,7 +64,7 @@ export function paints(which = "own") {
   const seg = [["own", "", "Owned"], ["low", "/low", "Low"], ["wish", "/wish", "Wishlist"]].map(([k, u, l]) => `<a href="#/paints${u}" data-replace ${which === k ? "aria-current=page" : ""}>${l} ${count(k)}</a>`).join("");
   let h = head("My paints", { right: `<a class="ib" href="#/new" aria-label="Add a paint that isn't in the catalog">${icon("plus")}</a>` }) + `<nav class="seg" aria-label="Which paints">${seg}</nav>`;
   if (!count(which)) {
-    return h + { own: empty("Your rack is empty", "Open a brand in the catalog and tick off the paints you have. It goes quickly.", `<a class="btn pri" href="#/catalog">Open the catalog</a>`), low: empty("Nothing is running low", "When a paint is nearly gone, open it and tap Running low. It waits here until you restock."), wish: empty("Your wishlist is empty", "Tap Wishlist on any paint you want to buy. Palettes can add their missing paints here too.") }[which];
+    return h + { own: empty("Your rack is empty", "Open a brand in the catalog and tick off the paints you have. It goes quickly.", `<div class="btns"><a class="btn pri" href="#/catalog">Open the catalog</a><a class="btn" href="#/import">Import from another app</a></div>`), low: empty("Nothing is running low", "When a paint is nearly gone, open it and tap Running low. It waits here until you restock."), wish: empty("Your wishlist is empty", "Tap Wishlist on any paint you want to buy. Palettes can add their missing paints here too.") }[which];
   }
   const bs = [...new Set(C.all().filter((p) => mine(p.id)[which]).map((p) => p.b))].sort();
   h += searchBox("Search my paints", view.q);

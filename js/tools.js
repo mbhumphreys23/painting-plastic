@@ -25,7 +25,7 @@ export const fresh = () => { const cut = new Date(Date.now() - 60 * 864e5).toISO
 export const mt = { h: "#8F1D1F", kind: "solid", own: false };
 export const KINDS = [["solid", "Acrylics"], ["metal", "Metallics"], ["clear", "Washes and contrast"]];
 export function matchList(m = mt, tag) {
-  const r = C.nearest(m.h, m.own ? C.owned() : C.all(), { kindOf: m.kind, n: 12 });
+  const r = C.nearest(m.h, m.own ? C.owned() : C.all().filter(C.current), { kindOf: m.kind, n: 12 });
   if (!r.length) return `<p class="lead">${m.own ? "You don't own any of these yet." : "No paints to compare."}</p>`;
   if (tag) return `<ul class="rows">${r.slice(0, 6).map(({ p, d }) => `<li class="row"><button class="rmain" data-act="${tag}" data-id="${esc(p.id)}">${pot(p)}<span class="rt"><strong>${esc(p.n)}</strong><small>${esc(p.b)}${mine(p.id).own ? ", you own it" : ""}</small><b class="flag">${C.closeness(d)}</b></span>${chip(p)}<span class="ic">${icon("plus")}</span></button></li>`).join("")}</ul>`;
   return rows(r.map((x) => x.p), (p) => ({ extra: `<b class="flag ${mine(p.id).own ? "ok" : ""}">${C.closeness(r.find((x) => x.p === p).d)}${mine(p.id).own ? ", you own it" : ""}</b>` }));
@@ -109,7 +109,7 @@ export function coverage() {
   const bar = (label, n, max, col, hint) => `<div style="margin-bottom:14px"><div class="sh" style="margin:0"><strong>${label}</strong><span>${n}</span></div><span class="meter" style="display:block"><i style="width:${max ? 100 * n / max : 0}%;${col ? `background:${col}` : ""}"></i></span>${hint || ""}</div>`;
   const fams = FAMILIES.map(([k, l, c]) => [k, l, c, own.filter((p) => C.fam(p) === k).length]), mf = Math.max(1, ...fams.map((f) => f[3]));
   const types = Object.entries(C.TYPES).map(([k, l]) => [l, own.filter((p) => p.t === k).length]).filter((x) => x[1] || ["Wash", "Metallic", "Primer", "Contrast"].includes(x[0])), mtp = Math.max(1, ...types.map((x) => x[1]));
-  const gaps = own.length > 5 ? fams.filter((f) => !f[3]).map(([k, , c]) => C.nearest(c, all.filter((p) => C.fam(p) === k), { n: 1 })[0]?.p).filter(Boolean) : [];
+  const gaps = own.length > 5 ? fams.filter((f) => !f[3]).map(([k, , c]) => C.nearest(c, all.filter((p) => C.current(p) && C.fam(p) === k), { n: 1 })[0]?.p).filter(Boolean) : [];
   return head("What you're missing", { back: "#/tools" }) + `<div class="split"><div><h2 class="sh">Colors you own</h2>${fams.map(([, l, c, n]) => bar(l, n, mf, c)).join("")}</div><div>${gaps.length ? `<h2 class="sh">To fill the gaps</h2>${rows(gaps, { tick: true })}<br>` : ""}<h2 class="sh">Types you own</h2>${types.map(([l, n]) => bar(l, n, mtp)).join("")}</div></div>`;
 }
 export const news = () => head("New in the shops", { back: "#/tools" }) + rows(fresh().slice(0, 150), { tick: true });
@@ -119,6 +119,7 @@ export function settings() {
   const pr = S().set.primer || "auto", st = S();
   const sw = [["auto", "Automatic", "linear-gradient(90deg,#C3C8C9 50%,#1E2426 50%)"], ["grey", "Grey", "#C3C8C9"], ["black", "Black", "#1E2426"], ["bone", "Bone", "#D8CDB4"], ["red", "Red", "#6E1F1C"]];
   return head("Settings", { back: "#/" }) + `<h2 class="sh">Prime the app</h2><div class="primers" role="group" aria-label="App color">${sw.map(([k, l, c]) => `<button data-act="primer" data-v="${k}" aria-pressed="${pr === k}"><i style="background:${c}"></i>${l}</button>`).join("")}</div><p class="lead" style="margin-top:12px">Automatic is grey by day and black when your phone is in dark mode.</p>
+<section><h2 class="sh">Import paints</h2><p class="lead">Coming from another paint app, such as paintRack? Bring your collection in from a CSV file.</p><div class="btns"><a class="btn" href="#/import">Import from another app</a></div></section>
 <section><h2 class="sh">Backup</h2><p class="lead">Your paints, palettes and photos are saved only on this device. Save a backup file now and then, and use it to move to a new phone.</p><div class="btns"><button class="btn pri" data-act="backup">Save a backup</button><button class="btn" data-act="restore">Restore from a backup</button></div></section>
 <section><h2 class="sh">What's saved here</h2><p>${plural(Object.values(st.paints).filter((p) => p.own).length, "paint")} owned, ${plural(Object.keys(st.palettes).length, "palette")}, ${plural(Object.values(st.palettes).reduce((n, p) => n + p.photos.length, 0), "palette photo")}.</p></section>
 <section><h2 class="sh">About the colors</h2><p class="lead">The catalog has ${C.all().length.toLocaleString()} paints. On-screen colors are approximate. This is a personal hobby app and isn't connected to any of the paint brands. <a class="link" href="pipeline/sources/README.md">Color data credits</a></p></section>`;
