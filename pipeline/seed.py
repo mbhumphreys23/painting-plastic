@@ -22,6 +22,11 @@ BRANDS = {
 PRE = {"citadel": "ct", "armypainter": "ap", "vallejo": "va", "proacryl": "pa", "twothincoats": "tt", "ak": "ak", "p3": "p3"}
 UPPER = {"wwi", "wwii", "us", "usa", "uk", "raf", "rlm", "ral", "nato", "idf", "iaf", "fs", "sla", "pla", "ija", "ijn", "afv", "bsc", "usmc", "raaf", "fea", "flg", "apc", "ii", "iii", "4bo", "7k", "6k"}
 
+# Older paints that the color data files under the current Fanatic range by mistake.
+OLD_WARPAINTS = set("""
+airbrush-medium anti-shine-matt-varnish aztec-gold basilisk-brown blood-red brazen-copper broadsword-silver centaur-skin chaotic-red commando-green corpse-pale crusted-sore cultist-robe dark-stone deep-blue dirt-spatter electric-blue elven-armour elven-flesh enchanted-steel flesh-wash glittering-loot goblin-green golden-armour grim-black hemp-rope hoard-bronze hoplite-gold ice-storm iron-wolf jungle-green kobold-skin kraken-skin magic-blue mars-red monster-brown mummy-robes night-scales oozing-purple peachy-flesh phoenix-flames polished-silver satin-varnish stone-golem talos-bronze tanned-flesh toxic-mist troll-claws werewolf-fur zombie-flesh
+""".split())
+
 METAL = re.compile(r"\b(gold|silver|bronze|copper|brass|steel|iron|aluminium|aluminum|metal|metallic|chrome|gunmetal|platinum|tin|armou?r|pewter|magnesium)\b", re.I)
 
 
@@ -89,7 +94,8 @@ def build():
             role = "shade"
         rng = {"speedpaint": "Speedpaint", "air": "Warpaints Air"}.get(role, "Warpaints Fanatic")
         typ = {"speedpaint": "contrast", "air": "air", "shade": "wash", "technical": "technical", "metallic": "metallic"}.get(role, "standard")
-        add("armypainter", x["name"], rng, typ, hexof(x))
+        if rng != "Warpaints Fanatic" or slug(x["name"]) not in OLD_WARPAINTS:
+            add("armypainter", x["name"], rng, typ, hexof(x))
 
     # Vallejo
     keep = {"Game Color": "standard", "Model Color": "standard", "Model Air": "air", "Game Air": "air", "Mecha Color": "air",
@@ -97,7 +103,7 @@ def build():
     for x in mpp("Vallejo"):
         if x["set"] in keep:
             typ = keep[x["set"]]
-            if typ in ("standard", "air") and re.search(r"metallic|\b(gold|silver|bronze|copper|brass|gunmetal|chrome|steel|aluminium)\b", x["name"], re.I) and not re.search(r"gold(en)? (yellow|brown|olive)", x["name"], re.I):
+            if typ in ("standard", "air") and re.search(r"metallic|\b(gold|silver|bronze|copper|brass|gunmetal|chrome|steel|aluminium)\b", x["name"], re.I) and not re.search(r"gold(en)? (yellow|brown|olive)|flesh|steel (blue|grey)", x["name"], re.I):
                 typ = "metallic"
             if re.search(r"\bink\b", x["name"], re.I):
                 typ = "ink"
@@ -112,8 +118,8 @@ def build():
     for x in mpp("Monument"):
         n = x["name"]
         typ = "primer" if n.startswith("PRIME") else "technical" if "Medium" in n else "ink" if n.startswith("Transparent") else \
-            "metallic" if re.search(r"gold\b|silver|copper|bronze", n, re.I) else "standard"
-        add("proacryl", n, "PRIME" if typ == "primer" else "Pro Acryl", typ, x["hex"])
+            "metallic" if re.search(r"gold\b|silver|copper|bronze", n, re.I) else "wash" if n.endswith("Wash") else "standard"
+        add("proacryl", n.replace("PRIME ", ""), "PRIME" if typ == "primer" else "Pro Acryl", typ, x["hex"])
 
     # AK: current 3rd Gen line, Quick Gen, Deep Shades
     for x in mpp("AK"):
@@ -126,8 +132,6 @@ def build():
     for x in mini("ak_interactive"):
         if x["usage_roles"][0] == "contrast":
             add("ak", x["name"], "Quick Gen", "contrast", hexof(x))
-        elif x["usage_roles"][0] == "shade" and "ak16" not in x["id"]:
-            add("ak", x["name"], "Deep Shades", "wash", hexof(x))
 
     # P3
     fix = {"Trollblod Highlight": "Trollblood Highlight", "'Jack Bone": "Jack Bone"}
@@ -135,7 +139,7 @@ def build():
         n = fix.get(x["name"], x["name"])
         typ = "wash" if n.endswith("Wash") else "ink" if n.endswith("Ink") else \
             "metallic" if re.search(r"gold|steel|silver|bronze|brass|platinum|pig iron|deathless metal", n, re.I) else "standard"
-        add("p3", n, "Formula P3", typ, x["hex"])
+        add("p3", n, "Formula P3 (older)", typ, x["hex"])
     return out
 
 
