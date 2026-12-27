@@ -22,6 +22,8 @@ export const custom = () => Object.values(S().custom);
 export const all = () => [...list, ...custom()];
 export const paint = (id) => byId.get(id) || S().custom[id] || { id, n: "Unknown paint", b: "", r: "", t: "standard", h: "#808080", pot: "dropper", gone: true };
 export const owned = () => all().filter((p) => mine(p.id).own);
+// Older ranges stay in the catalog for pots people still have, but are only suggested to someone who owns them.
+export const current = (p) => !/\(older\)$/.test(p.r) || !!mine(p.id).own;
 export const fam = (p) => (p.f ||= family(p.h));
 export const FAM_ORDER = Object.fromEntries(FAMILIES.map((f, i) => [f[0], i]));
 export const byColor = (a, b) => FAM_ORDER[fam(a)] - FAM_ORDER[fam(b)] || lab(b.h)[0] - lab(a.h)[0];
@@ -47,7 +49,7 @@ export function nearest(hex, from, { kindOf = "solid", n = 6, not } = {}) {
 export const closeness = (d) => (d < 2 ? "Nearly identical" : d < 5 ? "Very close" : d < 10 ? "Close" : d < 18 ? "Similar" : "Not close");
 export function equivalents(p) {
   const out = [];
-  for (const b of brands) { if (b.key === p.bk) continue; const m = nearest(p.h, b.items, { kindOf: kind(p), n: 1 })[0]; if (m) out.push(m); }
+  for (const b of brands) { if (b.key === p.bk) continue; const m = nearest(p.h, b.items.filter(current), { kindOf: kind(p), n: 1 })[0]; if (m) out.push(m); }
   return out.sort((a, b) => a.d - b.d);
 }
 export function substitute(p) { const m = nearest(p.h, owned(), { kindOf: kind(p), n: 1, not: p.id })[0]; return m && m.d < 10 ? m : null; }
@@ -55,7 +57,7 @@ export function substitute(p) { const m = nearest(p.h, owned(), { kindOf: kind(p
 // A shadow and highlights for a color: same hue, a step darker or lighter.
 export function ladder(p, from) {
   const [L, a, b] = lab(p.h), H = Math.atan2(b, a), C = Math.hypot(a, b);
-  const pick = (lo, hi) => from.filter((q) => q.id !== p.id && kind(q) === kind(p)).map((q) => {
+  const pick = (lo, hi) => from.filter((q) => q.id !== p.id && current(q) && kind(q) === kind(p)).map((q) => {
     const [l, a2, b2] = lab(q.h), dl = l - L; if (dl < lo || dl > hi) return null;
     const c2 = Math.hypot(a2, b2), dh = Math.abs(Math.atan2(Math.sin(Math.atan2(b2, a2) - H), Math.cos(Math.atan2(b2, a2) - H)));
     return { p: q, s: (C < 8 ? c2 * 1.2 : dh * 40) + Math.abs(c2 - C) * 0.35 + Math.abs(dl - (lo + hi) / 2) * 0.4 };

@@ -97,6 +97,21 @@ def build():
         if rng != "Warpaints Fanatic" or slug(x["name"]) not in OLD_WARPAINTS:
             add("armypainter", x["name"], rng, typ, hexof(x))
 
+    # Discontinued ranges, kept so old pots can still go on the rack
+    for x in mpp("ArmyPainter"):
+        n = x["name"].replace("Turqoise", "Turquoise")
+        if x["set"] in ("Warpaints", "Warpaints Tone", "Warpaints Wash"):
+            typ = "technical" if re.search(r"varnish|medium|\brust|mud|spatter|slime|glistening", n, re.I) else \
+                "wash" if re.search(r"\b(tone|wash|shader)$", n, re.I) else "metallic" if METAL.search(n) else "standard"
+            add("armypainter", n, "Warpaints (older)", typ, x["hex"])
+    for x in mpp("CitadelClassic"):
+        n = x["name"]
+        if n == "Commando Khaki":  # a misspelt repeat of Kommando Khaki
+            continue
+        typ = "primer" if "Primer" in x["set"] else "wash" if "Wash" in x["set"] else "ink" if n.endswith(" Ink") else \
+            "metallic" if METAL.search(n) or n in ("Chainmail", "Tin Bitz") else "standard"
+        add("citadel", n if n == "Flesh Wash" else re.sub(" Wash$", "", n), "Classic (older)", typ, x["hex"])
+
     # Vallejo
     keep = {"Game Color": "standard", "Model Color": "standard", "Model Air": "air", "Game Air": "air", "Mecha Color": "air",
             "Metal Color": "metallic", "Game Color Wash": "wash", "Model Wash": "wash", "Panzer Aces": "standard", "Surface Primer": "primer", "Hobby Paint": "spray"}

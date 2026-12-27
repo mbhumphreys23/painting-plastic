@@ -4,12 +4,13 @@ import * as C from "./catalog.js";
 import * as Pn from "./paints.js";
 import * as Pl from "./palettes.js";
 import * as T from "./tools.js";
+import * as Im from "./importer.js";
 import { mixPaint } from "./color.js";
 import { $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } from "./ui.js";
 
 const S = St.S, main = $("#main");
 const TABS = [["", "Home", "home"], ["paints", "My paints", "paints"], ["palettes", "Palettes", "palettes"], ["catalog", "Catalog", "catalog"], ["tools", "Tools", "tools"]];
-const OWNER = { "": "", settings: "", paints: "paints", paint: "paints", new: "paints", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools" };
+const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools" };
 const route = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
 
 function screen([a, b]) {
@@ -23,6 +24,7 @@ function screen([a, b]) {
     case "palettes": return Pl.gallery();
     case "palette": return Pl.palette(b);
     case "tools": return ({ match: T.match, mix: T.mixer, wheel: T.wheel, twins: T.twins, range: T.coverage, new: T.news }[b] || T.tools)();
+    case "import": return Im.screen();
     case "settings": return T.settings();
     default: return Pn.home();
   }
@@ -47,6 +49,7 @@ function render() {
 addEventListener("hashchange", () => {
   closeSheet(); if ($("#light").open) $("#light").close();
   const r = route();
+  if (!["import", "paint"].includes(r[0])) Im.clear();
   if (r[0] !== "palette") Pl.pv.edit = false;
   if (r[0] === "brand" && r[1] !== lastBrand) { Object.assign(Pn.cat, { q: "", range: "" }); lastBrand = r[1]; }
   if (r[0] === "paints" && !shown?.startsWith("paint")) Object.assign(Pn.view, { q: "", brand: "" });
@@ -173,6 +176,12 @@ const act = {
     pending = text;
     openSheet(`<h2 id="sheetT">Restore this backup?</h2><p>It has ${plural(Object.values(j.state.paints).filter((p) => p.own).length, "paint")} and ${plural(Object.keys(j.state.palettes).length, "palette")}, saved ${esc(new Date(j.saved).toLocaleDateString())}. It replaces everything in the app on this device.</p><div class="btns"><button class="btn pri" data-act="restore-go">Restore backup</button><button class="btn" data-act="close-sheet">Cancel</button></div>`);
   },
+  "import-pick": async () => {
+    const [f] = await pick("#csvFile"); if (!f) return;
+    try { Im.load(await f.arrayBuffer(), f.name); } catch (e) { return toast(e.message); }
+    render(); scrollTo(0, 0);
+  },
+  "import-go": () => { const s = St.snapshot(), n = Im.apply(); go("#/paints"); toast(`${plural(n, "paint")} added`, () => St.rollback(s)); },
   "restore-go": async () => { closeSheet(); try { await St.restore(pending); document.documentElement.dataset.primer = S().set.primer || "auto"; bar(); toast("Backup restored"); } catch { toast("The backup couldn't be restored. Your current paints are unchanged."); } pending = null; },
 };
 let pending = null;
@@ -204,6 +213,9 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("change", (e) => {
   const t = e.target, k = t.dataset.ch;
+  if (k === "im-pick") Im.im.found[t.dataset.i].pick = t.value;
+  if (k === "im-keep") Im.im.keep = t.checked;
+  if (k === "im-pick" || k === "im-keep") { $("#imGo").textContent = Im.label(); $("#imGo").disabled = !Im.anyNew(); }
   if (k === "v-by") { Pn.view.by = t.value; render(); }
   if (k === "c-sort") { Pn.cat.sort = t.value; render(); }
   if (k === "c-own") { Pn.cat.own = t.value; render(); }

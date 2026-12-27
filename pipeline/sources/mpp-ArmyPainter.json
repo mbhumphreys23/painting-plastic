@@ -1,0 +1,2816 @@
+[
+  {
+    "name": "Zephyr Pink",
+    "hex": "#B4406F",
+    "manufacturer": "Army Painter",
+    "set": "Metallic Colours Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Hot Pink",
+    "hex": "#CB4485",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Warlock Purple",
+    "hex": "#C34D81",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Talisman Purple",
+    "hex": "#CE859C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Purple Alchemy",
+    "hex": "#8D335C",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Warlock Purple",
+    "hex": "#8C345C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Pixie Pink",
+    "hex": "#B94F8C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Witchbane Plum",
+    "hex": "#601841",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Zephyr Pink",
+    "hex": "#6B304D",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Fairy Pink",
+    "hex": "#81375F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Royal Purple",
+    "hex": "#701B55",
+    "manufacturer": "Army Painter",
+    "set": "Metallic Colours Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Fey Pink",
+    "hex": "#C384A6",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Faerzress Purple",
+    "hex": "#87146E",
+    "manufacturer": "Army Painter",
+    "set": "D&D Underdark Set",
+    "type": "standard"
+  },
+  {
+    "name": "Grimoire Purple",
+    "hex": "#724860",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Orc Blood",
+    "hex": "#904B7A",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Royal Purple",
+    "hex": "#43173B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Ethereal Specter",
+    "hex": "#C1AFBB",
+    "manufacturer": "Army Painter",
+    "set": "D&D Undead Set",
+    "type": "standard"
+  },
+  {
+    "name": "Violet Volt",
+    "hex": "#764287",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Coven Purple",
+    "hex": "#7B5A85",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Oozing Purple",
+    "hex": "#B29DB7",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Beholder Purple",
+    "hex": "#A893B3",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Purple Worm",
+    "hex": "#826D8D",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Alien Purple",
+    "hex": "#462D59",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Hive Dweller Purple",
+    "hex": "#3E2561",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Alien Purple",
+    "hex": "#492B79",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Alien Purple",
+    "hex": "#3D2560",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Purple Tone",
+    "hex": "#2A194A",
+    "manufacturer": "Army Painter",
+    "set": "Quickshade Washes Set",
+    "type": "standard"
+  },
+  {
+    "name": "Purple Tone",
+    "hex": "#2A1C4D",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Tone",
+    "type": "standard"
+  },
+  {
+    "name": "Broodmother Purple",
+    "hex": "#26233B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Wraith Black",
+    "hex": "#3C3F50",
+    "manufacturer": "Army Painter",
+    "set": "D&D Undead Set",
+    "type": "standard"
+  },
+  {
+    "name": "Ultramarine Blue",
+    "hex": "#3B57A5",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Consul Blue",
+    "hex": "#526899",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Gelatinous Blue",
+    "hex": "#C7CFE3",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Elven Armor",
+    "hex": "#1B3061",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Storm Wolf",
+    "hex": "#9DAED2",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Drakolich Scales",
+    "hex": "#6D7FA3",
+    "manufacturer": "Army Painter",
+    "set": "D&D Undead Set",
+    "type": "standard"
+  },
+  {
+    "name": "Elven Armour",
+    "hex": "#003D81",
+    "manufacturer": "Army Painter",
+    "set": "Metallic Colours Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Omega Blue",
+    "hex": "#1F3863",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sapphire Gem",
+    "hex": "#1C477E",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Griffon Blue",
+    "hex": "#20477A",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Highlord Blue",
+    "hex": "#2A4974",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Ultramarine Blue",
+    "hex": "#154275",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Ultramarine Blue",
+    "hex": "#2A4A74",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Viking Blue",
+    "hex": "#1C5B98",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Underdark Indigo",
+    "hex": "#205286",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Lich Blue",
+    "hex": "#094073",
+    "manufacturer": "Army Painter",
+    "set": "D&D Underdark Set",
+    "type": "standard"
+  },
+  {
+    "name": "Crystal Blue",
+    "hex": "#2579BB",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Tone",
+    "hex": "#112A47",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Tone",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Tone",
+    "hex": "#0D2540",
+    "manufacturer": "Army Painter",
+    "set": "Quickshade Washes Set",
+    "type": "standard"
+  },
+  {
+    "name": "Magic Blue",
+    "hex": "#116DAC",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Crystal Blue",
+    "hex": "#106DAC",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Electric Blue",
+    "hex": "#5288B8",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Wolf Grey",
+    "hex": "#5E7F9F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Frost Blue",
+    "hex": "#0080BF",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Crystal Blue",
+    "hex": "#2580BA",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Kraken Blue",
+    "hex": "#055E8F",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Fog Grey",
+    "hex": "#7A97B1",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Blue",
+    "hex": "#0E4E76",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Ghostly Blue",
+    "hex": "#3A9DD5",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Ionic Blue",
+    "hex": "#3992C5",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Troglodyte Blue",
+    "hex": "#2588B9",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Cloudburst Blue",
+    "hex": "#364653",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Twilight Sky",
+    "hex": "#1B455F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Flux",
+    "hex": "#008BBD",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sky",
+    "hex": "#354653",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Runic Grey",
+    "hex": "#566E7E",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Ice Storm",
+    "hex": "#3BA0CB",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Wolf Grey",
+    "hex": "#576F7E",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Eternal Blue",
+    "hex": "#5A7F93",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Iron Wolf",
+    "hex": "#354B57",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sky",
+    "hex": "#314F5E",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Azure Magic",
+    "hex": "#153F51",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Azure Magic",
+    "hex": "#005D78",
+    "manufacturer": "Army Painter",
+    "set": "Metallic Colours Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Wolf Grey",
+    "hex": "#517383",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Voidshield Blue",
+    "hex": "#5BBCD7",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Ocean Depths",
+    "hex": "#054C5B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Hydra Turquoise",
+    "hex": "#277581",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Hydra Turqoise",
+    "hex": "#1E939C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Toxic Mist",
+    "hex": "#40BAC0",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Phantasmal Blue",
+    "hex": "#5CADB3",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Merfolk Turquoise",
+    "hex": "#019096",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Toxic Mist",
+    "hex": "#63B0B5",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Royal Cloak",
+    "hex": "#1C9095",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Xanathar Blue",
+    "hex": "#2EB5B0",
+    "manufacturer": "Army Painter",
+    "set": "D&D Underdark Set",
+    "type": "standard"
+  },
+  {
+    "name": "Ghostly Vapours",
+    "hex": "#A5C5C0",
+    "manufacturer": "Army Painter",
+    "set": "D&D Undead Set",
+    "type": "standard"
+  },
+  {
+    "name": "Elemental Bolt",
+    "hex": "#00816C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Plasmatic Bolt",
+    "hex": "#00816C",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Elemental Bolt",
+    "hex": "#158E76",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Wizards Orb",
+    "hex": "#0F7260",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Majestic Fortress",
+    "hex": "#006856",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Hazardous Smog",
+    "hex": "#60AB97",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Wizards Orb",
+    "hex": "#2A6A5B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Psychic Shock",
+    "hex": "#5DA490",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Exile Green",
+    "hex": "#4C685B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Feywild Emerald",
+    "hex": "#006E40",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Potion Green",
+    "hex": "#618A72",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Glitter Green",
+    "hex": "#007B3A",
+    "manufacturer": "Army Painter",
+    "set": "Metallic Colours Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Greenskin",
+    "hex": "#1B613A",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Kraken Skin",
+    "hex": "#71BF87",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Ruinous Spell",
+    "hex": "#375242",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Troll Skin",
+    "hex": "#06381F",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Greenskin",
+    "hex": "#04662B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Goblin Green",
+    "hex": "#338E46",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Angel Green",
+    "hex": "#273B2F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Savage Green",
+    "hex": "#164F2C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Goblin Green",
+    "hex": "#1E8430",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Treant Green",
+    "hex": "#409B4B",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Green Tone",
+    "hex": "#0F2B18",
+    "manufacturer": "Army Painter",
+    "set": "Quickshade Washes Set",
+    "type": "standard"
+  },
+  {
+    "name": "Leviathan Light",
+    "hex": "#B5D2BA",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Greenskin",
+    "hex": "#2C5C2F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Grung Green",
+    "hex": "#9DC29E",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Orc Skin",
+    "hex": "#2D5B2F",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Angel Green",
+    "hex": "#0F3515",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Glitter Green",
+    "hex": "#2E5A2F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Mouldy Clothes",
+    "hex": "#3A7529",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Feral Green",
+    "hex": "#5D8758",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Gauss Green",
+    "hex": "#63A33C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Goblin Green",
+    "hex": "#528536",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Undergrowth Green",
+    "hex": "#507D35",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Green Tone",
+    "hex": "#162F12",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Tone",
+    "type": "standard"
+  },
+  {
+    "name": "Angel Green",
+    "hex": "#20321D",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Absolution Green",
+    "hex": "#22311F",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Green Flame",
+    "hex": "#81AC36",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Jungle Green",
+    "hex": "#779F37",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Militia Green",
+    "hex": "#273124",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Mouldy Wash",
+    "hex": "#41630C",
+    "manufacturer": "Army Painter",
+    "set": "D&D Undead Set",
+    "type": "standard"
+  },
+  {
+    "name": "Snake Scales",
+    "hex": "#8EAE11",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Scaly Hide",
+    "hex": "#939F8C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Jungle Green",
+    "hex": "#8EA901",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Military Shader",
+    "hex": "#43582B",
+    "manufacturer": "Army Painter",
+    "set": "Quickshade Washes Set",
+    "type": "standard"
+  },
+  {
+    "name": "Bogey Green",
+    "hex": "#A1BD67",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Military Shader",
+    "hex": "#4C631C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Tone",
+    "type": "standard"
+  },
+  {
+    "name": "Camo Cloak",
+    "hex": "#536639",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Army Green",
+    "hex": "#536638",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Zombie Flesh",
+    "hex": "#B0C194",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Gremlin Green",
+    "hex": "#4A5A2B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Canopy Green",
+    "hex": "#ABBE55",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Poisonous Cloud",
+    "hex": "#CFDA2F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Witch Brew",
+    "hex": "#919634",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Elf Green",
+    "hex": "#4B5212",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Combat Fatigues",
+    "hex": "#868E59",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Necrotic Flesh",
+    "hex": "#B1B886",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Malignent Green",
+    "hex": "#B2B886",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Pestilent Flesh",
+    "hex": "#70733B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Angelic Yellow",
+    "hex": "#F9DF1C",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Zombie Flesh",
+    "hex": "#AFB395",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Army Green",
+    "hex": "#66693A",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Babe Blonde",
+    "hex": "#FBDC04",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Necrotic Flesh",
+    "hex": "#BCBE8C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Putrid Slime",
+    "hex": "#C4B107",
+    "manufacturer": "Army Painter",
+    "set": "D&D Underdark Set",
+    "type": "standard"
+  },
+  {
+    "name": "Cosmic Dust",
+    "hex": "#EEE47D",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Disgusting Slime",
+    "hex": "#CBB503",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Drab Green",
+    "hex": "#7F815C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Crypt Wraith",
+    "hex": "#5D5F4D",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Commando Green",
+    "hex": "#847F37",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Neon Yellow",
+    "hex": "#FEDE40",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Daemonic Yellow",
+    "hex": "#F7D201",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Daemonic Yellow",
+    "hex": "#F1D12F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Zealot Yellow",
+    "hex": "#F1D12F",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Moon Dust",
+    "hex": "#F0D45F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Moon Dust",
+    "hex": "#E4CB63",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Venom Wyrm",
+    "hex": "#6A653E",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Skeleton Bone",
+    "hex": "#CBC294",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Tainted Gold",
+    "hex": "#686139",
+    "manufacturer": "Army Painter",
+    "set": "Metallic Colours Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Pallid Bone",
+    "hex": "#CBC295",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Meteor Rock",
+    "hex": "#D7AF2B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Army Green",
+    "hex": "#747260",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Bleached Bone",
+    "hex": "#DFD9B7",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Drake Tooth",
+    "hex": "#D5D2BD",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Filthy Cape",
+    "hex": "#7D785A",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Ancient Mummy",
+    "hex": "#FDEAA9",
+    "manufacturer": "Army Painter",
+    "set": "D&D Underdark Set",
+    "type": "standard"
+  },
+  {
+    "name": "Skeleton Bone",
+    "hex": "#D0C59A",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Tainted Gold",
+    "hex": "#46422C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Daemonic Yellow",
+    "hex": "#F8BF3E",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Yellow",
+    "hex": "#B99029",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Imp Yellow",
+    "hex": "#E3BE6A",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sand Golem",
+    "hex": "#BA9029",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Hemp Rope",
+    "hex": "#977C3A",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Ki-Rin Gold",
+    "hex": "#AF8102",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Arid Earth",
+    "hex": "#FDEDC7",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Gold",
+    "hex": "#BB8702",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Yellow",
+    "hex": "#C18C17",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Firenewt Orange",
+    "hex": "#F6AA0D",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Dune",
+    "hex": "#C2994D",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Necrotic Flesh",
+    "hex": "#B6A789",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Sulfide Ochre",
+    "hex": "#C78600",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Gold",
+    "hex": "#B48024",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Goblin Skin",
+    "hex": "#E0B26A",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Phoenix Flames",
+    "hex": "#F7A103",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Wash",
+    "hex": "#352A16",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Otyugh Brown",
+    "hex": "#DEB57D",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Charred Bone",
+    "hex": "#8C7757",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Basilisk Brown",
+    "hex": "#CF8100",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Bugbear Brown",
+    "hex": "#7B561E",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Greedy Gold",
+    "hex": "#CC7D00",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Strong Tone",
+    "hex": "#3A2A11",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Tone",
+    "type": "standard"
+  },
+  {
+    "name": "Feywild Glow",
+    "hex": "#F2CC9E",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Barren Yellow",
+    "hex": "#845B25",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Leather Brown",
+    "hex": "#7C4F10",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Troll Claws",
+    "hex": "#CB883E",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Leather Brown",
+    "hex": "#67471E",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Brethil Flesh",
+    "hex": "#C4915A",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Mid Brown",
+    "hex": "#925A11",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Hobgoblin Hue",
+    "hex": "#F3DBC0",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Fair Skin",
+    "hex": "#EACDAD",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Corpse Pale",
+    "hex": "#EFD0AF",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Hardened Leather",
+    "hex": "#68461F",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Yellow",
+    "hex": "#D7955A",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Amber Skin",
+    "hex": "#AC835D",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Flumph Pink",
+    "hex": "#E69D63",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "True Copper",
+    "hex": "#E07D2D",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Barbarian Flesh",
+    "hex": "#D28D57",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Crusader Skin",
+    "hex": "#D28D57",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Kobold Skin",
+    "hex": "#C79C79",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Incursion Orange",
+    "hex": "#D7752A",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Cypress Brown",
+    "hex": "#544537",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Barbarian Flesh",
+    "hex": "#E59B66",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Fire Lizard",
+    "hex": "#F07000",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Skeleton Bone",
+    "hex": "#C2AE9D",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Rosy Skin",
+    "hex": "#F7BF96",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Greedy Gold",
+    "hex": "#A35819",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Safety Orange",
+    "hex": "#DE8F58",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Elven Flesh",
+    "hex": "#F9BE94",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Bullwhack Brown",
+    "hex": "#8A6243",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Elven Flesh",
+    "hex": "#E6AD86",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Werewolf Fur",
+    "hex": "#796352",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Weapon Bronze",
+    "hex": "#E47533",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Rawhide Brown",
+    "hex": "#4F3826",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dwarven Bronze",
+    "hex": "#CD601F",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Gnome Cheeks",
+    "hex": "#978376",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Owlbear Brown",
+    "hex": "#5F3D27",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Oak Brown",
+    "hex": "#48240A",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Dirt Spatter",
+    "hex": "#603920",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Wood",
+    "hex": "#3A2415",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Oak Brown",
+    "hex": "#3A2415",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Cursed Blade",
+    "hex": "#7B482A",
+    "manufacturer": "Army Painter",
+    "set": "D&D Undead Set",
+    "type": "standard"
+  },
+  {
+    "name": "Rust Monster",
+    "hex": "#E5581E",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Weapon Bronze",
+    "hex": "#AD5B33",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Lava Orange",
+    "hex": "#E24606",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Mid Brown",
+    "hex": "#934E2B",
+    "manufacturer": "Army Painter",
+    "set": "Quickshade Washes Set",
+    "type": "standard"
+  },
+  {
+    "name": "True Copper",
+    "hex": "#BD5225",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Soft Skin Wash",
+    "hex": "#6B412B",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set - Washes",
+    "type": "standard"
+  },
+  {
+    "name": "Strong Skin Wash",
+    "hex": "#382A22",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set - Washes",
+    "type": "standard"
+  },
+  {
+    "name": "Fur Brown",
+    "hex": "#A13A0F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Minotaur Hide",
+    "hex": "#A34521",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Tanned Flesh",
+    "hex": "#BB6F51",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Mythical Orange",
+    "hex": "#E22E0D",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Dorado Skin",
+    "hex": "#A97761",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Light Tone",
+    "hex": "#B03812",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Tone",
+    "type": "standard"
+  },
+  {
+    "name": "Soft Tone",
+    "hex": "#532814",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Tone",
+    "type": "standard"
+  },
+  {
+    "name": "Scar Tissue",
+    "hex": "#CF8C73",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Rigid Leather",
+    "hex": "#521C02",
+    "manufacturer": "Army Painter",
+    "set": "D&D Underdark Set",
+    "type": "standard"
+  },
+  {
+    "name": "Fire Giant Orange",
+    "hex": "#BE3F20",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Dry Rust",
+    "hex": "#E74F35",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Lava Orange",
+    "hex": "#BF3D20",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Leather Brown",
+    "hex": "#713E29",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Ruddy Skin",
+    "hex": "#BB7962",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Evil Chrome",
+    "hex": "#A46049",
+    "manufacturer": "Army Painter",
+    "set": "Metallic Colours Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Wildling Flesh",
+    "hex": "#DE937B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Pure Red",
+    "hex": "#CA1913",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Fur Brown",
+    "hex": "#84351D",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Evil Chrome",
+    "hex": "#644133",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Nomad Flesh",
+    "hex": "#B3614B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Fur Brown",
+    "hex": "#993822",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Fairy Dust",
+    "hex": "#A93C27",
+    "manufacturer": "Army Painter",
+    "set": "Metallic Colours Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Banshee Brown",
+    "hex": "#BFA59B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Viper Brown",
+    "hex": "#9B5F4C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Pure Red",
+    "hex": "#C3231E",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Archangel Red",
+    "hex": "#C52822",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Magma",
+    "hex": "#C52822",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Mars Red",
+    "hex": "#D33830",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Chaotic Red",
+    "hex": "#6F1D06",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Dragonfire Red",
+    "hex": "#CF2529",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Kobold Red",
+    "hex": "#6D1F0C",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Traitor Red",
+    "hex": "#34251F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Husk Brown",
+    "hex": "#562F22",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Tone",
+    "hex": "#AB3B2C",
+    "manufacturer": "Army Painter",
+    "set": "Quickshade Washes Set",
+    "type": "standard"
+  },
+  {
+    "name": "Molten Orange",
+    "hex": "#7D3222",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Vampire Garments",
+    "hex": "#A12F24",
+    "manufacturer": "Army Painter",
+    "set": "D&D Undead Set",
+    "type": "standard"
+  },
+  {
+    "name": "Glistening Blood",
+    "hex": "#BB2929",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Red Tone",
+    "hex": "#502114",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Tone",
+    "type": "standard"
+  },
+  {
+    "name": "Abomination Gore",
+    "hex": "#A32F26",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh Wash",
+    "hex": "#4A1B0E",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Tone",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh Wash",
+    "hex": "#4B1B0E",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Chaotic Red",
+    "hex": "#582013",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Kobold Skin",
+    "hex": "#D89D8F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Blood Red",
+    "hex": "#A8141F",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Pure Red",
+    "hex": "#A8141F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Cambion Crimson",
+    "hex": "#9C1A1D",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Centaur Skin",
+    "hex": "#E3B1A5",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Topaz Skin",
+    "hex": "#BF8477",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Gemstone",
+    "hex": "#AE1C28",
+    "manufacturer": "Army Painter",
+    "set": "Metallic Colours Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Wet Mud",
+    "hex": "#9E3E35",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Barbarian Flesh",
+    "hex": "#E38C7F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Monster Brown",
+    "hex": "#9D6A5F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Dragon Red",
+    "hex": "#952526",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Dragon Red",
+    "hex": "#B91130",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Succubus Red",
+    "hex": "#AA262F",
+    "manufacturer": "Army Painter",
+    "set": "D&D Underdark Set",
+    "type": "standard"
+  },
+  {
+    "name": "Glistening Blood",
+    "hex": "#B3082D",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Rough Iron",
+    "hex": "#22130F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Dragon Red",
+    "hex": "#7C191B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Slaughter Red",
+    "hex": "#7B191B",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Soft Tone",
+    "hex": "#49251E",
+    "manufacturer": "Army Painter",
+    "set": "Quickshade Washes Set",
+    "type": "standard"
+  },
+  {
+    "name": "Tiger's Eye Skin",
+    "hex": "#7F4841",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Vampire Red",
+    "hex": "#98172A",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Jasper Skin",
+    "hex": "#834641",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Wyrmling Red",
+    "hex": "#B43646",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Gemstone",
+    "hex": "#69191F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Encarmine Red",
+    "hex": "#721824",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Duergar Metal",
+    "hex": "#582121",
+    "manufacturer": "Army Painter",
+    "set": "D&D Underdark Set",
+    "type": "standard"
+  },
+  {
+    "name": "Stirge Tan",
+    "hex": "#C47A7B",
+    "manufacturer": "Army Painter",
+    "set": "D&D Underdark Set",
+    "type": "standard"
+  },
+  {
+    "name": "Strong Tone",
+    "hex": "#3B2826",
+    "manufacturer": "Army Painter",
+    "set": "Quickshade Washes Set",
+    "type": "standard"
+  },
+  {
+    "name": "Red Tone",
+    "hex": "#421516",
+    "manufacturer": "Army Painter",
+    "set": "Quickshade Washes Set",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh Wash",
+    "hex": "#441517",
+    "manufacturer": "Army Painter",
+    "set": "Quickshade Washes Set",
+    "type": "standard"
+  },
+  {
+    "name": "Pixiedust Pink",
+    "hex": "#D27F84",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Ruby Skin",
+    "hex": "#E5ABAB",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Pixie Pink",
+    "hex": "#D67B83",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Chimera Red",
+    "hex": "#621723",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Garment Pigment Toner",
+    "hex": "#752330",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Chaotic Red",
+    "hex": "#6C2A31",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Mocca Skin",
+    "hex": "#402828",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Rebel Red",
+    "hex": "#741434",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Crusted Sore",
+    "hex": "#843046",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Mutant Hue",
+    "hex": "#AC8A8D",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Skin Wash",
+    "hex": "#332123",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set - Washes",
+    "type": "standard"
+  },
+  {
+    "name": "Wasteland Soil",
+    "hex": "#844857",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Toxic Boils",
+    "hex": "#A66E7D",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Night Scales",
+    "hex": "#312C2F",
+    "manufacturer": "Army Painter",
+    "set": "Metallic Colours Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Night Scales",
+    "hex": "#232023",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Tone",
+    "hex": "#0C060E",
+    "manufacturer": "Army Painter",
+    "set": "Quickshade Washes Set",
+    "type": "standard"
+  },
+  {
+    "name": "Necromancer Cloak",
+    "hex": "#413C47",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Ash Grey",
+    "hex": "#95959F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Silver Dragon",
+    "hex": "#B2B2B3",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Gravelord Grey",
+    "hex": "#29292B",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Uniform Grey",
+    "hex": "#70737F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Primer",
+    "hex": "#919296",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Gorgon Hide",
+    "hex": "#CFD7E7",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Yeti White",
+    "hex": "#B7BABF",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dungeon Grey",
+    "hex": "#676B70",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Ghoul Grey",
+    "hex": "#B9BEC4",
+    "manufacturer": "Army Painter",
+    "set": "D&D Undead Set",
+    "type": "standard"
+  },
+  {
+    "name": "Cold Flesh",
+    "hex": "#E7F0F9",
+    "manufacturer": "Army Painter",
+    "set": "D&D Undead Set",
+    "type": "standard"
+  },
+  {
+    "name": "Dungeon Stone",
+    "hex": "#666D74",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Skeleton Bone",
+    "hex": "#666D74",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Mithral Silver",
+    "hex": "#808182",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Shadow Wash",
+    "hex": "#000103",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Thunder Storm",
+    "hex": "#1E2931",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Uniform Grey",
+    "hex": "#555C61",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Obsidian Pigment Toner",
+    "hex": "#1F2224",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Uniform Grey",
+    "hex": "#545D62",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Aegis Suit Satin Varnish",
+    "hex": "#F4F7F7",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Lawfull White",
+    "hex": "#FEFFFF",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Quickshade Wash Mixing Medium",
+    "hex": "#EEEFEF",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Cadre Grey",
+    "hex": "#8E9999",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Orc Skin",
+    "hex": "#9FA3A3",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Raven Black",
+    "hex": "#2B3030",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Regiment Grey",
+    "hex": "#424B4A",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Shark White",
+    "hex": "#959F9C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Brush-On Primer",
+    "hex": "#A0A3A2",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Crow Hue",
+    "hex": "#424B47",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Warpaints Mixing Medium",
+    "hex": "#EFF1F0",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Unforgiven Green",
+    "hex": "#242923",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Field Grey",
+    "hex": "#7D807B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Plate Mail Metal",
+    "hex": "#6A6B68",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Stone Golem",
+    "hex": "#C3C5BE",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Matt Black",
+    "hex": "#181915",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Brainmatter Beige",
+    "hex": "#F1F2E2",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Hardened Carapace",
+    "hex": "#44453B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Magnolia Brown",
+    "hex": "#2C2C24",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Shining Silver",
+    "hex": "#B1B1AF",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Shining Silver",
+    "hex": "#A9A9A7",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Plate Mail Metal",
+    "hex": "#858584",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Grim Black",
+    "hex": "#191915",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Lich Skin",
+    "hex": "#83827B",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Bleached Skull",
+    "hex": "#F5F4F0",
+    "manufacturer": "Army Painter",
+    "set": "D&D Undead Set",
+    "type": "standard"
+  },
+  {
+    "name": "Abyssal Black",
+    "hex": "#21201D",
+    "manufacturer": "Army Painter",
+    "set": "D&D Nolzur's Marvelous Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Cultist Robe",
+    "hex": "#787164",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Castle Grey",
+    "hex": "#8D887F",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Mummy Robes",
+    "hex": "#EFDED6",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Gun Metal",
+    "hex": "#7E7C7B",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Gun Metal",
+    "hex": "#5F5D5C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Pearl Pigment Toner",
+    "hex": "#EBE4E1",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Rough Iron",
+    "hex": "#20130E",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Gun Metal",
+    "hex": "#858180",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Onyx Skin",
+    "hex": "#363231",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Opal Skin",
+    "hex": "#D6C3C1",
+    "manufacturer": "Army Painter",
+    "set": "Skin Tones Paint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Underdark Grey",
+    "hex": "#7F7372",
+    "manufacturer": "Army Painter",
+    "set": "D&D Underdark Set",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Stone",
+    "hex": "#49383C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Holy White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Matt White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Matt White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Matt White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Gloss Varnish",
+    "hex": "#F7F7F7",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Anti-Shine Matt Varnish",
+    "hex": "#F0F0F0",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Anti-Shine Matt Varnish",
+    "hex": "#F0F0F0",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Speedpaint Medium",
+    "hex": "#EFEFEF",
+    "manufacturer": "Army Painter",
+    "set": "Speedpaint Set",
+    "type": "standard"
+  },
+  {
+    "name": "Warpaints Mixing Medium",
+    "hex": "#EFEFEF",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Spaceship Exterior",
+    "hex": "#D6D6D6",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Plate Mail Metal",
+    "hex": "#949494",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  },
+  {
+    "name": "Fairy Dust",
+    "hex": "#8C8C8C",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Tone",
+    "hex": "#050505",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Tone",
+    "type": "standard"
+  },
+  {
+    "name": "Matt Black",
+    "hex": "#000000",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Matt Black",
+    "hex": "#000000",
+    "manufacturer": "Army Painter",
+    "set": "Warpaints",
+    "type": "standard"
+  }
+]

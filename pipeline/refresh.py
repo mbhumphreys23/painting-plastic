@@ -341,7 +341,7 @@ def main():
             if f.exists():
                 e["i"] = 1
             if r["rng"] == "Colour Primer":  # the maker matches these to the bottled paint
-                twin = next((p for p in cats["armypainter"]["items"] if p["r"] != "Colour Primer" and key(p["n"]) == key(e["n"])), None)
+                twin = next((p for p in cats["armypainter"]["items"] if p["r"] not in ("Colour Primer", "Warpaints (older)") and key(p["n"]) == key(e["n"])), None)
                 col = twin["h"] if twin else col
             elif r["trust"] and col and not new and (r["rng"] == "Metal Color" or e["t"] not in ("metallic", "wash", "technical")):
                 e["h"] = col

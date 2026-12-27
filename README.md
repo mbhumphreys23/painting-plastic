@@ -7,6 +7,7 @@ A miniature paint collection app you can install on your phone from GitHub Pages
 - **Palettes**: photos, parts (armour, cloth, skin…), numbered steps with technique and notes, share as a picture.
 - **My paints**: owned, running low and wishlist, as an A to Z list or a paint rack.
 - **Catalog**: Citadel, Army Painter, Vallejo, Pro Acryl, Two Thin Coats, AK Interactive and P3.
+- **Import**: bring in a collection from another app (paintRack and similar) as a CSV file.
 - **Tools**: match a color (or tap one in a photo), try a mix, color wheel, near twins, and what you're missing.
 
 Everything you add stays on the phone. Use Settings > Save a backup to keep a copy or move to a new phone.
