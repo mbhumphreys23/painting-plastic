@@ -1,0 +1,7443 @@
+[
+  {
+    "name": "Boysenberry Pink",
+    "hex": "#DB4584",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Magenta Fluorescent",
+    "hex": "#E6418D",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Magenta Fluorescent",
+    "hex": "#E6418D",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Rose",
+    "hex": "#E73E8F",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Devil Red",
+    "hex": "#921251",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Warlord Purple",
+    "hex": "#B0376D",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Magenta",
+    "hex": "#A52E64",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Magenta",
+    "hex": "#D33B90",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Light Magenta",
+    "hex": "#FA68B8",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Crimson",
+    "hex": "#65263E",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Crimson Tide",
+    "hex": "#833F58",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Lt Cinnamon",
+    "hex": "#A27784",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Candy Magenta",
+    "hex": "#E99CBE",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Lipstick",
+    "hex": "#82125A",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Bougainvillea",
+    "hex": "#AC2D84",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Baby Pink",
+    "hex": "#FEA8D6",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Squid Pink",
+    "hex": "#DA88B8",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Squid Pink",
+    "hex": "#D18AB6",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Pink",
+    "hex": "#C57BAC",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Witch Purple",
+    "hex": "#801D6D",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Lavender",
+    "hex": "#CA64B6",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Orchid",
+    "hex": "#DD97CF",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Purple Shadow",
+    "hex": "#584852",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Lila",
+    "hex": "#DDABD9",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Lavender",
+    "hex": "#7E398C",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Amethyst",
+    "hex": "#702A81",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Purple Hex",
+    "hex": "#6A297F",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Violet",
+    "hex": "#693E76",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Violet",
+    "hex": "#682E85",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Purple",
+    "hex": "#AD8DBC",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Purple",
+    "hex": "#482359",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Purple",
+    "hex": "#70547C",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Hyacinth Blue",
+    "hex": "#986BB8",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Royal Purple",
+    "hex": "#543F5E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Chalice Red",
+    "hex": "#45384C",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Hexed Lichen",
+    "hex": "#512E7E",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Imperial Purple",
+    "hex": "#4E2D79",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Violet Vamp",
+    "hex": "#5E4D7A",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "True Violet",
+    "hex": "#412B6C",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Violet",
+    "hex": "#524178",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Alien Purple",
+    "hex": "#7063A9",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Navy Blue",
+    "hex": "#2E214F",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Alien Purple",
+    "hex": "#6D62A6",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Violet",
+    "hex": "#7168A7",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Violet",
+    "hex": "#CDC8E6",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Violet",
+    "hex": "#484069",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Violet",
+    "hex": "#484069",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Uniform Blue",
+    "hex": "#363153",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Orchid Light",
+    "hex": "#9E9CCD",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Royal Purple",
+    "hex": "#464362",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Stormy Blue",
+    "hex": "#413F57",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Blue",
+    "hex": "#39374F",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Ultra Blue Deep",
+    "hex": "#2E2979",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Oxford Blue",
+    "hex": "#4D4D6F",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Titan Blue",
+    "hex": "#4D4D6F",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Blue",
+    "hex": "#464775",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Blueberry",
+    "hex": "#6C75B8",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Country Blue",
+    "hex": "#939ED6",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Ultramarine Blue",
+    "hex": "#505B93",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Blue",
+    "hex": "#29409A",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Ultramarine",
+    "hex": "#55649F",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Blueberry",
+    "hex": "#1B2E6A",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Arctic Blue (Metallic)",
+    "hex": "#373C4F",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Blue",
+    "hex": "#373C4F",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sapphire Blue",
+    "hex": "#244997",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Blue",
+    "hex": "#323D5D",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Neon Blue",
+    "hex": "#06266D",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco Colores Fluoresecents",
+    "type": "standard"
+  },
+  {
+    "name": "Ultramarine",
+    "hex": "#2D559D",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Luftwaffe Uniform WWII",
+    "hex": "#4F5668",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Sky",
+    "hex": "#35415B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Blue",
+    "hex": "#004C9A",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Victorian Blue",
+    "hex": "#35578D",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Cobalt Blue",
+    "hex": "#33588F",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Imperial Blue",
+    "hex": "#04316A",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Blue",
+    "hex": "#C1CCE0",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Baby Blue",
+    "hex": "#BCCEEC",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Blue",
+    "hex": "#44689C",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Flat Blue",
+    "hex": "#44689C",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sombre Grey",
+    "hex": "#606B7F",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Williamsburg Blue",
+    "hex": "#5F779D",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Azure",
+    "hex": "#6B8DBB",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Light Blue",
+    "hex": "#6B8DBB",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Blue",
+    "hex": "#2A4163",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "True Blue",
+    "hex": "#014C8D",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Magic Blue",
+    "hex": "#1B6DB6",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Wash",
+    "hex": "#1A5B9B",
+    "manufacturer": "Vallejo",
+    "set": "Game Color Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Blue",
+    "hex": "#336195",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Blue",
+    "hex": "#70849F",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Ultramarine Blue",
+    "hex": "#1D548A",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Ultramarine Blue",
+    "hex": "#1D548A",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Candy Rancing Blue",
+    "hex": "#97B7DE",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Magic Blue",
+    "hex": "#026EB6",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Magic Blue",
+    "hex": "#026EB6",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Imperial Blue",
+    "hex": "#344863",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Blue",
+    "hex": "#003362",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "UK Azure Blue",
+    "hex": "#728CAD",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "French Blue",
+    "hex": "#1F4E7A",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Fluorescent",
+    "hex": "#0370B1",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Electric Blue",
+    "hex": "#0370B1",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Royal Blue",
+    "hex": "#255D8E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Mediterranean Blue",
+    "hex": "#1F3751",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Blue",
+    "hex": "#405B78",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Blue",
+    "hex": "#405B78",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Prussian Blue",
+    "hex": "#405B78",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Glacier Blue",
+    "hex": "#B4CEE9",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Blue",
+    "hex": "#4399D6",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Salem Blue",
+    "hex": "#5A7E9F",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Blue RLM24",
+    "hex": "#2E4861",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Wedgewood Blue",
+    "hex": "#324C65",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Wolf Grey",
+    "hex": "#B1C2D2",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Wolf Grey",
+    "hex": "#ACBDCD",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sombre Grey",
+    "hex": "#576878",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "French Blue",
+    "hex": "#3F6A8A",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Grey",
+    "hex": "#557792",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "USAF Light Blue",
+    "hex": "#526778",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "IDF Blue",
+    "hex": "#59758A",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Blue",
+    "hex": "#216083",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Periscopes",
+    "hex": "#3B4D5B",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Basic Blue",
+    "hex": "#0198CD",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Tank Crew I",
+    "hex": "#4B5D6B",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Intermediate Blue",
+    "hex": "#5E707E",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Gunmetal Blue",
+    "hex": "#2F4A5D",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Light Sea Blue",
+    "hex": "#02A4D5",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Steel Grey",
+    "hex": "#728FA1",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Sky Blue",
+    "hex": "#42AFDA",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Andrea Blue",
+    "hex": "#0C97C2",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Blue",
+    "hex": "#0C97C2",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Gray",
+    "hex": "#687E8B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Prussian Blue",
+    "hex": "#0F2B39",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Russian AF Blue",
+    "hex": "#008EB4",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sky Blue",
+    "hex": "#7ACAEB",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sky Blue",
+    "hex": "#7ACAEB",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Steel Blue",
+    "hex": "#195770",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Russian AF Grey N.7",
+    "hex": "#739CB0",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Electric Blue",
+    "hex": "#3495B6",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Grey",
+    "hex": "#6A8795",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Pastel Blue",
+    "hex": "#6A8795",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "AMT-7 Greyish Blue",
+    "hex": "#618C9F",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Electric Blue",
+    "hex": "#2E95B4",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Russian AF Grey N.8",
+    "hex": "#A1B5BE",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise",
+    "hex": "#006279",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Russian AF Grey Protective Coat",
+    "hex": "#B1CCD7",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Maze",
+    "hex": "#3B5D6A",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Faded P.R.U. Blue",
+    "hex": "#496570",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise",
+    "hex": "#2E6C7B",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "AII SV. Gol Light Blue",
+    "hex": "#7CC5D6",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Turquoise",
+    "hex": "#0190A0",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise",
+    "hex": "#007F8E",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Flanker Blue",
+    "hex": "#91AEB4",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Blue Grey",
+    "hex": "#6D8589",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Green",
+    "hex": "#6D8589",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Green",
+    "hex": "#009B9F",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise",
+    "hex": "#009B9F",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Indian Turquoise",
+    "hex": "#9BD5D9",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Blue",
+    "hex": "#759496",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Verdigris",
+    "hex": "#91CBCC",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Turquoise",
+    "hex": "#018D8C",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Colonial Green",
+    "hex": "#4F8384",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Green",
+    "hex": "#017574",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sea Aqua",
+    "hex": "#85CAC7",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Grey Mist",
+    "hex": "#6AA29F",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Verdigris",
+    "hex": "#A9D7D4",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Midnight Blue",
+    "hex": "#012D2C",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Scurvy Green",
+    "hex": "#285653",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Verdigris Glaze",
+    "hex": "#99D0CA",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Candy Racing Green",
+    "hex": "#B7DED9",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Russian AF Light Blue",
+    "hex": "#AAC9C4",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Green",
+    "hex": "#1B927F",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Teal",
+    "hex": "#01937E",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "IJN Deep Dark Green",
+    "hex": "#34514D",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Cockpit Emerald Green (Faded)",
+    "hex": "#448678",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Blue RLM78",
+    "hex": "#809590",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Green Blue",
+    "hex": "#779F94",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "A-28M Greyish Blue",
+    "hex": "#719F92",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Jade Green",
+    "hex": "#008266",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "German Tank Crew I Highlights",
+    "hex": "#59776F",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Foul Green",
+    "hex": "#3F9E80",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Teal Green",
+    "hex": "#457E6D",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Holly Green",
+    "hex": "#004A39",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Light Blue RLM76",
+    "hex": "#96ABA4",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Green RLM25",
+    "hex": "#487868",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Bluegrass Green",
+    "hex": "#007B59",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Park Green Flat",
+    "hex": "#067958",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Black Green",
+    "hex": "#0F654A",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Black Green",
+    "hex": "#1E3930",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Evergreen",
+    "hex": "#1E3930",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Emerald",
+    "hex": "#00855A",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Pine",
+    "hex": "#005D40",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "German Tank Crew I",
+    "hex": "#003F2C",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Cayman Green",
+    "hex": "#00593D",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Basic Green",
+    "hex": "#006E47",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "German Green Tail Light",
+    "hex": "#395046",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Green",
+    "hex": "#32634D",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "USMC Tank Crew",
+    "hex": "#1D573E",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Green",
+    "hex": "#008B4F",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Splinter Blotches I",
+    "hex": "#01613B",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Olive",
+    "hex": "#1E4F39",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Viridian Green",
+    "hex": "#056C41",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Kelly Green",
+    "hex": "#008E4D",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Sick Green",
+    "hex": "#246B49",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green",
+    "hex": "#32433B",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Green",
+    "hex": "#052E1E",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Green",
+    "hex": "#3EAB68",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Light Green",
+    "hex": "#007943",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Green",
+    "hex": "#007943",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Light Avocado",
+    "hex": "#5DA97A",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Leaf Green",
+    "hex": "#006E37",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green",
+    "hex": "#274E39",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Neon Green",
+    "hex": "#009331",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco Colores Fluoresecents",
+    "type": "standard"
+  },
+  {
+    "name": "Jade Green",
+    "hex": "#77B48A",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Forest Green",
+    "hex": "#055D2B",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Green",
+    "hex": "#D0E2D6",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Mistletoe",
+    "hex": "#347645",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Green",
+    "hex": "#104B25",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Green",
+    "hex": "#61C44E",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Gunship Green",
+    "hex": "#526257",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Plantation Pine",
+    "hex": "#206D2F",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Sick Green",
+    "hex": "#517257",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Mint Julep",
+    "hex": "#A6CBAA",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "USMC Tank Crew Highlights",
+    "hex": "#A3B3A6",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Intermediate Green",
+    "hex": "#448B3D",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Mutation Green",
+    "hex": "#4C7650",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Goblin Green",
+    "hex": "#2B6C28",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Olive",
+    "hex": "#2B6C28",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Green",
+    "hex": "#69B642",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sick Green",
+    "hex": "#4B6E4E",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Apple Green",
+    "hex": "#99DA84",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Green Wash",
+    "hex": "#72B25B",
+    "manufacturer": "Vallejo",
+    "set": "Game Color Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Splinter Strips",
+    "hex": "#4F684B",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Scorpy Green",
+    "hex": "#77A64A",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Scorpy Green",
+    "hex": "#80AF49",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Green",
+    "hex": "#97C45B",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Flat Green",
+    "hex": "#485C41",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Light Livery Green",
+    "hex": "#92BD16",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Green Grey",
+    "hex": "#586355",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Luftwaffe Camouflage Green",
+    "hex": "#475244",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "IJA Midouri Green",
+    "hex": "#3E493B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "IJN Black Green",
+    "hex": "#3E493B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Green Blue",
+    "hex": "#8A9F80",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Green Sky",
+    "hex": "#8A9F80",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Livery Green",
+    "hex": "#9DC451",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Italian Tank Crew Highlights",
+    "hex": "#9EB28F",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Green Fluorescent",
+    "hex": "#A8C958",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Green Fluorescent",
+    "hex": "#A8C958",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "NATO Green",
+    "hex": "#4B5645",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "German Camouflage Bright Green",
+    "hex": "#5C704B",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Spring Yellow",
+    "hex": "#BCD731",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Spring Green",
+    "hex": "#DEF2CA",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "IDF / IAF Green",
+    "hex": "#78866C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Interior Grey Green",
+    "hex": "#96A28A",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Uniform Green",
+    "hex": "#5A6A46",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Green",
+    "hex": "#74855B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Green",
+    "hex": "#C1D460",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Green",
+    "hex": "#566637",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Green",
+    "hex": "#5F6E45",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Green",
+    "hex": "#5F6E45",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Green",
+    "hex": "#CAD435",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Pineapple",
+    "hex": "#DEEF90",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Lime Green",
+    "hex": "#8C9441",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Yellow",
+    "hex": "#F2E500",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Green",
+    "hex": "#70793A",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Tank Crew II Highlights",
+    "hex": "#70793A",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Yellow",
+    "hex": "#FFEE00",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Fluorescent",
+    "hex": "#EFE641",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Fluorescent",
+    "hex": "#EFE641",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Goblin Green",
+    "hex": "#6B7342",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Goblin Green",
+    "hex": "#6D7546",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Lemon Yellow",
+    "hex": "#FBEA20",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Green Zinc Chromate",
+    "hex": "#565D3B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Green Chromate",
+    "hex": "#5F6644",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "IJA Light Grey Green",
+    "hex": "#A5AA93",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Lemon Yellow",
+    "hex": "#FEEC40",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Light Green RLM82",
+    "hex": "#4B4F3E",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Olive",
+    "hex": "#505443",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Eau de Nil Duck Egg Green",
+    "hex": "#C2C89C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sun Yellow",
+    "hex": "#FEE300",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Moon Yellow",
+    "hex": "#FCE000",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Taffy Cream",
+    "hex": "#EEF2CD",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Neon Yellow",
+    "hex": "#FFF170",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco Colores Fluoresecents",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Yellow",
+    "hex": "#FFE20E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Green",
+    "hex": "#A4A792",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Pastel Green",
+    "hex": "#A4A792",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Olive",
+    "hex": "#808145",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Green RLM80",
+    "hex": "#4C4F3A",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Green RLM62",
+    "hex": "#595C47",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Yellow",
+    "hex": "#FDE857",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Grey",
+    "hex": "#707354",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "BS Dark Green",
+    "hex": "#444631",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sky Type S",
+    "hex": "#A2A48C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "IJA Dark Green",
+    "hex": "#52543F",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Green 4BO",
+    "hex": "#52543F",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Grey",
+    "hex": "#989A84",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Refractive Green",
+    "hex": "#555742",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "A-24M Camouflage Green",
+    "hex": "#575944",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "US Dark Green",
+    "hex": "#575944",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Grey RLM02",
+    "hex": "#7A7C67",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Afrikakorps Tank Crew",
+    "hex": "#6E705B",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green",
+    "hex": "#857E26",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Green 4BO",
+    "hex": "#575848",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Old Gold",
+    "hex": "#D8C96A",
+    "manufacturer": "Vallejo",
+    "set": "Liquid Gold",
+    "type": "standard"
+  },
+  {
+    "name": "Vomit",
+    "hex": "#847C33",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow",
+    "hex": "#FFE15D",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Sand",
+    "hex": "#EDEBC6",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "US Light Green",
+    "hex": "#66643E",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Italian Tank Crew",
+    "hex": "#4B471A",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Buttermilk",
+    "hex": "#FFFDE2",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "German Yellow",
+    "hex": "#CBBE78",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dead Flesh",
+    "hex": "#D3C682",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Yellow",
+    "hex": "#E0B600",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Polished Gold",
+    "hex": "#D2AE22",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow",
+    "hex": "#FED346",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Ivory",
+    "hex": "#F3EFD2",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Ivory",
+    "hex": "#F3EFD2",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Candy Yellow",
+    "hex": "#FEE99A",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze",
+    "hex": "#766B35",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze",
+    "hex": "#766B35",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gold Yellow",
+    "hex": "#FDC500",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Kakhi",
+    "hex": "#B49F50",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Japanese Tank Crew",
+    "hex": "#5C5632",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Yellow",
+    "hex": "#998843",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Light Mud",
+    "hex": "#ACA378",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Green",
+    "hex": "#766D42",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dead Flesh",
+    "hex": "#C8BC8A",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Basic Yellow",
+    "hex": "#FEC303",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Yellow",
+    "hex": "#94854A",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Russian AF Grey N.4",
+    "hex": "#AAA794",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Ivory RLM05",
+    "hex": "#C8B269",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki Green Num.3",
+    "hex": "#615E4B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Russian AF Dark Green",
+    "hex": "#4B4835",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Gold",
+    "hex": "#CEAF52",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Panzer Yellow",
+    "hex": "#968750",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Camouflage Green",
+    "hex": "#8D7B3D",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Yellow",
+    "hex": "#EBCE7E",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Moon Yellow",
+    "hex": "#FCBC02",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "AMT-4 Camouflage Green",
+    "hex": "#645D40",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Interior Green",
+    "hex": "#645D40",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Brass (Metallic)",
+    "hex": "#9F8F5B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre",
+    "hex": "#77693A",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Gold",
+    "hex": "#E4B239",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Afrikakorps Tank Crew Highlights",
+    "hex": "#AA9D73",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Warm Grey",
+    "hex": "#AA9D73",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki",
+    "hex": "#AA9D73",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki",
+    "hex": "#AA9D73",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Polished Gold",
+    "hex": "#EBAE00",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "7K Russian Tan",
+    "hex": "#787157",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "British Tank Crew",
+    "hex": "#756E54",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "French Tank Crew",
+    "hex": "#756E54",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Uniform WWII",
+    "hex": "#67624E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "UK Light Mud",
+    "hex": "#86816E",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Green Gold",
+    "hex": "#AF9A61",
+    "manufacturer": "Vallejo",
+    "set": "Liquid Gold",
+    "type": "standard"
+  },
+  {
+    "name": "USA Olive Drab",
+    "hex": "#66614E",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "US Olive Drab",
+    "hex": "#5F5A47",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Moon Yellow",
+    "hex": "#FEE8B0",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Uk BSC 64 Portland Stone",
+    "hex": "#CCBD94",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Golden Yellow",
+    "hex": "#FBBB35",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sun Yellow",
+    "hex": "#F6B422",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Old Gold",
+    "hex": "#9C8448",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Old Gold",
+    "hex": "#9C8448",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Yellow",
+    "hex": "#F9B202",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Old Wood",
+    "hex": "#AD9C70",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "US Interior Yellow",
+    "hex": "#CBA552",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Gold",
+    "hex": "#AC8424",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Earth Green (Early)",
+    "hex": "#6A5B32",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Dust",
+    "hex": "#D8BE83",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Yellow",
+    "hex": "#F9B105",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Flat Yellow",
+    "hex": "#F8B735",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Antique Ochre",
+    "hex": "#CD9D37",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Ice Yellow",
+    "hex": "#F7D897",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Harvest Yellow",
+    "hex": "#FEBB39",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Rich Gold",
+    "hex": "#C6A766",
+    "manufacturer": "Vallejo",
+    "set": "Liquid Gold",
+    "type": "standard"
+  },
+  {
+    "name": "Bone White",
+    "hex": "#C3B89C",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow",
+    "hex": "#E9A401",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "IDF Sand Grey 73",
+    "hex": "#AA9F83",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Off White",
+    "hex": "#FDF3DA",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dead Flesh",
+    "hex": "#B6A172",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "IJA Grey Green",
+    "hex": "#BBB39E",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Japanese Tank Crew Highlights",
+    "hex": "#ABA38E",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Stone Grey",
+    "hex": "#A09883",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "German Camouflage Beige WWII",
+    "hex": "#8E8671",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sand",
+    "hex": "#DAC495",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "IJN Ash Grey",
+    "hex": "#89816C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Middle Stone",
+    "hex": "#937E4F",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Hemp",
+    "hex": "#817964",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Aged White",
+    "hex": "#E3D3AF",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Ivory",
+    "hex": "#C1AF87",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "IJA Chrome Yellow",
+    "hex": "#F4A900",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Tank Crew II",
+    "hex": "#68604B",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Dust Wash",
+    "hex": "#D8BB81",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "USAF Olive Drab",
+    "hex": "#635B46",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Loam Beige",
+    "hex": "#988864",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "German Tank Crew II",
+    "hex": "#473D24",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Tulip Yellow",
+    "hex": "#FDDA9A",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Beige",
+    "hex": "#E3C182",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Yellow",
+    "hex": "#957A43",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow RLM04",
+    "hex": "#E7A221",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Uniform",
+    "hex": "#6E6653",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Light Olive",
+    "hex": "#68604D",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Tan",
+    "hex": "#DAC397",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Red Gold",
+    "hex": "#DDAF61",
+    "manufacturer": "Vallejo",
+    "set": "Liquid Gold",
+    "type": "standard"
+  },
+  {
+    "name": "UK Light Stone",
+    "hex": "#B49A69",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Beige",
+    "hex": "#DABA81",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Japanese Uniform WWII",
+    "hex": "#9E7C3C",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Plague Brown",
+    "hex": "#D18F05",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sand Yellow",
+    "hex": "#E4B86F",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sand Yellow",
+    "hex": "#E4B86F",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Yellow",
+    "hex": "#F7A501",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Natural Wood Grain",
+    "hex": "#EAA432",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Ochre",
+    "hex": "#EAA432",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Bone White",
+    "hex": "#D5BF98",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Green Brown",
+    "hex": "#846D43",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Buff",
+    "hex": "#CEB07E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Yellow",
+    "hex": "#F8B655",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "British Tank Crew Highlights",
+    "hex": "#EAC284",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Sand",
+    "hex": "#BA9F72",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Antique Gold",
+    "hex": "#856A3B",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Yellow",
+    "hex": "#F9E6C6",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Elfic Flesh",
+    "hex": "#EAD7B7",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sun Yellow",
+    "hex": "#F59E01",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Camouflage Grey Green",
+    "hex": "#7A694B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Canvas",
+    "hex": "#6E6554",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Mud",
+    "hex": "#685F4E",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "US Olive Drab",
+    "hex": "#655C4B",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Violet RLM81",
+    "hex": "#635A49",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Ochre",
+    "hex": "#C2924A",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre",
+    "hex": "#B6802A",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Earth",
+    "hex": "#5E5544",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "German Yellow Brown",
+    "hex": "#846E49",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Bone White",
+    "hex": "#E4C596",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gold Yellow",
+    "hex": "#F19A00",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Oil Stains (Gloss)",
+    "hex": "#73531A",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sand",
+    "hex": "#D1B283",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Yellow",
+    "hex": "#A7844E",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sepia",
+    "hex": "#9B6F28",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Earth",
+    "hex": "#7B6848",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Off-White",
+    "hex": "#E8D8BE",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Ochre",
+    "hex": "#D8932E",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Brass",
+    "hex": "#976F31",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Tan Glaze",
+    "hex": "#D59335",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Skeleton Bone",
+    "hex": "#BAA789",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "US Desert Armour 686",
+    "hex": "#AE9B7D",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Gold (Metallic)",
+    "hex": "#9E8155",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Filthy Brown",
+    "hex": "#E99300",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Middle Stone",
+    "hex": "#997C50",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Gold",
+    "hex": "#EADAC1",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki",
+    "hex": "#87775D",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Parched Grass (Late)",
+    "hex": "#79694F",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "US Tank Crew Highlights",
+    "hex": "#AA9A81",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "German Camouflage Orange Ochre",
+    "hex": "#A27E4A",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "English Uniform",
+    "hex": "#715E40",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "US Sand",
+    "hex": "#96866D",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sand Beige",
+    "hex": "#B5A48A",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "US Khaki",
+    "hex": "#897960",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Gold Brown",
+    "hex": "#B68644",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Gold Brown",
+    "hex": "#B68644",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Ochre",
+    "hex": "#AE7727",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre Brown",
+    "hex": "#AE7727",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki Grey",
+    "hex": "#856D49",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Yellow",
+    "hex": "#A07E4E",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "IJA Khaki Brown",
+    "hex": "#695940",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "US Field Drab",
+    "hex": "#695940",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "US Army Tank Crew",
+    "hex": "#79684E",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "BS Dark Earth",
+    "hex": "#6C5B41",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Cool Neutral Tone",
+    "hex": "#B2A48F",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Light Brown",
+    "hex": "#AE9169",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Khaki Green",
+    "hex": "#83673F",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Green Ochre",
+    "hex": "#A88658",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gold",
+    "hex": "#D6C9B6",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki Brown",
+    "hex": "#917957",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dirt",
+    "hex": "#7A6240",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Ochre",
+    "hex": "#C98836",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Camouflage Grey",
+    "hex": "#867966",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "US Earth Yellow",
+    "hex": "#BA915D",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sand Yellow",
+    "hex": "#A48D6E",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "USAF Tan",
+    "hex": "#BE9869",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "IAF Sand",
+    "hex": "#C4B29A",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "German Green Brown",
+    "hex": "#886C47",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Glorious Gold",
+    "hex": "#9B6D32",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sepia Wash",
+    "hex": "#8B622C",
+    "manufacturer": "Vallejo",
+    "set": "Game Color Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Cobra Leather",
+    "hex": "#855C26",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Tan Yellow",
+    "hex": "#C19B6E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gold",
+    "hex": "#C9BCAB",
+    "manufacturer": "Vallejo",
+    "set": "Liquid Gold",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Yellow",
+    "hex": "#B58F62",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Sand",
+    "hex": "#F5D8B6",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Camouflage Brown",
+    "hex": "#AE906C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Flesh",
+    "hex": "#D69E61",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze",
+    "hex": "#6D4C21",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Brown",
+    "hex": "#7B674E",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Brown",
+    "hex": "#7B674E",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "US Field Drab",
+    "hex": "#7B674E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "IJA Earth Brown",
+    "hex": "#78644B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "English Uniform",
+    "hex": "#735F46",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Iraqi Sand",
+    "hex": "#BEA07E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze Flesh Tone",
+    "hex": "#F1A75E",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh Highlights",
+    "hex": "#FAD3AA",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Leather Brown",
+    "hex": "#89663E",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Leather Brown",
+    "hex": "#87643C",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Fuel Stains (Gloss)",
+    "hex": "#A06217",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh Tone",
+    "hex": "#FBCB9B",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Scrofulous Brown",
+    "hex": "#BB772E",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Flesh Tone",
+    "hex": "#BC854D",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sand Yellow RLM79",
+    "hex": "#97744E",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Skin Tone",
+    "hex": "#F8C492",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Wood",
+    "hex": "#AB743B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sunny Skin Tone",
+    "hex": "#EAAF77",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze Flesh Tone",
+    "hex": "#EF9849",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Green",
+    "hex": "#906F4C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Forest Skin",
+    "hex": "#867562",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Sepia Wash",
+    "hex": "#744300",
+    "manufacturer": "Vallejo",
+    "set": "Game Color Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Glorious Gold",
+    "hex": "#C4905E",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Brown",
+    "hex": "#9A632A",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Brown",
+    "hex": "#978674",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Orange",
+    "hex": "#F07E01",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Earth",
+    "hex": "#7A6045",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Skin Wash",
+    "hex": "#C56F18",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Yellowish Rust",
+    "hex": "#BE8B5C",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "US Flat Brown",
+    "hex": "#8E6A48",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Candy Dark Yellow",
+    "hex": "#F9BF8F",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Brown",
+    "hex": "#876341",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "German Tank Crew II Highlights",
+    "hex": "#96785C",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "European Dust",
+    "hex": "#7F5B39",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Light Rust Wash",
+    "hex": "#EB7919",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh",
+    "hex": "#F6BD90",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Elf Skin Tone",
+    "hex": "#E7AE81",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "New Wood",
+    "hex": "#896545",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "German Camouflage Med. Brown",
+    "hex": "#625141",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Light Rust",
+    "hex": "#EC7718",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Elf Skin Tone",
+    "hex": "#E0A374",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Camouflage Medium Brown",
+    "hex": "#5F4E3E",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "German Dark Yellow",
+    "hex": "#957B64",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Beige Brown",
+    "hex": "#937962",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Tan Earth",
+    "hex": "#92745A",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "USAF Brown",
+    "hex": "#8A715B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Orange",
+    "hex": "#F1873D",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Toffee",
+    "hex": "#FAD1B1",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Flat Flesh",
+    "hex": "#E1A67A",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Pearl",
+    "hex": "#F58841",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco Colores Fluoresecents",
+    "type": "standard"
+  },
+  {
+    "name": "Highlight Skin",
+    "hex": "#F0D4BE",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "US Desert Sand",
+    "hex": "#A98E79",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "German Camouflage Pale Brown",
+    "hex": "#7D6857",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Camouflage Pale Brown",
+    "hex": "#796453",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Beasty Brown",
+    "hex": "#76563D",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Mud Brown",
+    "hex": "#8C6548",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Brown",
+    "hex": "#AC724A",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Bronze",
+    "hex": "#A36941",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Candy Orange",
+    "hex": "#FBB88E",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Cadmium Skin",
+    "hex": "#F8B185",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Copper",
+    "hex": "#E1CEC0",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Oiled Earth",
+    "hex": "#6E5C4E",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Tan Earth",
+    "hex": "#A68167",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Barbarian Flesh",
+    "hex": "#A17C62",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Brown",
+    "hex": "#BA6C3B",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Brown",
+    "hex": "#B0876B",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Skin Tone",
+    "hex": "#AD8468",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Tangerine",
+    "hex": "#FB7129",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Sand Brown",
+    "hex": "#946B4F",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Fire",
+    "hex": "#E9651A",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Orange",
+    "hex": "#EA651A",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Parasite Brown",
+    "hex": "#A15019",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Brown",
+    "hex": "#924F22",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Arena Sand",
+    "hex": "#FEE8D9",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh Base",
+    "hex": "#A4531E",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Sky",
+    "hex": "#C5B4A8",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "US Earth Red",
+    "hex": "#7B604D",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Rust",
+    "hex": "#C76832",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Orange",
+    "hex": "#EA5E0F",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Cork Brown",
+    "hex": "#A7785A",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Fluorescent",
+    "hex": "#E86016",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Fluorescent",
+    "hex": "#E86016",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Burned Flesh",
+    "hex": "#A26641",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Rust Wash",
+    "hex": "#E05B10",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Brassy Brass",
+    "hex": "#A15323",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Flat Earth",
+    "hex": "#765742",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dwarf Skin",
+    "hex": "#D99169",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dwarf Skin",
+    "hex": "#D99169",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Raw Sienna",
+    "hex": "#AC7757",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Rust",
+    "hex": "#E4580B",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Sand",
+    "hex": "#A0785F",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Beasty Brown",
+    "hex": "#7A5A45",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Orange",
+    "hex": "#EA5B15",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Ochre",
+    "hex": "#9C613F",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sand",
+    "hex": "#9E887A",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Brassy Brass",
+    "hex": "#845539",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Fire",
+    "hex": "#EA632B",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Ochre",
+    "hex": "#E1A788",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Beasty Brown",
+    "hex": "#7A543D",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Natural Flesh",
+    "hex": "#C0947B",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Light Flesh",
+    "hex": "#F8D9C7",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Light Flesh",
+    "hex": "#F8D9C7",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Rust",
+    "hex": "#E45314",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Copper",
+    "hex": "#B77857",
+    "manufacturer": "Vallejo",
+    "set": "Liquid Gold",
+    "type": "standard"
+  },
+  {
+    "name": "Rust",
+    "hex": "#C94908",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Basic Skin Tone",
+    "hex": "#F0BA9E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Orange",
+    "hex": "#E9602C",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Orange",
+    "hex": "#E9602C",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Fairy Flesh",
+    "hex": "#F5AC89",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Bronze",
+    "hex": "#95664C",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Copper",
+    "hex": "#9A5B3A",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Copper",
+    "hex": "#9A5B3A",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Beige Red",
+    "hex": "#BB886D",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Light Rust",
+    "hex": "#87431E",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Copper",
+    "hex": "#BB4812",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Light Rust",
+    "hex": "#915E43",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Umber Wash",
+    "hex": "#766053",
+    "manufacturer": "Vallejo",
+    "set": "Game Color Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Flat Brown",
+    "hex": "#5E483B",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Siena",
+    "hex": "#5E483B",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "German Tank Crew Highlights",
+    "hex": "#3F291C",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Neon Red",
+    "hex": "#EB4E22",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco Colores Fluoresecents",
+    "type": "standard"
+  },
+  {
+    "name": "Oiled Earth Wash",
+    "hex": "#6E5C52",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Engine Soot (Matt)",
+    "hex": "#5F351F",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Red",
+    "hex": "#DC4319",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Orange",
+    "hex": "#E14C24",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Rust (Metallic)",
+    "hex": "#755443",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Red",
+    "hex": "#E04622",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Hot Orange",
+    "hex": "#E64C2A",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Hot Orange",
+    "hex": "#E64C2A",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Red Leather",
+    "hex": "#8E5840",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Georgia Clay",
+    "hex": "#BE3E17",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Leather Brown",
+    "hex": "#7C6052",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Pumpkin",
+    "hex": "#F64128",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Orange",
+    "hex": "#E5371C",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Base Flesh",
+    "hex": "#846759",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Flesh",
+    "hex": "#ECBDA9",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sable Brown",
+    "hex": "#915E48",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Ochre",
+    "hex": "#C87356",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Copper (Metallic)",
+    "hex": "#8C5C48",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Candy Brown",
+    "hex": "#D9C5BC",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Calico Red",
+    "hex": "#E20F16",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Fire Red",
+    "hex": "#E20F16",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Warm Neutral Tone",
+    "hex": "#F39C81",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh Tone no. 2",
+    "hex": "#EEC3B2",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Leather Belt",
+    "hex": "#665249",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Sepia",
+    "hex": "#503428",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Red",
+    "hex": "#EA624C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Orange",
+    "hex": "#CA4C36",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Amaranth Red",
+    "hex": "#BD533B",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Orange",
+    "hex": "#D92625",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Red RLM23",
+    "hex": "#C71F1C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Naphthol Red",
+    "hex": "#C61819",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Flesh",
+    "hex": "#EDBEAE",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "White Flesh",
+    "hex": "#F5D7CC",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "German Red Tail Light",
+    "hex": "#4E3227",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Mink Tan",
+    "hex": "#B57B69",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Vermilion",
+    "hex": "#CE1A23",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Flesh",
+    "hex": "#FADACF",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Red Iron Oxide",
+    "hex": "#742916",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Red",
+    "hex": "#E53238",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Berry Red",
+    "hex": "#A81915",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Fresh Blood",
+    "hex": "#7E2B19",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Bloody Red",
+    "hex": "#CD3230",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Burgundy",
+    "hex": "#C41422",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Pure Red",
+    "hex": "#C3322D",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Inferno Red",
+    "hex": "#DD323A",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Flesh",
+    "hex": "#E98877",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Country Red",
+    "hex": "#9F1B19",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Hammered Copper",
+    "hex": "#7A4537",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Magenta",
+    "hex": "#BF1226",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Magenta",
+    "hex": "#BF1226",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "German Orange",
+    "hex": "#D08474",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Pink",
+    "hex": "#D08474",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Red",
+    "hex": "#9D2821",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Tan",
+    "hex": "#A8594A",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Mocha",
+    "hex": "#FB8A7C",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Fire Red",
+    "hex": "#863E30",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dried Blood",
+    "hex": "#622A1D",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Ferrari Red",
+    "hex": "#AF3530",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Candy Red",
+    "hex": "#F0A192",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Carmine Red",
+    "hex": "#B41927",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Salmon Rose",
+    "hex": "#F1AFA1",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Red",
+    "hex": "#9F3D34",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Flesh Tone",
+    "hex": "#614037",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Rust",
+    "hex": "#75544B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Saddle Brown",
+    "hex": "#75544B",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Mahogany Brown",
+    "hex": "#74534A",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Brandywine",
+    "hex": "#7B1C16",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Vermilion",
+    "hex": "#B33737",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sz Red",
+    "hex": "#B33737",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Scarlet Red",
+    "hex": "#AB3B37",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "German Red Brown",
+    "hex": "#674239",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Red",
+    "hex": "#BC4040",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Scarlet",
+    "hex": "#BC4040",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Rust Texture (Matt)",
+    "hex": "#693329",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Carmine",
+    "hex": "#AC2E32",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Bloody Red",
+    "hex": "#BF2036",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Raw Sienna",
+    "hex": "#824C42",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Rosy Flesh",
+    "hex": "#F3B5AA",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Red",
+    "hex": "#B22A34",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Bloody Red",
+    "hex": "#BF1134",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Flat Red",
+    "hex": "#A73B39",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Brown RLM26",
+    "hex": "#844138",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Hull Red",
+    "hex": "#502820",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "German Red Brown",
+    "hex": "#67423A",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Red",
+    "hex": "#B62336",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Fire Flame",
+    "hex": "#C41F3D",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Scarlet",
+    "hex": "#EB5060",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Cavalry Brown",
+    "hex": "#843530",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Red",
+    "hex": "#93262C",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Red",
+    "hex": "#93262C",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Old Rose",
+    "hex": "#D77E78",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Cashmere Beige",
+    "hex": "#FEBDB5",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Chocolate",
+    "hex": "#522721",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Splinter Blotches II",
+    "hex": "#3F2C28",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Dry Rust",
+    "hex": "#5E332D",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Scarlet Red",
+    "hex": "#9C122C",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Scarlet Red",
+    "hex": "#9C122C",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Flesh Tone",
+    "hex": "#5B4844",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Smokey Ink",
+    "hex": "#493632",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Autumn Red",
+    "hex": "#833331",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh Shadows",
+    "hex": "#571715",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Terracotta",
+    "hex": "#693E38",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Magenta Blood",
+    "hex": "#AA2038",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Sienna",
+    "hex": "#672C28",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Neon Pink",
+    "hex": "#E50058",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco Colores Fluoresecents",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Orange",
+    "hex": "#F4D3CE",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Red Terracotta",
+    "hex": "#79423D",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Worn Red",
+    "hex": "#C71E49",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Scarlet Red",
+    "hex": "#E40059",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Rookwood Red",
+    "hex": "#663330",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh Wash",
+    "hex": "#B67C78",
+    "manufacturer": "Vallejo",
+    "set": "Game Color Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Red",
+    "hex": "#65423E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dusty Rose",
+    "hex": "#FC8992",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Red",
+    "hex": "#8D363C",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sanctuary Red",
+    "hex": "#981937",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Gory Red",
+    "hex": "#7B3F3F",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Neon Magenta",
+    "hex": "#E60068",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco Colores Fluoresecents",
+    "type": "standard"
+  },
+  {
+    "name": "Rose Red",
+    "hex": "#E82B6D",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Black Red",
+    "hex": "#513937",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Taupe",
+    "hex": "#D37B82",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Red",
+    "hex": "#ECC6C5",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Permanent Rose",
+    "hex": "#940D3B",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Rose",
+    "hex": "#B38585",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Cranberry",
+    "hex": "#4A2828",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Burned Flesh",
+    "hex": "#614746",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Spice Pink",
+    "hex": "#F4A5AB",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Gory Red",
+    "hex": "#850E34",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Red",
+    "hex": "#CB5970",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Signal Red (Metallic)",
+    "hex": "#CB5970",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Hyacinth Rose",
+    "hex": "#D39699",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Gory Red",
+    "hex": "#693B3D",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Flesh",
+    "hex": "#FAD0D1",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Tinny Tin",
+    "hex": "#502E2F",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Reddish Flesh",
+    "hex": "#9E6569",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Coral Rose",
+    "hex": "#ED7590",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Sunset Red",
+    "hex": "#BE3964",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Peaches",
+    "hex": "#FCA6B4",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Mauve",
+    "hex": "#9F4F5E",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Gooseberry Pink",
+    "hex": "#DC6888",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Orchid",
+    "hex": "#AF1F5C",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Red",
+    "hex": "#8D4352",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Red Wash",
+    "hex": "#D55E86",
+    "manufacturer": "Vallejo",
+    "set": "Game Color Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Warlord Purple",
+    "hex": "#862246",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh",
+    "hex": "#FED2D8",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Raspberry",
+    "hex": "#943856",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Rosewood",
+    "hex": "#421922",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Violet Red",
+    "hex": "#6E263E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gloss White",
+    "hex": "#F5F3F4",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Rotten White",
+    "hex": "#F0EEEF",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Chrome",
+    "hex": "#D5D3D4",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Burnt Metal",
+    "hex": "#D3D1D2",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Aluminum",
+    "hex": "#C1BFC0",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Magnesium",
+    "hex": "#B8B6B7",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Black",
+    "hex": "#A7A5A6",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Black Wash",
+    "hex": "#0E0D0E",
+    "manufacturer": "Vallejo",
+    "set": "Game Color Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Dull Aluminum",
+    "hex": "#DCDADD",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Aluminum",
+    "hex": "#D5D3D6",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Duraluminum",
+    "hex": "#CDCBCE",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Silver",
+    "hex": "#CCCACD",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gunmetal",
+    "hex": "#C2C0C3",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Hexed Lichen",
+    "hex": "#39373A",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Black Wash",
+    "hex": "#343235",
+    "manufacturer": "Vallejo",
+    "set": "Game Color Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Gunmetal",
+    "hex": "#68656C",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Frozen Flesh",
+    "hex": "#57555B",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Black (Metallic)",
+    "hex": "#625E6C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Steel",
+    "hex": "#D5D4DA",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Signal Blue",
+    "hex": "#38373F",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Steel (Metallic)",
+    "hex": "#BBBBC7",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Silver RLM01 (Metallic)",
+    "hex": "#ADADB9",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Grey Wash",
+    "hex": "#CACAD2",
+    "manufacturer": "Vallejo",
+    "set": "Game Color Wash",
+    "type": "standard"
+  },
+  {
+    "name": "White Glaze",
+    "hex": "#F4F4F6",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Silver",
+    "hex": "#E5E5E7",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Semi Matt Aluminum",
+    "hex": "#DFDFE1",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Aluminum (Metallic)",
+    "hex": "#ACACB4",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "White Aluminum",
+    "hex": "#DADADC",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Chrome (Metallic)",
+    "hex": "#A8A8B0",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Grey",
+    "hex": "#898995",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Grey",
+    "hex": "#C6C6C8",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "German Grey",
+    "hex": "#46464E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Charcoal",
+    "hex": "#46464E",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Night Blue",
+    "hex": "#393945",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gunmetal",
+    "hex": "#636365",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "German Panzer Grey",
+    "hex": "#454547",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "NATO Black",
+    "hex": "#38383A",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Cold Flesh",
+    "hex": "#838591",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Plate Mail Metal",
+    "hex": "#98999E",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Gunmetal (Metallic)",
+    "hex": "#7A7B80",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Anthracite Grey",
+    "hex": "#4E4F54",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Grey",
+    "hex": "#8F939E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Light Gray",
+    "hex": "#8C909B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sea Green",
+    "hex": "#535762",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Phantom Grey",
+    "hex": "#535762",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Silver",
+    "hex": "#EEEFF1",
+    "manufacturer": "Vallejo",
+    "set": "Liquid Gold",
+    "type": "standard"
+  },
+  {
+    "name": "White Gold",
+    "hex": "#E9EAEC",
+    "manufacturer": "Vallejo",
+    "set": "Liquid Gold",
+    "type": "standard"
+  },
+  {
+    "name": "Grey",
+    "hex": "#C5C6C8",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Blue",
+    "hex": "#424854",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sky Grey",
+    "hex": "#A5A6A8",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Stone Wall Grey",
+    "hex": "#A1A2A4",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Cold Grey",
+    "hex": "#828385",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Gull Gray",
+    "hex": "#828385",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Grey",
+    "hex": "#828385",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Sea Grey",
+    "hex": "#828385",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "USAF Medium Gray",
+    "hex": "#828385",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Aggressor Gray",
+    "hex": "#7B7C7E",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sea Grey",
+    "hex": "#7A7B7D",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Z",
+    "hex": "#7A7B7D",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Steel",
+    "hex": "#737476",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Oily Steel",
+    "hex": "#737476",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gunmetal",
+    "hex": "#6E6F71",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Green",
+    "hex": "#5A5B5D",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Black Grey RLM66",
+    "hex": "#505153",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Rubber",
+    "hex": "#505153",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Tire Black",
+    "hex": "#505153",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Panzer Grey",
+    "hex": "#4C4D4F",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Black Grey",
+    "hex": "#48494B",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#2D2E30",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "USN Light Ghost Grey",
+    "hex": "#9BA2AC",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Neutral Grey",
+    "hex": "#69707A",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "London Grey",
+    "hex": "#626973",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "AMT-11 Blue Grey",
+    "hex": "#5A616B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Gunship Gray",
+    "hex": "#5A616B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Grey",
+    "hex": "#555C66",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Grey",
+    "hex": "#535A64",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sea Gray",
+    "hex": "#4C535D",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "French Mirage Blue",
+    "hex": "#5F6772",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Silver",
+    "hex": "#A8ADB3",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Basalt Grey",
+    "hex": "#64696F",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Engine Gray",
+    "hex": "#555A60",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Grey",
+    "hex": "#4D5258",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Grey",
+    "hex": "#454A50",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sea Blue",
+    "hex": "#41464C",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Titan Dark Blue",
+    "hex": "#41464C",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Ghost Grey",
+    "hex": "#C2CBD4",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Grey Pale",
+    "hex": "#818A93",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Ocean Gray",
+    "hex": "#6D767F",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Intermediate Blue",
+    "hex": "#646D76",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Glossy Sea Blue",
+    "hex": "#232C35",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Grey",
+    "hex": "#969DA3",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Blue Grey",
+    "hex": "#969DA3",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Neutral Gray",
+    "hex": "#70777D",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Silver",
+    "hex": "#A7ACB0",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Silver",
+    "hex": "#A7ACB0",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Sea Grey",
+    "hex": "#63686C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Grey Blue",
+    "hex": "#484D51",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "AMT-12 Dark Grey",
+    "hex": "#43484C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "USN Sea Blue",
+    "hex": "#43484C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Ghost Gray",
+    "hex": "#8A97A0",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Grey",
+    "hex": "#8A97A0",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Field Blue",
+    "hex": "#57656E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Wolf Grey",
+    "hex": "#AFC1CB",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Grey Blue",
+    "hex": "#A5B4BB",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Charcoal Grey",
+    "hex": "#253338",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Petrol Spills (Gloss)",
+    "hex": "#141C1F",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "BS Medium Sea Grey",
+    "hex": "#7F898B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sky Blue",
+    "hex": "#C2D6D7",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Flanker Light Blue",
+    "hex": "#B1C5C6",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Sea Grey",
+    "hex": "#A1B1B1",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Stone Grey",
+    "hex": "#A1B1B1",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Forest Skin",
+    "hex": "#3E4A4A",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "German Tank Crew",
+    "hex": "#404646",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Nocturna Shadow",
+    "hex": "#434646",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Light Blue RLM65",
+    "hex": "#899D9C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Russian AF Grey Blue",
+    "hex": "#A2ACAB",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Flanker Light Gray",
+    "hex": "#9CA6A5",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "A-14 Steel Grey",
+    "hex": "#687271",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Russian AF Grey N.3",
+    "hex": "#858E8D",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Black Green",
+    "hex": "#444D4C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Green RLM73",
+    "hex": "#444D4C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Underside Blue (Faded)",
+    "hex": "#C4D4D1",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Blue",
+    "hex": "#99A9A6",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "USAF Green",
+    "hex": "#4C5B58",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Steel",
+    "hex": "#CDD6D3",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Silver",
+    "hex": "#CDD6D3",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Tank Crew I Highlights",
+    "hex": "#9BACA6",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Green",
+    "hex": "#343A38",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "German Uniform",
+    "hex": "#51625C",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "White Grey",
+    "hex": "#EEF0EF",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Silver",
+    "hex": "#C8CAC9",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Violet RLM75",
+    "hex": "#616362",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Seaplane Gray",
+    "hex": "#555756",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Gray Green RLM74",
+    "hex": "#535554",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Gray RLM42",
+    "hex": "#515352",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze Green",
+    "hex": "#505251",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Grey Green",
+    "hex": "#505251",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Green RLM72",
+    "hex": "#474948",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Black Green RLM70",
+    "hex": "#444645",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Panzer Dark Gray",
+    "hex": "#434544",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "UK Bronze Green",
+    "hex": "#3E403F",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Black Green",
+    "hex": "#3E4943",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Black Green",
+    "hex": "#3E4943",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green",
+    "hex": "#38433D",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green",
+    "hex": "#3D4641",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Green",
+    "hex": "#787E7A",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Blue Grey",
+    "hex": "#48544A",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gunship Green",
+    "hex": "#546054",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "USAF Light Gray",
+    "hex": "#C3C5C2",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Camouflage Gray",
+    "hex": "#6A6C69",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Gray Violet",
+    "hex": "#646663",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "NATO Green",
+    "hex": "#525A4D",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "German Camouflage Dark Green",
+    "hex": "#4B4D4A",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "German Camouflage Extra Dark Green",
+    "hex": "#494B48",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "3B Russian Green",
+    "hex": "#474946",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "IJN Dark Black Green",
+    "hex": "#434542",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Olive",
+    "hex": "#434542",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Gunmetal",
+    "hex": "#646760",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gunmetal Grey",
+    "hex": "#646760",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Camouflage Dark Green",
+    "hex": "#4B4E47",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "German Grey",
+    "hex": "#464942",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Blue",
+    "hex": "#C6C9BE",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Green",
+    "hex": "#C6C9BE",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Green Grey",
+    "hex": "#B4B7AC",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Light Grey RLM63",
+    "hex": "#6B6F60",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Cement Grey",
+    "hex": "#919489",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Green",
+    "hex": "#717469",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Olive",
+    "hex": "#4E5146",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Military Green",
+    "hex": "#46493E",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gray Blue RLM84",
+    "hex": "#A2A499",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green",
+    "hex": "#5D5F54",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Slate Grey",
+    "hex": "#5D5F54",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Green 4Bo",
+    "hex": "#4D4F44",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Splinter Camouflage Base",
+    "hex": "#9D9E98",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze Green",
+    "hex": "#545648",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "US Loam",
+    "hex": "#565751",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Phosphorescent",
+    "hex": "#E9EAE2",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Light Gull Gray",
+    "hex": "#A9AAA2",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Natural Steel",
+    "hex": "#898A82",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Steel",
+    "hex": "#898A82",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Antique White",
+    "hex": "#FCFDED",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Grey",
+    "hex": "#545547",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Camouflage Olive Green",
+    "hex": "#525345",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green",
+    "hex": "#525345",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Off-white",
+    "hex": "#EBEBE1",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Offwhite",
+    "hex": "#EBEBE1",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Insignia White",
+    "hex": "#E3E3D9",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "German White Tank Crew",
+    "hex": "#E0E0D8",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Stencil",
+    "hex": "#E0E0D8",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "USAAF Light Gray",
+    "hex": "#BCBCB2",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Deck Tan",
+    "hex": "#B1B1A7",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Green Grey",
+    "hex": "#75756B",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#F9F9F7",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "German Fieldgrey WWII",
+    "hex": "#5F5F55",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "US Dark Green",
+    "hex": "#57574D",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "US Forest Green",
+    "hex": "#54544A",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green RLM83",
+    "hex": "#4E4E44",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Grey",
+    "hex": "#323228",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "German Field Grey",
+    "hex": "#63635B",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Light Grey",
+    "hex": "#C9C9C7",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Light Grey Wash",
+    "hex": "#C9C9C7",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Light Rubber",
+    "hex": "#838381",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Grey",
+    "hex": "#686866",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Crackle Medium",
+    "hex": "#F8F5E5",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "M495 Light Gray",
+    "hex": "#9C998A",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Slate Grey",
+    "hex": "#B4B3AE",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Neutral Grey",
+    "hex": "#71706B",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#282722",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "White Grey",
+    "hex": "#DAD6CA",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Silver Grey",
+    "hex": "#CAC6BA",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Medium",
+    "hex": "#F6F2E9",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "White Grey",
+    "hex": "#F0ECE3",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green RLM71",
+    "hex": "#534D3F",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "IJA Olive Green",
+    "hex": "#534D3F",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Num. 41 Dark Olive Drab",
+    "hex": "#534D3F",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Umber",
+    "hex": "#4B473E",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Bluegrey",
+    "hex": "#CBCAC8",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Steel",
+    "hex": "#ABAAA8",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gunmetal grey",
+    "hex": "#A9A8A6",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Grey",
+    "hex": "#62615F",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "6K Russian Brown",
+    "hex": "#4D4C4A",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Brown RLM61",
+    "hex": "#484745",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Concrete",
+    "hex": "#776D61",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "US Olive Drab",
+    "hex": "#594F43",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Chocolate Brown",
+    "hex": "#564C40",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "IJN Medium Grey",
+    "hex": "#B8B1A9",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Green Brown",
+    "hex": "#504B45",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Smoke",
+    "hex": "#46413B",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "IDF Sinai Grey 82",
+    "hex": "#7A736B",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Grey",
+    "hex": "#6B645C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "IDF Israeli Sand Grey (61-73)",
+    "hex": "#887C70",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "AMT-1 Light Grey Brown",
+    "hex": "#958B81",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "US Earth Brown",
+    "hex": "#65594D",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "JGSD Brown 3606",
+    "hex": "#70665C",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Umber",
+    "hex": "#5A5046",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Umber",
+    "hex": "#483E34",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Exhaust Manifold",
+    "hex": "#B4AFAB",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Track Primer",
+    "hex": "#5B5652",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Brown",
+    "hex": "#544F4B",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Flesh",
+    "hex": "#B0A39A",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Leather Brown",
+    "hex": "#5C4F46",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Copper",
+    "hex": "#C9BBB2",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "NATO Brown",
+    "hex": "#5C4E45",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Wood Grain",
+    "hex": "#4B3D34",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Hull Red",
+    "hex": "#483D37",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Charred Brown",
+    "hex": "#4D4542",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Charred Brown",
+    "hex": "#4B403C",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "French Tank Crew Highlights",
+    "hex": "#897A75",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Mahogany",
+    "hex": "#4A3B36",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Old Silver",
+    "hex": "#CCBDBA",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Glaze",
+    "hex": "#4E403D",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Candy Black",
+    "hex": "#645957",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Rust",
+    "hex": "#4F4442",
+    "manufacturer": "Vallejo",
+    "set": "Panzer Aces",
+    "type": "standard"
+  },
+  {
+    "name": "Armour Brown",
+    "hex": "#4F4140",
+    "manufacturer": "Vallejo",
+    "set": "Model Air",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Iron",
+    "hex": "#B6B0B0",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Jet Exhaust",
+    "hex": "#B4AEAE",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Chipping Brown",
+    "hex": "#484242",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "German Camouflage Black Brown",
+    "hex": "#484242",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Malefic Flesh",
+    "hex": "#696061",
+    "manufacturer": "Vallejo",
+    "set": "Nocturna Models",
+    "type": "standard"
+  },
+  {
+    "name": "Arctic White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Cleaner",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Base",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Cold White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Dead White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dead White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gloss Metal Varnish",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Metal Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gloss Varnish",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Matt Varnish",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Mecha Gloss Varnish",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Mecha Matt Varnish",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Mecha Satin Varnish",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Pure White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Reducer",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Retarder",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Satin Varnish",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Satin Varnish",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "White Primer",
+    "hex": "#FFFFFF",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#EDEDED",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Dove Grey",
+    "hex": "#ECECEC",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Textile Medium",
+    "hex": "#ECECEC",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Gloss Varnish",
+    "hex": "#E5E5E5",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Matt Varnish",
+    "hex": "#DCDCDC",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Pearl Medium",
+    "hex": "#C2C2C2",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Grey",
+    "hex": "#B5B5B5",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Chain Mail Silver",
+    "hex": "#AEAEAE",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Stone Wall Grey",
+    "hex": "#9F9F9F",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Chain Mail Silver",
+    "hex": "#7C7C7C",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Cold Grey",
+    "hex": "#7C7C7C",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "UK Bronze Green",
+    "hex": "#565656",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Black Glaze",
+    "hex": "#383838",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Glossy Black",
+    "hex": "#151515",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#030303",
+    "manufacturer": "Vallejo",
+    "set": "Hobby Paint",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#020202",
+    "manufacturer": "Vallejo",
+    "set": "Arte Deco",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#010101",
+    "manufacturer": "Vallejo",
+    "set": "Game Color",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#010101",
+    "manufacturer": "Vallejo",
+    "set": "Game Air",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#010101",
+    "manufacturer": "Vallejo",
+    "set": "Model Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#010101",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#010101",
+    "manufacturer": "Vallejo",
+    "set": "Model Color",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#010101",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#010101",
+    "manufacturer": "Vallejo",
+    "set": "Premium Airbrush Color",
+    "type": "standard"
+  },
+  {
+    "name": "Black Wash",
+    "hex": "#010101",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  },
+  {
+    "name": "Gloss Black",
+    "hex": "#010101",
+    "manufacturer": "Vallejo",
+    "set": "Surface Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Pure Black",
+    "hex": "#010101",
+    "manufacturer": "Vallejo",
+    "set": "Mecha Color",
+    "type": "standard"
+  }
+]

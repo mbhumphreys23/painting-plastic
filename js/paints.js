@@ -1,0 +1,142 @@
+// Home, your paints, the catalog and a single paint's page.
+import { S, mine, usedIn, palettes, palettePaints, paletteSteps, today } from "./store.js";
+import { FAMILIES, ink, deltaE } from "./color.js";
+import * as C from "./catalog.js";
+import { esc, icon, pot, chip, strip, finish, row, rows, head, searchBox, empty, plural, sub } from "./ui.js";
+
+const link = (p) => `#/paint/${encodeURIComponent(p.id)}`;
+const card = (p, note) => `<a class="pc" href="${link(p)}">${pot(p)}<strong>${esc(p.n)}</strong><small>${note ?? esc(p.b)}</small></a>`;
+export const shot = (ph) => `<span class="shot">${ph ? `<img data-ph="${esc(ph)}" alt="">` : `<span class="nophoto">${icon("camera")}No photo yet</span>`}</span>`;
+export const palCard = (p) => { const ps = palettePaints(p).map(C.paint); return `<a class="pal" href="#/palette/${p.id}">${shot(p.photos[0])}${ps.length ? strip(ps) : ""}<strong>${esc(p.name || "Untitled palette")}</strong><small>${esc(p.kit || plural(ps.length, "paint"))}</small></a>`; };
+
+// ---------- home ----------
+export let schemeTurn = 0;
+export const nextScheme = () => { schemeTurn++; };
+export const tonight = () => C.scheme(today() + schemeTurn);
+
+export function home() {
+  const own = C.owned(), pals = palettes(), star = pals.find((p) => p.photos.length && p.status === "done") || pals.find((p) => p.photos.length);
+  const bench = pals.filter((p) => p.status !== "done" && p !== star), low = own.filter((p) => mine(p.id).low), sch = tonight();
+  const recent = [...own].sort((a, b) => (mine(b.id).added || 0) - (mine(a.id).added || 0)).slice(0, 12);
+  let h = `<header class="top"><h1 class="word">Painting Plastic</h1><div class="tr"><a class="ib" href="#/settings" aria-label="Settings">${icon("gear")}</a></div></header>`;
+  if (star) {
+    const ps = palettePaints(star).map(C.paint);
+    h += `<a class="hero wide" href="#/palette/${star.id}">${shot(star.photos[0])}<div class="cap"><h2>${esc(star.name || "Untitled palette")}</h2><p>${esc([star.kit, plural(ps.length, "paint")].filter(Boolean).join(", "))}</p></div>${ps.length ? strip(ps) : ""}</a><div class="btns"><button class="btn pri" data-act="new-palette">${icon("plus")}New palette</button></div>`;
+  } else {
+    const demo = ["#8F1D1F", "#C8A24A", "#2B4C8C", "#E2D3AE", "#3F6B3B", "#5B3A26"];
+    h += `<div class="frame"><div class="runner" aria-hidden="true">${(own.length > 5 ? recent.slice(0, 6).map(finish) : demo).map((c) => `<span style="background:${c}"></span>`).join("")}</div><h2>Remember how you painted it</h2><p>Take a photo of a finished model and keep the exact paints next to it.</p><div class="btns"><button class="btn pri" data-act="new-palette">Make a palette</button>${own.length ? "" : `<a class="btn" href="#/catalog">Add your paints</a>`}</div></div>`;
+  }
+  h += `<section>${searchBox("Search every paint")}<div id="results"></div></section><div id="rest">`;
+  if (bench.length) h += `<section><div class="sh"><h2>On your bench</h2><a href="#/palettes">All palettes</a></div><div class="scrollx bench">${bench.map(palCard).join("")}</div></section>`;
+  if (sch) h += `<section><div class="sh"><h2>Try this scheme</h2><button data-act="shuffle">Show another</button></div><p class="lead">${sch.label}, all from paints you own.</p><div class="lad">${sch.parts.map(([part, p]) => `<a href="${link(p)}" style="background:${finish(p)};color:${ink(p.h)}"><span>${part}</span><span>${esc(p.n)}</span></a>`).join("")}</div><div class="btns"><button class="btn" data-act="use-scheme">Start a palette with these</button></div></section>`;
+  if (low.length) h += `<section><div class="sh"><h2>Running low</h2><a href="#/paints/low">See all</a></div><div class="scrollx">${low.slice(0, 12).map((p) => card(p)).join("")}</div></section>`;
+  if (recent.length) h += `<section><div class="sh"><h2>Newest on your rack</h2><a href="#/paints">All ${own.length}</a></div><div class="scrollx">${recent.map((p) => card(p)).join("")}</div></section>`;
+  return h + `</div>`;
+}
+
+// ---------- my paints ----------
+export const view = { q: "", by: "name", lay: "list", brand: "", type: "" };
+const BY = [["name", "A to Z"], ["brand", "Brand"], ["type", "Type"], ["color", "Color"], ["new", "Recently added"], ["unused", "Not in a palette"]];
+
+function groupsOf(ps, by) {
+  if (by === "new") return [["", [...ps].sort((a, b) => (mine(b.id).added || 0) - (mine(a.id).added || 0))]];
+  if (by === "unused") { const u = new Set(palettes().flatMap(palettePaints)); return [["", ps.filter((p) => !u.has(p.id)).sort(C.byName)]]; }
+  const key = { name: (p) => { const c = p.n.normalize("NFKD").replace(/^\W+/, "")[0]?.toUpperCase(); return /[A-Z]/.test(c) ? c : "#"; }, brand: (p) => p.b, type: (p) => C.TYPES[p.t], color: (p) => FAMILIES[C.FAM_ORDER[C.fam(p)]][1] }[by];
+  const m = new Map();
+  for (const p of [...ps].sort(by === "color" ? C.byColor : C.byName)) { const k = key(p); m.has(k) ? m.get(k).push(p) : m.set(k, [p]); }
+  return by === "color" ? [...m] : [...m].sort((a, b) => a[0].localeCompare(b[0]));
+}
+const rackHTML = (ps) => `<div class="rack">${ps.map((p) => `<a href="${link(p)}">${pot(p)}<i class="lip" style="background:${finish(p)}"></i><span class="nm">${esc(p.n)}</span></a>`).join("")}</div>`;
+
+export function paintsList(which) {
+  let ps = C.all().filter((p) => (which === "wish" ? mine(p.id).wish : which === "low" ? mine(p.id).low : mine(p.id).own));
+  if (view.brand) ps = ps.filter((p) => p.b === view.brand);
+  if (view.q) return ((r) => (r.length ? rows(r) : `<p class="lead">Nothing here matches “${esc(view.q)}”.</p>`))(C.search(view.q, ps));
+  const gs = groupsOf(ps, view.by).filter((g) => g[1].length), rail = view.by === "name" && view.lay === "list" && ps.length > 24;
+  if (!gs.length) return `<p class="lead">${view.by === "unused" ? "Every paint here is in a palette." : "Nothing here yet."}</p>`;
+  const body = gs.map(([k, g], i) => `<div class="grp">${k ? `<h2 class="gh" id="g-${i}" data-k="${esc(k)}"><span>${esc(k)}</span><small>${g.length}</small></h2>` : ""}${view.lay === "rack" ? rackHTML(g) : rows(g)}</div>`).join("");
+  if (!rail) return body;
+  const have = new Set(gs.map((g) => g[0]));
+  return `<div class="railed"><div>${body}</div><div class="rail" id="rail" aria-label="Jump to a letter">${[..."#ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((c) => `<button data-k="${c}" ${have.has(c) ? "" : "disabled"} aria-label="Jump to ${c === "#" ? "numbers" : c}">${c}</button>`).join("")}</div></div>`;
+}
+export function paints(which = "own") {
+  const count = (k) => Object.values(S().paints).filter((p) => p[k]).length;
+  const seg = [["own", "", "Owned"], ["low", "/low", "Low"], ["wish", "/wish", "Wishlist"]].map(([k, u, l]) => `<a href="#/paints${u}" data-replace ${which === k ? "aria-current=page" : ""}>${l} ${count(k)}</a>`).join("");
+  let h = head("My paints", { right: `<a class="ib" href="#/new" aria-label="Add a paint that isn't in the catalog">${icon("plus")}</a>` }) + `<nav class="seg" aria-label="Which paints">${seg}</nav>`;
+  if (!count(which)) {
+    return h + { own: empty("Your rack is empty", "Open a brand in the catalog and tick off the paints you have. It goes quickly.", `<a class="btn pri" href="#/catalog">Open the catalog</a>`), low: empty("Nothing is running low", "When a paint is nearly gone, open it and tap Running low. It waits here until you restock."), wish: empty("Your wishlist is empty", "Tap Wishlist on any paint you want to buy. Palettes can add their missing paints here too.") }[which];
+  }
+  const bs = [...new Set(C.all().filter((p) => mine(p.id)[which]).map((p) => p.b))].sort();
+  h += searchBox("Search my paints", view.q);
+  if (bs.length > 1) h += `<div class="pills">${["", ...bs].map((b) => `<button data-act="v-brand" data-v="${esc(b)}" aria-pressed="${view.brand === b}">${esc(b || "All brands")}</button>`).join("")}</div>`;
+  h += `<div class="bar"><label>Sort by<select data-ch="v-by">${BY.map(([k, l]) => `<option value="${k}" ${view.by === k ? "selected" : ""}>${l}</option>`).join("")}</select></label><span class="sp"></span>${which !== "own" ? `<button class="btn" data-act="share-list" data-v="${which}">${icon("share")}Share list</button>` : ""}<button class="ib" data-act="v-lay" aria-label="${view.lay === "list" ? "Show as a paint rack" : "Show as a list"}">${icon(view.lay === "list" ? "rack" : "list")}</button></div>`;
+  return h + `<div id="list">${paintsList(which)}</div>`;
+}
+
+// ---------- catalog ----------
+export const cat = { q: "", range: "", sort: "color", own: "all" };
+const FACE = { citadel: ["Mephiston Red"], armypainter: ["Dragon Red"], vallejo: ["Royal Purple"], proacryl: ["Bold Pyrrole Red"], twothincoats: ["Leviathan Blue"], ak: ["Emerald"], p3: ["Arcane Blue"] };
+export function catalog() {
+  const tiles = C.brands.map((b) => {
+    const n = b.items.filter((p) => mine(p.id).own).length, face = b.items.find((p) => FACE[b.key]?.includes(p.n) && p.i) || b.items.find((p) => p.i) || b.items.find((p) => FACE[b.key]?.includes(p.n)) || b.items[0];
+    return `<a class="br" href="#/brand/${b.key}">${pot(face)}<span><strong>${esc(b.brand)}</strong><small>${n ? `You have ${n} of ${b.items.length}` : plural(b.items.length, "paint")}</small><span class="meter"><i style="display:block;width:${(100 * n / b.items.length).toFixed(1)}%"></i></span></span></a>`;
+  }).join("");
+  return head("Catalog") + searchBox("Search every brand") + `<div id="results"></div><div id="rest"><div class="brs">${tiles}</div><div class="btns"><a class="btn" href="#/new">${icon("plus")}Add a paint that isn't listed</a></div></div>`;
+}
+export function brandItems(key) {
+  const b = C.brands.find((x) => x.key === key); if (!b) return [];
+  let ps = b.items;
+  if (cat.range) ps = ps.filter((p) => p.r === cat.range);
+  if (cat.own !== "all") ps = ps.filter((p) => !!mine(p.id).own === (cat.own === "have"));
+  return cat.q ? C.search(cat.q, ps) : [...ps].sort(cat.sort === "color" ? C.byColor : C.byName);
+}
+export function brandList(key) {
+  const ps = brandItems(key);
+  if (!ps.length) return `<p class="lead">No paints match.</p>`;
+  const todo = ps.filter((p) => !mine(p.id).own).length;
+  let h = `<div class="bar"><small>${plural(ps.length, "paint")}. Tap + for the ones you own.</small><span class="sp"></span>${todo > 1 && (cat.range || cat.q) ? `<button class="link" data-act="own-all" data-v="${key}">I own all of these</button>` : ""}</div>`;
+  for (let i = 0; i < ps.length; i += 40) h += `<div class="grp">${rows(ps.slice(i, i + 40), { tick: true })}</div>`;
+  return h;
+}
+export function brand(key) {
+  const b = C.brands.find((x) => x.key === key); if (!b) return head("Brand not found", { back: "#/catalog" });
+  const rs = [...b.items.reduce((m, p) => m.set(p.r, (m.get(p.r) || 0) + 1), new Map())].sort((a, c) => c[1] - a[1]);
+  return head(b.brand, { back: "#/catalog" }) + searchBox(`Search ${b.brand}`, cat.q)
+    + (rs.length > 1 ? `<div class="pills">${[["", b.items.length], ...rs].map(([r, n]) => `<button data-act="c-range" data-v="${esc(r)}" aria-pressed="${cat.range === r}">${esc(r || "All")} <small>${n}</small></button>`).join("")}</div>` : "")
+    + `<div class="bar"><label>Sort<select data-ch="c-sort"><option value="color" ${cat.sort === "color" ? "selected" : ""}>Color</option><option value="name" ${cat.sort === "name" ? "selected" : ""}>A to Z</option></select></label><label>Show<select data-ch="c-own">${[["all", "All"], ["have", "Owned"], ["need", "Not owned"]].map(([k, l]) => `<option value="${k}" ${cat.own === k ? "selected" : ""}>${l}</option>`).join("")}</select></label></div><div id="list">${brandList(key)}</div>`;
+}
+export const results = (q) => { const r = C.search(q); return r.length ? `<p class="lead">${plural(r.length, "paint")} found${r.length > 80 ? ", showing the first 80" : ""}.</p>${rows(r.slice(0, 80), { tick: true })}` : `<p class="lead">No paint called “${esc(q)}”. <a class="link" href="#/new">Add it yourself</a></p>`; };
+
+// ---------- one paint ----------
+export function paintPage(id) {
+  const p = C.paint(id), m = mine(id);
+  if (p.gone) return head("Paint not found", { back: "#/paints" }) + empty("This paint isn't in the catalog", "It may have been one you added and later deleted.");
+  const others = C.owned().filter((q) => q.id !== id), nearMine = C.nearest(p.h, others, { kindOf: C.kind(p), n: 3 }).filter((x) => x.d < 14), eq = C.equivalents(p), used = usedIn(id);
+  const brandSet = C.all().filter((q) => q.b === p.b), lad = C.kind(p) === "solid" ? C.ladder(p, brandSet) : null;
+  const dn = (x) => `<b class="flag ${mine(x.p.id).own ? "ok" : ""}">${C.closeness(x.d)}${mine(x.p.id).own ? ", you own it" : ""}</b>`;
+  let left = `<div class="phero">${pot(p)}<div class="slab" style="background:${finish(p)}"></div></div><h1>${esc(p.n)}</h1><p class="meta">${sub(p)}${p.c ? `, ${esc(p.c)}` : ""}</p>
+<div class="acts"><button data-act="own" data-id="${esc(id)}" aria-pressed="${!!m.own}">${icon("check")}${m.own ? "Owned" : "I own it"}</button><button data-act="low" data-id="${esc(id)}" aria-pressed="${!!m.low}">${icon("drop")}Running low</button><button data-act="wish" data-id="${esc(id)}" aria-pressed="${!!m.wish}">${icon("heart")}Wishlist</button><button data-act="to-palette" data-id="${esc(id)}">${icon("palettes")}Add to palette</button></div>
+<div class="btns"><button class="btn" data-act="paint-photo" data-id="${esc(id)}">${icon("camera")}${m.photo || p.photo ? "Change my photo" : "Use my photo"}</button>${m.photo ? `<button class="btn" data-act="paint-photo-x" data-id="${esc(id)}">Remove my photo</button>` : ""}${p.u ? `<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener">See it in a shop</a>` : ""}${S().custom[id] ? `<a class="btn" href="#/new/${id}">Edit</a><button class="btn bad" data-act="custom-x" data-id="${esc(id)}">Delete</button>` : ""}</div>
+<section><label class="f"><span>Notes</span><textarea class="in" data-in="paint-note" data-id="${esc(id)}" placeholder="Thin 2:1, great over Wraithbone…">${esc(m.note || "")}</textarea></label></section>`;
+  let right = "";
+  if (used.length) right += `<section><h2 class="sh">Used on</h2><div class="scrollx bench">${used.map(palCard).join("")}</div></section>`;
+  if (nearMine.length) right += `<section><h2 class="sh">Closest paints you own</h2>${rows(nearMine.map((x) => x.p), (q) => ({ extra: dn(nearMine.find((x) => x.p === q)) }))}</section>`;
+  if (eq.length) right += `<section><h2 class="sh">Matches in other brands</h2>${rows(eq.map((x) => x.p), (q) => ({ extra: dn(eq.find((x) => x.p === q)) }))}<p class="lead" style="margin-top:10px">Compared by on-screen color. Test on a spare part before you commit.</p></section>`;
+  if (lad && (lad.shadow || lad.highlight)) {
+    const st = [["Shadow", lad.shadow?.p], ["This paint", p], ["Highlight", lad.highlight?.p], ["Edge", lad.edge?.p]].filter((x) => x[1]);
+    right += `<section><h2 class="sh">Shade and highlight with ${esc(p.b)}</h2><div class="lad" style="grid-template-columns:repeat(${st.length},1fr)">${st.map(([l, q]) => `<a href="${link(q)}" style="background:${q.h};color:${ink(q.h)}"><span>${l}</span><span>${esc(q.n)}</span></a>`).join("")}</div></section>`;
+  }
+  return head("", { back: "#/paints" }).replace("<h1></h1>", `<span style="flex:1"></span>`) + `<div class="split"><div class="stick">${left}</div><div>${right}</div></div>`;
+}
+
+export function customForm(id) {
+  const p = (id && S().custom[id]) || { n: "", b: "", r: "", t: "standard", h: "#7A4B2E" };
+  const names = [...new Set(C.all().map((x) => x.b).filter(Boolean))].sort();
+  return head(id ? "Edit paint" : "Add a paint", { back: "#/paints", lead: id ? "" : "For anything that isn't in the catalog: other brands, old pots, your own mixes." }) + `<form id="customForm" data-id="${esc(id || "")}">
+<label class="f"><span>Name</span><input class="in" name="n" required maxlength="80" value="${esc(p.n)}"></label>
+<label class="f"><span>Brand</span><input class="in" name="b" list="bl" maxlength="60" value="${esc(p.b)}"><datalist id="bl">${names.map((n) => `<option>${esc(n)}</option>`).join("")}</datalist></label>
+<label class="f"><span>Range</span><input class="in" name="r" maxlength="60" value="${esc(p.r)}"></label>
+<label class="f"><span>Type</span><select name="t">${Object.entries(C.TYPES).map(([k, l]) => `<option value="${k}" ${p.t === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+<label class="f"><span>Color</span><input class="in" type="color" name="h" value="${p.h}"></label><button class="btn pri">Save paint</button></form>`;
+}
+export { deltaE, paletteSteps, chip, row };

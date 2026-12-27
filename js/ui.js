@@ -1,0 +1,95 @@
+// Small building blocks shared by every screen.
+import { shade, ink } from "./color.js";
+import { TYPES, paint } from "./catalog.js";
+import { mine, photoURL } from "./store.js";
+
+export const $ = (s, el = document) => el.querySelector(s);
+export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+export const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+
+const P = {
+  home: "M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z",
+  paints: "M9 3h6v4l2 3v11H7V10l2-3zM7 13h10",
+  palettes: "M12 3a9 9 0 1 0 0 18c1.6 0 2-1 1.6-2.2-.5-1.5.3-2.8 1.9-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 12h.01M10 7.5h.01M15 7.8h.01",
+  catalog: "M4 5h16M4 12h16M4 19h16M8 3v4M15 10v4M10 17v4",
+  tools: "M14.5 5.5 18.5 9.5M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z",
+  back: "M14.5 5 7.5 12l7 7", gear: "M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8",
+  search: "M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20.5 20.5", plus: "M12 5v14M5 12h14", x: "M6 6l12 12M18 6 6 18", check: "M5 12.5 10 17.5 19.5 7",
+  camera: "M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z", share: "M12 15V4M8 7.5 12 3.5l4 4M5 12v8h14v-8",
+  up: "M6 14.5 12 8.5l6 6", down: "M6 9.5 12 15.5l6-6", trash: "M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13", edit: "M5 19l1-4L16 5l3 3L9 18z", drop: "M12 3.5c3.5 4.5 5.5 7.3 5.5 10a5.5 5.5 0 0 1-11 0c0-2.7 2-5.5 5.5-10z",
+  heart: "M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20z", next: "M9.5 5l7 7-7 7", shuffle: "M4 7h3.5l9 10H20M4 17h3.5l2.5-2.8M13.5 9.8 16.5 7H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5", list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01", rack: "M4 9h16M4 19h16M6 9V4h3v5M11 9V4h3v5M16 9V4h2.5v5M6 19v-5h3v5M11 19v-5h3v5M16 19v-5h2.5v5", copy: "M8 8h11v12H8zM5 16V4h11",
+};
+export const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]}"/></svg>`;
+
+// How a paint looks on its chip: metallics get a sheen, washes and contrast pool from thin to thick.
+export function finish(p) {
+  const h = p.h;
+  if (p.t === "metallic") return `linear-gradient(115deg,${shade(h, -0.32)} 0%,${h} 28%,${shade(h, 0.62)} 46%,${h} 60%,${shade(h, -0.25)} 100%)`;
+  if (["wash", "contrast", "ink"].includes(p.t)) return `linear-gradient(160deg,${shade(h, 0.6)} 0%,${h} 55%,${shade(h, -0.3)} 100%)`;
+  return h;
+}
+export const chip = (p, cls = "") => `<i class="chip ${cls}" style="background:${finish(p)}"></i>`;
+export const strip = (ps) => `<div class="strip" aria-hidden="true">${ps.map((p) => `<i style="background:${finish(p)}"></i>`).join("")}</div>`;
+
+let n = 0;
+function drawn(p) {
+  const c = p.h, d = shade(c, -0.3), li = shade(c, 0.35), id = "pg" + n++, t = ink(c);
+  const grad = `<defs><linearGradient id="${id}"><stop offset="0" stop-color="${d}"/><stop offset=".3" stop-color="${c}"/><stop offset=".42" stop-color="${li}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs>`;
+  const label = `<path d="M31 62h38" stroke="${t}" stroke-opacity=".75" stroke-width="4"/><path d="M36 70h28" stroke="${t}" stroke-opacity=".4" stroke-width="3"/>`;
+  let body;
+  if (p.t === "spray") body = `<rect x="42" y="8" width="16" height="10" rx="3" fill="#E9EBEB"/><path d="M32 26q0-8 8-8h20q8 0 8 8z" fill="#AEB4B6"/><rect x="28" y="26" width="44" height="66" rx="4" fill="url(#${id})"/>${label}`;
+  else if (p.pot === "pot") body = `<path d="M30 26q0-8 8-10h24q8 2 8 10v10H30z" fill="#DDE3E5"/><path d="M34 16h32" stroke="#B5BEC1" stroke-width="3" stroke-linecap="round"/><path d="M26 38h48l5 40q1 12-12 12H33q-13 0-12-12z" fill="url(#${id})"/><rect x="24" y="34" width="52" height="7" rx="3" fill="#C3CBCE"/>${label}`;
+  else if (p.pot === "bottle") body = `<rect x="36" y="8" width="28" height="24" rx="4" fill="#2A3032"/><path d="M40 13v14M46 13v14M52 13v14M58 13v14" stroke="#4A5356" stroke-width="2"/><path d="M27 46q0-13 12-14h22q12 1 12 14v38q0 8-8 8H35q-8 0-8-8z" fill="url(#${id})"/>${label}`;
+  else body = `<path d="M46 6h8l5 22H41z" fill="#F2F4F4"/><rect x="38" y="27" width="24" height="8" rx="2" fill="#D3D9DA"/><path d="M29 48q0-11 11-13h20q11 2 11 13v37q0 7-7 7H36q-7 0-7-7z" fill="url(#${id})"/>${label}`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${grad}${body}</svg>`;
+}
+// Your own photo first, then the shop's, then a drawn pot in the paint's color.
+export function pot(p, cls = "") {
+  const own = mine(p.id).photo || p.photo;
+  if (own) return `<span class="pot photo own ${cls}"><img data-ph="${esc(own)}" alt=""></span>`;
+  if (p.i) return `<span class="pot photo ${cls}"><img src="catalog/img/${p.id}.webp" alt="" loading="lazy" decoding="async"></span>`;
+  return `<span class="pot ${cls}">${drawn(p)}</span>`;
+}
+export function fillPhotos(el = document) {
+  el.querySelectorAll("img[data-ph]").forEach(async (im) => {
+    const id = im.dataset.ph; delete im.dataset.ph;
+    try { const u = await photoURL(id); if (u) im.src = u; else im.closest(".pot,.shot")?.classList.add("lost"); } catch { im.closest(".pot,.shot")?.classList.add("lost"); }
+  });
+}
+
+const SAID = { wash: /shade|wash/i, air: /air/i, contrast: /contrast|speed|quick|xpress/i, layer: /layer|tone pro/i, standard: /./ };
+const typeOf = (p) => ((SAID[p.t] || new RegExp(TYPES[p.t] || "$", "i")).test(p.r || "") ? "" : TYPES[p.t]);
+export const sub = (p) => [p.b, p.r === p.b ? "" : p.r, typeOf(p)].filter(Boolean).map(esc).join(", ");
+export const flag = (p) => { const m = mine(p.id); return m.low ? `<b class="flag low">Running low</b>` : m.own ? "" : m.wish ? `<b class="flag">On wishlist</b>` : ""; };
+
+export function row(p, { tick = false, extra = "", act = "" } = {}) {
+  const m = mine(p.id);
+  const inner = `${pot(p)}<span class="rt"><strong>${esc(p.n)}</strong><small>${sub(p)}</small>${extra || flag(p)}</span>`;
+  return `<li class="row">${act ? `<button class="rmain" data-act="${act}" data-id="${esc(p.id)}">${inner}${chip(p)}</button>` : `<a class="rmain" href="#/paint/${encodeURIComponent(p.id)}">${inner}${chip(p)}</a>`}${tick ? `<button class="tick" data-act="own" data-id="${esc(p.id)}" aria-pressed="${!!m.own}" aria-label="I own ${esc(p.n)}">${icon(m.own ? "check" : "plus")}</button>` : ""}</li>`;
+}
+export const rows = (ps, o) => `<ul class="rows">${ps.map((p) => row(p, typeof o === "function" ? o(p) : o)).join("")}</ul>`;
+
+export function head(title, { back, right = "", lead = "" } = {}) {
+  return `<header class="top">${back ? `<a class="ib" href="${back}" data-act="back" aria-label="Back">${icon("back")}</a>` : ""}<h1>${esc(title)}</h1><div class="tr">${right}</div></header>${lead ? `<p class="lead">${lead}</p>` : ""}`;
+}
+export const searchBox = (ph, q = "") => `<label class="search">${icon("search")}<input id="q" type="search" placeholder="${esc(ph)}" aria-label="${esc(ph)}" value="${esc(q)}" autocomplete="off" enterkeyhint="search"></label>`;
+export const empty = (t, body, btn = "") => `<div class="empty"><h2>${t}</h2><p>${body}</p>${btn}</div>`;
+
+let tt;
+export function toast(msg, undo) {
+  const t = $("#toast");
+  t.innerHTML = `<span>${esc(msg)}</span>${undo ? `<button>Undo</button>` : ""}`;
+  t.classList.add("on");
+  if (undo) t.querySelector("button").onclick = () => { t.classList.remove("on"); undo(); };
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), undo ? 7000 : 3500);
+}
+
+export function openSheet(html, cls = "") {
+  const d = $("#sheet");
+  d.className = cls; d.innerHTML = `<button class="ib sx" data-act="close-sheet" aria-label="Close">${icon("x")}</button>${html}`;
+  if (!d.open) d.showModal();
+  d.scrollTop = 0; fillPhotos(d);
+  return d;
+}
+export const closeSheet = () => { const d = $("#sheet"); if (d.open) d.close(); };
+export { paint };

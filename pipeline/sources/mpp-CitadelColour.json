@@ -1,0 +1,2683 @@
+[
+    {
+        "name": "Emperor's Children",
+        "hex": "#B74073",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Screamer Pink",
+        "hex": "#7A0E44",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Pink Horror",
+        "hex": "#8E2757",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Changeling Pink",
+        "hex": "#F3ABCA",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Fulgrim Pink",
+        "hex": "#F3ABCA",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Carroburg Crimson",
+        "hex": "#BE80A4",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Barak-Nar Burgundy",
+        "hex": "#451636",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Gal Vorbak Red",
+        "hex": "#4B213C",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Gal Vorbak Red",
+        "hex": "#4B213C",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Magos Purple",
+        "hex": "#7A3F6E",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Druchii Violet",
+        "hex": "#8F6592",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Phoenician Purple",
+        "hex": "#440052",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Phoenician Purple",
+        "hex": "#440052",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Xereus Purple",
+        "hex": "#47125A",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Eidolon Purple Clear",
+        "hex": "#7D4D99",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Dechala Lilac",
+        "hex": "#B598C9",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Lucius Lilac",
+        "hex": "#B598C9",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Kakophoni Purple",
+        "hex": "#8869AE",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Kakophoni Purple",
+        "hex": "#8869AE",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Shyish Purple",
+        "hex": "#2B0E42",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Chemos Purple",
+        "hex": "#4F356C",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Genestealer Purple",
+        "hex": "#7658A5",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Genestealer Purple",
+        "hex": "#7658A5",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Naggaroth Night",
+        "hex": "#3B2B50",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Daemonette Hide",
+        "hex": "#655F81",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Altdorf Guard Blue",
+        "hex": "#2D4696",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Kantor Blue",
+        "hex": "#02134E",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Kantor Blue",
+        "hex": "#02134E",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Soulstone Blue",
+        "hex": "#142758",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "standard"
+    },
+    {
+        "name": "Ultramarines Blue",
+        "hex": "#091948",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Calgar Blue",
+        "hex": "#2A497F",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Calgar Blue",
+        "hex": "#2A497F",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Alaitoc Blue",
+        "hex": "#2F4F85",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Macragge Blue",
+        "hex": "#0F3D7C",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Macragge Blue",
+        "hex": "#0F3D7C",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Macragge Blue",
+        "hex": "#103E7C",
+        "manufacturer": "Citadel Colour",
+        "set": "Spray",
+        "type": "other"
+    },
+    {
+        "name": "Teclis Blue",
+        "hex": "#3877BF",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Hoeth Blue",
+        "hex": "#4C78AF",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Hoeth Blue",
+        "hex": "#4C78AF",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Night Lords Blue",
+        "hex": "#002B5C",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Night Lords Blue",
+        "hex": "#002B5C",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Talassar Blue",
+        "hex": "#003B70",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Caledor Sky",
+        "hex": "#366699",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Caledor Sky",
+        "hex": "#366699",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Chronus Blue",
+        "hex": "#4B90CF",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Calth Blue Clear",
+        "hex": "#0087D1",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Blue Horror",
+        "hex": "#9EB5CE",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Etherium Blue",
+        "hex": "#9EB5CE",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Stormfang",
+        "hex": "#5A7FA3",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Space Wolves Grey",
+        "hex": "#1F486B",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Guilliman Blue",
+        "hex": "#2F9AD6",
+        "manufacturer": "Citadel Colour",
+        "set": "Glaze",
+        "type": "standard"
+    },
+    {
+        "name": "Apothecary White",
+        "hex": "#A5BED4",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Fenrisian Grey",
+        "hex": "#6D94B3",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Fenrisian Grey",
+        "hex": "#6D94B3",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Imrik Blue",
+        "hex": "#208ABF",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "The Fang",
+        "hex": "#405B71",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "The Fang",
+        "hex": "#405B71",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Lothern Blue",
+        "hex": "#2C9BCC",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Lothern Blue",
+        "hex": "#2C9BCC",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Russ Grey",
+        "hex": "#507085",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Russ Grey",
+        "hex": "#507085",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Gryph-Charger Grey",
+        "hex": "#25698A",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Thousand Sons Blue",
+        "hex": "#00506F",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Leviadon Blue",
+        "hex": "#000A13",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Stegadon Scale Green",
+        "hex": "#06455D",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Ahriman Blue",
+        "hex": "#00708A",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Akhelian Green",
+        "hex": "#004F63",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Aethermatic Blue",
+        "hex": "#1C7E92",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Sotek Green",
+        "hex": "#0B6371",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Baharroth Blue",
+        "hex": "#54BDCA",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Skink Blue",
+        "hex": "#54BDCA",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Sons of Horus Green",
+        "hex": "#00545E",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Sons of Horus Green",
+        "hex": "#00545E",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Terradon Turquoise",
+        "hex": "#005862",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Nighthaunt Gloom",
+        "hex": "#3A686E",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "standard"
+    },
+    {
+        "name": "Thunderhawk Blue",
+        "hex": "#396A70",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Thunderhawk Blue",
+        "hex": "#396A70",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Incubi Darkness",
+        "hex": "#082E32",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Celestra Grey",
+        "hex": "#8BA3A3",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Lupercal Green",
+        "hex": "#002C2B",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Lupercal Green",
+        "hex": "#002C2B",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Dark Reaper",
+        "hex": "#354D4C",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Coelia Greenshade",
+        "hex": "#1B8F85",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Temple Guard Blue",
+        "hex": "#239489",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Temple Guard Blue",
+        "hex": "#239489",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Nocturne Green",
+        "hex": "#162A29",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Nocturne Green",
+        "hex": "#162A29",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Waaagh! Flesh",
+        "hex": "#0B3B36",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Dark Angels Green",
+        "hex": "#00110F",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Nihilakh Oxide",
+        "hex": "#66B39A",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "standard"
+    },
+    {
+        "name": "Ulthuan Grey",
+        "hex": "#C4DDD5",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Ulthuan Grey",
+        "hex": "#C4DDD5",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Kabalite Green",
+        "hex": "#008962",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Gauss Blaster Green",
+        "hex": "#7FC1A5",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Hellion Green",
+        "hex": "#7FC1A5",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Sybarite Green",
+        "hex": "#17A166",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Sybarite Green",
+        "hex": "#17A166",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Waystone Green",
+        "hex": "#23513D",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "standard"
+    },
+    {
+        "name": "Warboss Green",
+        "hex": "#317E57",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Warboss Green",
+        "hex": "#317E57",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Vulkan Green",
+        "hex": "#223C2E",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Vulkan Green",
+        "hex": "#223C2E",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Skarsnik Green",
+        "hex": "#588F6B",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Hexwraith Flame",
+        "hex": "#29A236",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "standard"
+    },
+    {
+        "name": "Mortarion Green Clear",
+        "hex": "#00832B",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Moot Green",
+        "hex": "#3DAF44",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Moot Green",
+        "hex": "#3DAF44",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Warp Lightning",
+        "hex": "#005E26",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Creed Camo",
+        "hex": "#145D2E",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Warpstone Glow",
+        "hex": "#0F702A",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Ork Flesh",
+        "hex": "#00591E",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Niblet Green",
+        "hex": "#378C35",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Waywatcher Green",
+        "hex": "#6DC066",
+        "manufacturer": "Citadel Colour",
+        "set": "Glaze",
+        "type": "standard"
+    },
+    {
+        "name": "Caliban Green",
+        "hex": "#003D15",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Caliban Green",
+        "hex": "#003D15",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Tesseract Glow",
+        "hex": "#65AB46",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "standard"
+    },
+    {
+        "name": "Biel-Tan Green",
+        "hex": "#7DA57A",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Orruk Flesh",
+        "hex": "#97C17E",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Castellan Green",
+        "hex": "#264715",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Castellan Green",
+        "hex": "#264715",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Loren Forest",
+        "hex": "#486C25",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Straken Green",
+        "hex": "#597F1C",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Straken Green",
+        "hex": "#597F1C",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Elysian Green",
+        "hex": "#6B8C37",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Elysian Green",
+        "hex": "#6B8C37",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Deepkin Flesh",
+        "hex": "#A9B79F",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Nurgling Green",
+        "hex": "#7E975E",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Nurgling Green",
+        "hex": "#7E975E",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Ionrach Skin",
+        "hex": "#97A384",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Ogryn Camo",
+        "hex": "#96A648",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Ogryn Camo",
+        "hex": "#96A648",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Plaguebearer Flesh",
+        "hex": "#718025",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Death Guard Green",
+        "hex": "#556229",
+        "manufacturer": "Citadel Colour",
+        "set": "Spray",
+        "type": "other"
+    },
+    {
+        "name": "Deathworld Forest",
+        "hex": "#556229",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Deathworld Forest",
+        "hex": "#556229",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Militarum Green",
+        "hex": "#6B7711",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Flash Gitz Yellow",
+        "hex": "#FFF300",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Flash Gitz Yellow",
+        "hex": "#FFF300",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Dorn Yellow",
+        "hex": "#FFF55A",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Hexos Palesun",
+        "hex": "#FFF55A",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Screaming Skull",
+        "hex": "#B9C099",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Lamenters Yellow",
+        "hex": "#FFF56B",
+        "manufacturer": "Citadel Colour",
+        "set": "Glaze",
+        "type": "standard"
+    },
+    {
+        "name": "Phalanx Yellow",
+        "hex": "#FFE200",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Phalanx Yellow",
+        "hex": "#FFE200",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Typhus Corrosion",
+        "hex": "#373A22",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Sigismund Yellow Clear",
+        "hex": "#FFE32F",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Krieg Khaki",
+        "hex": "#BCBB7E",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Underhive Ash",
+        "hex": "#BCBB7E",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Athonian Camoshade",
+        "hex": "#B6B788",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Yriel Yellow",
+        "hex": "#FFD900",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Tyrant Skull",
+        "hex": "#C8C483",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Longbeard Grey",
+        "hex": "#DBDCC6",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Nurgle's Rot",
+        "hex": "#9D8B16",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "standard"
+    },
+    {
+        "name": "Armageddon Dunes",
+        "hex": "#E8D36F",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Armageddon Dust",
+        "hex": "#D2AD00",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Zandri Dust",
+        "hex": "#988E56",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Zandri Dust",
+        "hex": "#988E56",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Zandri Dust",
+        "hex": "#988E56",
+        "manufacturer": "Citadel Colour",
+        "set": "Spray",
+        "type": "other"
+    },
+    {
+        "name": "Ushabti Bone",
+        "hex": "#ABA173",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Ushabti Bone",
+        "hex": "#ABA173",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Hobgrot Hide",
+        "hex": "#9C823B",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Aggaros Dunes",
+        "hex": "#706542",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Steel Legion Drab",
+        "hex": "#584E2D",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Steel Legion Drab",
+        "hex": "#584E2D",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Wraithbone",
+        "hex": "#DBD1B2",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Wraithbone",
+        "hex": "#DBD1B2",
+        "manufacturer": "Citadel Colour",
+        "set": "Spray",
+        "type": "other"
+    },
+    {
+        "name": "Averland Sunset",
+        "hex": "#FBB81C",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Averland Sunset",
+        "hex": "#FBB81C",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Skeleton Horde",
+        "hex": "#A4966F",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Auric Armour Gold",
+        "hex": "#FFC451",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "metallic"
+    },
+    {
+        "name": "Morghast Bone",
+        "hex": "#C0A973",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Retributor Armour",
+        "hex": "#EDC169",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "metallic"
+    },
+    {
+        "name": "Skullcrusher Brass",
+        "hex": "#F4CB7A",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "metallic"
+    },
+    {
+        "name": "Sigmarite",
+        "hex": "#D6AC57",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "metallic"
+    },
+    {
+        "name": "Zamesi Desert",
+        "hex": "#D89D1B",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Retributor Armour",
+        "hex": "#EDC06A",
+        "manufacturer": "Citadel Colour",
+        "set": "Spray",
+        "type": "other"
+    },
+    {
+        "name": "Tallarn Sand",
+        "hex": "#A07409",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Tallarn Sand",
+        "hex": "#A07409",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Nazdreg Yellow",
+        "hex": "#6C4C00",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Eldar Flesh",
+        "hex": "#E8C07F",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Typhon Ash",
+        "hex": "#E4D8C1",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Flayed One Flesh",
+        "hex": "#EEC483",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Ungor Flesh",
+        "hex": "#D1A560",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Karak Stone",
+        "hex": "#B7945C",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Karak Stone",
+        "hex": "#B7945C",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Golden Griffon",
+        "hex": "#E1BA7F",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "metallic"
+    },
+    {
+        "name": "Liberator Gold",
+        "hex": "#E1BA7F",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "metallic"
+    },
+    {
+        "name": "Relictor Gold",
+        "hex": "#EAC58F",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "metallic"
+    },
+    {
+        "name": "Casandora Yellow",
+        "hex": "#F5CC92",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Terminatus Stone",
+        "hex": "#C8B79D",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Terminatus Stone",
+        "hex": "#C8B79D",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Agrellan Badland",
+        "hex": "#B39E80",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Agrellan Earth",
+        "hex": "#B39E80",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "XV-88",
+        "hex": "#6C4811",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "XV-88",
+        "hex": "#6C4811",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Kislev Flesh",
+        "hex": "#D1A570",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Kislev Flesh",
+        "hex": "#D1A570",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Stirland Battlemire",
+        "hex": "#70490D",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Agrax Earthshade",
+        "hex": "#A99D8D",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Balor Brown",
+        "hex": "#875408",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Balor Brown",
+        "hex": "#875408",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Runelord Brass",
+        "hex": "#8D806F",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "metallic"
+    },
+    {
+        "name": "Iyanden Yellow",
+        "hex": "#DB7F0C",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Stirland Mud",
+        "hex": "#482B00",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Snakebite Leather",
+        "hex": "#694C29",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Tau Light Ochre",
+        "hex": "#BC6B10",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Tau Light Ochre",
+        "hex": "#BC6B10",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Fulgurite Copper",
+        "hex": "#CE8D51",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "metallic"
+    },
+    {
+        "name": "Valdor Gold",
+        "hex": "#CE8D51",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "metallic"
+    },
+    {
+        "name": "Baneblade Brown",
+        "hex": "#8F7C68",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Baneblade Brown",
+        "hex": "#8F7C68",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Sycorax Bronze",
+        "hex": "#BB9F84",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "metallic"
+    },
+    {
+        "name": "Seraphim Sepia",
+        "hex": "#AE8158",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Thallax Gold",
+        "hex": "#E88F47",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "metallic"
+    },
+    {
+        "name": "Pyroclast Orange Clear",
+        "hex": "#ED8022",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Bestigor Flesh",
+        "hex": "#D08951",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Gehenna's Gold",
+        "hex": "#C96B18",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "metallic"
+    },
+    {
+        "name": "Hashut Copper",
+        "hex": "#BA885F",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "metallic"
+    },
+    {
+        "name": "Castellax Bronze",
+        "hex": "#C68351",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "metallic"
+    },
+    {
+        "name": "Castellax Bronze",
+        "hex": "#C68351",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "metallic"
+    },
+    {
+        "name": "Skrag Brown",
+        "hex": "#8B4806",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Reikland Fleshshade",
+        "hex": "#BE9A80",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Fuegan Orange",
+        "hex": "#BB7648",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Brass Scorpion",
+        "hex": "#A65D2C",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "metallic"
+    },
+    {
+        "name": "Screaming Bell",
+        "hex": "#D18A5E",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "metallic"
+    },
+    {
+        "name": "Ryza Rust",
+        "hex": "#F16C23",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Troll Slayer Orange",
+        "hex": "#F16C23",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Troll Slayer Orange",
+        "hex": "#F16C23",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Gore-Grunta Fur",
+        "hex": "#613B1F",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Fire Dragon Bright",
+        "hex": "#F4874E",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Reikland Fleshshade Gloss",
+        "hex": "#C2A896",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Balthasar Gold",
+        "hex": "#A77353",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "metallic"
+    },
+    {
+        "name": "Balthasar Gold",
+        "hex": "#A77353",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "metallic"
+    },
+    {
+        "name": "Golgfag Brown",
+        "hex": "#8F502A",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Cadian Fleshtone",
+        "hex": "#C47652",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Warplock Bronze",
+        "hex": "#B36E4F",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "metallic"
+    },
+    {
+        "name": "Ratskin Flesh",
+        "hex": "#A86648",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Jokaero Orange",
+        "hex": "#ED3814",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Fyreslayer Flesh",
+        "hex": "#724E3C",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Wild Rider Red",
+        "hex": "#E82E1B",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Bloodletter",
+        "hex": "#F37355",
+        "manufacturer": "Citadel Colour",
+        "set": "Glaze",
+        "type": "standard"
+    },
+    {
+        "name": "Gryph-Hound Orange",
+        "hex": "#94300E",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Kindleflame",
+        "hex": "#F69C82",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Lugganath Orange",
+        "hex": "#F69B82",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Angron Red Clear",
+        "hex": "#E21823",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Evil Sunz Scarlet",
+        "hex": "#C01411",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Evil Sunz Scarlet",
+        "hex": "#C01411",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Astorath Red",
+        "hex": "#A9311E",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Deathclaw Brown",
+        "hex": "#AF634F",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Deathclaw Brown",
+        "hex": "#AF634F",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Martian Ironcrust",
+        "hex": "#CF705D",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Martian Ironearth",
+        "hex": "#CF705D",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Mephiston Red",
+        "hex": "#960C09",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Mephiston Red",
+        "hex": "#960C09",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Mephiston Red",
+        "hex": "#960D0A",
+        "manufacturer": "Citadel Colour",
+        "set": "Spray",
+        "type": "other"
+    },
+    {
+        "name": "Wazdakka Red",
+        "hex": "#880804",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Spiritstone Red",
+        "hex": "#8A2A1E",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "standard"
+    },
+    {
+        "name": "Guilliman Flesh",
+        "hex": "#9F4639",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Blood Angels Red",
+        "hex": "#860B0E",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Khorne Red",
+        "hex": "#650001",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Khorne Red",
+        "hex": "#650001",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Squig Orange",
+        "hex": "#A74D42",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Mournfang Brown",
+        "hex": "#490F06",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Mournfang Brown",
+        "hex": "#490F06",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Gorthor Brown",
+        "hex": "#5F463F",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Word Bearers Red",
+        "hex": "#620104",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Word Bearers Red",
+        "hex": "#620104",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Flesh Tearers Red",
+        "hex": "#4B0402",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Doombull Brown",
+        "hex": "#570003",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Blood For The Blood God",
+        "hex": "#600106",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "standard"
+    },
+    {
+        "name": "Bugman's Glow",
+        "hex": "#804C43",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Catachan Fleshtone",
+        "hex": "#442B25",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Wyldwood",
+        "hex": "#432822",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Thondia Brown",
+        "hex": "#4F322C",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Tuskgor Fur",
+        "hex": "#863231",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Tuskgor Fur",
+        "hex": "#863231",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Verminlord Hide",
+        "hex": "#7E3331",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Darkoath Flesh",
+        "hex": "#98615B",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Cygor Brown",
+        "hex": "#3E1A17",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Cryptek Armourshade Gloss",
+        "hex": "#856A67",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Knight-Questor Flesh",
+        "hex": "#996563",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Volupus Pink",
+        "hex": "#60001C",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Bloodreaver Flesh",
+        "hex": "#6A4848",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Rhinox Hide",
+        "hex": "#462F30",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Slaanesh Grey",
+        "hex": "#8B8893",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Slaanesh Grey",
+        "hex": "#8B8893",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Warpfiend Grey",
+        "hex": "#66656E",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Drakenhof Nightshade",
+        "hex": "#A1A5AF",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Eshin Grey",
+        "hex": "#484B4E",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Grey Knights Steel",
+        "hex": "#B0BDC6",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "metallic"
+    },
+    {
+        "name": "Grey Knights Steel",
+        "hex": "#B0BDC6",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "metallic"
+    },
+    {
+        "name": "Runefang Steel",
+        "hex": "#C2C8CC",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "metallic"
+    },
+    {
+        "name": "Runefang Steel",
+        "hex": "#C2C8CC",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "metallic"
+    },
+    {
+        "name": "Necron Compound",
+        "hex": "#DADDDF",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "metallic"
+    },
+    {
+        "name": "Stormhost Silver",
+        "hex": "#DADDDF",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "metallic"
+    },
+    {
+        "name": "Grey Seer",
+        "hex": "#A2A5A7",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Grey Seer",
+        "hex": "#A2A5A7",
+        "manufacturer": "Citadel Colour",
+        "set": "Spray",
+        "type": "other"
+    },
+    {
+        "name": "Ironbreaker",
+        "hex": "#899092",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "metallic"
+    },
+    {
+        "name": "Ironbreaker",
+        "hex": "#899092",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "metallic"
+    },
+    {
+        "name": "Mechanicus Standard Grey",
+        "hex": "#39484A",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Mechanicus Standard Grey",
+        "hex": "#39484A",
+        "manufacturer": "Citadel Colour",
+        "set": "Spray",
+        "type": "other"
+    },
+    {
+        "name": "Mechanicus Standard Grey",
+        "hex": "#39484A",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Administratum Grey",
+        "hex": "#8F9690",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Dawnstone",
+        "hex": "#697068",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Dawnstone",
+        "hex": "#697068",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Dawnstone",
+        "hex": "#697068",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Death Korps Drab",
+        "hex": "#3D4539",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Death Korps Drab",
+        "hex": "#3D4539",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Administratum Grey",
+        "hex": "#989C94",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Pallid Wych Flesh",
+        "hex": "#CACCBB",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Astrogranite",
+        "hex": "#767675",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Deathshroud Clear",
+        "hex": "#1C1C1B",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Dryad Bark",
+        "hex": "#2B2A24",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Dryad Bark",
+        "hex": "#2B2A24",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Rakarth Flesh",
+        "hex": "#9C998D",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Sylvaneth Bark",
+        "hex": "#4E483B",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Iron Warriors",
+        "hex": "#706E6B",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "metallic"
+    },
+    {
+        "name": "Skavenblight Dinge",
+        "hex": "#45413B",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Agrax Earthshade Gloss",
+        "hex": "#B4AA9E",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Iron Hands Steel",
+        "hex": "#B2A79F",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "metallic"
+    },
+    {
+        "name": "Iron Hands Steel",
+        "hex": "#B2A79F",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "metallic"
+    },
+    {
+        "name": "Stormvermin Fur",
+        "hex": "#6D655F",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Nuln Oil",
+        "hex": "#9E9A98",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Canoptek Alloy",
+        "hex": "#C3B2AC",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "metallic"
+    },
+    {
+        "name": "Wrack White",
+        "hex": "#D3D0CF",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "Nuln Oil Gloss",
+        "hex": "#B3AFAE",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Corax White",
+        "hex": "#FFFFFF",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Corax White",
+        "hex": "#FFFFFF",
+        "manufacturer": "Citadel Colour",
+        "set": "Spray",
+        "type": "other"
+    },
+    {
+        "name": "Praxeti White",
+        "hex": "#FFFFFF",
+        "manufacturer": "Citadel Colour",
+        "set": "Dry",
+        "type": "standard"
+    },
+    {
+        "name": "White Scar",
+        "hex": "#FFFFFF",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "White Scar",
+        "hex": "#FFFFFF",
+        "manufacturer": "Citadel Colour",
+        "set": "Layer",
+        "type": "standard"
+    },
+    {
+        "name": "Munitorum Varnish",
+        "hex": "#FAFAFA",
+        "manufacturer": "Citadel Colour",
+        "set": "Spray",
+        "type": "other"
+    },
+    {
+        "name": "'Ardcoat",
+        "hex": "#F9F9F9",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Air Caste Thinner",
+        "hex": "#F9F9F9",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "other"
+    },
+    {
+        "name": "Contrast Medium",
+        "hex": "#F9F9F9",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Lahmian Medium",
+        "hex": "#F9F9F9",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Stormshield",
+        "hex": "#F9F9F9",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Valhallan Blizzard",
+        "hex": "#E1E1E1",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Astrogranite Debris",
+        "hex": "#9D9D9D",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Leadbelcher",
+        "hex": "#969696",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "metallic"
+    },
+    {
+        "name": "Leadbelcher",
+        "hex": "#969696",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "metallic"
+    },
+    {
+        "name": "Leadbelcher",
+        "hex": "#868686",
+        "manufacturer": "Citadel Colour",
+        "set": "Spray",
+        "type": "other"
+    },
+    {
+        "name": "Corvus Black",
+        "hex": "#171314",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Corvus Black",
+        "hex": "#171314",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Mordant Earth",
+        "hex": "#171314",
+        "manufacturer": "Citadel Colour",
+        "set": "Technical",
+        "type": "other"
+    },
+    {
+        "name": "Basilicanum Grey",
+        "hex": "#212121",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Black Templar",
+        "hex": "#171717",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Abaddon Black",
+        "hex": "#000000",
+        "manufacturer": "Citadel Colour",
+        "set": "Base",
+        "type": "standard"
+    },
+    {
+        "name": "Abaddon Black",
+        "hex": "#000000",
+        "manufacturer": "Citadel Colour",
+        "set": "Air",
+        "type": "standard"
+    },
+    {
+        "name": "Chaos Black",
+        "hex": "#000000",
+        "manufacturer": "Citadel Colour",
+        "set": "Spray",
+        "type": "other"
+    },
+    {
+        "name": "Gryph-hound Orange",
+        "hex": "#EC6337",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Gryph-hound Orange",
+        "hex": "#EC6337",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Ironjawz Yellow",
+        "hex": "#FEDB4A",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Leviathan Purple",
+        "hex": "#4B266C",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Ratling Grime",
+        "hex": "#564436",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Black Legion",
+        "hex": "#312F2E",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Celestium Blue",
+        "hex": "#4349AB",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Pylar Glacier",
+        "hex": "#B9EEF9",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Mantis Warriors Green",
+        "hex": "#A6B403",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Stormfiend",
+        "hex": "#267FA2",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Sigvald Burgundy",
+        "hex": "#B52A63",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Garaghak's Sewer",
+        "hex": "#45352D",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Dreadful Visage",
+        "hex": "#EFE4E5",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Kroxigor Scales",
+        "hex": "#01DCDE",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Frostheart",
+        "hex": "#01B7DE",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Gutrippa Flesh",
+        "hex": "#CACD54",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Briar Queen Chill",
+        "hex": "#86C8C2",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Luxion Purple",
+        "hex": "#6831B3",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Aeldari Emerald",
+        "hex": "#02DFB7",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Imperial Fist",
+        "hex": "#FFD14D",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Striking Scorpion Green",
+        "hex": "#00BD04",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Doomfire Magenta",
+        "hex": "#F12F3F",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Magmadroth Flame",
+        "hex": "#FF6F43",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Baal Red",
+        "hex": "#F6403F",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Asurmen Blue",
+        "hex": "#003F96",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Karandras Green",
+        "hex": "#00BE08",
+        "manufacturer": "Citadel Colour",
+        "set": "Contrast",
+        "type": "ink"
+    },
+    {
+        "name": "Mortarian Grime",
+        "hex": "#D0B994",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Berserker Bloodshade",
+        "hex": "#644642",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Kroak Green",
+        "hex": "#909E55",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Poxwalker",
+        "hex": "#67897B",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Soulblight Grey",
+        "hex": "#A1A09C",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Targor Rageshade",
+        "hex": "#6B5245",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    },
+    {
+        "name": "Tyran Blue",
+        "hex": "#2D4F8B",
+        "manufacturer": "Citadel Colour",
+        "set": "Shade",
+        "type": "wash"
+    }
+]

@@ -1,0 +1,471 @@
+[
+  {
+    "name": "Magenta",
+    "hex": "#A14D6F",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Purple",
+    "hex": "#63306B",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Faded Plum",
+    "hex": "#C8B5D5",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Purple",
+    "hex": "#16172B",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Purple",
+    "hex": "#1D2347",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Blue",
+    "hex": "#09125D",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Blue",
+    "hex": "#0855A3",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Blue",
+    "hex": "#142038",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Faded Ultramarine",
+    "hex": "#638AC1",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Sky Blue",
+    "hex": "#248CCB",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Grey Blue",
+    "hex": "#184366",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Black",
+    "hex": "#517283",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Blue",
+    "hex": "#BCE3F2",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Green",
+    "hex": "#082930",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Jade",
+    "hex": "#03535A",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise",
+    "hex": "#75F1F1",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Pale Green",
+    "hex": "#D8F4E8",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Black Green",
+    "hex": "#3F5F50",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Green",
+    "hex": "#16864E",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Camo Green",
+    "hex": "#365337",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Yellow Green",
+    "hex": "#88B423",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Camo Green",
+    "hex": "#313C2C",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Warm Grey",
+    "hex": "#BBC0AC",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Yellow",
+    "hex": "#E9D035",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Ivory",
+    "hex": "#E7E8C8",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Yellow",
+    "hex": "#E8E7D2",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Yellow",
+    "hex": "#E6B802",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Ivory",
+    "hex": "#D5D0B3",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Flesh",
+    "hex": "#CCC6AE",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Golden Brown",
+    "hex": "#A58F56",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Light Bronze",
+    "hex": "#9C8D64",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Brown",
+    "hex": "#BE9953",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Ochre",
+    "hex": "#AE7F31",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Gold",
+    "hex": "#BC9866",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Rich Gold",
+    "hex": "#B47A30",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Copper",
+    "hex": "#AE7849",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze",
+    "hex": "#78685B",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Tan Flesh",
+    "hex": "#C39F85",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Orange",
+    "hex": "#E56B20",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Light Umber",
+    "hex": "#5E4433",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Pink",
+    "hex": "#E0CABF",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Sienna",
+    "hex": "#AD4E32",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Orange",
+    "hex": "#A22207",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Bold Pyrrole Red",
+    "hex": "#A90F0F",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Orange",
+    "hex": "#802715",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Shadow Flesh",
+    "hex": "#8D5345",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Red",
+    "hex": "#90111C",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Red",
+    "hex": "#631410",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Mahogany",
+    "hex": "#261410",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Brown",
+    "hex": "#372525",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Black",
+    "hex": "#1D1E22",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Coal Black",
+    "hex": "#18191B",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "PRIME Black",
+    "hex": "#18191B",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Silver",
+    "hex": "#25292C",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Neutral Grey",
+    "hex": "#2A3235",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "PRIME Dark Neutral Grey",
+    "hex": "#303839",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Warm Grey",
+    "hex": "#464C4C",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Silver",
+    "hex": "#9A9E9D",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "PRIME Black Brown",
+    "hex": "#404240",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Primer",
+    "type": "standard"
+  },
+  {
+    "name": "PRIME Dark Camo Green",
+    "hex": "#3A3F39",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Neutral Grey",
+    "hex": "#ABAEA7",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Bold Titanium White",
+    "hex": "#E7E9E4",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "PRIME White",
+    "hex": "#E7E9E4",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Black Brown",
+    "hex": "#2C2D28",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Medium",
+    "hex": "#D3D4CC",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "White Gold",
+    "hex": "#9E9B8A",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Umber",
+    "hex": "#423431",
+    "manufacturer": "Monument",
+    "set": "Monument Pro Acrylic Paints",
+    "type": "standard"
+  }
+]
