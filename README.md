@@ -1,9 +1,21 @@
 # Painting Plastic
 
-A nail polish collection app you can install on your phone from GitHub Pages.
+A miniature paint collection app you can install on your phone from GitHub Pages. Track the paints you own, and keep a palette for every model: a photo of the finished thing next to the exact paints you used on each part.
 
-- The app itself (this page, its icons and fonts) is saved on the phone so it opens quickly.
-- Photos load from this site only while you look at them. The app does not keep them.
-- Your collection is saved on the phone. Use the ≡ menu to save a backup file, or to restore one on a new phone.
-- `polishes.json` is the starting collection a phone gets the first time it opens the app.
-- `catalog/` holds each brand's shop list and photos, including shades that are no longer sold.
+## What's in it
+
+- **Palettes**: photos, parts (armour, cloth, skin…), numbered steps with technique and notes, share as a picture.
+- **My paints**: owned, running low and wishlist, as an A to Z list or a paint rack.
+- **Catalog**: Citadel, Army Painter, Vallejo, Pro Acryl, Two Thin Coats, AK Interactive and P3.
+- **Tools**: match a color (or tap one in a photo), try a mix, color wheel, near twins, and what you're missing.
+
+Everything you add stays on the phone. Use Settings > Save a backup to keep a copy or move to a new phone.
+
+## How it's built
+
+Plain HTML, CSS and JavaScript modules, no build step. Serve the folder with `python3 -m http.server` and open it.
+
+- `js/` screens and logic, `css/app.css` all styling, `sw.js` offline support (raise `VERSION` when app files are added or removed)
+- `catalog/*.json` paint lists, `catalog/img/` pot photos
+- `pipeline/seed.py` builds the starting lists from the open data in `pipeline/sources`; `pipeline/refresh.py` adds shop photos and new paints. A GitHub Action (`.github/workflows/refresh.yml`) runs it every Monday
+- `node --test tests/*.test.mjs` runs the tests

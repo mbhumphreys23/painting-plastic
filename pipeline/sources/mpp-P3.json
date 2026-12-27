@@ -1,0 +1,660 @@
+[
+  {
+    "name": "Murderous Magenta",
+    "hex": "#A91F5E",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Carnal Pink",
+    "hex": "#F9E0EA",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Beaten Purple",
+    "hex": "#552A72",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Bad Bruise",
+    "hex": "#33283A",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Piggy Purple Ink",
+    "hex": "#6E5D7E",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Ink",
+    "hex": "#3B5BA1",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Exile Blue",
+    "hex": "#203467",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Cygnar Blue Base",
+    "hex": "#124B9A",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Cygnar Blue Highlight",
+    "hex": "#2C75BB",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Trollblood Base",
+    "hex": "#178799",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Arcane Blue",
+    "hex": "#7ACFD9",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Meredius Blue",
+    "hex": "#00AFB8",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Coal Black",
+    "hex": "#005A61",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise Ink",
+    "hex": "#006669",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Eldritch",
+    "hex": "#35795E",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Green Ink",
+    "hex": "#129959",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Iosan Green",
+    "hex": "#23A652",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Gnarls Green",
+    "hex": "#0D6232",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Necrotite Green",
+    "hex": "#7FC246",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Wurm Green",
+    "hex": "#8FBE40",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Mage Hunter Green",
+    "hex": "#596453",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Traitor Green",
+    "hex": "#808F65",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Cryx Bane Base",
+    "hex": "#313A25",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Ordic Olive",
+    "hex": "#6E7E36",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Blighted Gold",
+    "hex": "#8B9742",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Thrall Flesh",
+    "hex": "#CFD7AC",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Cygnus Yellow",
+    "hex": "#F7E52D",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Ink",
+    "hex": "#FBE734",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Solid Gold",
+    "hex": "#F8F39F",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Bastion Grey",
+    "hex": "#777965",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Battledress Green",
+    "hex": "#757131",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Sulfuric Yellow",
+    "hex": "#F0D133",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Menoth White Base",
+    "hex": "#EFECBA",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Sickly Skin",
+    "hex": "#E8E6BD",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Brass Balls",
+    "hex": "#FAF8D2",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "'Jack Bone",
+    "hex": "#D6D3AA",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Jack Bone",
+    "hex": "#D6D3AE",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Thornwood Green",
+    "hex": "#65644B",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Menoth White Highlight",
+    "hex": "#F2F1DC",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Rhulic Gold",
+    "hex": "#F7D259",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Cryx Bane Highlight",
+    "hex": "#908E7C",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Hammerfall Khaki",
+    "hex": "#C7BF97",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Moldy Ochre",
+    "hex": "#DCB43D",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Rucksack Tan",
+    "hex": "#B2953D",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Bog Moss",
+    "hex": "#80703C",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Gun Corps Brown",
+    "hex": "#927D47",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Orgoth Bronze",
+    "hex": "#6D6346",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Trollblod Highlight",
+    "hex": "#BBB4A2",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Heartfire",
+    "hex": "#F4AF46",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Caspian Flesh Wash",
+    "hex": "#A49881",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3 Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Beast Hide",
+    "hex": "#AF9369",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Meaty Ochre",
+    "hex": "#B28240",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Muddy Wash",
+    "hex": "#8A7F6E",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3 Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Blazing Ink",
+    "hex": "#EEAA58",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Kossite Flesh Wash",
+    "hex": "#AA9883",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3 Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Bloodtracker Brown",
+    "hex": "#A56A28",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Bootstrap Leather",
+    "hex": "#946839",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Khador Red Highlight",
+    "hex": "#F09042",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Molten Bronze",
+    "hex": "#CB8C57",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Bogrin Brown",
+    "hex": "#92653C",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Ryn Flesh",
+    "hex": "#F8E2D1",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh Wash",
+    "hex": "#CCB19D",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3 Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Idrian Flesh",
+    "hex": "#9B5E37",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Midlund Flesh",
+    "hex": "#EEA883",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Inferno Orange",
+    "hex": "#E16E41",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Bloodstone",
+    "hex": "#9E4923",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Khardic Flesh",
+    "hex": "#C87A5A",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Deathless Metal",
+    "hex": "#503528",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Red Ink",
+    "hex": "#E9543A",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Ember Orange",
+    "hex": "#EE2C24",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Khador Red Base",
+    "hex": "#EE2C24",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Umbral Umber",
+    "hex": "#240600",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Skorne Red",
+    "hex": "#B12024",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Amethyst Rose",
+    "hex": "#481306",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Ink",
+    "hex": "#744439",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Sanguine Base",
+    "hex": "#6B160F",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Sanguine Highlight",
+    "hex": "#C64958",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Morrow White",
+    "hex": "#FFFCFD",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Quick Silver",
+    "hex": "#D7D9E0",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Greatcoat Grey",
+    "hex": "#4E5861",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Ironhull Grey",
+    "hex": "#8E959A",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Frostbite",
+    "hex": "#E6EFF5",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Cold Steel",
+    "hex": "#BFCACE",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Underbelly Blue",
+    "hex": "#C0D4D9",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Gravedigger Denim",
+    "hex": "#4A5456",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Armor Wash",
+    "hex": "#879284",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3 Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Armor Wash",
+    "hex": "#899286",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3 Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Galvanized Steel",
+    "hex": "#B5BCB2",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Radiant Platinum",
+    "hex": "#C0C0AE",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Boiler Black",
+    "hex": "#5D5A55",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Battlefield Brown",
+    "hex": "#32261D",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Asheth Grey",
+    "hex": "#2A2524",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Pig Iron",
+    "hex": "#797979",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  },
+  {
+    "name": "Thamar Black",
+    "hex": "#000000",
+    "manufacturer": "P3",
+    "set": "Privateer Press Formula P3",
+    "type": "standard"
+  }
+]

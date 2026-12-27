@@ -1,18 +1,36 @@
 {
   "name": "Painting Plastic",
   "short_name": "Painting Plastic",
-  "description": "Your nail polish collection, with photos, palettes and the brands' shop lists.",
+  "description": "Your miniature paints, and the colors you used on every model.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f6f2fb",
-  "theme_color": "#f6f2fb",
-  "categories": ["lifestyle", "beauty"],
+  "background_color": "#C3C8C9",
+  "theme_color": "#C3C8C9",
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

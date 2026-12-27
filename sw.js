@@ -1,45 +1,33 @@
-// Painting Plastic: keeps only the app itself on the phone. Photos are fetched while you look at them and never saved.
-const VERSION = "33";
-const CACHE = "painting-plastic-" + VERSION;
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
+// Painting Plastic: keeps the app and the paint lists on the phone so it works in the garage with no signal.
+// Shop photos are kept once you've seen them, up to a limit.
+const VERSION = "1";
+const CACHE = "painting-plastic-paints-" + VERSION, PHOTOS = "painting-plastic-pots";
+const MAX_PHOTOS = 1500;
+const SHELL = ["./", "index.html", "manifest.webmanifest", "css/app.css", "js/app.js", "js/ui.js", "js/color.js", "js/store.js", "js/catalog.js", "js/paints.js", "js/palettes.js", "js/tools.js",
+  "fonts/dela-gothic-one.woff2", "fonts/m-plus-2.woff2", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png",
+  ...["citadel", "armypainter", "vallejo", "proacryl", "twothincoats", "ak", "p3"].map((b) => `catalog/${b}.json`)];
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
-});
-self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.startsWith("painting-plastic-") && k !== CACHE).map((k) => caches.delete(k))))
-    .then(() => self.clients.claim()));
-});
+self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));
+self.addEventListener("activate", (e) => e.waitUntil(caches.keys()
+  .then((ks) => Promise.all(ks.filter((k) => k.startsWith("painting-plastic-") && k !== CACHE && k !== PHOTOS).map((k) => caches.delete(k))))
+  .then(() => self.clients.claim())));
 
-const isPhoto = (u) => /\.(webp|jpe?g|png)$/i.test(u.pathname) && !u.pathname.includes("/icons/");
-
+async function photo(req) {
+  const c = await caches.open(PHOTOS), hit = await c.match(req);
+  if (hit) return hit;
+  const res = await fetch(req);
+  if (res.ok) { await c.put(req, res.clone()); const ks = await c.keys(); if (ks.length > MAX_PHOTOS) await Promise.all(ks.slice(0, ks.length - MAX_PHOTOS).map((k) => c.delete(k))); }
+  return res;
+}
+// Newest from the site when there's signal, the saved copy when there isn't.
+async function fresh(req) {
+  const c = await caches.open(CACHE), key = req.mode === "navigate" ? "index.html" : req;
+  try { const res = await fetch(req, { cache: "no-cache" }); if (res.ok) await c.put(key, res.clone()); return res; }
+  catch (e) { const hit = await c.match(key, { ignoreSearch: true }); if (hit) return hit; throw e; }
+}
 self.addEventListener("fetch", (e) => {
-  const req = e.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-
-  // Fonts: keep a copy so the app looks right offline
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    e.respondWith(caches.open(CACHE).then(async (c) => {
-      const hit = await c.match(req);
-      const fresh = fetch(req).then((res) => { if (res.ok || res.type === "opaque") c.put(req, res.clone()); return res; }).catch(() => hit);
-      return hit || fresh;
-    }));
-    return;
-  }
-  if (url.origin !== self.location.origin) return;
-
-  // Photos: straight from the site, not kept by the app or the browser cache
-  if (isPhoto(url)) { e.respondWith(fetch(req, { cache: "no-store" })); return; }
-
-  // The page and shop lists: newest from the site, the saved copy when offline
-  if (req.mode === "navigate" || url.pathname.endsWith(".json")) {
-    e.respondWith(fetch(req, { cache: "no-cache" }).then((res) => {
-      if (res.ok && req.mode === "navigate") { const copy = res.clone(); caches.open(CACHE).then((c) => c.put("index.html", copy)); }
-      return res;
-    }).catch(() => caches.match(req.mode === "navigate" ? "index.html" : req, { ignoreSearch: true })));
-    return;
-  }
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
+  const u = new URL(e.request.url);
+  if (e.request.method !== "GET" || u.origin !== self.location.origin) return;
+  if (u.pathname.includes("/catalog/img/")) return e.respondWith(photo(e.request));
+  e.respondWith(fresh(e.request));
 });

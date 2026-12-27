@@ -1,0 +1,6246 @@
+[
+  {
+    "name": "Deep Purple",
+    "hex": "#7A4967",
+    "manufacturer": "AK",
+    "set": "Intense (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pastel Violet",
+    "hex": "#FEE6F4",
+    "manufacturer": "AK",
+    "set": "Pastel (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Anodized Violet",
+    "hex": "#9D8696",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Violet",
+    "hex": "#74536E",
+    "manufacturer": "AK",
+    "set": "Intense (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Wwi German Lilac",
+    "hex": "#B193AF",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Wwi German Mauve",
+    "hex": "#80667F",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "WWI German Mauve",
+    "hex": "#4D3C4C",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Violet",
+    "hex": "#886DA4",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Violet -70-",
+    "hex": "#543A7B",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Violet -71-",
+    "hex": "#2C223D",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Amethyst Blue",
+    "hex": "#332A47",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Lilac",
+    "hex": "#656074",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Imperial Blue",
+    "hex": "#192152",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Prussian Blue",
+    "hex": "#0A0C1B",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ultramarine",
+    "hex": "#1E357B",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Blue",
+    "hex": "#0D265C",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Blue",
+    "hex": "#1E2D4C",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Blue Lights",
+    "hex": "#222836",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pla Sea Blue",
+    "hex": "#1D2941",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "FS 35450 Air Superiority Blue",
+    "hex": "#6E7A90",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "FS 36176 F-15 Dark Grey",
+    "hex": "#6E7A90",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Wwi French Artillery Grey",
+    "hex": "#545D6C",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Azure Blue",
+    "hex": "#7C9CC3",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Blue",
+    "hex": "#1A4067",
+    "manufacturer": "AK",
+    "set": "Intense (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "FS 36118 Medium Gunship Grey",
+    "hex": "#4A5664",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 83",
+    "hex": "#384452",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ocean Gray (fs35164)",
+    "hex": "#4B5B6B",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Azure Blue",
+    "hex": "#38668A",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sea Blue",
+    "hex": "#232F3B",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Intense Blue -77-",
+    "hex": "#19628F",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Prussian Blue / Blue Tank Crew Lights -74-",
+    "hex": "#2C3D4D",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Blue",
+    "hex": "#004064",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Cobalt Blue",
+    "hex": "#012136",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Gray",
+    "hex": "#668297",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Sky Blue -78-",
+    "hex": "#3398C4",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Pla Intermediate Blue",
+    "hex": "#285A75",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Light Prussian Blue",
+    "hex": "#132A38",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Wwi German Light Blue",
+    "hex": "#C8DEEC",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Night Blue",
+    "hex": "#0B1C26",
+    "manufacturer": "AK",
+    "set": "Ink (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Amt-7 Light Blue",
+    "hex": "#6790A6",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Strong Dark Blue",
+    "hex": "#04151F",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Star Blue",
+    "hex": "#014760",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sea Blue",
+    "hex": "#082533",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Air Superiority Blue Fs 35450",
+    "hex": "#89AFC2",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Light Blue -79-",
+    "hex": "#7EC3E0",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Pru Blue Bs381c/636",
+    "hex": "#526A76",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 5008 Grey-blue (graublau)",
+    "hex": "#293A42",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Blue",
+    "hex": "#163A48",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Amt-7 (a-28m) Light Blue",
+    "hex": "#688490",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Ducat Blue",
+    "hex": "#3A889F",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Amt-11 Blue-grey",
+    "hex": "#465960",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 78 (1941)",
+    "hex": "#80979F",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Sky Blue",
+    "hex": "#69B4C7",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ijn/ija Aotake",
+    "hex": "#015E70",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "M-485 Blue-grey",
+    "hex": "#70848B",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pla Light Blue",
+    "hex": "#93DBEA",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Aii Light Blue",
+    "hex": "#7BA3AD",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Sky Blue",
+    "hex": "#88C2CD",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7012 Basalt Grey",
+    "hex": "#778C91",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Aii Light Blue",
+    "hex": "#7FA6AD",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Fs 35190",
+    "hex": "#5C979F",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise -76-",
+    "hex": "#0F3E44",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Aggressor Blue Fs 35109",
+    "hex": "#3B6C71",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 65 (1938)",
+    "hex": "#85A1A4",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise",
+    "hex": "#004A4D",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise",
+    "hex": "#005E5E",
+    "manufacturer": "AK",
+    "set": "Ink (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Archaic Turquoise",
+    "hex": "#003839",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "French Army Grey-blue",
+    "hex": "#2F4747",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ocean Blue",
+    "hex": "#1E3636",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 78",
+    "hex": "#6A807E",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Snow Blue",
+    "hex": "#CAE4E1",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Blue",
+    "hex": "#829C99",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Sla Blue",
+    "hex": "#43605C",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Blue-green",
+    "hex": "#358578",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Aquatic Turquoise",
+    "hex": "#006557",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "A-18f Light Grey-blue",
+    "hex": "#87A6A0",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "American Blue -80-",
+    "hex": "#649E92",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Pla Cool Blue White",
+    "hex": "#B6D4CC",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Ija  3 Hairanshoku (grey Indigo)",
+    "hex": "#495E59",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Cockpit Turqoise",
+    "hex": "#367665",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Ao Midori Iro (blue -green)",
+    "hex": "#0D352C",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Ija  27 Ao Midori Iro (blue-green)",
+    "hex": "#02362A",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "A-18f Light Grey-blue",
+    "hex": "#83A398",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Mint Green",
+    "hex": "#008C5F",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Emerald",
+    "hex": "#036242",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Astral Beryllium",
+    "hex": "#799E8D",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green",
+    "hex": "#01663E",
+    "manufacturer": "AK",
+    "set": "Ink (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Grey-blue 1920s-1930s",
+    "hex": "#9AB2A4",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Blue-grey",
+    "hex": "#4A5E53",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Green",
+    "hex": "#029837",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Lizard Green",
+    "hex": "#175A31",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Emerald Metallic Green",
+    "hex": "#21753A",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Polizei / Waffen Ss Grün",
+    "hex": "#46564C",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Green",
+    "hex": "#1C6128",
+    "manufacturer": "AK",
+    "set": "Intense (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Blue",
+    "hex": "#B4C4B7",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Radome & Wheel Hub Green",
+    "hex": "#2C652E",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Green -51-",
+    "hex": "#325736",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "FS 34227 Green",
+    "hex": "#779579",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 65",
+    "hex": "#829A84",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Wwi German Fokker Grey",
+    "hex": "#7A8C7C",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green-grey",
+    "hex": "#3B4D3D",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Luminous Green",
+    "hex": "#73B72C",
+    "manufacturer": "AK",
+    "set": "Ink (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green",
+    "hex": "#212F22",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Green Sky",
+    "hex": "#8BB283",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pastel Blue",
+    "hex": "#BDDDB8",
+    "manufacturer": "AK",
+    "set": "Pastel (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Light Green",
+    "hex": "#59922B",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Western Appoaches Green",
+    "hex": "#709369",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green",
+    "hex": "#224618",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Green Surface Primer",
+    "hex": "#385B2F",
+    "manufacturer": "AK",
+    "set": "Primer (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pastel Green",
+    "hex": "#A9D099",
+    "manufacturer": "AK",
+    "set": "Pastel (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Wwi German Dark Green",
+    "hex": "#32452F",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ija  21 Midori Iro (green)",
+    "hex": "#2F422C",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Nato Green",
+    "hex": "#2B3F26",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Intermediate Grey",
+    "hex": "#648C45",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 82",
+    "hex": "#4D5B4A",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Wwi German Light Green",
+    "hex": "#71925B",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Green",
+    "hex": "#98C31E",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 76 Version 1",
+    "hex": "#A8B5A4",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Protective Green 1920s-1930s",
+    "hex": "#24361E",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze Green",
+    "hex": "#283524",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Sky",
+    "hex": "#A9C29B",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze Green",
+    "hex": "#273423",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Green Black / Waffen Spring/ Summer Dark Spots -40-",
+    "hex": "#1D2A19",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 76",
+    "hex": "#93A58B",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Midori Iro (green)",
+    "hex": "#304327",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Intermediate Green",
+    "hex": "#506E32",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Grass Green",
+    "hex": "#62832C",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Frog Green",
+    "hex": "#97B821",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Radome Green",
+    "hex": "#3F5232",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Black Green",
+    "hex": "#131E0D",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ivory -2-",
+    "hex": "#DEF2CD",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Splittermuster Green Spots",
+    "hex": "#303E27",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Lime Green",
+    "hex": "#819F1D",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pla Intense Green",
+    "hex": "#65803B",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Green",
+    "hex": "#2B3B1E",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Green 42",
+    "hex": "#46523E",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Cockpit Grey-green",
+    "hex": "#728067",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Faded Green",
+    "hex": "#7C8872",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Olive / Waffen Spring / Summer Light Green Spots -52-",
+    "hex": "#94AD48",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "A-19f Grass Green",
+    "hex": "#536639",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Olivgrün Base",
+    "hex": "#5F7537",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Light Green",
+    "hex": "#778F39",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "A-19f Grass Green",
+    "hex": "#52643A",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 63",
+    "hex": "#819071",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Green",
+    "hex": "#4B5F20",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Light Green",
+    "hex": "#788E43",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Waffen Green",
+    "hex": "#323F23",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Green 42",
+    "hex": "#4B5443",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Olive Green",
+    "hex": "#3E501C",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "WWI German Light Green",
+    "hex": "#404D31",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Amt-4 (a-24m) Green",
+    "hex": "#405021",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Beige / Splittermuster Light",
+    "hex": "#818F6C",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "FS 34258 Green",
+    "hex": "#80915A",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Forest Green (fs34079)",
+    "hex": "#2A3517",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Olivgrün Light",
+    "hex": "#849547",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Luminous Green",
+    "hex": "#CDD742",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Aii Green",
+    "hex": "#343F21",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze Green",
+    "hex": "#3A4131",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Gunship Green",
+    "hex": "#485335",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Olive Green",
+    "hex": "#2A3513",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 62 / RLM 82",
+    "hex": "#3D472C",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Aii Green",
+    "hex": "#323D1B",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Wwi German Grey-green Primer",
+    "hex": "#BAC4A9",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Semtex Green",
+    "hex": "#3C4725",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "Wwi French Green 1",
+    "hex": "#373F2A",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 6011 Resedagrün",
+    "hex": "#546038",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Yellow",
+    "hex": "#F6F101",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "French Green 1",
+    "hex": "#3C442F",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Russian 4bo Shine",
+    "hex": "#99A76C",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Modern Spanish Green",
+    "hex": "#2C341D",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Green Uniform Base",
+    "hex": "#303821",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 6011 Resedagrün",
+    "hex": "#616D3F",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Laser Yellow",
+    "hex": "#F5EF2B",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Greenish White",
+    "hex": "#E4EECC",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 6011b Resedagrün",
+    "hex": "#4C5631",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Light Grey / WWI French Uniform Light -63-",
+    "hex": "#8C9576",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Russian 4bo High Light",
+    "hex": "#727C48",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Alga Green",
+    "hex": "#555E1B",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Olive",
+    "hex": "#737B26",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 6011b Resedagrün",
+    "hex": "#5A6334",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Olive Green / M-43 Uniform Green Olive -43-",
+    "hex": "#434B26",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Russian 4bo Base",
+    "hex": "#535B36",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green (fs34102)",
+    "hex": "#363D1E",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "M3 (m) Mitsubishi Interior Green",
+    "hex": "#545C2D",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Green Uniform",
+    "hex": "#575F2C",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Russian 4bo Light Base",
+    "hex": "#5E663D",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 7008 Graugrün Opt 2",
+    "hex": "#6D7539",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7008 Graugrün Opt 2",
+    "hex": "#666E3F",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Silver Grey",
+    "hex": "#9BA37A",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Pistachio",
+    "hex": "#DCD225",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Interior Green",
+    "hex": "#41472D",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Uniform Lights",
+    "hex": "#6E7321",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Light Yellow Green",
+    "hex": "#6D7441",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Uniform Base",
+    "hex": "#595F23",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ae-9/aii Light Grey",
+    "hex": "#858C62",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Zinc Chromate Yellow",
+    "hex": "#E2D200",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Aircraft Grey Green",
+    "hex": "#494E38",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Olivgrün Shadow",
+    "hex": "#4A4F39",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Field Green Fs 34097",
+    "hex": "#686D2A",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pc10 Late",
+    "hex": "#3C412A",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Green",
+    "hex": "#41462F",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "J3 Hai-iro (grey)",
+    "hex": "#828771",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Zinc Chromate Yellow",
+    "hex": "#E2D000",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Uniform Lights -54-",
+    "hex": "#878A43",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Interior Yellow Green",
+    "hex": "#ACA300",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Australian Camouflage Green",
+    "hex": "#5F621F",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Nº1 Light Green (fs34151)",
+    "hex": "#5F621F",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Green-grey",
+    "hex": "#DFE4BC",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 6003 Olivgrün Opt.1",
+    "hex": "#4E5220",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Idf Green",
+    "hex": "#32361D",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "4b0 Russian Green",
+    "hex": "#53573E",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 02",
+    "hex": "#5A5E45",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "3b Au/zb Au",
+    "hex": "#1F2211",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Usmc Green Fs 34095",
+    "hex": "#585A19",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 6007 Grün",
+    "hex": "#2A2D1C",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 71",
+    "hex": "#3E4130",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Grey 5 L",
+    "hex": "#C4C7B4",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "Usmc Forest Green Nr28 (fs34079)",
+    "hex": "#3F422F",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Nº9 Olive Drab (fs33070)",
+    "hex": "#3D4023",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "WWI German Grey-green Primer",
+    "hex": "#70735E",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Lemon Yellow",
+    "hex": "#FFE121",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 62",
+    "hex": "#65684B",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Apc Interior Light Green (fs24533)",
+    "hex": "#C9CBA3",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Green / Filed Grey Lights -68-",
+    "hex": "#787A53",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Green Fs 34258",
+    "hex": "#7F815A",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Green Uniform Base -48-",
+    "hex": "#3E402B",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Grey",
+    "hex": "#B6B8A3",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Green 4bo",
+    "hex": "#4C4D25",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Sky / Fs 34424",
+    "hex": "#B3B59F",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 6014 Yellow Olive (gelboliv)",
+    "hex": "#6E705B",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Purulent Yellow",
+    "hex": "#EBD03B",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7050 F7 German Sand Beige",
+    "hex": "#696A48",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab Lustreless",
+    "hex": "#515232",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Uniform Shadow -46-",
+    "hex": "#494A2B",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb Shine",
+    "hex": "#F7EA8C",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Uniform Base -49-",
+    "hex": "#5D5D37",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Ija  29 Ki Midori Iro (yellow-green)",
+    "hex": "#767026",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Light Green Nº5",
+    "hex": "#4A4A26",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Green",
+    "hex": "#292907",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Silver Grey No.28",
+    "hex": "#9F9D6A",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Gilt Metal -85-",
+    "hex": "#B09B00",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 76 Late War Variation",
+    "hex": "#C1C19D",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ija  1 Hairyokushoku (grey-green)",
+    "hex": "#A7A896",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Blue Green / Green Uniform Shadows -41-",
+    "hex": "#2D2E1E",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 6003 Olivgrün Opt.2",
+    "hex": "#4C4D3B",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Bsc. Nº34 Slate",
+    "hex": "#535444",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Ice Yellow",
+    "hex": "#FEEE8E",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ki Midori Iro (yellow-green)",
+    "hex": "#766F27",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "FS 16440 Light Gull Gray",
+    "hex": "#A6A68A",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Green",
+    "hex": "#808064",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Radiant Yellow",
+    "hex": "#FFD409",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Bsc. Nº64 Portland Stone",
+    "hex": "#D5D098",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "M3 (n) Kakajima Interior Green",
+    "hex": "#4A4A30",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb High Light",
+    "hex": "#D8C664",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Green",
+    "hex": "#4A4A32",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Green Khaki",
+    "hex": "#4D4D35",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Green / Green Uniform Lights -66-",
+    "hex": "#636033",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Slate No.34",
+    "hex": "#4D4C2D",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Green",
+    "hex": "#9B9352",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Green",
+    "hex": "#898555",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Ijn M3 (m) Mitsubishi Interior Green",
+    "hex": "#666232",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Yellow",
+    "hex": "#FEDD58",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Us Interior Yellow Green",
+    "hex": "#868567",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Basic Intense Yellow",
+    "hex": "#FFCF00",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "RAL Cremeweiss",
+    "hex": "#E6DB9B",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "FS 36375 Light Ghost Grey",
+    "hex": "#A4A38F",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab Base",
+    "hex": "#58542E",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Idf Sand Grey 73",
+    "hex": "#797655",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Base Green (protective)",
+    "hex": "#373622",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Command Green",
+    "hex": "#312E0D",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Greyish Yellow",
+    "hex": "#BBB27B",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Amt-4 (a-24m) Green",
+    "hex": "#2C2B19",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Base Green (protective)",
+    "hex": "#383725",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "S.c.c. No.15 Olive Drab",
+    "hex": "#4D4B32",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab Shadow",
+    "hex": "#3D3C2A",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "FS 34102 Medium Green",
+    "hex": "#484735",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 80",
+    "hex": "#575644",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 81 Version 1",
+    "hex": "#575644",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ivory",
+    "hex": "#F3EEC8",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 6003 Olivgrün Opt.2",
+    "hex": "#3C3815",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Sahara Yellow",
+    "hex": "#B1930D",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab Light Base",
+    "hex": "#615C36",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7028 Dunkelgelb (initial)",
+    "hex": "#92864A",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab Dark Base",
+    "hex": "#4A4833",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Sooty Black",
+    "hex": "#5F5D48",
+    "manufacturer": "AK",
+    "set": "Ink (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "J3 Sp (amber Grey)",
+    "hex": "#807641",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Us Olive Base Uniform",
+    "hex": "#544C1E",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Cremeweiss",
+    "hex": "#E8DEAD",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Bsc. Nº31 Light Stone",
+    "hex": "#9E8F4E",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb Light Base",
+    "hex": "#A08D41",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Yellow",
+    "hex": "#FDC500",
+    "manufacturer": "AK",
+    "set": "Intense (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Old Gold",
+    "hex": "#B89402",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Mno 2036 Smalt Khaki Avion",
+    "hex": "#868267",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki / Splittermuster Base",
+    "hex": "#59553A",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "German Field Grey",
+    "hex": "#423E23",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "FS 36307 Light Sea Grey",
+    "hex": "#847E5C",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7028 Dg Iii Dunkelgelb",
+    "hex": "#D1B65D",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 02 Rlm-grau (1941)",
+    "hex": "#817C5E",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 7028 Dunkelgelb (variant)",
+    "hex": "#E3CF88",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Sand Yellow",
+    "hex": "#E9BD3A",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Sand",
+    "hex": "#EFD581",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab Base",
+    "hex": "#555032",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Doped Lenen Ver.2",
+    "hex": "#DCC985",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Acrylic Color",
+    "hex": "#FCC834",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Bleached Linen",
+    "hex": "#F5E8B4",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Field Grey Base  1 (green Uniform)",
+    "hex": "#423E25",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pastel Yellow",
+    "hex": "#FDDA76",
+    "manufacturer": "AK",
+    "set": "Pastel (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ija  7 Ohryuko Nana Go Shoku (Olive Brown)",
+    "hex": "#4F4929",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ijn M3 (n) Nakajima Interior Green",
+    "hex": "#4F4929",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Buff Light Shade",
+    "hex": "#B39D52",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Oily Steel",
+    "hex": "#A7A491",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Canvas Tone -65-",
+    "hex": "#9F8F53",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 02 Rlm-grau (1938)",
+    "hex": "#979481",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Portland Stone No.64",
+    "hex": "#F1DFA1",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 63",
+    "hex": "#7D7A67",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "A-21m Light Yellowish Brown",
+    "hex": "#8F8762",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 7009 Hellgrau",
+    "hex": "#65624F",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Light Stone No.61",
+    "hex": "#D1B359",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Splittermuster Base",
+    "hex": "#756C45",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 7008 Graugrün",
+    "hex": "#817136",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Us Dark Green",
+    "hex": "#423910",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Beige",
+    "hex": "#E2B848",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Grey / Field Grey Base -55-",
+    "hex": "#484534",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 74",
+    "hex": "#423F2E",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki Green Nº3 (new Service Colour)",
+    "hex": "#413E2D",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Pc10 Early",
+    "hex": "#403D2C",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Mustard Yellow",
+    "hex": "#C09F40",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Pearl",
+    "hex": "#F5EFD5",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Decomposed Flesh",
+    "hex": "#B7A261",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Vampiric Flesh",
+    "hex": "#CFBC81",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Sea Grey",
+    "hex": "#A19B81",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ijn J3 Sp (amber Grey)",
+    "hex": "#948E74",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Deck Tan / Grey Highlights -69-",
+    "hex": "#968F72",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 8031 F9 German Sand Beige",
+    "hex": "#BAAC7D",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Doped Linen",
+    "hex": "#C8BB8F",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Spanish Green Acrylic Color",
+    "hex": "#5A5336",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Sand -7-",
+    "hex": "#FFE090",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab Shine",
+    "hex": "#877A4D",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7028 Dg I Dunkelgelb",
+    "hex": "#9E8B50",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Ohryuko Nana Go Shoru (olive Brown)",
+    "hex": "#4E472A",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Idf Early Sand Yellow",
+    "hex": "#8F7F4B",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 7027 Grau",
+    "hex": "#827B5F",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rock Grey",
+    "hex": "#C1B897",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Buff Dark Shade",
+    "hex": "#857748",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "British Dark Olive Green Pfi",
+    "hex": "#49442E",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sand",
+    "hex": "#E6BC56",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 7028 Dunkelgelb (initial)",
+    "hex": "#A48A40",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Middle Stone",
+    "hex": "#867338",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Reflective Green",
+    "hex": "#352E11",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb Base",
+    "hex": "#847136",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Wood Base",
+    "hex": "#A5976A",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Ocher Khaki / M-44 Uniform Green Ocher Khaki -24-",
+    "hex": "#CA9C24",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 6040 F9 Helloliv",
+    "hex": "#675A30",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab High Lights",
+    "hex": "#6B6243",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Canvas Tone",
+    "hex": "#52492A",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "7k Russian Tan",
+    "hex": "#766A44",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow",
+    "hex": "#FAB711",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Light Grey Brown",
+    "hex": "#B4A270",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Brownish Green",
+    "hex": "#57460E",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Wooden Deck",
+    "hex": "#AD9557",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "Wooden Deck",
+    "hex": "#AD9557",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Tan",
+    "hex": "#F0C871",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Dry Light Mud",
+    "hex": "#AC914E",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Dry Light Mud",
+    "hex": "#AC914E",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Silver Grey",
+    "hex": "#E2D7B7",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 7028 Dunkelgelb Ausgabe 1944",
+    "hex": "#967B36",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Middle Stone",
+    "hex": "#8B7029",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Sand Surface Primer",
+    "hex": "#FDE3A6",
+    "manufacturer": "AK",
+    "set": "Primer (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "FS 33613 Radome Tan",
+    "hex": "#EDB94C",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Ocher Khaki",
+    "hex": "#A3853C",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "British Light Mud",
+    "hex": "#A5915E",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 8000 Gelbbraun",
+    "hex": "#877C5C",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Karekusa Iro (dry Grass)",
+    "hex": "#87784F",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "A-21m Light Yellowish Brown",
+    "hex": "#83744B",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dust",
+    "hex": "#AB9765",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Wood Base",
+    "hex": "#A59468",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Idf Sand Grey 1970s-1980s",
+    "hex": "#73643B",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Buff",
+    "hex": "#D1AC5C",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "New Iraqi Army Sand",
+    "hex": "#D8BC7D",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "New Iraqui Army Sand",
+    "hex": "#CCB277",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Bullet Metal Case",
+    "hex": "#C7910B",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Sand",
+    "hex": "#CC9B35",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Grimy Grey",
+    "hex": "#DFC998",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ija  30 Karekusa Iro (dry Grass)",
+    "hex": "#867855",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Mustard Yellow",
+    "hex": "#CB982F",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Camouflage Green",
+    "hex": "#4F411C",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Deck Tan",
+    "hex": "#CCC4AF",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Freshly Cut Timber",
+    "hex": "#C4B186",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Green Ochre",
+    "hex": "#A68236",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Camouflage Beige (hemp) Bs381c/389",
+    "hex": "#9C947F",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 8000 Gelbbraun",
+    "hex": "#846829",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Idf Green",
+    "hex": "#524B38",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Dirty Yellow",
+    "hex": "#ECA71C",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Yellow / Desert Uniform Lights -8-",
+    "hex": "#C49B4B",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Green-brown",
+    "hex": "#705923",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 04",
+    "hex": "#F8AC09",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb Ral 7028 Dark Yellow",
+    "hex": "#DBA849",
+    "manufacturer": "AK",
+    "set": "Primer (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre",
+    "hex": "#C7932D",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "British Sand Yellow",
+    "hex": "#EEB041",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sand / WWI British Uniform Light -11-",
+    "hex": "#826933",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb Shadow",
+    "hex": "#373121",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Light Earth",
+    "hex": "#D0B580",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Faded Yellow -5-",
+    "hex": "#FFAF10",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Sand / Desert Uniform Base -10-",
+    "hex": "#907131",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 04",
+    "hex": "#F1A502",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "WWI Brithish Khaki Brown Base",
+    "hex": "#3B3422",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Yellow",
+    "hex": "#FFC057",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb Dark Base",
+    "hex": "#695322",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Amt-1 Light Brown",
+    "hex": "#635B48",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "French Milky Coffee",
+    "hex": "#927A4A",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "British Sand Yellow",
+    "hex": "#E1A43A",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze -89-",
+    "hex": "#B78629",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Warm Grey",
+    "hex": "#B6A88B",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Australian Tan",
+    "hex": "#AE9463",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Grey",
+    "hex": "#907E5A",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Idf Modern Grey",
+    "hex": "#6D582D",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Sand 7",
+    "hex": "#967E50",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Japanese Brown",
+    "hex": "#966D1B",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 1039 F9 Sandbeige",
+    "hex": "#BB9B62",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7017 Dunkelbraun",
+    "hex": "#575040",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Light Sand",
+    "hex": "#BB9F6D",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "WWI Brithish Khaki Brown Highlights",
+    "hex": "#615233",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Brown",
+    "hex": "#AB7602",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 8020 Gelbbraun",
+    "hex": "#D6AF6E",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Oif & Oef – US Vehicles Base",
+    "hex": "#B8A178",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Middle Stone",
+    "hex": "#A67E39",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7008 Graugrün",
+    "hex": "#5B4F37",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Usmc Sand Fs 33711",
+    "hex": "#F8D092",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "British Khaki",
+    "hex": "#654D1F",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Yellow",
+    "hex": "#FEB449",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Australian Camouflage Brown",
+    "hex": "#AA8C5A",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Flesh",
+    "hex": "#EBA43A",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7027 Grau",
+    "hex": "#ACA08A",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "British Uniform Lights",
+    "hex": "#8C682A",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Luminous Flesh",
+    "hex": "#EDC180",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Uniform Base",
+    "hex": "#9A6A15",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Wooden Deck",
+    "hex": "#D4B78B",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Umber",
+    "hex": "#2D1E01",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Tan Yellow",
+    "hex": "#D19849",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Merdc Sand (fs30277)",
+    "hex": "#866E48",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "US Field Drab -23-",
+    "hex": "#926723",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Gold",
+    "hex": "#9E6806",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "French Army Desert Sand (sable Désert Ir)",
+    "hex": "#C39C65",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "French Army Desert Sand",
+    "hex": "#D0A66C",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Wwi French Milky Coffee",
+    "hex": "#9A7B4D",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze",
+    "hex": "#7F5405",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Radiant Flesh",
+    "hex": "#FEB254",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Reddish Grey",
+    "hex": "#7B6B52",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "6k Russian Brown",
+    "hex": "#52493A",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "British Uniform / WWI British Uniform Base -21-",
+    "hex": "#5E4B2D",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Bsc. Nº61 Khaki Drab",
+    "hex": "#544937",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Dark Earth",
+    "hex": "#4A4132",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "C2 Trainer Yellow",
+    "hex": "#E08D15",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Rusty Gold",
+    "hex": "#734B03",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Carc Tan 686a (fs33446)",
+    "hex": "#B69262",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Flesh",
+    "hex": "#D59442",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Umber",
+    "hex": "#1D1405",
+    "manufacturer": "AK",
+    "set": "Ink (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Yellow",
+    "hex": "#F49401",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Grey-brown",
+    "hex": "#705B3C",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Light Flesh",
+    "hex": "#FFDFB6",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 8031 F9 Sandbraun",
+    "hex": "#A37841",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Volcanic Yellow",
+    "hex": "#F09218",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Highlight Flesh",
+    "hex": "#F0B069",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Field Drab (fs30118)",
+    "hex": "#58401E",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab Surface Primer",
+    "hex": "#655238",
+    "manufacturer": "AK",
+    "set": "Primer (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dot44 Brown Base",
+    "hex": "#554631",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "S.c.c. No.2 Brown",
+    "hex": "#855F2E",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "British Uniform Base",
+    "hex": "#70542F",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Nº6 Earth Yellow (fs30257)",
+    "hex": "#A67437",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Radome Tan Fs 33613",
+    "hex": "#E7C7A1",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Brown",
+    "hex": "#A8773C",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Tan / Global Light",
+    "hex": "#946E3F",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Brown",
+    "hex": "#533914",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Flesh Tone",
+    "hex": "#C98230",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "FS 33531 Sand",
+    "hex": "#D9C0A2",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sunny Skin Tone",
+    "hex": "#FFA84F",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Tan Earth",
+    "hex": "#7D5C33",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Sand Fs 33531",
+    "hex": "#C6B49E",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 79 (1941)",
+    "hex": "#E6A058",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki Green No.3",
+    "hex": "#4F4231",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 2005 Luminous Orange (leuchtorange)",
+    "hex": "#DA7F0D",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 8020 Braun",
+    "hex": "#AC8355",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Tan",
+    "hex": "#CA8B48",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Nº13 Desert Sand",
+    "hex": "#97836B",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "British Khaki Brown Base",
+    "hex": "#534431",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Luminous Orange",
+    "hex": "#F18700",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Brown",
+    "hex": "#695032",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Brown",
+    "hex": "#695032",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Highlight Flesh",
+    "hex": "#FBCFA2",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Mud Brown",
+    "hex": "#705331",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Chocolate Brown",
+    "hex": "#5E4A32",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Nº6 Earth Yellow",
+    "hex": "#8A6133",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Ocher Orange",
+    "hex": "#F5A75F",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Denison Tan Base",
+    "hex": "#8F6C46",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Nº5 Earth Brown",
+    "hex": "#382B1B",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Wwi British Khaki Brown Base",
+    "hex": "#52412D",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Grim Brown",
+    "hex": "#211404",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Smoke",
+    "hex": "#734C21",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Basic Skin Tone",
+    "hex": "#F7B57B",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Leather",
+    "hex": "#574531",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Light Brown",
+    "hex": "#CF8139",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Carbon Black",
+    "hex": "#110801",
+    "manufacturer": "AK",
+    "set": "Ink (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rusty Tracks",
+    "hex": "#4D3B27",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Rusty Tracks",
+    "hex": "#4D3B27",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Brass",
+    "hex": "#A55D09",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Cork Brown / Waffen Spring/ Summer Highlight -25-",
+    "hex": "#876645",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "FS 30279 Desert Tan",
+    "hex": "#805C38",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 79",
+    "hex": "#694724",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Dark Earth",
+    "hex": "#71563B",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Tan",
+    "hex": "#CC864A",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "FS 30219 Dark Tan",
+    "hex": "#6B4C2D",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Nº13 Desert Sand (fs30279)",
+    "hex": "#A78464",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pastel Peach",
+    "hex": "#F59A54",
+    "manufacturer": "AK",
+    "set": "Pastel (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Field Drab",
+    "hex": "#7C5836",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 8008 Olive Brown (olivbraun)17ml",
+    "hex": "#9F7B5B",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Beige Red",
+    "hex": "#DE935A",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Waffen Brown",
+    "hex": "#634427",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 7017 Dunkelbraun",
+    "hex": "#4E3D2D",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 8017 Schokobraun",
+    "hex": "#453424",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Beige Brown",
+    "hex": "#8F5E36",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Nº5 Earth Brown (fs30099)",
+    "hex": "#4F3A27",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Chocolate (chipping)",
+    "hex": "#331E09",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 79 (1942)",
+    "hex": "#9C704D",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Leather Brown",
+    "hex": "#46311E",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Nato Brown",
+    "hex": "#654931",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "French Brown",
+    "hex": "#533A24",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Light Rust",
+    "hex": "#BE7845",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Light Rust",
+    "hex": "#BE7845",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Light Flesh -16-",
+    "hex": "#AD7449",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 8031 F9 German Sand Brown",
+    "hex": "#C8946F",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Red Primer Shine",
+    "hex": "#AC724A",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Old Rust",
+    "hex": "#4D3827",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Old Rust",
+    "hex": "#4D3827",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Varnished Wood",
+    "hex": "#7A5336",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Orange / Strong Ochre",
+    "hex": "#FC6C16",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Rusty Brass",
+    "hex": "#A04D0B",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Shadow Rust",
+    "hex": "#4B3D32",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Shadow Rust",
+    "hex": "#4B3D32",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Exhaust Silencer",
+    "hex": "#47392E",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Brown",
+    "hex": "#B1581E",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Light Orange",
+    "hex": "#F07A3C",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Orange",
+    "hex": "#EB5D0B",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Hull Red",
+    "hex": "#381A02",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Salmon",
+    "hex": "#F5A175",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Copper",
+    "hex": "#BD500B",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Orange",
+    "hex": "#FE5E14",
+    "manufacturer": "AK",
+    "set": "Intense (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "British Desert Pink Zi",
+    "hex": "#F09060",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Tin",
+    "hex": "#331702",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Wwi German Red Brown",
+    "hex": "#673512",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "WWI German Red Brown",
+    "hex": "#482D1A",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Sepia",
+    "hex": "#230D00",
+    "manufacturer": "AK",
+    "set": "Ink (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 8012 Rotbraun",
+    "hex": "#6E3D1D",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Rotbraun Light",
+    "hex": "#825133",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Orange",
+    "hex": "#FA682C",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Orange",
+    "hex": "#FE5102",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Light Rust",
+    "hex": "#DB5615",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Red Brown / Waffen Spring/ Summer Base -18-",
+    "hex": "#574539",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Rust",
+    "hex": "#915533",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Rust",
+    "hex": "#915533",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Copper -87-",
+    "hex": "#BB7956",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Wood Grain",
+    "hex": "#614635",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Black",
+    "hex": "#23160D",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Nato Brown",
+    "hex": "#493325",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Brown",
+    "hex": "#854A2A",
+    "manufacturer": "AK",
+    "set": "Intense (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Grey",
+    "hex": "#3F3128",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Mahogany Brown",
+    "hex": "#622A05",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Rust",
+    "hex": "#542303",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Cha Kasshoku (tea Colour)",
+    "hex": "#685245",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Ija  31 Cha Kasshoku (tea Colour)",
+    "hex": "#665043",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Burn Orange",
+    "hex": "#DB5E30",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Base Flesh",
+    "hex": "#824C30",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Wood Grain",
+    "hex": "#503A2D",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Cadmium Red",
+    "hex": "#E9582C",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Waffen Brown Grey",
+    "hex": "#4A392F",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Intense Red",
+    "hex": "#E34518",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Rotbraun Shadow",
+    "hex": "#6C422C",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Sickly Pink",
+    "hex": "#F6AF91",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Wwi French Brown",
+    "hex": "#4D2A17",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Amaranth Red",
+    "hex": "#CF4E27",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Rose",
+    "hex": "#D78464",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Light Flesh",
+    "hex": "#D1957B",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Nº8 Earth Red (fs30117)",
+    "hex": "#6D3D26",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Red Primer High Light",
+    "hex": "#704B39",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Base Flesh -17-",
+    "hex": "#6E4937",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Pastel Pink",
+    "hex": "#F9C1AA",
+    "manufacturer": "AK",
+    "set": "Pastel (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Light Red -33-",
+    "hex": "#F65539",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Red Primer Light Base",
+    "hex": "#624537",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Red Primer Base",
+    "hex": "#4F392E",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Red / Vermilion Cadmium Red.",
+    "hex": "#E32A18",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "RN Hull Red",
+    "hex": "#572711",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "Skin",
+    "hex": "#943718",
+    "manufacturer": "AK",
+    "set": "Ink (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Rust",
+    "hex": "#73402B",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Rust",
+    "hex": "#73402B",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Old Rose",
+    "hex": "#FE9679",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Rust",
+    "hex": "#9C4B30",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Tracks Surface Primer",
+    "hex": "#5D3B2C",
+    "manufacturer": "AK",
+    "set": "Primer (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Dark Brown 6k",
+    "hex": "#321507",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Red",
+    "hex": "#DC211A",
+    "manufacturer": "AK",
+    "set": "Intense (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Brick Red",
+    "hex": "#9E4429",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rotbraun Base",
+    "hex": "#43322A",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Penetrating Red",
+    "hex": "#B64026",
+    "manufacturer": "AK",
+    "set": "Ink (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Scarlet Red",
+    "hex": "#D03B27",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Vermillion",
+    "hex": "#C44C33",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Carmine",
+    "hex": "#B83E26",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Matt Red",
+    "hex": "#B5311C",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Blood Red",
+    "hex": "#C52219",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Red",
+    "hex": "#C61215",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Nº8 Earth Red",
+    "hex": "#572C1C",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Emblem Red -30-",
+    "hex": "#9E1F0C",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Red Acrylic Color",
+    "hex": "#BE4331",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Minium Red Surface Primer",
+    "hex": "#F2373D",
+    "manufacturer": "AK",
+    "set": "Primer (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Red Brown",
+    "hex": "#7A4231",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Saddle Brown",
+    "hex": "#683A2B",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Red",
+    "hex": "#533125",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Red Brown / Red Brown Leather -19-",
+    "hex": "#8E311F",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Dead Red",
+    "hex": "#F54949",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 8013 Schiffsbodenfarbe Iii Rot 5",
+    "hex": "#793E2E",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Foundry Red",
+    "hex": "#C53733",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Matt Red",
+    "hex": "#873A2A",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Dirty Red",
+    "hex": "#7F190D",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 8017 Rotbraun",
+    "hex": "#3C251D",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Black Red",
+    "hex": "#42271E",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Bordeaux Red",
+    "hex": "#A13B2F",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 8012 Rotbraun",
+    "hex": "#6D2114",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rust Surface Primer",
+    "hex": "#852F25",
+    "manufacturer": "AK",
+    "set": "Primer (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ruby",
+    "hex": "#CF4747",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Wine Red",
+    "hex": "#69140D",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "S.c.c. No.1a Very Dark Brown",
+    "hex": "#371E17",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Waffen Red Brown",
+    "hex": "#4B2D25",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Shadow Flesh -29-",
+    "hex": "#78342B",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Shadow Flesh",
+    "hex": "#90433B",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 8013 Rotbraun",
+    "hex": "#531812",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Reddish Black",
+    "hex": "#3D2823",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Magenta",
+    "hex": "#FF4C69",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Shadow Flesh",
+    "hex": "#48231D",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Shadow Flesh",
+    "hex": "#5D2C27",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Reddish Black",
+    "hex": "#3C2221",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Bsc. Nº49 Purple Brown",
+    "hex": "#473231",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Violet Red",
+    "hex": "#573536",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Intense Pink",
+    "hex": "#E9748F",
+    "manufacturer": "AK",
+    "set": "Intense (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "WWI German Lilac",
+    "hex": "#523839",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Magenta",
+    "hex": "#B1325F",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Laser Magenta",
+    "hex": "#6B102F",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Purple",
+    "hex": "#B47C89",
+    "manufacturer": "AK",
+    "set": "Ink (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Nato Black",
+    "hex": "#262425",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Black Primer",
+    "hex": "#232125",
+    "manufacturer": "AK",
+    "set": "Primer (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Varnish Matt",
+    "hex": "#DADBE1",
+    "manufacturer": "AK",
+    "set": "Primer (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Grey",
+    "hex": "#AEAFB4",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Primer",
+    "hex": "#C0C1C5",
+    "manufacturer": "AK",
+    "set": "Primer (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Navy Blue 5 N",
+    "hex": "#333438",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 83",
+    "hex": "#1B1E27",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Pb20 Dark Blue",
+    "hex": "#1B1F2A",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Gunship Grey Fs 36118",
+    "hex": "#5D616A",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Oxford",
+    "hex": "#353942",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Blue Base",
+    "hex": "#12161F",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Varnish Satin",
+    "hex": "#F5F6F8",
+    "manufacturer": "AK",
+    "set": "Primer (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ocean Gray",
+    "hex": "#555B67",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Aggressor Grey Fs 36251",
+    "hex": "#818284",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Amt-11 Blue Grey",
+    "hex": "#353638",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Dark Sea Grey Bs381c/638",
+    "hex": "#676A6F",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Grey-blue",
+    "hex": "#5F6772",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Ghost Grey Fs 36320",
+    "hex": "#89939C",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "F-15 Dark Grey (mod Eagle) Fs 36176",
+    "hex": "#6E7881",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Dark Camouflage Grey Bs381c/629",
+    "hex": "#72797F",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Light Ghost Grey Fs 36375",
+    "hex": "#9CA5AC",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "507c Admirality Light Grey",
+    "hex": "#909599",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "FS 36270 Medium Grey 17 Ml",
+    "hex": "#767F86",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Neutral Grey 43",
+    "hex": "#696E72",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Blue / Blue Tank Crew Base -73-",
+    "hex": "#1F282F",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Extra Dark Sea Grey Bs381c/640",
+    "hex": "#4C555C",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Ocean Grey",
+    "hex": "#4F5458",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Gull Grey Fs 36231",
+    "hex": "#7F8386",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Sea Blue",
+    "hex": "#36434C",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7001 Silver Grey (silbergrau)",
+    "hex": "#A5B2BA",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "WWI German Light Blue",
+    "hex": "#9FB0BA",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Grey Fs 36270",
+    "hex": "#84898C",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Medium Sea Grey Bs381c/637",
+    "hex": "#818C92",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "507a Admirality Dark Grey",
+    "hex": "#455056",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "FS 16473 Adc Grey",
+    "hex": "#AEBBC1",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "French Greyish Blue",
+    "hex": "#415057",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "M-485 Blue Gray",
+    "hex": "#6B7E85",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Camouflage (barley) Grey Bs381c/626",
+    "hex": "#949C9E",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "FS 35237 Medium Grey",
+    "hex": "#61696B",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Blue",
+    "hex": "#747879",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "French Army Grey-blue (gris/bleu Moyen Clair A625)",
+    "hex": "#40484A",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 66 (1938)",
+    "hex": "#343C3E",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Deck Blue 20 B",
+    "hex": "#272F31",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "Ijn Q1 Anti-glare Blue-black",
+    "hex": "#1B2325",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pla Dark Blue",
+    "hex": "#304246",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "A-14 Interior Steel Grey",
+    "hex": "#637174",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Silver",
+    "hex": "#A0AAAC",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "French Artillery Grey",
+    "hex": "#5D6769",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Grey / German Grey Uniform -58-",
+    "hex": "#2A3436",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Ocean Grey",
+    "hex": "#5C6769",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "FS 35164 Intermediate Blue",
+    "hex": "#364143",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Amt-12 Dark Grey",
+    "hex": "#293436",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Spectrum Blue",
+    "hex": "#B4BEBF",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "D2 Green Black",
+    "hex": "#1A2425",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sea Blue / WWI French Uniform Shadow -72-",
+    "hex": "#151F20",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Anthracite Grey",
+    "hex": "#1C2A2B",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Greyish Blue / WWI French Uniform Base -75-",
+    "hex": "#3B4F50",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 76 Version 2",
+    "hex": "#AEBEBE",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Sla Blue",
+    "hex": "#566868",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgrau Dark Base",
+    "hex": "#3B4141",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Battleship Grey",
+    "hex": "#768A89",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "HairAKanshoku (grey Indigo)",
+    "hex": "#485B59",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Blue / Grey Blue / German Grey Uniform Light -62-",
+    "hex": "#64706E",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Ijn D2 Green Black",
+    "hex": "#253532",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 78 (1942)",
+    "hex": "#889D98",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Light Grey Fs 36495",
+    "hex": "#C3C7C6",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Sky Grey",
+    "hex": "#A0A4A3",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ocean Gray 5o",
+    "hex": "#464A49",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "WWI German Dark Green",
+    "hex": "#262A29",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Ral 7021 Dunkelgrau",
+    "hex": "#1D2120",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Grey",
+    "hex": "#C7D0CD",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "FS 36320 Dark Ghost Green",
+    "hex": "#757E7B",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Adc Grey Fs 16473",
+    "hex": "#9FAAA6",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Periscope Shade",
+    "hex": "#282E2C",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "FS 36251 Agressor Grey",
+    "hex": "#75807C",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sea Blue",
+    "hex": "#0D1814",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Grey",
+    "hex": "#74857D",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Dull Dark Green Fs 34092",
+    "hex": "#485750",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Q1 Anti-glare Blue-blacl",
+    "hex": "#151716",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "B5 Dark Blue Grey",
+    "hex": "#626D67",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 65 (1941)",
+    "hex": "#90A096",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Western Appoaches Blue",
+    "hex": "#C1D1C6",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "507b Admirality Medium Grey",
+    "hex": "#585E5A",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "Extra Dark Green",
+    "hex": "#243128",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "French Army Green",
+    "hex": "#4B584E",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Duck Egg Blue Fs 35622",
+    "hex": "#C3CFC5",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Sea Blue 5 S",
+    "hex": "#363B37",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "Ijn D1 Deep Green Black",
+    "hex": "#29352B",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "FS 35622 Light Blue 17 Ml",
+    "hex": "#CDDBCE",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green",
+    "hex": "#293029",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "D1 Deep Green Black",
+    "hex": "#181F18",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dull Dark Green (fs 34092) 17 Ml",
+    "hex": "#252F24",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 73",
+    "hex": "#414840",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Neutral Grey",
+    "hex": "#696E68",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Basalt Grey",
+    "hex": "#5B605A",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "WWI German Fokker Grey",
+    "hex": "#3A3F39",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "3b Au Basic Protector",
+    "hex": "#3B4039",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Intermediate Blue",
+    "hex": "#676966",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "French Blue",
+    "hex": "#545653",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgrau Base",
+    "hex": "#454744",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Idf Sinai Grey 82",
+    "hex": "#4C5248",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Protective Green",
+    "hex": "#43493B",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 81 Version 2",
+    "hex": "#464C3E",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Australian Black",
+    "hex": "#32352E",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 70",
+    "hex": "#272924",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "B20 Light Grey",
+    "hex": "#80837A",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "French Army Green (vert Kaki)",
+    "hex": "#4A4D44",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 70",
+    "hex": "#45483F",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "French Green  2",
+    "hex": "#30332A",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Laf Green",
+    "hex": "#33362D",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "MS3 Medium Green Grey",
+    "hex": "#6B6F60",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#101207",
+    "manufacturer": "AK",
+    "set": "Intense (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Mig-25/mig-31 Grey",
+    "hex": "#BFC0BB",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ijn J3 Hai-iro (grey)",
+    "hex": "#919388",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Insignia White Fs 17875",
+    "hex": "#E5E7DA",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 6003 Olivgrün Opt.1",
+    "hex": "#46483D",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Neutral Grey 43",
+    "hex": "#6A6B66",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Grey",
+    "hex": "#494A45",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Us Army Helo Drab Fs 34031",
+    "hex": "#464742",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 72",
+    "hex": "#454641",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ae-9/aii Light Grey",
+    "hex": "#D3D4CE",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 75",
+    "hex": "#40413C",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 66",
+    "hex": "#2D2E29",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Flat Black",
+    "hex": "#2B2C27",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Field Grey Base  2 (grey Uniform)",
+    "hex": "#424437",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Granite Grey / Field Grey Base 2 -56-",
+    "hex": "#45473A",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Nato Green",
+    "hex": "#45473A",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Light Aircraft Grey Bs381c/627",
+    "hex": "#AFB0AA",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Laf Green",
+    "hex": "#2E3022",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "FS 34079 Dark Green",
+    "hex": "#36382A",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Graphite",
+    "hex": "#6C6E60",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Olive Green Pfi Disruptive",
+    "hex": "#404234",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 66 (1941)",
+    "hex": "#51524C",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Lead Grey",
+    "hex": "#464741",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 73",
+    "hex": "#22231B",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "HairAKyokushoku (grey-green)",
+    "hex": "#A7A898",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "M-485 Light Gray",
+    "hex": "#959686",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab Nº9",
+    "hex": "#323325",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Offwhite",
+    "hex": "#EBEBE1",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "White Grey",
+    "hex": "#F5F5ED",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Cockpit Grey",
+    "hex": "#858579",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Gull Grey Fs 16440",
+    "hex": "#ADADA3",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Pc10 Late",
+    "hex": "#36362A",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Middle Grey",
+    "hex": "#8B8B81",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Middle Grey",
+    "hex": "#8B8B81",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Dark Green",
+    "hex": "#56564C",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Smoke Black",
+    "hex": "#2B2B21",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7037 Dunkelgrau 51",
+    "hex": "#707068",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "English Grey",
+    "hex": "#6D6D65",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Medium Sea Grey",
+    "hex": "#6B6B63",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Ash Grey",
+    "hex": "#42423A",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Dark Green",
+    "hex": "#2E2E26",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7021 Dunkelgrau",
+    "hex": "#303028",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "German Grey",
+    "hex": "#383830",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgrau High Light",
+    "hex": "#61615F",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Gun Metal",
+    "hex": "#4E4E4C",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgrau Light Base",
+    "hex": "#4D4D4B",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Basalt Grey / Black Uniform",
+    "hex": "#41413F",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgrau Shadow",
+    "hex": "#3C3C3A",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 72",
+    "hex": "#1F1F1D",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Black Uniform Base",
+    "hex": "#10100E",
+    "manufacturer": "AK",
+    "set": "Figures (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Camouflage Grey Fs 36622",
+    "hex": "#C1BFB2",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Haze Grey 5 H",
+    "hex": "#767467",
+    "manufacturer": "AK",
+    "set": "Naval",
+    "type": "standard"
+  },
+  {
+    "name": "FS 36622 Camouflage Grey",
+    "hex": "#A19E8D",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Light Grey",
+    "hex": "#A09D8C",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Russian 4bo Dark Base",
+    "hex": "#373528",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7044 Silk Grey (seidengrau)",
+    "hex": "#B7B5A9",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Raf Dark Slate Grey",
+    "hex": "#5E5C50",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 71",
+    "hex": "#504E42",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Wwi French Green 2",
+    "hex": "#2A281C",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Ana 613 Olive Drab",
+    "hex": "#595647",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Olive Drab 41",
+    "hex": "#524F40",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Olive Drab 41",
+    "hex": "#524F40",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Natural Steel",
+    "hex": "#A7A6A1",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 74",
+    "hex": "#595853",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Stone Grey",
+    "hex": "#53524D",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Sky Grey",
+    "hex": "#BBBAB6",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7030 Stone (steingrau) Grey",
+    "hex": "#908D84",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Ana613 Olive Drab",
+    "hex": "#5A564A",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Tracks",
+    "hex": "#3F3B2F",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Tracks",
+    "hex": "#3F3B2F",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 80",
+    "hex": "#332F23",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7038 Hellgrau",
+    "hex": "#BAB6AB",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Tenebrous Grey",
+    "hex": "#302C21",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Rubber Black",
+    "hex": "#29251A",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Faded White -3-",
+    "hex": "#E7E4DD",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Faded Green",
+    "hex": "#3E382A",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgrau Shine",
+    "hex": "#A8A7A5",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Have Glass Grey Fs 36170",
+    "hex": "#6E6D6B",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sea Grey",
+    "hex": "#7B7873",
+    "manufacturer": "AK",
+    "set": "Standard (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7037 Dunkelgrau",
+    "hex": "#5A5752",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Grey (fs 36081)",
+    "hex": "#25221D",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Idf Sinai Grey Modern",
+    "hex": "#585147",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Black Uniform Base",
+    "hex": "#2A2319",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 61 / RLM 81",
+    "hex": "#3C3429",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 81 Version 3",
+    "hex": "#5A5044",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Grey / Field Grey Shadows -57-",
+    "hex": "#2F2A24",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Umber / British Uniform Shadow -35-",
+    "hex": "#2B2620",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Umber",
+    "hex": "#3D362E",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Umber",
+    "hex": "#3D362E",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "FS 37886 Offwhite",
+    "hex": "#EEE5DC",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Weathered Wood",
+    "hex": "#463D34",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Olive Drab / US Olive Drab -39-",
+    "hex": "#41372D",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Pc12",
+    "hex": "#3E352C",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Pc12",
+    "hex": "#3E352C",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Brown",
+    "hex": "#33291F",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Black",
+    "hex": "#2B2622",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Russian 4bo Shadow",
+    "hex": "#373330",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Red Brown",
+    "hex": "#42332C",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 61",
+    "hex": "#58504D",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Chipping Color",
+    "hex": "#362E2B",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Chipping Color",
+    "hex": "#362E2B",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Red Primer Shadow",
+    "hex": "#382D29",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Red Primer Dark Base",
+    "hex": "#43342F",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Black Grey / Bla Uniform",
+    "hex": "#2B2321",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Black Rubber",
+    "hex": "#211917",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Brown",
+    "hex": "#4D4948",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Titanium White",
+    "hex": "#FFFFFF",
+    "manufacturer": "AK",
+    "set": "Ink (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Washable White Paint",
+    "hex": "#FFFFFF",
+    "manufacturer": "AK",
+    "set": "AFV (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Washable White Paint",
+    "hex": "#FFFFFF",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "AK",
+    "set": "Intense (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "White Acrylic Color",
+    "hex": "#FFFFFF",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Varnish Gloss",
+    "hex": "#FEFEFE",
+    "manufacturer": "AK",
+    "set": "Primer (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "FS 17875 White",
+    "hex": "#FBFBFB",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "White -1-",
+    "hex": "#F5F5F5",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "White Primer",
+    "hex": "#EAEAEA",
+    "manufacturer": "AK",
+    "set": "Primer (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Metal Medium",
+    "hex": "#E0E0E0",
+    "manufacturer": "AK",
+    "set": "Auxiliary (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Gloss Medium",
+    "hex": "#D9D9D9",
+    "manufacturer": "AK",
+    "set": "Auxiliary (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Glaze Medium",
+    "hex": "#D5D5D5",
+    "manufacturer": "AK",
+    "set": "Auxiliary (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Retarder",
+    "hex": "#D5D5D5",
+    "manufacturer": "AK",
+    "set": "Auxiliary (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Silver & Metal Midtones",
+    "hex": "#D2D2D2",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Aluminium Chipping",
+    "hex": "#D0D0D0",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Glaze Medium -90-",
+    "hex": "#B7B7B7",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Aluminium",
+    "hex": "#AFAFAF",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Matte Medium",
+    "hex": "#AFAFAF",
+    "manufacturer": "AK",
+    "set": "Auxiliary (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Crackle Medium",
+    "hex": "#ACACAC",
+    "manufacturer": "AK",
+    "set": "Auxiliary (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Gun Metal -88-",
+    "hex": "#7E7E7E",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Aluminium",
+    "hex": "#787878",
+    "manufacturer": "AK",
+    "set": "Metallic (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Nato Black",
+    "hex": "#2F2B2C",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Rlm 75",
+    "hex": "#6D6D6D",
+    "manufacturer": "AK",
+    "set": "Air (3rd Gen)",
+    "type": "standard"
+  },
+  {
+    "name": "Gun Metal",
+    "hex": "#5C5C5C",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "A-14 Interior Steel Grey",
+    "hex": "#4A4A4A",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Rubber / Tires",
+    "hex": "#383838",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Black Grey",
+    "hex": "#2B2B2B",
+    "manufacturer": "AK",
+    "set": "AFV",
+    "type": "standard"
+  },
+  {
+    "name": "Amt-12 Dark Grey",
+    "hex": "#292929",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Satin Black",
+    "hex": "#262626",
+    "manufacturer": "AK",
+    "set": "General",
+    "type": "standard"
+  },
+  {
+    "name": "Amt-7 (a-26m) Black",
+    "hex": "#0A0A0A",
+    "manufacturer": "AK",
+    "set": "Air",
+    "type": "standard"
+  },
+  {
+    "name": "Pure Black -84-",
+    "hex": "#000000",
+    "manufacturer": "AK",
+    "set": "Figures",
+    "type": "standard"
+  }
+]
