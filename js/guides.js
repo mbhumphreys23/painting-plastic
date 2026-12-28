@@ -40,7 +40,7 @@ export function guideCard(g) {
 }
 export function gallery() {
   const all = guides();
-  const h = head("Paint guides", { right: all.length ? `<a class="btn pri" href="#/new-guide">${icon("plus")}Add a guide</a>` : "" });
+  const h = head("Paint guides", { back: "#/tools", right: all.length ? `<a class="btn pri" href="#/new-guide">${icon("plus")}Add a guide</a>` : "" });
   if (!all.length) return h + `<div class="intro">${demoBand()}<h2>Paint any guide with the paints you have</h2><p>Save a guide you found online and list its paints. You'll see which ones you own, and the closest match from your inventory for each one you don't.</p><div class="btns"><a class="btn pri" href="#/new-guide">Add a guide</a></div></div>`;
   const ready = all.filter((g) => { const p = plan(g); return p.all.length && !p.none.length; }).length;
   return h + (all.length > 5 ? searchBox("Search guides and the paints in them", gv.q) : "") + `<div class="pills">${[["", "All", all.length], ["ready", "Ready to paint", ready], ["short", "Missing paints", all.length - ready]].map(([k, l, n]) => `<button data-act="g-only" data-v="${k}" aria-pressed="${gv.only === k}">${l} <small>${n}</small></button>`).join("")}</div><div id="list">${galleryList()}</div>`;

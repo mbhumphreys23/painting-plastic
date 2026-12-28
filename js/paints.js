@@ -5,7 +5,6 @@ import * as C from "./catalog.js";
 import { guideCard, plan } from "./guides.js";
 import { stageBar, tally, modelRow } from "./models.js";
 import { around } from "./swipe.js";
-import { toolLinks } from "./tools.js";
 import { esc, icon, pot, chip, strip, finish, row, rows, head, searchBox, empty, plural, sub } from "./ui.js";
 
 const link = (p) => `#/paint/${encodeURIComponent(p.id)}`;
@@ -39,7 +38,6 @@ export function home() {
   if (sch) h += `<section><div class="sh"><h2>Try this scheme</h2><button data-act="shuffle">Show another</button></div><p class="lead">${sch.label}, all from paints you own.</p><div class="lad">${sch.parts.map(([part, p]) => `<a href="${link(p)}" style="background:${finish(p)};color:${ink(p.h)}"><span>${part}</span><span>${esc(p.n)}</span></a>`).join("")}</div><div class="btns"><button class="btn" data-act="use-scheme">Start a palette with these</button></div></section>`;
   if (low.length) h += `<section><div class="sh"><h2>Running low</h2><a href="#/paints/low">See all</a></div><div class="scrollx">${low.slice(0, 12).map((p) => card(p)).join("")}</div></section>`;
   if (recent.length) h += `<section><div class="sh"><h2>Newest paints</h2><a href="#/paints">All ${own.length}</a></div><div class="scrollx">${recent.map((p) => card(p)).join("")}</div></section>`;
-  h += `<section class="phone"><div class="sh"><h2>Tools</h2></div>${toolLinks()}</section>`;
   return h + `</div>`;
 }
 
