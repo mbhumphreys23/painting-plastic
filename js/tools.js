@@ -1,5 +1,5 @@
 // Bench tools: match a color, pick from a photo, mix, color wheel, near-twins, coverage, new paints, settings.
-import { S, mine, photoURL } from "./store.js";
+import { S, mine, photoURL, recipe, models, total } from "./store.js";
 import { FAMILIES, hex, hsl, ink, lab, mainColors, mixPaint } from "./color.js";
 import * as C from "./catalog.js";
 import { $, esc, icon, pot, chip, finish, head, empty, plural, rows, row, openSheet } from "./ui.js";
@@ -7,17 +7,18 @@ import { $, esc, icon, pot, chip, finish, head, empty, plural, rows, row, openSh
 const link = (p) => `#/paint/${encodeURIComponent(p.id)}`;
 const flat = (...c) => `<span class="art" style="background:${c.length > 1 ? `linear-gradient(90deg,${c.map((x, i) => `${x} ${100 * i / c.length}% ${100 * (i + 1) / c.length}%`).join(",")})` : c[0]}"></span>`;
 
-export function tools() {
+export function tools() { return head("Tools") + toolLinks(); }
+export function toolLinks() {
   const wheel = `conic-gradient(#B3202A,#E4701E,#EDBE2B,#3B8A45,#178C8C,#2459B0,#6A3A93,#D2558F,#B3202A)`;
   const t = [
     ["match", flat("#7E1F22", "#A83A2E", "#D26B46"), "Match a color", "Pick any color, or tap it in a photo, and see the closest paints."],
     ["mix", flat("#2459B0", "#3B7A4F", "#EDBE2B"), "Try a mix", "See roughly what two or three paints make together."],
     ["wheel", `<span class="art" style="background:${wheel};border-radius:50%"></span>`, "Color wheel", "Your paints laid out by hue, so gaps and contrasts show up."],
     ["twins", flat("#3F6B3B", "#426E3D"), "Near twins", "Paints you own that are almost the same color."],
-    ["range", flat("#C8A24A", "#929C9F"), "What you're missing", "How much of each color and type your rack covers."],
+    ["range", flat("#C8A24A", "#929C9F"), "What you're missing", "How much of each color and type your inventory covers."],
   ];
   if (fresh().length) t.push(["new", flat("#6A3A93", "#D2558F"), "New in the shops", "Paints the brands added recently."]);
-  return head("Tools") + `<nav class="tl" aria-label="Tools">${t.map(([k, a, n, d]) => `<a href="#/tools/${k}">${a}<span><strong>${n}</strong><small>${d}</small></span></a>`).join("")}</nav>`;
+  return `<nav class="tl" aria-label="Tools">${t.map(([k, a, n, d]) => `<a href="#/tools/${k}">${a}<span><strong>${n}</strong><small>${d}</small></span></a>`).join("")}</nav>`;
 }
 export const fresh = () => { const cut = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10); return C.all().filter((p) => p.d && p.d >= cut).sort((a, b) => b.d.localeCompare(a.d)); };
 
@@ -40,7 +41,7 @@ export const ph = { h: "#808080", kind: "solid", own: true, pal: "", sec: "", ct
 export async function photoPicker(src, { pal = "", sec = "" } = {}) {
   const im = new Image(); im.src = src; await im.decode();
   const k = Math.min(1, 900 / Math.max(im.width, im.height)), w = Math.round(im.width * k), h = Math.round(im.height * k);
-  const p = S().palettes[pal];
+  const p = recipe(pal);
   Object.assign(ph, { pal, sec: sec || p?.sections[0]?.id || "", own: pal ? C.owned().length > 0 : mt.own });
   openSheet(`<h2 id="sheetT">${pal ? "Find paints from the photo" : "Tap a color"}</h2><p class="lead">Tap or drag on the photo. The circle shows the color under your finger.</p><div class="picker" id="phBox"><canvas id="phC" width="${w}" height="${h}"></canvas><span class="dot" id="phDot" hidden></span></div><div class="dots" id="phMains" role="group" aria-label="Main colors in the photo"></div>${pal ? `<label class="f"><span>Add to</span><select data-ch="ph-sec">${p.sections.map((s) => `<option value="${s.id}" ${s.id === ph.sec ? "selected" : ""}>${esc(s.name || "Unnamed part")}</option>`).join("")}</select></label>${kindPick(ph, "ph")}<div id="phList"></div>` : ""}<div class="addbar"><button class="btn pri" data-act="${pal ? "close-sheet" : "match-use"}">${pal ? "Done" : "Match this color"}</button></div>`, "tall");
   const c = $("#phC"), x = c.getContext("2d", { willReadFrequently: true });
@@ -117,11 +118,11 @@ export const news = () => head("New in the shops", { back: "#/tools" }) + rows(f
 // ---------- settings ----------
 export function settings() {
   const pr = S().set.primer || "auto", st = S();
-  const sw = [["auto", "Automatic", "linear-gradient(90deg,#C3C8C9 50%,#1E2426 50%)"], ["grey", "Grey", "#C3C8C9"], ["black", "Black", "#1E2426"], ["bone", "Bone", "#D8CDB4"], ["red", "Red", "#6E1F1C"]];
+  const sw = [["auto", "Automatic", "linear-gradient(90deg,#E5E7EA 50%,#22252D 50%)"], ["grey", "Grey", "#E5E7EA"], ["black", "Black", "#22252D"], ["bone", "Bone", "#E3DAC5"], ["red", "Red", "#561A1E"]];
   return head("Settings", { back: "#/" }) + `<h2 class="sh">Prime the app</h2><div class="primers" role="group" aria-label="App color">${sw.map(([k, l, c]) => `<button data-act="primer" data-v="${k}" aria-pressed="${pr === k}"><i style="background:${c}"></i>${l}</button>`).join("")}</div><p class="lead" style="margin-top:12px">Automatic is grey by day and black when your phone is in dark mode.</p>
 <section><h2 class="sh">Import paints</h2><p class="lead">Coming from another paint app, such as paintRack? Bring your collection in from a CSV file.</p><div class="btns"><a class="btn" href="#/import">Import from another app</a></div></section>
-<section><h2 class="sh">Backup</h2><p class="lead">Your paints, palettes and photos are saved only on this device. Save a backup file now and then, and use it to move to a new phone.</p><div class="btns"><button class="btn pri" data-act="backup">Save a backup</button><button class="btn" data-act="restore">Restore from a backup</button></div></section>
-<section><h2 class="sh">What's saved here</h2><p>${plural(Object.values(st.paints).filter((p) => p.own).length, "paint")} owned, ${plural(Object.keys(st.palettes).length, "palette")}, ${plural(Object.values(st.palettes).reduce((n, p) => n + p.photos.length, 0), "palette photo")}.</p></section>
-<section><h2 class="sh">About the colors</h2><p class="lead">The catalog has ${C.all().length.toLocaleString()} paints. On-screen colors are approximate. This is a personal hobby app and isn't connected to any of the paint brands. <a class="link" href="pipeline/sources/README.md">Color data credits</a></p></section>`;
+<section><h2 class="sh">Backup</h2><p class="lead">Your paints, models, guides, palettes and photos are saved only on this device. Save a backup file now and then, and use it to move to a new phone.</p><div class="btns"><button class="btn pri" data-act="backup">Save a backup</button><button class="btn" data-act="restore">Restore from a backup</button></div></section>
+<section><h2 class="sh">What's saved here</h2><p>${plural(Object.values(st.paints).filter((p) => p.own).length, "paint")}, ${plural(models().reduce((n, m) => n + total(m), 0), "model")}, ${plural(Object.keys(st.guides).length, "guide")} and ${plural(Object.keys(st.palettes).length, "palette")}. ${plural([st.palettes, st.guides, st.models].flatMap((o) => Object.values(o)).reduce((n, p) => n + p.photos.length, 0), "photo")}.</p></section>
+<section><h2 class="sh">About the colors</h2><p class="lead">The catalog has ${C.all().length.toLocaleString()} paints. On-screen colors are approximate. This is a personal hobby app and isn't connected to any of the paint brands or guide authors. <a class="link" href="pipeline/sources/README.md">Color data credits</a></p></section>`;
 }
 export { finish };

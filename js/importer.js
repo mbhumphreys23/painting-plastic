@@ -1,4 +1,4 @@
-// The import screen: choose a CSV from another paint app, check the matches, add them to the rack.
+// The import screen: choose a CSV from another paint app, check the matches, add them to your inventory.
 import { S, mine, setPaint, save, uid } from "./store.js";
 import * as C from "./catalog.js";
 import { decode, matchRows, readRows, typeFor } from "./csv.js";
@@ -24,7 +24,7 @@ export const anyNew = () => going().some(isNew);
 
 export function screen() {
   const pick = `<button class="btn ${im.found ? "" : "pri"}" data-act="import-pick">${im.found ? "Choose another file" : "Choose a file"}</button>`;
-  if (!im.found) return head("Import paints", { back: "#/settings", lead: "Bring in your collection from another paint app, such as paintRack. Export it there as a CSV file, then choose that file here." }) + `<div class="btns">${pick}</div><section><h2 class="sh">What happens</h2><p class="lead">You see what was matched before anything is saved. Importing only adds paints, so what's already on your rack stays.</p></section>`;
+  if (!im.found) return head("Import paints", { back: "#/settings", lead: "Bring in your collection from another paint app, such as paintRack. Export it there as a CSV file, then choose that file here." }) + `<div class="btns">${pick}</div><section><h2 class="sh">What happens</h2><p class="lead">You see what was matched before anything is saved. Importing only adds paints, so what's already in your inventory stays.</p></section>`;
   const sure = of("sure"), check = of("check"), none = of("none"), have = sure.filter((m) => !isNew([m.row, m.pick])).length;
   let h = head("Import paints", { back: "#/settings", lead: `${esc(im.file)}: ${plural(im.found.length, "paint")}, ${sure.length} matched${have ? ` (${have} already saved)` : ""}.${im.skipped ? ` ${plural(im.skipped, "line")} marked as not owned left out.` : ""}` })
     + `<div class="btns"><button class="btn pri" id="imGo" data-act="import-go" ${anyNew() ? "" : "disabled"}>${label()}</button>${pick}</div>`;

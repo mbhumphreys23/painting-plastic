@@ -3,14 +3,17 @@ import * as St from "./store.js";
 import * as C from "./catalog.js";
 import * as Pn from "./paints.js";
 import * as Pl from "./palettes.js";
+import * as Gd from "./guides.js";
+import * as Md from "./models.js";
+import { cleanLink, readModels, siteOf, titleFrom } from "./guidetext.js";
 import * as T from "./tools.js";
 import * as Im from "./importer.js";
 import { mixPaint } from "./color.js";
 import { $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } from "./ui.js";
 
 const S = St.S, main = $("#main");
-const TABS = [["", "Home", "home"], ["paints", "My paints", "paints"], ["palettes", "Palettes", "palettes"], ["catalog", "Catalog", "catalog"], ["tools", "Tools", "tools"]];
-const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools" };
+const TABS = [["", "Home", "home"], ["paints", "Inventory", "shelf"], ["guides", "Guides", "guides"], ["palettes", "Palettes", "palettes"], ["catalog", "Catalog", "catalog"], ["tools", "Tools", "tools"]];
+const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", guides: "guides", guide: "guides", "new-guide": "guides", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools" };
 const route = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
 
 function screen([a, b]) {
@@ -24,6 +27,12 @@ function screen([a, b]) {
     case "palettes": return Pl.gallery();
     case "palette": return Pl.palette(b);
     case "tools": return ({ match: T.match, mix: T.mixer, wheel: T.wheel, twins: T.twins, range: T.coverage, new: T.news }[b] || T.tools)();
+    case "models": return Md.list();
+    case "model": return Md.model(b);
+    case "new-model": return Md.form();
+    case "guides": return Gd.gallery();
+    case "guide": return Gd.guide(b);
+    case "new-guide": return Gd.form();
     case "import": return Im.screen();
     case "settings": return T.settings();
     default: return Pn.home();
@@ -37,7 +46,7 @@ function render() {
   const typing = !moved && q && document.activeElement === q ? q.value : null;
   const y = scrollY, bigX = moved ? 0 : $(".big")?.scrollLeft || 0;
   main.innerHTML = screen(r);
-  $("#tabs").innerHTML = TABS.map(([k, l, i]) => `<a href="#/${k}" ${OWNER[r[0]] === k ? "aria-current=page" : ""}>${icon(i)}${l}</a>`).join("");
+  $("#tabs").innerHTML = TABS.map(([k, l, i]) => `<a href="#/${k}" class="${k === "tools" ? "desk" : ""}" ${OWNER[r[0]] === k ? "aria-current=page" : ""}>${icon(i)}<span>${l}</span></a>`).join("");
   document.title = (r[0] && $("h1", main)?.textContent ? $("h1", main).textContent + " | " : "") + "Painting Plastic";
   fillPhotos(main); rail();
   if (typing) { const n = $("#q"); if (n) { n.value = typing; n.focus(); onSearch(typing); } }
@@ -50,12 +59,15 @@ addEventListener("hashchange", () => {
   closeSheet(); if ($("#light").open) $("#light").close();
   const r = route();
   if (!["import", "paint"].includes(r[0])) Im.clear();
-  if (r[0] !== "palette") Pl.pv.edit = false;
+  if (r.join("/") !== editing) Pl.pv.edit = false;
+  if (r[0] !== "model") Md.mv.edit = false;
+  if (r[0] !== "new-guide") Gd.resetNew();
   if (r[0] === "brand" && r[1] !== lastBrand) { Object.assign(Pn.cat, { q: "", range: "" }); lastBrand = r[1]; }
   if (r[0] === "paints" && !shown?.startsWith("paint")) Object.assign(Pn.view, { q: "", brand: "" });
   render();
 });
-let lastBrand = "";
+let lastBrand = "", editing = "";
+const startEdit = (path) => { editing = path; Pl.pv.edit = true; go("#/" + path); };
 history.scrollRestoration = "manual";
 addEventListener("scroll", () => { if (shown === route().join("/")) spots.set(shown, scrollY); }, { passive: true });
 const go = (h) => { spots.delete(h.replace(/^#\/?/, "")); depth++; location.hash = h; };
@@ -77,17 +89,19 @@ function onSearch(q) {
   if (r[0] === "paints") { Pn.view.q = q; $("#list").innerHTML = Pn.paintsList(r[1] || "own"); rail(); }
   else if (r[0] === "brand") { Pn.cat.q = q; $("#list").innerHTML = Pn.brandList(r[1]); }
   else if (r[0] === "palettes") { Pl.pv.q = q; $("#list").innerHTML = Pl.galleryList(); }
+  else if (r[0] === "guides") { Gd.gv.q = q; $("#list").innerHTML = Gd.galleryList(); }
+  else if (r[0] === "models") { Md.mv.q = q; $("#list").innerHTML = Md.modelsList(); }
   else { const t = q.trim(); $("#results").innerHTML = t.length > 1 ? Pn.results(t) : ""; $("#rest").hidden = t.length > 1; }
   fillPhotos(main);
 }
 
 // ---------- files ----------
 const pick = (id) => new Promise((ok) => { const f = $(id); f.value = ""; f.onchange = () => ok([...f.files]); f.click(); });
-async function addPhotos(id) {
+async function addPhotos(id, edit = St.editPalette) {
   const fs = await pick("#files"); if (!fs.length) return;
   toast(fs.length > 1 ? "Adding photos…" : "Adding photo…");
   let n = 0, err = null;
-  for (const f of fs) try { const ph = await St.addPhoto(f); St.editPalette(id, (p) => p.photos.push(ph)); n++; } catch (e) { err = e; }
+  for (const f of fs) try { const ph = await St.addPhoto(f); edit(id, (p) => p.photos.push(ph)); n++; } catch (e) { err = e; }
   toast(err ? err.message || "That photo couldn't be saved." : n > 1 ? `${n} photos added` : "Photo added");
   const b = $(".big"); if (n && b) b.scrollLeft = b.scrollWidth;
 }
@@ -97,7 +111,8 @@ async function hand(blob, name, title) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 20000);
   toast("Saved to your downloads");
 }
-const curPal = () => S().palettes[route()[1]];
+const curPal = () => St.recipe(route()[1]);
+const curModel = () => route()[0] === "model" ? S().models[route()[1]] : null;
 const curShot = () => { const b = $(".big"); return b ? Math.round(b.scrollLeft / b.clientWidth) : 0; };
 const secOf = (p, id) => p.sections.find((s) => s.id === id);
 const redo = (sel, html) => { const e = $(sel); if (e) { e.innerHTML = html; fillPhotos(e); } };
@@ -112,18 +127,17 @@ const act = {
       const on = !St.mine(id).own; St.setPaint(id, { own: on }, true);
       b.setAttribute("aria-pressed", on); b.innerHTML = icon(on ? "check" : "plus"); return;
     }
-    if (St.mine(id).own) undoable(`${p.n} taken off your rack`, () => St.setPaint(id, { own: false })); else St.setPaint(id, { own: true }); },
+    if (St.mine(id).own) undoable(`${p.n} removed from your inventory`, () => St.setPaint(id, { own: false })); else St.setPaint(id, { own: true }); },
   low: ({ id }) => { const on = !St.mine(id).low; St.setPaint(id, on ? { low: true, own: true } : { low: false }); if (on) toast("Added to Running low"); },
   wish: ({ id }) => { const on = !St.mine(id).wish; St.setPaint(id, { wish: on }); toast(on ? "Added to your wishlist" : "Removed from your wishlist"); },
   "to-palette": ({ id }) => Pl.choosePalette(C.paint(id)),
   "to-sec": ({ id, pal, sec }) => { closeSheet(); St.addStep(pal, sec, C.paint(id)); toast(`Added to ${S().palettes[pal].name || "your palette"}`); },
-  "new-palette": ({ id }) => { closeSheet(); const p = St.newPalette(); if (id) St.addStep(p.id, p.sections[0].id, C.paint(id)); Pl.pv.edit = true; go(`#/palette/${p.id}`); },
+  "new-palette": ({ id }) => { closeSheet(); const p = St.newPalette(); if (id) St.addStep(p.id, p.sections[0].id, C.paint(id)); startEdit(`palette/${p.id}`); },
   "paint-photo": async ({ id }) => { const [f] = await pick("#file"); if (!f) return; try { St.setPaint(id, { photo: await St.addPhoto(f, 900) }); toast("Photo saved"); } catch (e) { toast(e.message); } },
   "paint-photo-x": ({ id }) => undoable("Photo removed", () => St.setPaint(id, { photo: null })),
   "custom-x": ({ id }) => { const n = C.paint(id).n; undoable(`${n} deleted`, () => { delete S().custom[id]; delete S().paints[id]; St.save(); }); go("#/paints"); },
   shuffle: () => { Pn.nextScheme(); render(); },
-  "use-scheme": () => { const s = Pn.tonight(); const p = St.newPalette({ status: "planned", sections: s.parts.map(([name, x]) => ({ id: St.uid(), name, steps: [{ id: St.uid(), p: x.id, role: "Base" }] })) }); Pl.pv.edit = true; go(`#/palette/${p.id}`); },
-  "v-brand": ({ v }) => { Pn.view.brand = v; render(); },
+  "use-scheme": () => { const s = Pn.tonight(); const p = St.newPalette({ status: "planned", sections: s.parts.map(([name, x]) => ({ id: St.uid(), name, steps: [{ id: St.uid(), p: x.id, role: "Base" }] })) }); startEdit(`palette/${p.id}`); },
   "v-lay": () => { Pn.view.lay = Pn.view.lay === "list" ? "rack" : "list"; render(); },
   "share-list": async ({ v }) => {
     const ps = C.all().filter((p) => St.mine(p.id)[v]).sort((a, b) => a.b.localeCompare(b.b) || C.byName(a, b)); let last = "", t = v === "low" ? "Paints to restock" : "Paint wishlist";
@@ -131,24 +145,24 @@ const act = {
     try { if (navigator.share && matchMedia("(pointer:coarse)").matches) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); toast("List copied"); } } catch (e) { if (e.name !== "AbortError") toast("The list couldn't be shared from this browser."); }
   },
   "c-range": ({ v }) => { Pn.cat.range = v; render(); },
-  "own-all": ({ v }) => { const ps = Pn.brandItems(v).filter((p) => !St.mine(p.id).own); undoable(`${plural(ps.length, "paint")} added to your rack`, () => { ps.forEach((p) => St.setPaint(p.id, { own: true }, true)); St.save(); }); },
+  "own-all": ({ v }) => { const ps = Pn.brandItems(v).filter((p) => !St.mine(p.id).own); undoable(`${plural(ps.length, "paint")} added to your inventory`, () => { ps.forEach((p) => St.setPaint(p.id, { own: true }, true)); St.save(); }); },
   // palettes
   "p-status": ({ v }) => { Pl.pv.status = v; render(); },
-  "p-edit": () => { Pl.pv.edit = !Pl.pv.edit; render(); scrollTo(0, 0); },
+  "p-edit": () => { Pl.pv.edit = !Pl.pv.edit; editing = route().join("/"); render(); scrollTo(0, 0); },
   "p-set-status": ({ v }) => St.editPalette(curPal().id, (p) => { p.status = v; }),
   "p-photo": ({ id }) => addPhotos(id),
   "p-photo-x": ({ id }) => { const i = curShot(); undoable("Photo removed", () => St.editPalette(id, (p) => p.photos.splice(i, 1))); },
   "p-cover": ({ id }) => { const i = curShot(); St.editPalette(id, (p) => p.photos.unshift(...p.photos.splice(i, 1))); $(".big").scrollLeft = 0; toast("Cover photo set"); },
   "p-copy": ({ id }) => { const { id: _, created, updated, ...rest } = structuredClone(S().palettes[id]); const p = St.newPalette({ ...rest, name: `${rest.name || "Untitled palette"} copy`, photos: [], status: "planned", sections: rest.sections.map((s) => ({ ...s, id: St.uid(), steps: s.steps.map(({ done, ...x }) => ({ ...x, id: St.uid() })) })) }); go(`#/palette/${p.id}`); toast("Copied. Add a photo of the new one."); },
   "p-del": ({ id }) => { const n = S().palettes[id].name || "Palette"; undoable(`${n} deleted`, () => { delete S().palettes[id]; Pl.pv.edit = false; St.save(true); }); go("#/palettes"); },
-  "p-wish": ({ id }) => { const m = St.palettePaints(S().palettes[id]).filter((x) => !St.mine(x).own && !St.mine(x).wish && !C.paint(x).gone); m.forEach((x) => St.setPaint(x, { wish: true }, true)); St.save(); toast(`${plural(m.length, "paint")} added to your wishlist`); },
+  "p-wish": ({ id }) => { const m = St.palettePaints(St.recipe(id)).filter((x) => !St.mine(x).own && !St.mine(x).wish && !C.paint(x).gone); m.forEach((x) => St.setPaint(x, { wish: true }, true)); St.save(); toast(`${plural(m.length, "paint")} added to your wishlist`); },
   "p-reset": ({ id }) => St.editPalette(id, (p) => St.paletteSteps(p).forEach((s) => delete s.done)),
   "p-share": async ({ id }) => { const p = S().palettes[id]; toast("Making the picture…"); try { await hand(await Pl.shareCard(p), `${(p.name || "palette").replace(/[^\w-]+/g, "-").toLowerCase()}.png`, p.name); } catch (e) { console.error(e); toast("The picture couldn't be made. Try again with a smaller photo."); } },
   "pick-photo": async ({ id }) => { const p = S().palettes[id], u = await St.photoURL(p.photos[curShot()] || p.photos[0]); if (u) T.photoPicker(u, { pal: id }); else toast("That photo is missing from this device."); },
   "add-paints": ({ id, sec }) => Pl.paintSheet(id, sec),
   "pk-own": ({ v }, e, b) => { Pl.pk.own = !!v; b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); redo("#pkl", Pl.pkList()); },
   "pk-add": ({ id }, e, b) => { const p = C.paint(id); St.addStep(Pl.pk.pal, Pl.pk.sec, p); const rt = $(".rt", b); if (!$(".flag", rt)) rt.insertAdjacentHTML("beforeend", `<b class="flag ok">Added</b>`); toast(`${p.n} added`); },
-  "sec-add": ({ id }) => Pl.sectionSheet(S().palettes[id]),
+  "sec-add": ({ id }) => Pl.sectionSheet(St.recipe(id)),
   "sec-new": ({ id, v }) => addSection(id, v),
   "sec-x": ({ sec }) => undoable("Part removed", () => St.editPalette(curPal().id, (p) => { p.sections = p.sections.filter((s) => s.id !== sec); })),
   "sec-up": ({ sec }) => St.editPalette(curPal().id, (p) => { const i = p.sections.findIndex((s) => s.id === sec); if (i > 0) p.sections.splice(i - 1, 0, ...p.sections.splice(i, 1)); }),
@@ -162,20 +176,53 @@ const act = {
   "m-kind": ({ v }) => { T.mt.kind = v; render(); },
   "ph-kind": ({ v }, e, b) => { T.ph.kind = v; b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); T.setPick(T.ph.h); },
   "ph-main": ({ v }) => { $("#phDot").hidden = true; T.setPick(v); if (!$("#phList")) toast(`${v} picked`); },
-  "ph-add": ({ id }) => { const p = C.paint(id); St.addStep(T.ph.pal, T.ph.sec, p); toast(`${p.n} added to ${secOf(S().palettes[T.ph.pal], T.ph.sec)?.name || "the palette"}`); },
+  "ph-add": ({ id }) => { const p = C.paint(id); St.addStep(T.ph.pal, T.ph.sec, p); toast(`${p.n} added to ${secOf(St.recipe(T.ph.pal), T.ph.sec)?.name || "the palette"}`); },
   "mx-add": () => T.mixSheet(),
   "mx-pick": ({ id }) => { const x = T.mx.parts.find((p) => p.id === id); if (x) x.n++; else T.mx.parts.push({ id, n: 1 }); closeSheet(); render(); },
   "mx-more": ({ v }) => { T.mx.parts[v].n++; render(); },
   "mx-less": ({ v }) => { if (--T.mx.parts[v].n < 1) T.mx.parts.splice(v, 1); render(); },
-  "mx-save": () => { const ps = T.mx.parts.map((x) => ({ ...x, p: C.paint(x.id) })), id = "my-" + St.uid(); S().custom[id] = { id, n: ps.map((x) => x.p.n).join(" + ").slice(0, 80), b: "My mixes", r: "", t: "standard", h: mixOf(ps), pot: "pot" }; St.setPaint(id, { own: true, note: ps.map((x) => `${x.n} ${x.n > 1 ? "parts" : "part"} ${x.p.n} (${x.p.b})`).join("\n") }); go(`#/paint/${id}`); toast("Mix saved to your paints"); },
+  "mx-save": () => { const ps = T.mx.parts.map((x) => ({ ...x, p: C.paint(x.id) })), id = "my-" + St.uid(); S().custom[id] = { id, n: ps.map((x) => x.p.n).join(" + ").slice(0, 80), b: "My mixes", r: "", t: "standard", h: mixOf(ps), pot: "pot" }; St.setPaint(id, { own: true, note: ps.map((x) => `${x.n} ${x.n > 1 ? "parts" : "part"} ${x.p.n} (${x.p.b})`).join("\n") }); go(`#/paint/${id}`); toast("Mix saved to your inventory"); },
   primer: ({ v }) => { S().set.primer = v; document.documentElement.dataset.primer = v; bar(); St.save(); },
   backup: async () => { try { await hand(await St.backupBlob(), `painting-plastic-backup-${St.today()}.json`, "Painting Plastic backup"); } catch { toast("The backup couldn't be made on this device."); } },
   restore: async () => {
     const [f] = await pick("#backupFile"); if (!f) return;
     const text = await f.text(); let j; try { j = St.readBackup(text); } catch (e) { return toast(e.message); }
     pending = text;
-    openSheet(`<h2 id="sheetT">Restore this backup?</h2><p>It has ${plural(Object.values(j.state.paints).filter((p) => p.own).length, "paint")} and ${plural(Object.keys(j.state.palettes).length, "palette")}, saved ${esc(new Date(j.saved).toLocaleDateString())}. It replaces everything in the app on this device.</p><div class="btns"><button class="btn pri" data-act="restore-go">Restore backup</button><button class="btn" data-act="close-sheet">Cancel</button></div>`);
+    openSheet(`<h2 id="sheetT">Restore this backup?</h2><p>It has ${plural(Object.values(j.state.paints).filter((p) => p.own).length, "paint")}, ${plural(Object.keys(j.state.models || {}).length, "model entry", "model entries")}, ${plural(Object.keys(j.state.guides || {}).length, "guide")} and ${plural(Object.keys(j.state.palettes).length, "palette")}, saved ${esc(new Date(j.saved).toLocaleDateString())}. It replaces everything in the app on this device.</p><div class="btns"><button class="btn pri" data-act="restore-go">Restore backup</button><button class="btn" data-act="close-sheet">Cancel</button></div>`);
   },
+  // guides
+  "g-only": ({ v }) => { Gd.gv.only = v; render(); },
+  "g-tick": ({ i }, e, b) => { const off = Gd.gn.off; off.has(+i) ? off.delete(+i) : off.add(+i); const on = !off.has(+i); b.setAttribute("aria-pressed", on); b.innerHTML = icon(on ? "check" : "plus"); },
+  "g-paste": ({ id }) => Gd.pasteSheet(id),
+  "g-first": ({ id }) => addSection(id, "Armour"),
+  "g-del": ({ id }) => { const n = S().guides[id].name || "Guide"; undoable(`${n} deleted`, () => { delete S().guides[id]; Pl.pv.edit = false; St.save(true); }); go("#/guides"); },
+  "g-palette": ({ id }) => {
+    const g = S().guides[id], fit = C.matchSteps(St.paletteSteps(g));
+    const sections = g.sections.map((s) => ({ id: St.uid(), name: s.name, steps: s.steps.map((st) => { const r = fit.get(st.p), swap = r.state === "sub"; return { id: St.uid(), p: swap ? r.use.id : st.p, role: st.role, ...(swap ? { note: [`Guide uses ${r.p.n}`, st.note].filter(Boolean).join(". ").slice(0, 200) } : st.note ? { note: st.note } : {}) }; }) }));
+    const p = St.newPalette({ name: g.name, kit: g.kit, status: "planned", guide: id, sections }); go(`#/palette/${p.id}`); toast("Palette made with your paints");
+  },
+  swap: ({ rec, id }) => { const r = St.recipe(rec), st = St.paletteSteps(r).find((x) => x.id === id); if (st) Gd.swapSheet(r, st); },
+  // the same missing paint can appear in several steps, so a choice covers them all
+  "swap-pick": ({ rec, step, id }) => { closeSheet(); St.editPalette(rec, (r) => { const p = St.paletteSteps(r).find((x) => x.id === step).p; St.paletteSteps(r).forEach((x) => { if (x.p === p) x.sub = id; }); }); toast(id === "none" ? "Marked as missing" : `Using ${C.paint(id).n}`); },
+  "swap-own": ({ id }) => { closeSheet(); const n = C.paint(id).n; undoable(`${n} added to your inventory`, () => St.setPaint(id, { own: true })); },
+  "swap-wish": ({ id }) => { closeSheet(); act.wish({ id }); },
+  // models
+  "m-stage": ({ v }) => { Md.mv.stage = v; render(); },
+  "m-bulk": () => Md.bulkSheet(),
+  "m-edit": () => { Md.mv.edit = !Md.mv.edit; render(); scrollTo(0, 0); },
+  "m-photo": ({ id }) => addPhotos(id, St.editModel),
+  "m-photo-x": ({ id }) => { const i = curShot(); undoable("Photo removed", () => St.editModel(id, (m) => m.photos.splice(i, 1))); },
+  "m-del": ({ id }) => { const n = S().models[id].name || "Model"; undoable(`${n} deleted`, () => { delete S().models[id]; St.save(true); }); go("#/models"); },
+  "m-more": () => St.editModel(curModel().id, (m) => St.resize(m, 1)),
+  "m-less": () => St.editModel(curModel().id, (m) => St.resize(m, -1)),
+  "m-move": ({ from, by, all }) => {
+    const id = curModel().id; St.editModel(id, (m) => St.moveStage(m, from, +by, all ? m.n[from] : 1));
+    const m = curModel(); if (+by > 0 && m.n.done === St.total(m)) toast(`${m.name} finished`);
+    const same = (x) => $(`[data-act="m-move"][data-from="${from}"][data-by="${by}"]${x}:not([disabled])`); (same(all ? "[data-all]" : ":not([data-all])") || $(`[data-act="m-move"][data-by="${by}"]:not([disabled])`))?.focus({ preventScroll: true });
+  },
+  "m-links": () => Md.linkSheet(curModel()),
+  "m-link": ({ id }, e, b) => { const on = !curModel().links.includes(id); b.setAttribute("aria-pressed", on); St.editModel(curModel().id, (m) => { m.links = on ? [...m.links, id] : m.links.filter((x) => x !== id); }); },
+  "m-palette": ({ id }) => { const m = S().models[id], p = St.newPalette({ name: m.name, kit: m.army, photos: m.photos.slice(0, 1) }); m.links.push(p.id); St.save(true); startEdit(`palette/${p.id}`); },
   "import-pick": async () => {
     const [f] = await pick("#csvFile"); if (!f) return;
     try { Im.load(await f.arrayBuffer(), f.name); } catch (e) { return toast(e.message); }
@@ -185,6 +232,14 @@ const act = {
   "restore-go": async () => { closeSheet(); try { await St.restore(pending); document.documentElement.dataset.primer = S().set.primer || "auto"; bar(); toast("Backup restored"); } catch { toast("The backup couldn't be restored. Your current paints are unchanged."); } pending = null; },
 };
 let pending = null;
+// Puts found paints into a guide, under the part the text listed them in.
+function fold(g, found) {
+  for (const x of found) {
+    const name = x.part || "Paints"; let s = g.sections.find((y) => y.name === name);
+    if (!s) g.sections.push(s = { id: St.uid(), name, steps: [] });
+    s.steps.push({ id: St.uid(), p: x.p.id, role: x.role });
+  }
+}
 const mixOf = (ps) => mixPaint(ps.map((x) => ({ h: x.p.h, parts: x.n })));
 function addSection(id, name) { closeSheet(); const sec = { id: St.uid(), name, steps: [] }; St.editPalette(id, (p) => p.sections.push(sec)); Pl.paintSheet(id, sec.id); }
 
@@ -201,12 +256,18 @@ document.addEventListener("click", (e) => {
 document.addEventListener("input", (e) => {
   const t = e.target, d = t.dataset;
   if (t.id === "q") return onSearch(t.value);
+  if (t.id === "gText") { Gd.read(t.value); return redo("#gFound", Gd.foundList()); }
+  if (t.id === "gUrl") { Gd.gn.url = t.value; if (!Gd.gn.touched) $("#gName").value = Gd.gn.name = titleFrom(cleanLink(t.value)); return; }
+  if (t.id === "gName") { Gd.gn.name = t.value; Gd.gn.touched = !!t.value; return; }
+  if (t.id === "gKit") { Gd.gn.kit = t.value; return; }
+  const mdl = curModel();
+  if (mdl && d.in?.startsWith("m-")) { mdl[d.in.slice(2)] = t.value; mdl.updated = Date.now(); return St.save(true); }
   if (t.id === "pkq") { Pl.pk.q = t.value; return redo("#pkl", Pl.pkList()); }
   if (t.id === "mxq") return redo("#mxl", T.mixList(t.value));
   if (t.id === "mCol") { T.mt.h = t.value.toUpperCase(); const s = $("#mSw"); s.style.background = T.mt.h; s.textContent = T.mt.h; return redo("#mList", T.matchList()); }
   if (d.in === "paint-note") return St.setPaint(d.id, { note: t.value }, true);
   const p = curPal(); if (!p || !d.in) return;
-  if (d.in === "p-name") p.name = t.value; else if (d.in === "p-kit") p.kit = t.value; else if (d.in === "p-notes") p.notes = t.value;
+  if (d.in === "p-name") p.name = t.value; else if (d.in === "p-kit") p.kit = t.value; else if (d.in === "p-notes") p.notes = t.value; else if (d.in === "g-url") p.url = cleanLink(t.value);
   else if (d.in === "sec-name") secOf(p, d.sec).name = t.value;
   else if (d.in === "step-note") { const s = secOf(p, d.sec).steps.find((x) => x.id === d.id); if (t.value) s.note = t.value; else delete s.note; }
   p.updated = Date.now(); St.save(true);
@@ -216,6 +277,9 @@ document.addEventListener("change", (e) => {
   if (k === "im-pick") Im.im.found[t.dataset.i].pick = t.value;
   if (k === "im-keep") Im.im.keep = t.checked;
   if (k === "im-pick" || k === "im-keep") { $("#imGo").textContent = Im.label(); $("#imGo").disabled = !Im.anyNew(); }
+  if (k === "m-by") { Md.mv.by = t.value; render(); }
+  if (k === "g-opt") { const f = Gd.gn.found[t.dataset.i]; f.p = f.opts.find((p) => p.id === t.value); redo("#gFound", Gd.foundList()); }
+  if (k === "v-brand") { Pn.view.brand = t.value; render(); }
   if (k === "v-by") { Pn.view.by = t.value; render(); }
   if (k === "c-sort") { Pn.cat.sort = t.value; render(); }
   if (k === "c-own") { Pn.cat.own = t.value; render(); }
@@ -227,6 +291,22 @@ document.addEventListener("change", (e) => {
 document.addEventListener("submit", (e) => {
   e.preventDefault(); const f = new FormData(e.target);
   if (e.target.id === "secForm") return addSection(e.target.dataset.id, f.get("v").trim());
+  if (e.target.id === "guideForm") {
+    const { url, name, kit } = Gd.gn, link = cleanLink(url), found = Gd.picked();
+    if (url.trim() && !link) { $("#gUrl").focus(); return toast("That link doesn't look right. Copy it again from the address bar."); }
+    if (!name.trim() && !link) { $("#gName").focus(); return toast("Add a link or a title first."); }
+    const g = St.newGuide({ name: name.trim() || siteOf(link), url: link, kit: kit.trim() }); fold(g, found); St.save(true); location.replace(`#/guide/${g.id}`); toast("Guide saved"); return;
+  }
+  if (e.target.id === "pasteForm") { const found = Gd.picked(); if (!found.length) return toast("Paste some text with paint names in it first."); closeSheet(); St.editPalette(e.target.dataset.id, (g) => fold(g, found)); return toast(`${plural(found.length, "paint")} added`); }
+  if (e.target.id === "modelForm") {
+    const v = (k) => String(f.get(k) || "").trim(); if (!v("name")) return;
+    const m = St.newModel({ name: v("name"), army: v("army"), game: v("game"), spot: v("spot"), n: { [v("stage")]: Math.min(500, Math.max(1, Math.round(+v("count")) || 1)) } }); location.replace(`#/model/${m.id}`); toast(`${m.name} added`); return;
+  }
+  if (e.target.id === "bulkForm") {
+    const ls = readModels(f.get("list")); if (!ls.length) return toast("Write one model or unit per line.");
+    const n = ls.reduce((a, x) => a + x.n, 0);
+    closeSheet(); undoable(`${plural(n, "model")} added`, () => { [...ls].reverse().forEach((x) => St.newModel({ name: x.name, army: f.get("army").trim(), n: { [f.get("stage")]: x.n } })); St.save(); }); return;
+  }
   if (e.target.id === "customForm") {
     const id = e.target.dataset.id || "my-" + St.uid(), n = f.get("n").trim(); if (!n) return;
     S().custom[id] = { id, n, b: f.get("b").trim() || "My paints", r: f.get("r").trim(), t: f.get("t"), h: f.get("h").toUpperCase(), pot: "dropper" };
@@ -238,5 +318,12 @@ const bar = () => $("meta[name=theme-color]").setAttribute("content", getCompute
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change", bar);
 
 bar();
+// Android can share a web page straight to the installed app; it arrives as ?title=&text=&url=.
+const sent = new URLSearchParams(location.search);
+if (["url", "text", "title"].some((k) => sent.get(k))) {
+  const url = cleanLink(sent.get("url") || (sent.get("text") || "").match(/https?:\/\/\S+/)?.[0] || "");
+  Gd.resetNew({ url, name: (sent.get("title") || titleFrom(url)).slice(0, 120), touched: !!sent.get("title") });
+  history.replaceState(null, "", location.pathname + "#/new-guide");
+}
 C.loadCatalog().then((ok) => { render(); if (!ok) toast("Some paint lists didn't load. Reopen the app when you're online."); St.sweepPhotos().catch(() => {}); });
 if ("serviceWorker" in navigator && !["localhost", "127.0.0.1"].includes(location.hostname)) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch((e) => console.warn("offline mode unavailable", e)));
