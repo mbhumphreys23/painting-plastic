@@ -25,5 +25,6 @@ Plain HTML, CSS and JavaScript modules, no build step. Serve the folder with `py
 - `js/` screens and logic, `css/app.css` all styling, `sw.js` offline support (raise `VERSION` when app files are added or removed)
 - `js/photo.js` opens photos the browser can't: HEIC through `vendor/libheif` (loaded only when needed), camera RAW through its built-in preview
 - `catalog/*.json` paint lists, `catalog/img/` pot photos
+- `catalog/charts/` the Warhammer Colour chart. `pipeline/warhammer_chart.py` reads each paint's color from it into `catalog/citadel.json` (`g` the paint page's background, `gs` the fade shown beside the bottle)
 - `pipeline/seed.py` builds the starting lists from the open data in `pipeline/sources`; `pipeline/refresh.py` adds shop photos and new paints; `pipeline/extra_photos.py` adds photos from other shops for the paints it can't find, listed in `pipeline/extra_photos.json`. A GitHub Action (`.github/workflows/refresh.yml`) runs it every Monday
 - `node --test tests/*.test.mjs` runs the tests

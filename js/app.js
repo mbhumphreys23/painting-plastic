@@ -10,7 +10,7 @@ import { cleanLink, readModels, siteOf, titleFrom } from "./guidetext.js";
 import * as T from "./tools.js";
 import * as Im from "./importer.js";
 import * as Sy from "./sync.js";
-import { mixPaint } from "./color.js";
+import { mixPaint, onPaint } from "./color.js";
 import { $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } from "./ui.js";
 
 const S = St.S, main = $("#main");
@@ -50,7 +50,7 @@ function render() {
   main.innerHTML = screen(r);
   $("#tabs").innerHTML = TABS.map(([k, l, i]) => `<a href="#/${k}" class="${k === "tools" ? "desk" : ""}" ${OWNER[r[0]] === k ? "aria-current=page" : ""}>${icon(i)}<span>${l}</span></a>`).join("");
   document.title = (r[0] && $("h1", main)?.textContent ? $("h1", main).textContent + " | " : "") + "Painting Plastic";
-  fillPhotos(main); rail();
+  fillPhotos(main); rail(); wear(r[0] === "paint" ? C.paint(r[1]).g : "");
   if (typing) { const n = $("#q"); if (n) { n.value = typing; n.focus(); onSearch(typing); } }
   scrollTo(0, moved ? spots.get(key) || 0 : y);
   if ($(".big")) $(".big").scrollLeft = bigX;
@@ -338,6 +338,14 @@ addEventListener("hashchange", () => { waiting = false; });
 addEventListener("storage", () => { if (St.catchUp()) arrived(); });
 
 function prime() { document.documentElement.dataset.primer = S().set.primer || "auto"; bar(); }
+// A paint on the maker's chart colors its whole page; every other screen goes back to the chosen look.
+let worn = "";
+function wear(g = "") {
+  if (g === worn) return;
+  const st = document.documentElement.style;
+  if (g) for (const [k, v] of Object.entries(onPaint(g))) st.setProperty(k, v); else st.cssText = "";
+  worn = g; bar();
+}
 const bar = () => $("meta[name=theme-color]").setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--ground").trim());
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change", bar);
 

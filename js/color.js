@@ -74,6 +74,21 @@ export function family(h) {
 }
 
 export const ink = (h) => (lab(h)[0] > 58 ? "#14191A" : "#FFFFFF");
+const blend = (a, b, t) => { const x = rgb(a), y = rgb(b); return hex(...x.map((v, i) => v + (y[i] - v) * t)); };
+const lum = (h) => { const [r, g, b] = rgb(h).map(lin); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+export const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+// Everything a screen needs to sit on one paint's color: cards, lines and text that stay readable on it.
+export function onPaint(g) {
+  const dark = contrast(g, "#FFFFFF") >= 4.5, text = dark ? "#FFFFFF" : contrast(g, "#14191A") > 4.6 ? "#14191A" : "#000000";
+  const raise = dark ? (contrast(g, "#FFFFFF") > 9 ? blend(g, "#FFFFFF", 0.1) : blend(g, "#000000", 0.24)) : contrast(g, "#FFFFFF") > 1.12 ? "#FFFFFF" : blend(g, text, 0.06);
+  // As close to the wanted color as it can be while still reading on both the page and the cards.
+  const clear = (c, on = [g, raise]) => { let t = 0; while (t < 1 && on.some((b) => contrast(blend(c, text, t), b) < 4.6)) t += 0.05; return blend(c, text, Math.min(1, t)); };
+  return {
+    "--ground": g, "--raise": raise, "--ink": text, "--dim": clear(blend(g, text, 0.6)), "--panel": blend(g, text, 0.14), "--line": blend(raise, text, 0.16), "--edge": blend(g, text, 0.55),
+    "--act": text, "--act-ink": dark ? "#14191A" : "#FFFFFF", "--good": clear(dark ? "#A5DFC4" : "#17654A", [raise]), "--warn": clear(dark ? "#FFC58A" : "#8F4300", [raise]),
+    "--glass": `rgb(${rgb(g).join(" ")}/.9)`, "color-scheme": dark ? "dark" : "light",
+  };
+}
 export const shade = (h, k) => { const t = k < 0 ? 0 : 255; return hex(...rgb(h).map((v) => v + (t - v) * Math.abs(k))); };
 
 // The main colors of a photo: k-means in Lab, weighted to the middle, ignoring the backdrop seen in the corners.
