@@ -32,6 +32,19 @@ test("tapping a part picks it, not its neighbour or the backdrop", () => {
   const sizes = levels.map((v) => maskOf(parts, v).filter(Boolean).length); assert.deepEqual(sizes, [...sizes].sort((a, b) => a - b), "Bigger always grows");
   assert.ok(maskOf(parts, [parts.leaf[parts.lab[at(80, 80)]], parts.leaf[parts.lab[at(160, 80)]]])[at(160, 80)], "a size can be several pieces");
 });
+// A made-up plate: a thin, faint line around it, gentle shading across it, six dark holes in it and more of the model outside.
+test("a tap fills up to a faint dark line and leaves out holes", () => {
+  const w = 400, h = 400, p = new Uint8ClampedArray(w * h * 4), hole = (x, y) => [150, 200, 250].some((a) => [165, 235].some((b) => Math.hypot(x - a, y - b) < 7));
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const inside = x > 100 && x < 300 && y > 120 && y < 280, line = !inside && x > 97 && x < 303 && y > 117 && y < 283, model = x > 40 && x < 360 && y > 40 && y < 360, i = (y * w + x) * 4;
+    p[i] = p[i + 1] = p[i + 2] = !model ? 12 : inside && hole(x, y) ? 35 : (line ? 95 : 130) + (x - 200) * 0.15; p[i + 3] = 255;
+  }
+  const t = findParts(p, w, h), g = (x, y) => y * w + x;
+  for (const [x, y] of [[120, 140], [200, 200], [285, 260]]) {
+    const { levels, at: k } = partAt(t, x, y), m = maskOf(t, levels[k]); let n = 0; for (const v of m) n += v > 0;
+    assert.ok(n > 200 * 160 * 0.85 && n < 200 * 160 * 1.05, `fills the plate, got ${n}`); assert.ok(!m[g(70, 200)] && !m[g(200, 90)], "stops at the line"); assert.ok(!m[g(200, 165)] && !m[g(150, 235)], "leaves holes out");
+  }
+});
 test("each coverage goes where it should and shading survives", () => {
   const sh = setLight(readShape(px, W, H, parts.subject)), { levels, at: k } = partAt(parts, 80, 80), mask = soften(maskOf(parts, levels[k]), W, H), box = bounds(mask, W, H);
   const go = (...cs) => paintAll(sh, cs.map((c) => ({ mask, box, amt: 0.5, ...c })), new Uint8ClampedArray(px.length)), lum = (o, x, y) => o[at(x, y) * 4] + o[at(x, y) * 4 + 1] + o[at(x, y) * 4 + 2];
