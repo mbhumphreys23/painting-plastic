@@ -256,12 +256,13 @@ const act = {
   // schemes
   "sc-new": async () => { const [f] = await pick("#file"); if (!f) return; toast("Adding photo…"); try { go(`#/scheme/${await Sc.create(await St.addPhoto(f))}`); $("#toast").classList.remove("on"); } catch (e) { toast(e.message || "That photo couldn't be saved."); } },
   "sc-from": async ({ id }) => { const m = S().models[id]; go(`#/scheme/${await Sc.create(m.photos[curShot()] || m.photos[0], m.name)}`); },
-  "sc-paints": () => Sc.paintSheet(),
+  "sc-paints": ({ id }) => Sc.paintSheet(id), "sc-fx": ({ id }) => Sc.fxSheet(id), "sc-dir": ({ id, v }) => Sc.setDir(id, v),
+  "sc-hand": ({ id }) => Sc.openHand(id), "sc-handoff": () => Sc.closeHand(), "sc-brush": ({ v }) => Sc.setBrush(v), "sc-where": ({ v }) => Sc.setWhere(v), "sc-unhand": () => Sc.undoHand(),
   "sc-own": ({ v }, e, b) => { Sc.pick.own = !!v; b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); redo("#scl", Sc.paintList()); },
-  "sc-load": ({ id }) => Sc.load(id), "sc-putdown": () => Sc.putDown(), "sc-hold": ({ v }) => Sc.holdCov(v), "sc-again": () => Sc.again(),
+  "sc-load": ({ id }) => Sc.load(id), "sc-putdown": () => Sc.putDown(), "sc-hold": ({ v }) => { closeSheet(); Sc.holdCov(v); }, "sc-again": () => Sc.again(),
   "sc-area": ({ id }) => Sc.select(id), "sc-start": () => Sc.startArea(), "sc-whole": () => { Sc.startArea("Whole model"); Sc.whole(); }, "sc-edit": () => Sc.editArea(), "sc-drop": () => Sc.dropArea(),
   "sc-tool": ({ v }) => Sc.tool(v), "sc-side": ({ v }) => Sc.side(v), "sc-step": ({ v }) => Sc.step(+v), "sc-back": () => Sc.undoEdit(), "sc-all": () => Sc.whole(), "sc-done": () => Sc.finishEdit(), "sc-zoom": ({ v }) => Sc.zoom(+v),
-  "sc-cov": ({ id, v }) => Sc.coatCov(id, v), "sc-hide": ({ id }) => Sc.coatHide(id), "sc-x": ({ id }) => Sc.coatDrop(id), "sc-up": ({ id }) => Sc.coatDown(id),
+  "sc-cov": ({ id, v }) => { closeSheet(); Sc.coatCov(id, v); }, "sc-hide": ({ id }) => Sc.coatHide(id), "sc-x": ({ id }) => Sc.coatDrop(id), "sc-up": ({ id }) => Sc.coatDown(id),
   "sc-share": async () => { const s = Sc.current(); if (s) await hand(await Sc.picture(), `${(s.name || "color-scheme").replace(/[^\w-]+/g, "-").toLowerCase()}.jpg`, s.name); },
   "sc-palette": async () => { const p = await Sc.toPalette(); go(`#/palette/${p.id}`); toast("Palette made from this scheme"); },
   "sc-copy": async () => { await Sc.leave(); const id = Sc.copyOf(route()[1]); go(`#/scheme/${id}`); toast("This is a copy. The first version is safe."); },
@@ -280,7 +281,7 @@ const act = {
 };
 let pending = null;
 function scIn(k, t, done) {
-  if (k === "amt") Sc.coatAmt(t.dataset.id, +t.value, done); else if (k === "size") Sc.brushSize(t.value); else if (k === "light" || k === "depth") Sc.setPhoto(k, +t.value, done);
+  if (k === "amt") Sc.coatAmt(t.dataset.id, +t.value, done); else if (k === "size") Sc.brushSize(t.value); else if (k === "bsize") Sc.handSize(t.value); else if (k === "bstr") Sc.handStrength(t.value); else if (k === "light" || k === "depth") Sc.setPhoto(k, +t.value, done);
   else if (!done) Sc.rename(k, t.value);
 }
 // Puts found paints into a guide, under the part the text listed them in.

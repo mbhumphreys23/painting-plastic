@@ -3,20 +3,30 @@ import { S, uid, save, undoable, getPhoto, putPhoto, addPhoto, newPalette, schem
 import * as C from "./catalog.js";
 import { $, esc, icon, chip, finish, strip, head, empty, plural, row, openSheet, closeSheet, toast, fillPhotos } from "./ui.js";
 import { shot } from "./paints.js";
-import { findParts, maskOf, partAt, pieceAt } from "./regions.js";
+import { findParts, maskOf, partAt, pieceAt, snug } from "./regions.js";
 import { bounds, paintAll, readShape, setLight, soften, START } from "./shade.js";
+import { BRUSHES, brushOf, stroke as newStroke } from "./brush.js";
 
 const WORK = 1400; // the photo's longest side while painting. Areas are saved at this size.
+/** Ways to put a paint on: key, name, what it does, what the slider changes, and which group it's in. */
 export const COVS = [
-  ["base", "Base", "Covers the whole area", "Opacity"],
-  ["layer", "Layer", "Only the raised parts", "How far down it reaches"],
-  ["edge", "Edge", "Sharp edges and fine lines", "How much of the edges"],
-  ["wash", "Wash", "Settles in the recesses", "Strength"],
-  ["contrast", "Contrast", "Tints everything, darker in the recesses", "Thickness"],
+  ["base", "Base", "Covers the whole area", "Opacity", "Cover"],
+  ["layer", "Layer", "Only the raised parts", "How far down it reaches", "Cover"],
+  ["edge", "Edge", "Sharp edges and fine lines", "How much of the edges", "Cover"],
+  ["wash", "Wash", "Settles in the recesses", "Strength", "See-through"],
+  ["contrast", "Contrast", "Tints everything, darker in the recesses", "Thickness", "See-through"],
+  ["glaze", "Glaze", "A thin, even tint over what's there", "Strength", "See-through"],
+  ["blend", "Blend", "Fades smoothly into the coat below", "How far it reaches", "Texture"],
+  ["dry", "Drybrush", "Broken strokes on the raised detail", "How much paint", "Texture"],
+  ["stipple", "Stipple", "Small dots, closer together in the light", "How many dots", "Texture"],
+  ["chips", "Chipping", "Sponged scuffs, mostly along the edges", "How worn", "Weathering"],
+  ["streaks", "Streaks", "Rust and grime running down", "How dirty", "Weathering"],
+  ["spatter", "Spatter", "Flecks of mud or blood", "How much", "Weathering"],
 ];
+const DIRS = [["top", "Top"], ["bottom", "Bottom"], ["left", "Left"], ["right", "Right"], ["light", "Light"], ["shade", "Shade"]];
 const COV = Object.fromEntries(COVS.map((c) => [c[0], c]));
-export const covFor = (p) => ({ wash: "wash", contrast: "contrast", ink: "contrast", layer: "layer", dry: "layer", technical: "edge" })[p.t] || "base";
-const ROLE = { base: "Base", layer: "Layer", edge: "Edge highlight", wash: "Wash", contrast: "Contrast" };
+export const covFor = (p) => ({ wash: "wash", contrast: "contrast", ink: "contrast", layer: "layer", dry: "dry", technical: "edge" })[p.t] || "base";
+const ROLE = { base: "Base", layer: "Layer", edge: "Edge highlight", wash: "Wash", contrast: "Contrast", glaze: "Glaze", blend: "Layer", dry: "Drybrush", stipple: "Layer", chips: "Weathering", streaks: "Weathering", spatter: "Weathering" };
 const TOOLS = [["tap", "Tap", "drop", "Tap a part and the app finds its edges."], ["fill", "Fill", "paints", "Drag across a part. Each piece you touch fills to its own edges."], ["brush", "Brush", "edit", "Paint the area by hand."], ["line", "Outline", "lasso", "Draw around a part. It closes itself when you let go."]];
 
 // ---------- the list of schemes ----------
@@ -37,7 +47,8 @@ let ed = null; // what's open: the photo, its shape, the areas' masks and where 
 const sch = () => S().schemes[ed?.id];
 const areaOf = (id) => sch()?.areas.find((a) => a.id === id);
 const touch = (quiet = true) => { const s = sch(); if (s) { s.updated = Date.now(); ed.dirty = true; save(quiet); } };
-const held = { p: "", cov: "base" }; // the paint on your brush
+const held = { p: "", cov: "base", dir: "top" }; // the paint on your brush
+const tray = { brush: "round", size: {}, strength: {}, where: "model", erase: false }; // the brush in your hand when painting on the photo
 
 export const screen = (id) => { const s = S().schemes[id]; if (!s) return head("Scheme not found", { back: "#/schemes" });
   return head("", { back: "#/schemes", right: `<button class="btn sm" id="scBefore">Before</button><button class="ib" data-act="sc-share" aria-label="Share as a picture">${icon("share")}</button>` }) + `<h1 class="skip">${esc(s.name || "Color scheme")}</h1><div class="bench2"><div class="stagebox"><div class="stage" id="stage"><p class="loading" id="stageSay" role="status">Reading the photo…</p></div></div><div id="panel"></div></div>`; };
@@ -83,27 +94,31 @@ export async function mount(id) {
 }
 async function masks() {
   const me = ed; for (const a of sch().areas) {
-    if (me.masks.get(a.id)?.src === a.mask || !a.mask) continue;
+    if (me.masks.get(a.id)?.src === a.mask || !a.mask || me.unsaved?.has(a.id)) continue;
     const b = await getPhoto(a.mask).catch(() => null); if (!b) continue;
     // Synced files all arrive labelled as JPG, whatever is inside.
     const im = await pixels(new Blob([b], { type: "image/png" }), me.w, me.h).catch(() => null); if (!im) continue;
-    const m = new Uint8Array(me.w * me.h); for (let i = 0; i < m.length; i++) m[i] = im.data[i * 4] > 127 ? 255 : 0;
+    const m = new Uint8Array(me.w * me.h); for (let i = 0; i < m.length; i++) m[i] = a.free ? im.data[i * 4] : im.data[i * 4] > 127 ? 255 : 0;
     setMask(a.id, m, a.mask);
   }
 }
-function setMask(id, m, src = "") { const soft = soften(m, ed.w, ed.h); let n = 0; for (let i = 0; i < m.length; i++) if (m[i]) n++; ed.masks.set(id, { m, soft, box: bounds(soft, ed.w, ed.h), n, src }); }
+function setMask(id, m, src = "") {
+  if (areaOf(id)?.free) { ed.masks.set(id, { m, soft: m, box: bounds(m, ed.w, ed.h), n: 0, src }); return; } // painted by hand: thick and thin are kept as they are
+  const soft = soften(m, ed.w, ed.h); let n = 0; for (let i = 0; i < m.length; i++) if (m[i]) n++; ed.masks.set(id, { m, soft, box: bounds(soft, ed.w, ed.h), n, src });
+}
 async function keepMask(a) {
-  const k = ed.masks.get(a.id), c = document.createElement("canvas"); c.width = ed.w; c.height = ed.h;
+  const k = ed.masks.get(a.id), me = ed, c = document.createElement("canvas"); c.width = ed.w; c.height = ed.h;
   const x = c.getContext("2d"), im = x.createImageData(ed.w, ed.h); for (let i = 0; i < k.m.length; i++) { im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = k.m[i]; im.data[i * 4 + 3] = 255; }
   x.putImageData(im, 0, 0);
   const id = "ph-" + uid(), b = await new Promise((ok) => c.toBlob(ok, "image/png"));
   try { await putPhoto(id, b); } catch { return toast("This device is out of space, so that area wasn't saved."); }
-  const now = areaOf(a.id); if (now) { k.src = id; now.mask = id; touch(); }
+  const now = S().schemes[me.id]?.areas.find((x) => x.id === a.id); if (!now) return; k.src = id; now.mask = id; if (ed === me) touch(); else save(true);
 }
 /** Called when you go to another screen: finishes what was open and saves a small picture for the list. */
 export async function leave() {
   if (!ed?.ready) { ed = null; return; }
   if (ed.edit) await finishEdit();
+  await keepHand();
   const me = ed, s = sch(); ed = null;
   if (!me.dirty || !s) return;
   const c = document.createElement("canvas"), k = 520 / Math.max(me.w, me.h); c.width = Math.round(me.w * k); c.height = Math.round(me.h * k);
@@ -112,17 +127,20 @@ export async function leave() {
   try { await putPhoto(id, b); if (S().schemes[s.id]) { S().schemes[s.id].shot = id; save(location.hash !== "#/schemes"); } } catch { /* the photo itself still shows in the list */ }
 }
 addEventListener("resize", () => { if (ed?.ready) look(); });
-addEventListener("pagehide", () => { if (ed?.edit) finishEdit(); });
+addEventListener("pagehide", () => { if (ed?.edit) finishEdit(); if (ed?.ready) keepHand(); });
 
 // ---------- drawing ----------
 const relight = () => setLight(ed.shape, sch()?.set);
 let queued = 0;
-function repaint() {
+const coatList = () => (ed.bare ? [] : sch().coats.filter((c) => !c.off && ed.masks.has(c.area)).map((c) => { const p = C.paint(c.p), k = ed.masks.get(c.area); return { id: c.id, mask: k.soft, box: k.box, hand: areaOf(c.area)?.free, h: p.h, metal: p.t === "metallic", clear: C.kind(p) === "clear", cov: c.cov, amt: c.amt, dir: c.dir }; }));
+/** Redraws the picture on the next frame. With a box, only that part of it, which keeps up with a brush. */
+function repaint(win = null) {
+  if (!win) ed.redo = "all"; else if (ed.redo !== "all") { const o = ed.redo; ed.redo = o ? { x0: Math.min(o.x0, win.x0), y0: Math.min(o.y0, win.y0), x1: Math.max(o.x1, win.x1), y1: Math.max(o.y1, win.y1) } : win; }
   if (queued) return;
   queued = requestAnimationFrame(() => {
     queued = 0; if (!ed?.ready || !sch()) return;
-    const coats = ed.bare ? [] : sch().coats.filter((c) => !c.off && ed.masks.has(c.area)).map((c) => { const p = C.paint(c.p), k = ed.masks.get(c.area); return { mask: k.soft, box: k.box, h: p.h, metal: p.t === "metallic", clear: C.kind(p) === "clear", cov: c.cov, amt: c.amt }; });
-    paintAll(ed.shape, coats, ed.out.data); ed.canvas.getContext("2d").putImageData(ed.out, 0, 0);
+    const b = ed.redo === "all" ? null : ed.redo, x = ed.canvas.getContext("2d"); ed.redo = null;
+    paintAll(ed.shape, coatList(), ed.out.data, b); if (b) x.putImageData(ed.out, 0, 0, b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0); else x.putImageData(ed.out, 0, 0);
   });
 }
 /** Dims everything outside the area being worked on and traces its edge. */
@@ -159,20 +177,23 @@ function look() {
 function zoomAt(f, cx, cy) { const v = ed.view, k = Math.min(10, Math.max(1, v.k * f)), r = k / v.k; v.x = cx - (cx - v.x) * r; v.y = cy - (cy - v.y) * r; v.k = k; look(); if (ed.edit) outline(); }
 function hands(st) {
   const down = new Map(); let mode = "", start = null, last = null, pinch = null;
-  const spot = (e) => { const b = st.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, v = ed.view; return { x, y, px: Math.floor((x - v.x) / v.k / ed.fw * ed.w), py: Math.floor((y - v.y) / v.k / ed.fh * ed.h) }; };
+  const spot = (e) => { const b = st.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, v = ed.view; return { x, y, px: Math.floor((x - v.x) / v.k / ed.fw * ed.w), py: Math.floor((y - v.y) / v.k / ed.fh * ed.h), press: e.pointerType === "pen" && e.pressure ? 0.35 + 0.9 * e.pressure : 1 }; };
   const two = () => { const [a, b] = [...down.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
   st.onpointerdown = (e) => {
     if (e.target.closest(".zoom") || !ed?.ready) return;
     e.preventDefault(); st.setPointerCapture(e.pointerId); const p = spot(e); down.set(e.pointerId, p);
-    if (down.size === 2) { if (mode === "draw") cancelStroke(); mode = "pinch"; pinch = two(); return; }
+    if (down.size === 2) { if (mode === "draw") cancelStroke(); else if (mode === "paint") cancelPaint(); mode = "pinch"; pinch = two(); return; }
     if (down.size > 2) return;
     start = last = p;
+    if (ed.hand && !e.button) { mode = beginPaint(p) ? "paint" : "pan"; return; }
     if (ed.edit && ed.edit.tool !== "tap" && !e.button) { mode = "draw"; beginStroke(p); } else mode = e.button ? "pan" : "tap";
   };
   st.onpointermove = (e) => {
+    if (ed?.hand && e.pointerType === "mouse") { const b = st.getBoundingClientRect(); ring(e.clientX - b.left, e.clientY - b.top); }
     if (!down.has(e.pointerId) || !ed?.ready) return; const p = spot(e); down.set(e.pointerId, p);
     if (mode === "pinch") { if (down.size < 2) return; const n = two(); ed.view.x += n.x - pinch.x; ed.view.y += n.y - pinch.y; zoomAt(n.d / pinch.d, n.x, n.y); pinch = n; return; }
     if (mode === "draw") { for (const c of e.getCoalescedEvents?.() || [e]) stroke(spot(c)); return; }
+    if (mode === "paint") { for (const c of e.getCoalescedEvents?.() || [e]) movePaint(spot(c)); return; }
     if (mode === "tap" && Math.hypot(p.x - start.x, p.y - start.y) > 9) mode = "pan";
     if (mode === "pan") { ed.view.x += p.x - last.x; ed.view.y += p.y - last.y; look(); }
     last = p;
@@ -180,8 +201,10 @@ function hands(st) {
   st.onpointerup = st.onpointercancel = (e) => {
     if (!down.delete(e.pointerId) || !ed?.ready) return;
     const was = mode; if (down.size) return; mode = "";
+    if (was === "paint") { e.type === "pointerup" ? endPaint() : cancelPaint(); return; }
     if (was === "draw") e.type === "pointerup" ? endStroke() : cancelStroke(); else if (was === "tap" && e.type === "pointerup") tapped(start); else if (was === "pinch") outline();
   };
+  st.onpointerleave = () => ed?.hand && ring();
   st.oncontextmenu = (e) => e.preventDefault();
   st.onwheel = (e) => { if (!ed?.ready) return; e.preventDefault(); const p = spot(e); zoomAt(Math.exp(-e.deltaY * 0.0016), p.x, p.y); };
 }
@@ -191,7 +214,7 @@ function tapped(p) {
   if (ed.edit) return pickPart(p);
   const i = p.py * ed.w + p.px;
   // The smallest area under your finger wins. One that covers most of the model is only reached from the list, so parts can still be added on top.
-  const hit = sch().areas.filter((a) => { const k = ed.masks.get(a.id); return k?.m[i] && k.n < ed.parts.whole * 0.6; }).sort((a, b) => ed.masks.get(a.id).n - ed.masks.get(b.id).n)[0];
+  const hit = sch().areas.filter((a) => { const k = ed.masks.get(a.id); return !a.free && k?.m[i] && k.n < ed.parts.whole * 0.6; }).sort((a, b) => ed.masks.get(a.id).n - ed.masks.get(b.id).n)[0];
   if (!hit) {
     if (ed.parts.subject && !ed.parts.subject[i]) { ed.area = ""; panel(); return toast("That looks like the background. If it's part of the model, start a new area and use Brush or Outline."); }
     startArea(); return pickPart(p);
@@ -234,7 +257,9 @@ function pickPart(p) {
 function showLevel() { const e = ed.edit, t = e.tap; e.m = t.from.slice(); mark(maskOf(ed.parts, t.levels[t.at])); changed(); }
 export function step(by) { const t = ed.edit?.tap; if (!t || t.at + by < 0 || t.at + by >= t.levels.length) return; t.at += by; showLevel(); }
 export function undoEdit() { const e = ed.edit; if (!e?.past.length) return; e.m = e.past.pop(); e.tap = null; changed(); }
-export function whole() { const e = ed.edit; remember(); e.tap = null; const s = ed.parts.subject; for (let i = 0; i < e.m.length; i++) if (!s || s[i]) e.m[i] = e.minus ? 0 : 255; changed(); }
+/** The model itself, without any of the dark backdrop around it. */
+const bare = () => (ed.snug ||= ed.parts.subject && snug(ed.px, ed.parts.subject, ed.w, ed.h));
+export function whole() { const e = ed.edit; remember(); e.tap = null; const s = bare(); for (let i = 0; i < e.m.length; i++) if (!s || s[i]) e.m[i] = e.minus ? 0 : 255; changed(); }
 export function tool(v) { ed.edit.tool = v; panel(); }
 export function side(v) { ed.edit.minus = !!v; panel(); }
 
@@ -264,21 +289,103 @@ function endStroke() {
 }
 function cancelStroke() { const e = ed.edit; ed.path = null; if (e) { e.seen = null; e.m = e.past.pop() || e.m; outline(); } }
 
+// ---------- painting straight onto the photo ----------
+const sizeOf = () => tray.size[tray.brush] ?? brushOf(tray.brush)[4], strengthOf = () => tray.strength[tray.brush] ?? brushOf(tray.brush)[5];
+const grow = (a, b) => (a && b ? { x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) } : a || b);
+export function openHand(on = "") {
+  hush(); if (on) { const c = sch().coats.filter((x) => x.area === on).at(-1); if (c) held.p = c.p; tray.erase = false; }
+  ed.hand = { past: [], on }; ed.area = ""; ed.flash = false; panel(); outline(); if (!held.p) paintSheet();
+}
+export function closeHand() { if (!ed.hand) return; ed.hand = null; ring(); keepHand(); panel(); }
+/** What a stroke may land on: the whole model, the part it starts on, or anything. False if it can't start here. */
+function limitAt(p) {
+  if (tray.where === "all") return null;
+  if (tray.where === "model") return ed.parts.subject ? (ed.onModel ||= soften(bare().map((v) => (v ? 255 : 0)), ed.w, ed.h)) : null;
+  if (!inside(p)) return false; const i = p.py * ed.w + p.px, a = sch().areas.filter((x) => !x.free && ed.masks.get(x.id)?.m[i]).sort((x, y) => ed.masks.get(x.id).n - ed.masks.get(y.id).n)[0];
+  if (a) return ed.masks.get(a.id).soft;
+  if (ed.parts.subject && !ed.parts.subject[i]) return false;
+  const { levels, at } = partAt(ed.parts, p.px, p.py, ed.view.k); return levels.length ? soften(maskOf(ed.parts, levels[at]), ed.w, ed.h) : false;
+}
+/** The layer this paint and brush go on: the one being worked on if it matches, or a new one on top. */
+function layerFor(cov) {
+  const s = sch(), fits = (c) => c && c.p === held.p && c.cov === cov && !c.off && areaOf(c.area)?.free && ed.masks.has(c.area);
+  // Coats of the same paint at the top of the pile can be added to in any order, since they can't cover each other's color.
+  let i = s.coats.length; while (i && s.coats[i - 1].p === held.p) i--; const c = [s.coats.filter((x) => x.area === ed.hand.on).at(-1), ...s.coats.slice(i).reverse()].find(fits); if (c) return { id: c.area, made: false };
+  let n = 1; while (s.areas.some((a) => a.name === `Brushwork ${n}`)) n++;
+  const id = uid(); s.areas.push({ id, name: `Brushwork ${n}`, mask: "", free: true }); s.coats.push({ id: uid(), area: id, p: held.p, cov, amt: START[cov] }); setMask(id, new Uint8Array(ed.w * ed.h)); return { id, made: true };
+}
+const unlayer = (id) => { const s = sch(); s.areas = s.areas.filter((a) => a.id !== id); s.coats = s.coats.filter((c) => c.area !== id); ed.masks.delete(id); ed.unsaved?.delete(id); };
+function beginPaint(p) {
+  if (!tray.erase && !held.p) { toast("Pick a paint first."); return false; }
+  const limit = limitAt(p); if (limit === false) { toast("Start on the part you want to paint."); return false; }
+  const [brush, , , cov] = brushOf(tray.brush), on = tray.erase ? sch().areas.filter((a) => a.free && ed.masks.has(a.id)).map((a) => a.id) : [], top = tray.erase ? null : layerFor(cov); if (top) on.push(top.id);
+  if (!on.length) { toast("The eraser only removes paint you put on by hand."); return false; }
+  const r = (tray.erase ? tray.size.erase ?? 24 : sizeOf()) / 2 * ed.w / ed.fw / ed.view.k;
+  ed.paint = { made: top?.made ? top.id : "", on: on.map((id) => [id, newStroke({ m: ed.masks.get(id).m, w: ed.w, h: ed.h, limit, brush: tray.erase ? "round" : brush, r, strength: tray.erase ? 1 : strengthOf(), erase: tray.erase })]) };
+  if (brush === "air" && !tray.erase) ed.paint.timer = setInterval(() => laid((s) => s.hold()), 40);
+  movePaint(p); return true;
+}
+function laid(f) { if (!ed?.paint) return; for (const [id, s] of ed.paint.on) { const b = f(s); if (!b) continue; const k = ed.masks.get(id); if (!tray.erase) k.box = grow(k.box, b); repaint(b); } }
+const movePaint = (p) => laid((s) => s.to(p.px + 0.5, p.py + 0.5, p.press));
+function endPaint() {
+  const t = ed.paint; if (!t) return; clearInterval(t.timer); ed.paint = null;
+  ed.hand.past.push({ made: t.made, was: t.on.map(([id, s]) => [id, s.old]) }); if (ed.hand.past.length > 12) ed.hand.past.shift();
+  if (!tray.erase) ed.hand.on = t.on[0][0];
+  for (const [id] of t.on) (ed.unsaved ||= new Set()).add(id); touch(); clearTimeout(ed.later); ed.later = setTimeout(keepHand, 1500); panel();
+}
+function putBack({ made, was }) {
+  for (const [id, m] of was) if (id === made) unlayer(id); else if (areaOf(id)) { setMask(id, m, ""); (ed.unsaved ||= new Set()).add(id); }
+  touch(); clearTimeout(ed.later); ed.later = setTimeout(keepHand, 1500); repaint();
+}
+function cancelPaint() { const t = ed.paint; if (!t) return; clearInterval(t.timer); ed.paint = null; putBack({ made: t.made, was: t.on.map(([id, s]) => [id, s.old]) }); }
+export function undoHand() { const t = ed.hand?.past.pop(); if (t) { putBack(t); panel(); } }
+/** Saves the hand-painted layers that changed. */
+async function keepHand() {
+  if (!ed?.unsaved?.size) return; clearTimeout(ed.later); const ids = [...ed.unsaved]; ed.unsaved.clear();
+  await Promise.all(ids.map((id) => areaOf(id) && ed.masks.has(id) && keepMask(areaOf(id))));
+}
+export function setBrush(k) { if (k === "erase") tray.erase = !tray.erase; else { tray.brush = k; tray.erase = false; } panel(); }
+export function setWhere(v) { tray.where = v; panel(); }
+export function handSize(v) { if (tray.erase) tray.size.erase = +v; else tray.size[tray.brush] = +v; const st = $("#stage"); ring(st.clientWidth / 2, st.clientHeight / 2, 900); }
+export function handStrength(v) { tray.strength[tray.brush] = +v; }
+let ringing = 0;
+/** A circle the size of the brush, under the mouse or in the middle while the size changes. */
+function ring(x, y, ms) {
+  const st = $("#stage"); let el = st?.querySelector(".ring"); clearTimeout(ringing); if (x === undefined) return el?.remove();
+  if (!el) { el = document.createElement("i"); el.className = "ring"; st.append(el); }
+  const d = tray.erase ? tray.size.erase ?? 24 : sizeOf(); el.style.cssText = `left:${x}px;top:${y}px;width:${d}px;height:${d}px`; if (ms) ringing = setTimeout(() => el.remove(), ms);
+}
+
 // ---------- coats ----------
+const sameTop = (area) => { const c = sch().coats.filter((x) => x.area === area).at(-1); return c?.p === held.p && c.cov === held.cov && (c.cov !== "blend" || (c.dir || "top") === held.dir); };
 function lay(area, quiet) {
-  const s = sch(), top = s.coats.filter((c) => c.area === area).at(-1); if (!held.p || (top?.p === held.p && top.cov === held.cov)) return;
-  const put = () => { s.coats.push({ id: uid(), area, p: held.p, cov: held.cov, amt: START[held.cov] }); s.updated = Date.now(); };
+  const s = sch(); if (!held.p || sameTop(area)) return;
+  const put = () => { s.coats.push({ id: uid(), area, p: held.p, cov: held.cov, amt: START[held.cov], ...(held.cov === "blend" ? { dir: held.dir } : {}) }); s.updated = Date.now(); };
   ed.dirty = true;
   if (quiet) { put(); save(true); } else { const undo = undoable(() => { put(); save(true); }); toast(`${C.paint(held.p).n} on ${areaOf(area).name}`, undo); }
   repaint();
 }
-export function load(id) { const p = C.paint(id); held.p = id; held.cov = covFor(p); closeSheet(); if (ed.area && !ed.edit) { lay(ed.area); flash(); } else if (ed.edit) lay(ed.edit.id, true); panel(); }
+export function load(id) {
+  const p = C.paint(id), c = pick.coat && coat(pick.coat); closeSheet(); pick.coat = "";
+  if (c) { // swapping the paint of a coat that's already on
+    toast(`${p.n} instead of ${C.paint(c.p).n}`, undoable(() => { c.p = id; touch(); }));
+    panel(); repaint(); return;
+  }
+  held.p = id; held.cov = covFor(p);
+  if (ed.hand) tray.erase = false;
+  else if (ed.edit) { // while choosing the area, a new paint takes the place of the one on it
+    const own = sch().coats.filter((x) => x.area === ed.edit.id).at(-1);
+    if (own) { own.p = id; if (ed.edit.fresh) { own.cov = held.cov; own.amt = START[held.cov]; } touch(); repaint(); } else lay(ed.edit.id, true);
+  } else if (ed.area) { lay(ed.area); if (!areaOf(ed.area).free) flash(); }
+  panel();
+}
 export function putDown() { held.p = ""; panel(); }
 export function holdCov(v) { held.cov = v; panel(); }
-export function select(id) { ed.area = id; panel(); if (id) flash(); }
+export function setDir(id, v) { if (id) { coat(id).dir = v; touch(); repaint(); } else held.dir = v; panel(); }
+export function select(id) { ed.area = id; panel(); if (id && !areaOf(id)?.free) flash(); }
 export function again() { lay(ed.area); panel(); }
 const coat = (id) => sch().coats.find((c) => c.id === id);
-export function coatCov(id, v) { const c = coat(id); c.cov = v; c.amt = START[v]; touch(); panel(); repaint(); }
+export function coatCov(id, v) { const c = coat(id); c.cov = v; c.amt = START[v]; if (v !== "blend") delete c.dir; touch(); panel(); repaint(); }
 export function coatAmt(id, v, done) { const c = coat(id); c.amt = v; repaint(); if (done) touch(); }
 export function coatHide(id) { const c = coat(id); if (c.off) delete c.off; else c.off = true; touch(); panel(); repaint(); }
 export function coatDrop(id) { const n = C.paint(coat(id).p).n; toast(`${n} removed`, undoable(() => { const s = sch(); s.coats = s.coats.filter((c) => c.id !== id); touch(); })); panel(); repaint(); }
@@ -290,20 +397,60 @@ export function rename(what, v) { if (what === "area") areaOf(ed.area).name = v;
 export function zoom(f) { const st = $("#stage"); zoomAt(f, st.clientWidth / 2, st.clientHeight / 2); }
 
 // ---------- the panel beside the photo ----------
-const covPick = (on, act, id = "") => `<div class="seg covs" role="group" aria-label="Where the paint goes">${COVS.map(([k, l]) => `<button data-act="${act}" data-v="${k}" data-id="${id}" aria-pressed="${on === k}">${l}</button>`).join("")}</div><p class="covsay">${COV[on][2]}.</p>`;
-function brushCard() {
-  if (!held.p) return `<button class="holding" data-act="sc-paints"><span class="chip none"></span><span class="rt"><strong>Pick a paint</strong><small>Then tap the parts of the model to put it on</small></span>${icon("next")}</button>`;
+const fxButton = (cov, id = "") => `<button class="fx" data-act="sc-fx" data-id="${id}"><span class="rt"><small>Effect</small><strong>${COV[cov][1]}</strong><small>${COV[cov][2]}</small></span>${icon("next")}</button>`;
+const dirPick = (on, id = "") => `<p class="covsay">Fade from</p><div class="seg covs" role="group" aria-label="Fade from">${DIRS.map(([k, l]) => `<button data-act="sc-dir" data-id="${id}" data-v="${k}" aria-pressed="${on === k}">${l}</button>`).join("")}</div>`;
+// A made-up piece of armor with a rim, rivets and a panel line, for showing what each effect does.
+let sample = null;
+function samplePic(h, metal, clear, cov) {
+  const w = 220, t = 150;
+  if (!sample) {
+    const px = new Uint8ClampedArray(w * t * 4);
+    for (let y = 0; y < t; y++) for (let x = 0; x < w; x++) {
+      let v = 150 - y * 0.55 + 26 * Math.cos((x - 80) / 62); const rim = y > 112; if (rim) v = 172 - (y - 112) * 1.7; if (y > 107 && y <= 112) v *= 0.42; if (Math.abs(x - 148 - (y - 60) * 0.12) < 1.6 && !rim) v *= 0.45; else if (Math.abs(x - 151.5 - (y - 60) * 0.12) < 1.4 && !rim) v *= 1.22;
+      for (const a of [26, 82, 138, 194]) { const d = Math.hypot(x - a, y - 130); if (d < 7) v = 205 - (x - a + y - 130) * 7; else if (d < 9.5) v *= 0.6; }
+      const i = (y * w + x) * 4; px[i] = px[i + 1] = px[i + 2] = v; px[i + 3] = 255;
+    }
+    sample = { sh: setLight(readShape(px, w, t), { primer: "grey" }), mask: new Uint8Array(w * t).fill(255), cv: Object.assign(document.createElement("canvas"), { width: w, height: t }) }; sample.sh.unit = 0.75;
+  }
+  const { sh, mask, cv } = sample, out = new ImageData(w, t); paintAll(sh, [{ id: "s", mask, box: { x0: 0, y0: 0, x1: w, y1: t }, h, metal, clear, cov, amt: START[cov] }], out.data);
+  cv.getContext("2d").putImageData(out, 0, 0); return cv.toDataURL("image/jpeg", 0.85);
+}
+/** The sheet of effects, each shown in the paint it's for. */
+export function fxSheet(id = "") {
+  const c = id && coat(id), p = C.paint(c ? c.p : held.p), on = c ? c.cov : held.cov, hand = c && areaOf(c.area)?.free, groups = [...new Set(COVS.map((x) => x[4]))];
+  openSheet(`<h2 id="sheetT">How ${esc(p.n)} goes on</h2>${groups.map((g) => `<h3 class="fxh">${g}</h3><div class="fxs">${COVS.filter((x) => x[4] === g && !(hand && x[0] === "blend")).map(([k, l, say]) => `<button data-act="${c ? "sc-cov" : "sc-hold"}" data-v="${k}" data-id="${id}" aria-pressed="${on === k}"><img alt="" src="${samplePic(p.h, p.t === "metallic", C.kind(p) === "clear", k)}"><strong>${l}</strong><small>${say}</small></button>`).join("")}</div>`).join("")}`, "tall");
+}
+const modes = (hand) => `<div class="seg" role="group" aria-label="How to paint"><button data-act="sc-handoff" aria-pressed="${!hand}">Paint parts</button><button data-act="sc-hand" aria-pressed="${!!hand}">Paint by hand</button></div>`;
+const marks = {}; // a sample stroke of each brush, drawn by the brush itself
+function markOf(k) {
+  if (marks[k]) return marks[k]; const w = 120, h = 60, m = new Uint8Array(w * h), big = { detail: 2.5, round: 9, dry: 17, flick: 24, air: 22 }[k] || 14; let q = 7; const rand = () => ((q = (q * 16807) % 2147483647) / 2147483647);
+  const s = newStroke({ m, w, h, brush: k, r: big, rand }); for (let i = 0; i <= 30; i++) s.to(18 + i * 2.8, 30 + 9 * Math.sin(i / 4.8));
+  const c = Object.assign(document.createElement("canvas"), { width: w, height: h }), x = c.getContext("2d"), im = x.createImageData(w, h); m.forEach((v, i) => { im.data[i * 4 + 3] = k === "glaze" || k === "wash" ? v * 0.5 : v; }); x.putImageData(im, 0, 0); return (marks[k] = c.toDataURL());
+}
+function handPanel() {
+  const b = brushOf(tray.brush), er = tray.erase;
+  return `${modes(true)}${brushCard(true)}
+<div class="brushes" role="group" aria-label="Brush">${BRUSHES.map(([k, l]) => `<button data-act="sc-brush" data-v="${k}" aria-pressed="${!er && k === tray.brush}"><i style="--m:url(${markOf(k)})"></i>${l}</button>`).join("")}<button data-act="sc-brush" data-v="erase" aria-pressed="${er}"><span class="era">${icon("x")}</span>Eraser</button></div>
+<p class="covsay">${er ? "Takes off paint you put on by hand. Painted parts are left alone." : b[2]}</p>
+<label class="amt"><span>Size</span><input type="range" min="2" max="110" step="1" value="${er ? tray.size.erase ?? 24 : sizeOf()}" data-in="sc-bsize"></label>${er ? "" : `<label class="amt"><span>Strength</span><input type="range" min="0.05" max="1" step="0.01" value="${strengthOf()}" data-in="sc-bstr"></label>`}
+<p class="covsay" style="margin:10px 0 6px">Where the paint can land</p><div class="seg covs" style="margin-top:0" role="group" aria-label="Where the paint can land">${[["model", "The model"], ["part", "One part"], ["all", "Anywhere"]].map(([k, l]) => `<button data-act="sc-where" data-v="${k}" aria-pressed="${tray.where === k}">${l}</button>`).join("")}</div>
+<div class="btns"><button class="btn pri" data-act="sc-handoff">Done</button></div>
+<p class="lead tip">${tray.where === "part" ? "Paint stays inside the part you start on." : "Drag with one finger to paint."} Pinch with two fingers to zoom in for finer work.</p>`;
+}
+function brushCard(hand) {
+  if (!held.p) return `<button class="holding" data-act="sc-paints"><span class="chip none"></span><span class="rt"><strong>Pick a paint</strong><small>${hand ? "Then paint on the photo" : "Then tap the parts of the model to put it on"}</small></span>${icon("next")}</button>`;
   const p = C.paint(held.p);
-  return `<div class="holdbox"><div class="holding"><button class="hold1" data-act="sc-paints">${chip(p)}<span class="rt"><small>On your brush</small><strong>${esc(p.n)}</strong><small>${esc(p.b)}</small></span></button><button class="ib" data-act="sc-putdown" aria-label="Put ${esc(p.n)} down">${icon("x")}</button></div>${covPick(held.cov, "sc-hold")}</div>`;
+  return `<div class="holdbox"><div class="holding"><button class="hold1" data-act="sc-paints">${chip(p)}<span class="rt"><small>On your brush</small><strong>${esc(p.n)}</strong><small>${esc(p.b)}</small></span></button><button class="ib" data-act="sc-putdown" aria-label="Put ${esc(p.n)} down">${icon("x")}</button></div>${hand ? "" : fxButton(held.cov) + (held.cov === "blend" ? dirPick(held.dir) : "")}</div>`;
 }
 function panel() {
   const el = $("#panel"); if (!el || !ed?.ready || !sch()) return;
-  el.innerHTML = ed.edit ? editPanel() : ed.area ? areaPanel() : mainPanel(); fillPhotos(el);
+  $("#stage .unhand")?.remove(); if (ed.hand?.past.length) $("#stage")?.insertAdjacentHTML("beforeend", `<div class="zoom unhand"><button class="ib" data-act="sc-unhand" aria-label="Undo the last stroke">${icon("undo")}</button></div>`);
+  el.innerHTML = ed.hand ? handPanel() : ed.edit ? editPanel() : ed.area ? areaPanel() : mainPanel(); fillPhotos(el);
 }
 function mainPanel() {
   const s = sch();
-  return `${brushCard()}<p class="lead tip">${held.p ? "Tap a part of the model to paint it. Tap an area you already made to add this on top." : s.areas.length ? "Tap an area to see its paints, or a bare part to make a new area." : "You can also tap a part first and choose its paint after."}</p>
-${s.areas.length ? `<ul class="rows">${s.areas.map((a) => { const cs = s.coats.filter((c) => c.area === a.id); return `<li class="row"><button class="rmain" data-act="sc-area" data-id="${a.id}"><span class="rt"><strong>${esc(a.name || "Unnamed area")}</strong><small>${cs.length ? esc(cs.map((c) => C.paint(c.p).n).join(", ")) : "No paint yet"}</small></span><span class="seam">${cs.length ? cs.map((c) => `<i style="background:${finish(C.paint(c.p))}"></i>`).join("") : `<i class="gap"></i>`}</span>${icon("next")}</button></li>`; }).join("")}</ul>` : ""}
+  return `${modes(false)}${brushCard()}<p class="lead tip">${held.p ? "Tap a part of the model to paint it. Tap an area you already made to add this on top." : s.areas.length ? "Tap an area to see its paints, or a bare part to make a new area." : "You can also tap a part first and choose its paint after."}</p>
+${s.areas.length ? `<ul class="rows">${s.areas.map((a) => { const cs = s.coats.filter((c) => c.area === a.id); return `<li class="row"><button class="rmain" data-act="sc-area" data-id="${a.id}"><span class="rt"><strong>${esc(a.name || "Unnamed area")}</strong><small>${cs.length ? esc(cs.map((c) => C.paint(c.p).n + (a.free && c.cov !== "base" ? `, ${COV[c.cov][1].toLowerCase()}` : "")).join(", ")) : "No paint yet"}</small></span><span class="seam">${cs.length ? cs.map((c) => `<i style="background:${finish(C.paint(c.p))}"></i>`).join("") : `<i class="gap"></i>`}</span>${icon("next")}</button></li>`; }).join("")}</ul>` : ""}
 <div class="btns"><button class="btn" data-act="sc-start">${icon("plus")}New area</button><button class="btn" data-act="sc-whole">Whole model</button></div>
 <details class="more2"><summary>Photo and primer</summary><label class="f"><span>Primer in this photo</span><select data-ch="sc-primer">${[["auto", "Work it out from the photo"], ["white", "White or light"], ["grey", "Grey"], ["black", "Black or dark"]].map(([k, l]) => `<option value="${k}" ${s.set.primer === k ? "selected" : ""}>${l}</option>`).join("")}</select></label><p class="covsay">Contrast and washes are see-through, so the primer changes how bright they look.</p>
 <label class="f"><span>Light</span><input type="range" min="0.5" max="1.8" step="0.02" value="${s.set.light}" data-in="sc-light"></label><label class="f"><span>Depth of the shadows</span><input type="range" min="0.5" max="1.6" step="0.02" value="${s.set.depth}" data-in="sc-depth"></label></details>
@@ -313,14 +460,14 @@ ${s.areas.length ? `<ul class="rows">${s.areas.map((a) => { const cs = s.coats.f
 function areaPanel() {
   const a = areaOf(ed.area), cs = sch().coats.filter((c) => c.area === a.id), top = cs.at(-1), p = held.p && C.paint(held.p), can = p && !(top?.p === held.p && top.cov === held.cov);
   return `<div class="sech" style="margin-top:0"><button class="ib" data-act="sc-area" data-id="" aria-label="All areas">${icon("back")}</button><input class="in" list="scnames" data-in="sc-area" value="${esc(a.name)}" aria-label="Area name" maxlength="40"></div><datalist id="scnames">${["Armour", "Trim", "Cloth", "Skin", "Leather", "Metal", "Weapon", "Hair", "Eyes", "Base"].map((x) => `<option>${x}</option>`).join("")}</datalist>
-<div class="btns" style="margin:0 0 18px"><button class="btn sm" data-act="sc-edit">${icon("edit")}Change the area</button><button class="btn sm bad" data-act="sc-drop">${icon("trash")}Delete area</button></div>
+<div class="btns" style="margin:0 0 18px">${a.free ? `<button class="btn sm" data-act="sc-hand" data-id="${a.id}">${icon("edit")}Keep painting</button>` : `<button class="btn sm" data-act="sc-edit">${icon("edit")}Change the area</button>`}<button class="btn sm bad" data-act="sc-drop">${icon("trash")}Delete area</button></div>
 ${cs.length ? `<p class="covsay">Painted in this order, first coat at the top.</p>` : `<p class="lead">No paint on this area yet.</p>`}
-<ol class="coats">${cs.map((c, i) => { const q = C.paint(c.p); return `<li class="coat ${c.off ? "isoff" : ""}"><div class="holding">${chip(q)}<span class="rt"><strong>${esc(q.n)}</strong><small>${esc(q.b)}</small></span><button class="ib" data-act="sc-up" data-id="${c.id}" aria-label="Move ${esc(q.n)} earlier" ${i ? "" : "disabled"}>${icon("up")}</button><button class="ib" data-act="sc-hide" data-id="${c.id}" aria-pressed="${!c.off}" aria-label="Show ${esc(q.n)}">${icon(c.off ? "hidden" : "eye")}</button><button class="ib" data-act="sc-x" data-id="${c.id}" aria-label="Remove ${esc(q.n)}">${icon("trash")}</button></div>${covPick(c.cov, "sc-cov", c.id)}<label class="amt"><span>${COV[c.cov][3]}</span><input type="range" min="0" max="1" step="0.01" value="${c.amt}" data-in="sc-amt" data-id="${c.id}"></label></li>`; }).join("")}</ol>
+<ol class="coats">${cs.map((c, i) => { const q = C.paint(c.p); return `<li class="coat ${c.off ? "isoff" : ""}"><div class="holding"><button class="hold1" data-act="sc-paints" data-id="${c.id}" aria-label="Change ${esc(q.n)} to another paint">${chip(q)}<span class="rt"><strong>${esc(q.n)}</strong><small>${esc(q.b)}</small><small class="swap">Change paint</small></span></button><button class="ib" data-act="sc-up" data-id="${c.id}" aria-label="Move ${esc(q.n)} earlier" ${i ? "" : "disabled"}>${icon("up")}</button><button class="ib" data-act="sc-hide" data-id="${c.id}" aria-pressed="${!c.off}" aria-label="Show ${esc(q.n)}">${icon(c.off ? "hidden" : "eye")}</button><button class="ib" data-act="sc-x" data-id="${c.id}" aria-label="Remove ${esc(q.n)}">${icon("trash")}</button></div>${fxButton(c.cov, c.id)}${c.cov === "blend" ? dirPick(c.dir || "top", c.id) : ""}<label class="amt"><span>${COV[c.cov][3]}</span><input type="range" min="0" max="1" step="0.01" value="${c.amt}" data-in="sc-amt" data-id="${c.id}"></label></li>`; }).join("")}</ol>
 <div class="btns">${can ? `<button class="btn pri" data-act="sc-again">${chip(p)}Add ${esc(p.n)}</button>` : ""}<button class="btn ${can ? "" : "pri"}" data-act="sc-paints">${icon("plus")}${can ? "Another paint" : "Add a paint"}</button></div>`;
 }
 function editPanel() {
-  const e = ed.edit, t = e.tap, any = e.m.some(Boolean);
-  return `<div class="tools4" role="group" aria-label="How to select">${TOOLS.map(([k, l, i]) => `<button data-act="sc-tool" data-v="${k}" aria-pressed="${e.tool === k}">${icon(i)}${l}</button>`).join("")}</div>
+  const e = ed.edit, t = e.tap, any = e.m.some(Boolean), c = sch().coats.filter((x) => x.area === e.id).at(-1), p = c && C.paint(c.p);
+  return `<div class="holdbox using">${p ? `<div class="holding"><button class="hold1" data-act="sc-paints">${chip(p)}<span class="rt"><small>Paint on this area</small><strong>${esc(p.n)}</strong></span><span class="swap">Change</span></button></div>` : `<button class="hold1" data-act="sc-paints"><span class="chip none"></span><span class="rt"><strong>Pick a paint</strong><small>For this area</small></span>${icon("next")}</button>`}</div><div class="tools4" role="group" aria-label="How to select">${TOOLS.map(([k, l, i]) => `<button data-act="sc-tool" data-v="${k}" aria-pressed="${e.tool === k}">${icon(i)}${l}</button>`).join("")}</div>
 <div class="seg" role="group" aria-label="Add or remove"><button data-act="sc-side" data-v="" aria-pressed="${!e.minus}">${icon("plus")}Add</button><button data-act="sc-side" data-v="1" aria-pressed="${e.minus}">${icon("minus")}Remove</button></div>
 ${e.tool === "tap" ? `<div class="fit"><button class="btn" data-act="sc-step" data-v="-1" ${t && t.at > 0 ? "" : "disabled"}>Smaller</button><span>${t ? "Last tap" : "Tap the model"}</span><button class="btn" data-act="sc-step" data-v="1" ${t && t.at < t.levels.length - 1 ? "" : "disabled"}>Bigger</button></div>` : e.tool === "brush" ? `<label class="amt"><span>Brush size</span><input type="range" min="4" max="90" value="${e.size}" data-in="sc-size"></label>` : ""}
 <div class="btns"><button class="btn" data-act="sc-back" ${e.past.length ? "" : "disabled"}>${icon("undo")}Undo</button><button class="btn" data-act="sc-all">Whole model</button><button class="btn pri grow" data-act="sc-done">Done</button></div>
@@ -329,10 +476,11 @@ ${e.tool === "tap" ? `<div class="fit"><button class="btn" data-act="sc-step" da
 export function brushSize(v) { ed.brush = ed.edit.size = +v; }
 
 // ---------- choosing a paint ----------
-export const pick = { q: "", own: true };
-export function paintSheet() {
-  Object.assign(pick, { q: "", own: C.owned().length > 0 });
-  openSheet(`<h2 id="sheetT">Pick a paint</h2><div class="seg" role="group" aria-label="Which paints"><button data-act="sc-own" data-v="1" aria-pressed="${pick.own}">My inventory</button><button data-act="sc-own" data-v="" aria-pressed="${!pick.own}">Every brand</button></div><label class="search">${icon("search")}<input id="scq" type="search" placeholder="Name, brand or type" aria-label="Search paints" autocomplete="off"></label><div id="scl">${paintList()}</div>`, "tall");
+export const pick = { q: "", own: true, coat: "" };
+/** Pick the paint for your brush, or, given a coat, the paint to use for it instead. */
+export function paintSheet(id = "") {
+  Object.assign(pick, { q: "", coat: id, own: C.owned().length > 0 });
+  openSheet(`<h2 id="sheetT">${id ? `Use instead of ${esc(C.paint(coat(id).p).n)}` : "Pick a paint"}</h2><div class="seg" role="group" aria-label="Which paints"><button data-act="sc-own" data-v="1" aria-pressed="${pick.own}">My inventory</button><button data-act="sc-own" data-v="" aria-pressed="${!pick.own}">Every brand</button></div><label class="search">${icon("search")}<input id="scq" type="search" placeholder="Name, brand or type" aria-label="Search paints" autocomplete="off"></label><div id="scl">${paintList()}</div>`, "tall");
 }
 export function paintList() {
   const from = pick.own ? C.owned() : C.all().filter(C.current), ps = pick.q ? C.search(pick.q, from) : [...from].sort(C.byColor);
