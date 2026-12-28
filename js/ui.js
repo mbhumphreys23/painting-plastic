@@ -31,12 +31,6 @@ export function finish(p) {
   if (["wash", "contrast", "ink"].includes(p.t)) return `linear-gradient(160deg,${shade(h, 0.6)} 0%,${h} 55%,${shade(h, -0.3)} 100%)`;
   return h;
 }
-// The swatch on the maker's own chart, where there is one.
-export function swatch(p) {
-  if (!p.gs) return finish(p);
-  const [way, ...c] = p.gs;
-  return way === "radial" ? `radial-gradient(farthest-corner,${c.join()})` : `linear-gradient(90deg,${c.join()})`;
-}
 export const chip = (p, cls = "") => `<i class="chip ${cls}" style="background:${finish(p)}"></i>`;
 export const strip = (ps) => `<div class="strip" aria-hidden="true">${ps.map((p) => `<i style="background:${finish(p)}"></i>`).join("")}</div>`;
 

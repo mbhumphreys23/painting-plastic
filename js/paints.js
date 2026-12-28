@@ -4,8 +4,9 @@ import { FAMILIES, ink, deltaE } from "./color.js";
 import * as C from "./catalog.js";
 import { guideCard, plan } from "./guides.js";
 import { stageBar, tally, modelRow } from "./models.js";
+import { around } from "./swipe.js";
 import { toolLinks } from "./tools.js";
-import { esc, icon, pot, chip, strip, finish, swatch, row, rows, head, searchBox, empty, plural, sub } from "./ui.js";
+import { esc, icon, pot, chip, strip, finish, row, rows, head, searchBox, empty, plural, sub } from "./ui.js";
 
 const link = (p) => `#/paint/${encodeURIComponent(p.id)}`;
 const card = (p, note) => `<a class="pc" href="${link(p)}">${pot(p)}<strong>${esc(p.n)}</strong><small>${note ?? esc(p.b)}</small></a>`;
@@ -125,7 +126,7 @@ export function paintPage(id) {
   const others = C.owned().filter((q) => q.id !== id), nearMine = C.nearest(p.h, others, { kindOf: C.kind(p), n: 3 }).filter((x) => x.d < 14), eq = C.equivalents(p), used = usedIn(id);
   const brandSet = C.all().filter((q) => q.b === p.b), lad = C.kind(p) === "solid" ? C.ladder(p, brandSet) : null;
   const dn = (x) => `<b class="flag ${mine(x.p.id).own ? "ok" : ""}">${C.closeness(x.d)}${mine(x.p.id).own ? ", you own it" : ""}</b>`;
-  let left = `<div class="phero ${p.g && !p.gs ? "solo" : ""}">${pot(p)}${p.g && !p.gs ? "" : `<div class="slab" style="background:${swatch(p)}"></div>`}</div><h1>${esc(p.n)}</h1><p class="meta">${sub(p)}${p.c ? `, ${esc(p.c)}` : ""}</p>
+  let left = `<div class="phero">${pot(p)}</div><div class="pname"><h1>${esc(p.n)}</h1>${C.pageColor(p) ? "" : chip(p)}</div><p class="meta">${sub(p)}${p.c ? `, ${esc(p.c)}` : ""}</p>
 <div class="acts"><button data-act="own" data-id="${esc(id)}" aria-pressed="${!!m.own}">${icon("check")}${m.own ? "Owned" : "I own it"}</button><button data-act="low" data-id="${esc(id)}" aria-pressed="${!!m.low}">${icon("drop")}Running low</button><button data-act="wish" data-id="${esc(id)}" aria-pressed="${!!m.wish}">${icon("heart")}Wishlist</button><button data-act="to-palette" data-id="${esc(id)}">${icon("palettes")}Add to palette</button></div>
 <div class="btns"><button class="btn" data-act="paint-photo" data-id="${esc(id)}">${icon("camera")}${m.photo || p.photo ? "Change my photo" : "Use my photo"}</button>${m.photo ? `<button class="btn" data-act="paint-photo-x" data-id="${esc(id)}">Remove my photo</button>` : ""}${p.u ? `<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener">See it in a shop</a>` : ""}${S().custom[id] ? `<a class="btn" href="#/new/${id}">Edit</a><button class="btn bad" data-act="custom-x" data-id="${esc(id)}">Delete</button>` : ""}</div>
 <section><label class="f"><span>Notes</span><textarea class="in" data-in="paint-note" data-id="${esc(id)}" placeholder="Thin 2:1, great over Wraithbone…">${esc(m.note || "")}</textarea></label></section>`;
@@ -139,7 +140,9 @@ export function paintPage(id) {
     const st = [["Shadow", lad.shadow?.p], ["This paint", p], ["Highlight", lad.highlight?.p], ["Edge", lad.edge?.p]].filter((x) => x[1]);
     right += `<section><h2 class="sh">Shade and highlight with ${esc(p.b)}</h2><div class="lad" style="grid-template-columns:repeat(${st.length},1fr)">${st.map(([l, q]) => `<a href="${link(q)}" style="background:${q.h};color:${ink(q.h)}"><span>${l}</span><span>${esc(q.n)}</span></a>`).join("")}</div></section>`;
   }
-  return head("", { back: "#/paints" }) + `<div class="split"><div class="stick">${left}</div><div>${right}</div></div>`;
+  const at = around(id), arrow = (dir, to, say) => `<button class="ib" data-act="turn" data-dir="${dir}" aria-label="${to ? `${say} paint, ${esc(C.paint(to).n)}` : `No ${say.toLowerCase()} paint`}" ${to ? "" : "disabled"}>${icon(dir < 0 ? "back" : "next")}</button>`;
+  const turns = at.n > 1 ? `${arrow(-1, at.prev, "Previous")}<span class="count">${at.i + 1} of ${at.n}</span>${arrow(1, at.next, "Next")}` : "";
+  return head("", { back: "#/paints", right: turns }) + `<div class="split"><div class="stick">${left}</div><div>${right}</div></div>`;
 }
 
 export function customForm(id) {

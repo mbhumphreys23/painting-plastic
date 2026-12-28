@@ -40,3 +40,10 @@ test("text is readable on every paint page the chart colors", () => {
     ok("--ink", "--ground"); ok("--ink", "--raise"); ok("--dim", "--ground"); ok("--dim", "--raise"); ok("--good", "--raise"); ok("--warn", "--raise"); ok("--act-ink", "--act");
   }
 });
+
+test("text is readable on every Army Painter page", () => {
+  for (const p of JSON.parse(readFileSync(new URL("../catalog/armypainter.json", import.meta.url), "utf8")).items) {
+    const v = onPaint(p.h);
+    for (const [a, b] of [["--ink", "--ground"], ["--ink", "--raise"], ["--dim", "--ground"], ["--dim", "--raise"], ["--good", "--raise"], ["--warn", "--raise"], ["--act-ink", "--act"]]) assert.ok(contrast(v[a], v[b]) >= 4.4, `${p.id}: ${a} ${v[a]} on ${b} ${v[b]}`);
+  }
+});
