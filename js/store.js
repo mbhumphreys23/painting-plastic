@@ -1,18 +1,49 @@
 // What you own, your models, guides, palettes and settings live on this device: localStorage for the lists, IndexedDB for photos.
-const KEY = "painting-plastic-paints-v1";
-const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, set: { primer: "auto" }, seen: null });
+// sync.js copies them to your other devices when that's turned on.
+import { merge3, same } from "./merge.js";
 
-let state = EMPTY();
-try { const raw = localStorage.getItem(KEY); if (raw) state = { ...EMPTY(), ...JSON.parse(raw) }; } catch (e) { console.warn("saved data could not be read", e); }
+const KEY = "painting-plastic-paints-v1";
+export const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, set: { primer: "auto" }, seen: null });
+
+let state = EMPTY(), last = null; // `last` is what this tab last read or wrote
+try { const raw = last = localStorage.getItem(KEY); if (raw) state = { ...EMPTY(), ...JSON.parse(raw) }; } catch (e) { console.warn("saved data could not be read", e); }
 const subs = new Set();
-let failed = null;
+let failed = null, saved = null;
 
 export const S = () => state;
 export const onChange = (f) => subs.add(f);
 export const onSaveError = (f) => { failed = f; };
+export const onSaved = (f) => { saved = f; };
+/** Takes in what another tab of the app has saved since, so neither tab undoes the other. */
+export function catchUp() {
+  let raw; try { raw = localStorage.getItem(KEY); } catch { return false; }
+  if (!raw || raw === last) return false;
+  try { state = { ...EMPTY(), ...merge3(last ? JSON.parse(last) : EMPTY(), state, JSON.parse(raw)) }; } catch (e) { console.warn("saved data could not be read", e); return false; }
+  last = raw;
+  return true;
+}
+function write() {
+  const raw = JSON.stringify(state);
+  try { localStorage.setItem(KEY, raw); last = raw; return true; } catch (e) { failed?.(e); return false; }
+}
 export function save(quiet) {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { failed?.(e); }
+  catchUp(); write(); saved?.();
   if (!quiet) subs.forEach((f) => f());
+}
+/** A separate copy of everything, without the lookups the catalog leaves on your own paints. */
+export function plain() {
+  const s = JSON.parse(JSON.stringify(state));
+  for (const p of Object.values(s.custom)) { delete p.f; delete p.sx; }
+  return s;
+}
+/** Puts the synced copy in place, keeping anything done since `sent` was read. */
+export function adopt(sent, merged) {
+  catchUp();
+  const was = plain(), next = structuredClone(merge3(sent, was, merged));
+  if (same(was, next)) return { ok: true, changed: false };
+  const old = state; state = next;
+  if (write()) return { ok: true, changed: true };
+  state = old; return { ok: false, changed: false };
 }
 export const today = () => new Date().toISOString().slice(0, 10);
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -27,8 +58,11 @@ export function setPaint(id, ch, quiet) {
   if (Object.keys(p).length) state.paints[id] = p; else delete state.paints[id];
   save(quiet);
 }
-export const snapshot = () => JSON.stringify(state);
-export const rollback = (s) => { state = JSON.parse(s); save(); };
+/** Does `f` and gives back a way to undo just that, leaving anything that arrived from another device since. */
+export function undoable(f) {
+  const before = plain(); f(); const after = plain();
+  return () => { state = structuredClone(merge3(after, before, plain())); save(); };
+}
 
 // ---- palettes ----
 export const SECTION_IDEAS = ["Armour", "Trim", "Cloth", "Skin", "Leather", "Metal", "Weapons", "Hair and fur", "Eyes and lenses", "Glow", "Base"];
@@ -123,8 +157,12 @@ export async function addPhoto(file, max = 1600) {
   return id;
 }
 // Photos nothing points at any more are cleared when the app next opens, so Undo always has them.
+export const photoRefs = (s) => new Set([...[s.palettes, s.guides, s.models].flatMap((o) => Object.values(o)).flatMap((p) => p.photos), ...Object.values(s.paints).map((p) => p.photo), ...Object.values(s.custom).map((p) => p.photo)].filter(Boolean));
+export const photoKeys = () => tx("readonly", (s) => s.getAllKeys());
+export const getPhoto = (id) => tx("readonly", (s) => s.get(id));
+export const putPhoto = (id, blob) => tx("readwrite", (s) => s.put(blob, id));
 export async function sweepPhotos() {
-  const used = new Set([...[state.palettes, state.guides, state.models].flatMap((o) => Object.values(o)).flatMap((p) => p.photos), ...Object.values(state.paints).map((p) => p.photo), ...Object.values(state.custom).map((p) => p.photo)]);
+  const used = photoRefs(state);
   for (const k of await tx("readonly", (s) => s.getAllKeys())) if (!used.has(k)) await tx("readwrite", (s) => s.delete(k));
 }
 

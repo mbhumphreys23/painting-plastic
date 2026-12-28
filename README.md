@@ -12,7 +12,11 @@ A miniature paint collection app you can install on your phone from GitHub Pages
 - **Import**: bring in a collection from another app (paintRack and similar) as a CSV file.
 - **Tools**: match a color (or tap one in a photo), try a mix, color wheel, near twins, and what you're missing.
 
-Everything you add stays on the phone. Use Settings > Save a backup to keep a copy or move to a new phone.
+Everything you add is saved on the device, so it works with no signal. Settings > Sync between devices keeps a phone and a computer the same through a private GitHub repo named `painting-plastic-data`. Settings > Save a backup makes a file of your own.
+
+### Sync
+
+`js/sync.js` keeps the collection in `collection.json` and each photo in `photos/` in that repo, using a fine-grained GitHub key limited to it (Contents: Read and write). The key is stored on the device and is never part of a backup or the synced file. `js/merge.js` combines changes made on two devices: each device remembers the last copy it synced, so it can tell an addition from a deletion. The first sync keeps everything from both sides. Older versions are in the repo's history.
 
 ## How it's built
 

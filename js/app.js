@@ -8,6 +8,7 @@ import * as Md from "./models.js";
 import { cleanLink, readModels, siteOf, titleFrom } from "./guidetext.js";
 import * as T from "./tools.js";
 import * as Im from "./importer.js";
+import * as Sy from "./sync.js";
 import { mixPaint } from "./color.js";
 import { $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } from "./ui.js";
 
@@ -74,7 +75,7 @@ const go = (h) => { spots.delete(h.replace(/^#\/?/, "")); depth++; location.hash
 St.onChange(render);
 St.onSaveError(() => toast("This device is out of space, so that change wasn't saved."));
 
-function undoable(msg, f) { const s = St.snapshot(); f(); toast(msg, () => St.rollback(s)); }
+function undoable(msg, f) { const undo = St.undoable(f); toast(msg, undo); }
 function rail() {
   const r = $("#rail"); if (!r) return;
   let last = "";
@@ -182,13 +183,13 @@ const act = {
   "mx-more": ({ v }) => { T.mx.parts[v].n++; render(); },
   "mx-less": ({ v }) => { if (--T.mx.parts[v].n < 1) T.mx.parts.splice(v, 1); render(); },
   "mx-save": () => { const ps = T.mx.parts.map((x) => ({ ...x, p: C.paint(x.id) })), id = "my-" + St.uid(); S().custom[id] = { id, n: ps.map((x) => x.p.n).join(" + ").slice(0, 80), b: "My mixes", r: "", t: "standard", h: mixOf(ps), pot: "pot" }; St.setPaint(id, { own: true, note: ps.map((x) => `${x.n} ${x.n > 1 ? "parts" : "part"} ${x.p.n} (${x.p.b})`).join("\n") }); go(`#/paint/${id}`); toast("Mix saved to your inventory"); },
-  primer: ({ v }) => { S().set.primer = v; document.documentElement.dataset.primer = v; bar(); St.save(); },
+  primer: ({ v }) => { S().set.primer = v; prime(); St.save(); },
   backup: async () => { try { await hand(await St.backupBlob(), `painting-plastic-backup-${St.today()}.json`, "Painting Plastic backup"); } catch { toast("The backup couldn't be made on this device."); } },
   restore: async () => {
     const [f] = await pick("#backupFile"); if (!f) return;
     const text = await f.text(); let j; try { j = St.readBackup(text); } catch (e) { return toast(e.message); }
     pending = text;
-    openSheet(`<h2 id="sheetT">Restore this backup?</h2><p>It has ${plural(Object.values(j.state.paints).filter((p) => p.own).length, "paint")}, ${plural(Object.keys(j.state.models || {}).length, "model entry", "model entries")}, ${plural(Object.keys(j.state.guides || {}).length, "guide")} and ${plural(Object.keys(j.state.palettes).length, "palette")}, saved ${esc(new Date(j.saved).toLocaleDateString())}. It replaces everything in the app on this device.</p><div class="btns"><button class="btn pri" data-act="restore-go">Restore backup</button><button class="btn" data-act="close-sheet">Cancel</button></div>`);
+    openSheet(`<h2 id="sheetT">Restore this backup?</h2><p>It has ${plural(Object.values(j.state.paints).filter((p) => p.own).length, "paint")}, ${plural(Object.keys(j.state.models || {}).length, "model entry", "model entries")}, ${plural(Object.keys(j.state.guides || {}).length, "guide")} and ${plural(Object.keys(j.state.palettes).length, "palette")}, saved ${esc(new Date(j.saved).toLocaleDateString())}. It replaces everything in the app on this device${Sy.account() ? ", and on the devices it syncs with" : ""}.</p><div class="btns"><button class="btn pri" data-act="restore-go">Restore backup</button><button class="btn" data-act="close-sheet">Cancel</button></div>`);
   },
   // guides
   "g-only": ({ v }) => { Gd.gv.only = v; render(); },
@@ -228,8 +229,12 @@ const act = {
     try { Im.load(await f.arrayBuffer(), f.name); } catch (e) { return toast(e.message); }
     render(); scrollTo(0, 0);
   },
-  "import-go": () => { const s = St.snapshot(), n = Im.apply(); go("#/paints"); toast(`${plural(n, "paint")} added`, () => St.rollback(s)); },
-  "restore-go": async () => { closeSheet(); try { await St.restore(pending); document.documentElement.dataset.primer = S().set.primer || "auto"; bar(); toast("Backup restored"); } catch { toast("The backup couldn't be restored. Your current paints are unchanged."); } pending = null; },
+  "import-go": () => { let n; const undo = St.undoable(() => { n = Im.apply(); }); go("#/paints"); toast(`${plural(n, "paint")} added`, undo); },
+  "sync-now": () => Sy.sync(true),
+  "sync-key": async () => { try { await navigator.clipboard.writeText(Sy.account().key); toast("Key copied. Paste it in Settings on your other device."); } catch { toast("The key couldn't be copied from this browser."); } },
+  "sync-off": () => openSheet(`<h2 id="sheetT">Stop syncing this device?</h2><p>Everything stays on this device and on GitHub. Changes just stop carrying over.</p><div class="btns"><button class="btn pri" data-act="sync-stop">Stop syncing</button><button class="btn" data-act="close-sheet">Cancel</button></div>`),
+  "sync-stop": () => { closeSheet(); Sy.disconnect(); render(); },
+  "restore-go": async () => { closeSheet(); try { await St.restore(pending); prime(); toast("Backup restored"); } catch { toast("The backup couldn't be restored. Your current paints are unchanged."); } pending = null; },
 };
 let pending = null;
 // Puts found paints into a guide, under the part the text listed them in.
@@ -314,6 +319,22 @@ document.addEventListener("submit", (e) => {
     go(`#/paint/${id}`); toast(`${n} saved`);
   }
 });
+document.addEventListener("submit", async (e) => {
+  if (e.target.id !== "syncForm") return;
+  const b = $("button", e.target), say = $("#syncErr"); b.disabled = true; b.textContent = "Connecting…"; say.textContent = "";
+  try { await Sy.connect(new FormData(e.target).get("key")); if (route()[0] === "settings") render(); toast(Sy.now().state === "ok" ? "Connected. Your collection is up to date here." : Sy.now().msg); }
+  catch (err) { b.disabled = false; b.textContent = "Connect"; say.textContent = err.message; }
+});
+
+// Changes from another device wait to show until you've finished typing or filling in a form.
+let waiting = false;
+const typing = () => ["new", "new-model", "new-guide", "import"].includes(route()[0]) || (document.activeElement?.matches("input:not(#q),textarea,select") && main.contains(document.activeElement));
+function arrived() { prime(); if (typing()) { waiting = true; return; } waiting = false; render(); }
+document.addEventListener("focusout", () => setTimeout(() => { if (waiting && !typing()) arrived(); }, 400));
+addEventListener("hashchange", () => { waiting = false; });
+addEventListener("storage", () => { if (St.catchUp()) arrived(); });
+
+function prime() { document.documentElement.dataset.primer = S().set.primer || "auto"; bar(); }
 const bar = () => $("meta[name=theme-color]").setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--ground").trim());
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change", bar);
 
@@ -325,5 +346,8 @@ if (["url", "text", "title"].some((k) => sent.get(k))) {
   Gd.resetNew({ url, name: (sent.get("title") || titleFrom(url)).slice(0, 120), touched: !!sent.get("title") });
   history.replaceState(null, "", location.pathname + "#/new-guide");
 }
-C.loadCatalog().then((ok) => { render(); if (!ok) toast("Some paint lists didn't load. Reopen the app when you're online."); St.sweepPhotos().catch(() => {}); });
+C.loadCatalog().then((ok) => { render(); if (!ok) toast("Some paint lists didn't load. Reopen the app when you're online."); St.sweepPhotos().catch(() => {});
+  let told = false;
+  Sy.start({ onArrive: arrived, onStatus: (s) => { const el = $("#syncNow"); if (el) el.innerHTML = T.syncLine(); if (s.state === "bad" && !told) { told = true; if (!el) toast("Syncing has stopped. Open Settings to see why."); } if (s.state === "ok") told = false; } });
+});
 if ("serviceWorker" in navigator && !["localhost", "127.0.0.1"].includes(location.hostname)) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch((e) => console.warn("offline mode unavailable", e)));
