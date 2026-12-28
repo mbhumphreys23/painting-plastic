@@ -11,7 +11,7 @@ A miniature paint collection app you can install on your phone from GitHub Pages
 - **Color schemes**: put paints on a photo of an unpainted model, area by area, before opening a pot.
 - **Catalog**: Citadel, Army Painter, Vallejo, Pro Acryl, Two Thin Coats, AK Interactive and P3.
 - **Import**: bring in a collection from another app (paintRack and similar) as a CSV file.
-- **Tools**: match a color (or tap one in a photo), try a mix, color wheel, near twins, and what you're missing.
+- **Tools** also has: match a color (or tap one in a photo), try a mix, color wheel, near twins, and what you're missing.
 
 Everything you add is saved on the device, so it works with no signal. Settings > Sync between devices keeps a phone and a computer the same through a private GitHub repo named `painting-plastic-data`. Settings > Save a backup makes a file of your own.
 
