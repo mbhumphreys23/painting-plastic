@@ -228,7 +228,7 @@ const remember = () => { const e = ed.edit; e.past.push(e.m.slice()); if (e.past
 function mark(over) { const e = ed.edit, v = e.minus ? 0 : 255; for (let i = 0; i < over.length; i++) if (over[i]) e.m[i] = v; }
 function pickPart(p) {
   if (ed.parts.subject && !ed.parts.subject[p.py * ed.w + p.px]) return toast("That looks like the background. If it's part of the model, use Brush or Outline.");
-  const e = ed.edit, { levels, at } = partAt(ed.parts, p.px, p.py); if (!levels.length) return;
+  const e = ed.edit, { levels, at } = partAt(ed.parts, p.px, p.py, ed.view.k); if (!levels.length) return;
   remember(); e.tap = { from: e.m.slice(), levels, at }; showLevel();
 }
 function showLevel() { const e = ed.edit, t = e.tap; e.m = t.from.slice(); mark(maskOf(ed.parts, t.levels[t.at])); changed(); }

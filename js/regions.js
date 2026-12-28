@@ -1,9 +1,10 @@
-// Finds the parts of a model in a photo. The dark lines on it (recesses, panel lines, the shadow where parts meet) are the borders.
+// Finds the parts of a model in a photo. The dark lines on it (recesses, panel lines, the shadow where parts meet) are the borders,
+// and so is a sharp jump in tone, where one part stands in front of another.
 // They split it into small pieces, then pieces with the faintest line between them are joined, over and over, until one is left.
 // The order they joined in is what makes "Bigger" and "Smaller" work.
 import { blur, logLight } from "./shade.js";
 
-const CUT = 0.6; // a line this dark between two pieces keeps them apart
+const CUT = 0.75; // a line this dark between two pieces keeps them apart
 const LINE = 0.6; // from here a mark counts as part of a line
 const MOVES = (w) => [1, -1, w, -w];
 
@@ -38,6 +39,23 @@ export function darkLines(l, w, h, on) {
     const near = blur(v, w, h, R * 5);
     for (let i = 0; i < n; i++) if (v[i] > 0) { const u = Math.min(1, 1.35 * v[i] / (v[i] + least + near[i])); if (u > out[i]) out[i] = u; }
   });
+  return out;
+}
+/**
+ * Sharp jumps in tone, 0 to 1: where one part stands in front of another and there is no dark line between them. Shading around
+ * a curve changes just as much, but over a longer way, so it doesn't count.
+ */
+export function sharpEdges(l, w, h, on) {
+  const n = w * h, L = Math.max(w, h), out = new Float32Array(n), v = new Float32Array(n), a = blur(l, w, h, L / 1200), R = Math.max(1, Math.round(L / 700)), Q = Math.max(3, Math.round(L / 180)), k = Math.SQRT1_2;
+  for (let y = Q; y < h - Q; y++) for (let x = Q; x < w - Q; x++) {
+    const i = y * w + x; if (on && !on[i]) continue;
+    let m = 0; for (const [d, f] of [[1, 1], [w, 1], [w + 1, k], [w - 1, k]]) {
+      const r = Math.max(1, Math.round(R * f)), q = Math.round(Q * f), s = Math.abs(a[i + d * r] - a[i - d * r]), wide = Math.max(Math.abs(a[i + d * q] - a[i - d * q]), s), u = s * Math.min(1, Math.max(0, (s / wide - 0.35) / 0.3)); if (u > m) m = u;
+    }
+    v[i] = m;
+  }
+  const near = blur(v, w, h, L / 90);
+  for (let i = 0; i < n; i++) if (v[i] > 0) out[i] = Math.min(1, 1.3 * v[i] / (v[i] + 0.08 + 2 * near[i]));
   return out;
 }
 /** Marks too short to outline anything, such as holes, rivets and pits, are taken out of the lines. Returns a number per pixel: which mark it was part of, or 0. */
@@ -127,6 +145,7 @@ function backdrop(px, g, w, h) {
 /** Splits the photo into a tree of parts. */
 export function findParts(px, w, h) {
   const n = w * h, l = logLight(px), step = lines(l, w, h), back = backdrop(px, step, w, h), g = darkLines(l, w, h, back && back.map((v) => 1 - v));
+  const jump = sharpEdges(l, w, h, back && back.map((v) => 1 - v)); for (let i = 0; i < n; i++) g[i] = Math.max(g[i], jump[i]);
   const holes = findHoles(l, shortMarks(g, w, h), w, h);
   if (!back) for (let i = 0; i < n; i++) g[i] = Math.max(g[i], Math.min(1, Math.max(0, (step[i] - 0.1) / 0.25))); // no plain backdrop to trace, so a sharp jump in tone has to stand in for the model's outline
   // Flood from the open middle of each part outward. Floods meet along dark lines, and straight across any small gap in one.
@@ -178,7 +197,7 @@ export function findParts(px, w, h) {
   for (let i = 0; i < n; i++) lab[i] = from[lab[i]];
   const leaf = new Int32Array(c); for (let v = 0; v < k; v++) leaf[from[v]] = v;
   const subject = back && back.map((v) => 1 - v);
-  return { w, h, lab, g, holes, kids, leaf, up, size, rim, dark, seam, bg, cost, from, to, subject, whole: subject ? subject.reduce((a, b) => a + b, 0) : n * 0.35 };
+  return { w, h, l, lab, g, holes, kids, leaf, up, size, rim, dark, seam, bg, cost, from, to, subject, whole: subject ? subject.reduce((a, b) => a + b, 0) : n * 0.35 };
 }
 
 /** The small piece under a point, for filling by dragging: as far as it goes without crossing a clear line. */
@@ -188,23 +207,23 @@ export function pieceAt(t, x, y) {
   return v;
 }
 /** The part under a point, as sizes from small to large, and which one to start with. */
-export function partAt(t, x, y) {
-  const all = [], own = t.whole; let v = t.leaf[t.lab[y * t.w + x]], last = 0;
-  const min = t.w * t.h * 0.00025, onBack = t.subject && !t.subject[y * t.w + x];
-  for (; v >= 0; v = t.up[v]) {
-    if (t.size[v] < min) continue;
-    if (!onBack && t.subject && t.size[v] > own * 1.02) break;
-    if (all.length && t.size[v] < last * 1.22) { all[all.length - 1].hold = t.up[v] >= 0 ? t.cost[t.up[v]] : 9; all[all.length - 1].v = v; continue; }
-    all.push({ v, size: t.size[v], start: t.cost[v], hold: t.up[v] >= 0 ? t.cost[t.up[v]] : 9 }); last = t.size[v];
+export function partAt(t, x, y, zoom = 1) {
+  const least = Math.max(0.001, 0.004 / zoom ** 3); // zoomed out a tap means a plate, zoomed in it can mean a link of a chain
+  const all = [], own = t.whole, min = t.w * t.h * 0.00025, onBack = t.subject && !t.subject[y * t.w + x];
+  for (let v = t.leaf[t.lab[y * t.w + x]]; v >= 0; v = t.up[v]) {
+    if (!onBack && t.subject && t.size[v] > own * 1.02) break; if (t.size[v] < min && t.up[v] >= 0) continue;
+    // A finished part has a border all around it, and what it would join next lies across a border too. Of two that are as good, the smaller one is meant.
+    const size = t.size[v], closed = t.rim[v] ? t.dark[v] / t.rim[v] : 0, ahead = t.up[v] >= 0 ? t.seam[t.up[v]] : 1; all.push({ v, size, closed, score: closed * Math.sqrt(ahead) * size ** -0.1 });
   }
-  // How much of a part's outline runs along dark lines decides which sizes are offered, and which one to start with.
-  all.forEach((p) => { p.closed = t.rim[p.v] ? t.dark[p.v] / t.rim[p.v] : 0; });
-  const keep = []; all.forEach((p, i) => { const a = keep.at(-1), b = all[i + 1]; if (!b || p.closed >= Math.max(all[i - 1]?.closed || 0, b.closed) || !a || b.size > a.size * 2.4) keep.push(p); });
-  // Start with the smallest size whose outline is about as dark as any, leaving out specks and whole halves of the model.
-  // If nothing that small has much of an outline, the part itself is large, so look further up.
-  const darkest = (v) => Math.max(0, ...v.map((p) => p.closed)); let fair = keep.filter((p) => p.size > own * 0.008 && p.size < own * 0.16);
-  const large = keep.filter((p) => p.size >= own * 0.16 && p.size < own * 0.6); if (t.subject && darkest(fair) < 0.65 && darkest(large) > darkest(fair) * 1.3) fair = large;
-  const first = fair.find((p) => p.closed >= darkest(fair) * 0.96) || keep.findLast((p) => p.size < own * 0.16) || keep[0];
+  const top = (v, k) => Math.max(0, ...v.map((p) => p[k])); let fair = all.filter((p) => p.size > own * least && p.size < own * 0.16);
+  const large = all.filter((p) => p.size >= own * 0.16 && p.size < own * 0.6); if (t.subject && top(fair, "closed") < 0.65 && top(large, "closed") > top(fair, "closed") * 1.3) fair = large; // nothing small has an outline, so the part itself is large
+  const first = fair.find((p) => p.score >= top(fair, "score") * 0.83) || all.findLast((p) => p.size < own * 0.16) || all[0];
+  // The sizes on offer: the best finished ones, never two that look alike, and no wide gaps.
+  const keep = []; all.forEach((p, i) => {
+    const last = keep.at(-1), next = all[i + 1]; if (p === first) { while (keep.length && keep.at(-1).size > p.size * 0.8) keep.pop(); keep.push(p); return; }
+    if (last && p.size < last.size * 1.25) { if (last !== first && p.score > last.score) keep[keep.length - 1] = p; return; }
+    if (!last || !next || p.score >= Math.max(all[i - 1]?.score || 0, next.score) || next.size > last.size * 2.4) keep.push(p);
+  });
   // Up to the starting size, pieces cut off by a dark line of their own (a bolt, a hole, a hose lying against the plate) stay out. "Bigger" brings them in.
   const levels = []; let at = 0;
   keep.forEach((p, i) => {
@@ -226,7 +245,8 @@ function without(t, leaf, top) {
     const [a, b] = t.kids[t.up[v]], s = a === v ? b : a;
     if (t.seam[t.up[v]] > CUT && t.size[s] < t.size[v]) gone += t.size[s]; else walk(s);
   }
-  const kept = joined(t, list, leaf); kept.whole = !gone && kept.length === list.length; return kept;
+  let kept = joined(t, list, leaf); if (kept.reduce((n, v) => n + t.size[v], 0) < t.size[top] * 0.5) { kept = [top]; gone = 0; list.length = 1; } // that would leave a scrap, so keep it all
+  kept.whole = !gone && kept.length === list.length; return kept;
 }
 /** The pieces in a list that can be reached from one of them without leaving the list. */
 function joined(t, list, leaf) {
@@ -268,10 +288,15 @@ function between(t, v, big) {
   return out;
 }
 const onModel = (t, v) => !!t.subject && t.bg[v] / t.size[v] < 0.5;
-/** Closes slits and specks the size of a pixel or two, then cuts out real holes. */
+/** Closes slits and specks the size of a pixel or two, and cuts out real holes and the black gaps along the rim. */
 function tidy(t, m) {
-  const a = blur(Float32Array.from(m, (v) => (v ? 1 : 0)), t.w, t.h, Math.max(1, Math.max(t.w, t.h) / 600));
-  for (let i = 0; i < m.length; i++) m[i] = a[i] > 0.5 && !t.holes[i] && (!t.subject || t.subject[i] || m[i]) ? 255 : 0;
+  const { w, h, l } = t, n = m.length, a = blur(Float32Array.from(m, (v) => (v ? 1 : 0)), w, h, Math.max(1, Math.max(w, h) / 600));
+  let size = 0; for (let i = 0; i < n; i++) { m[i] = a[i] > 0.5 && !t.holes[i] && (!t.subject || t.subject[i] || m[i]) ? 255 : 0; if (m[i]) size++; }
+  const tone = []; for (let i = 0, k = 0, step = 1 + (size >> 12); i < n; i++) if (m[i] && !(k++ % step)) tone.push(l[i]);
+  const dark = tone.sort((p, q) => p - q)[tone.length >> 1] - 1.3, q = [], near = [1, -1, w, -w], cut = new Uint8Array(n);
+  for (let i = w; i < n - w; i++) if (m[i] && l[i] < dark && t.g[i] > LINE && near.some((d) => !m[i + d])) { cut[i] = 1; q.push(i); }
+  for (const i of q) for (const d of near) { const j = i + d; if (j >= 0 && j < n && m[j] && !cut[j] && l[j] < dark && t.g[j] > LINE) { cut[j] = 1; q.push(j); } }
+  if (q.length < size * 0.35) for (const i of q) m[i] = 0;
 }
 /** The pixels of one part, or of several, as a mask of 0 and 255. */
 export function maskOf(t, v, out = new Uint8Array(t.w * t.h)) {
