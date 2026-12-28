@@ -1,5 +1,6 @@
 // What you own, your models, guides, palettes and settings live on this device: localStorage for the lists, IndexedDB for photos.
 // sync.js copies them to your other devices when that's turned on.
+import { openPhoto } from "./photo.js";
 import { merge3, same } from "./merge.js";
 
 const KEY = "painting-plastic-paints-v1";
@@ -146,11 +147,7 @@ export async function photoURL(id) {
   return u;
 }
 export async function addPhoto(file, max = 1600) {
-  let im;
-  try { im = await createImageBitmap(file, { imageOrientation: "from-image" }); } catch { throw new Error("That file isn't a photo this browser can open. Try a JPG or PNG."); }
-  const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas");
-  c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
-  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+  const c = await openPhoto(file, max);
   const b = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.86)), id = "ph-" + uid();
   await tx("readwrite", (s) => s.put(b, id));
   navigator.storage?.persist?.();
