@@ -162,14 +162,15 @@ export function findParts(px, w, h) {
     lab[i] = best < 0 ? k++ : best;
   }
   // Neighbouring pieces, with how strong the line between them is.
-  const size = new Float64Array(2 * k), rim = new Float64Array(2 * k), dark = new Float64Array(2 * k), bg = new Float64Array(2 * k), links = Array.from({ length: k }, () => new Map());
-  const touch = (a, b, v) => { for (const [p, q] of [[a, b], [b, a]]) { const e = links[p].get(q); if (e) { e.s += v; e.n++; } else links[p].set(q, { s: v, n: 1 }); } };
+  const size = new Float64Array(2 * k), rim = new Float64Array(2 * k), clear = new Float64Array(2 * k), bg = new Float64Array(2 * k), links = Array.from({ length: k }, () => new Map());
+  // s: how strong the line is, n: how long, c: how much of it is a clear border.
+  const touch = (a, b, v) => { const c = Math.min(1, Math.max(0, (v - 0.25) / 0.35)); for (const [p, q] of [[a, b], [b, a]]) { const e = links[p].get(q); if (e) { e.s += v; e.n++; e.c += c; } else links[p].set(q, { s: v, n: 1, c }); } };
   for (let i = 0; i < n; i++) {
     const a = lab[i], x = i % w, line = (j) => (back && back[i] !== back[j] ? 1 : Math.max(g[i], g[j])); size[a]++; if (back?.[i]) bg[a]++;
     if (x < w - 1 && lab[i + 1] !== a) touch(a, lab[i + 1], line(i + 1));
     if (i + w < n && lab[i + w] !== a) touch(a, lab[i + w], line(i + w));
   }
-  for (let a = 0; a < k; a++) for (const e of links[a].values()) { rim[a] += e.n; dark[a] += e.s; }
+  for (let a = 0; a < k; a++) for (const e of links[a].values()) { rim[a] += e.n; clear[a] += e.c; }
   const tiny = n * 0.00012, unit = n * 0.004, heap = [], alive = new Uint8Array(2 * k).fill(1, 0, k), kids = [], cost = new Float32Array(2 * k), seam = new Float32Array(2 * k), up = new Int32Array(2 * k).fill(-1);
   const price = (a, b, e) => {
     const s = Math.min(size[a], size[b]), line = e.s / e.n;
@@ -183,10 +184,10 @@ export function findParts(px, w, h) {
   while (heap.length) {
     const [c, a, b] = pop(); if (!alive[a] || !alive[b]) continue;
     const m = next++; high = Math.max(high, c); alive[a] = alive[b] = 0; alive[m] = 1; up[a] = up[b] = m; cost[m] = high; kids[m] = [a, b]; { const e = links[a].get(b); seam[m] = e.s / e.n; }
-    size[m] = size[a] + size[b]; bg[m] = bg[a] + bg[b]; rim[m] = rim[a] + rim[b] - 2 * links[a].get(b).n; dark[m] = dark[a] + dark[b] - 2 * links[a].get(b).s;
+    size[m] = size[a] + size[b]; bg[m] = bg[a] + bg[b]; rim[m] = rim[a] + rim[b] - 2 * links[a].get(b).n; clear[m] = clear[a] + clear[b] - 2 * links[a].get(b).c;
     const A = links[a], B = links[b], [big, small] = A.size > B.size ? [A, B] : [B, A];
     big.delete(a); big.delete(b);
-    for (const [o, e] of small) { if (o === a || o === b) continue; const f = big.get(o); if (f) { f.s += e.s; f.n += e.n; } else big.set(o, e); }
+    for (const [o, e] of small) { if (o === a || o === b) continue; const f = big.get(o); if (f) { f.s += e.s; f.n += e.n; f.c += e.c; } else big.set(o, e); }
     links[m] = big; links[a] = links[b] = null;
     for (const [o, e] of big) { const lo = links[o]; lo.delete(a); lo.delete(b); lo.set(m, e); push([price(m, o, e), m, o]); }
   }
@@ -197,7 +198,7 @@ export function findParts(px, w, h) {
   for (let i = 0; i < n; i++) lab[i] = from[lab[i]];
   const leaf = new Int32Array(c); for (let v = 0; v < k; v++) leaf[from[v]] = v;
   const subject = back && back.map((v) => 1 - v);
-  return { w, h, l, lab, g, holes, kids, leaf, up, size, rim, dark, seam, bg, cost, from, to, subject, whole: subject ? subject.reduce((a, b) => a + b, 0) : n * 0.35 };
+  return { w, h, l, lab, g, holes, kids, leaf, up, size, rim, clear, seam, bg, cost, from, to, subject, whole: subject ? subject.reduce((a, b) => a + b, 0) : n * 0.35 };
 }
 
 /** The small piece under a point, for filling by dragging: as far as it goes without crossing a clear line. */
@@ -208,16 +209,17 @@ export function pieceAt(t, x, y) {
 }
 /** The part under a point, as sizes from small to large, and which one to start with. */
 export function partAt(t, x, y, zoom = 1) {
-  const least = Math.max(0.001, 0.004 / zoom ** 3); // zoomed out a tap means a plate, zoomed in it can mean a link of a chain
+  const least = Math.max(0.001, 0.004 / zoom ** 3), lean = Math.min(0.1, Math.max(0, zoom - 1) * 0.1); // zoomed in, a tap leans toward smaller parts
   const all = [], own = t.whole, min = t.w * t.h * 0.00025, onBack = t.subject && !t.subject[y * t.w + x];
   for (let v = t.leaf[t.lab[y * t.w + x]]; v >= 0; v = t.up[v]) {
     if (!onBack && t.subject && t.size[v] > own * 1.02) break; if (t.size[v] < min && t.up[v] >= 0) continue;
-    // A finished part has a border all around it, and what it would join next lies across a border too. Of two that are as good, the smaller one is meant.
-    const size = t.size[v], closed = t.rim[v] ? t.dark[v] / t.rim[v] : 0, ahead = t.up[v] >= 0 ? t.seam[t.up[v]] : 1; all.push({ v, size, closed, score: closed * Math.sqrt(ahead) * size ** -0.1 });
+    // The outline decides: how much of it is a clear border. The fourth power makes a gap in it cost far more than anything else can win back.
+    const size = t.size[v], closed = t.rim[v] ? t.clear[v] / t.rim[v] : 0; all.push({ v, size, closed, score: closed ** 4 * size ** -lean });
   }
-  const top = (v, k) => Math.max(0, ...v.map((p) => p[k])); let fair = all.filter((p) => p.size > own * least && p.size < own * 0.16);
+  const top = (v, k) => Math.max(0, ...v.map((p) => p[k])); // a small part counts too if its outline is closed
+  let fair = all.filter((p) => p.size > own * (p.closed >= 0.94 ? 0.001 : least) && p.size < own * 0.16);
   const large = all.filter((p) => p.size >= own * 0.16 && p.size < own * 0.6); if (t.subject && top(fair, "closed") < 0.65 && top(large, "closed") > top(fair, "closed") * 1.3) fair = large; // nothing small has an outline, so the part itself is large
-  const first = fair.find((p) => p.score >= top(fair, "score") * 0.83) || all.findLast((p) => p.size < own * 0.16) || all[0];
+  const first = fair.find((p) => p.score >= top(fair, "score") * 0.9) || all.findLast((p) => p.size < own * 0.16) || all[0];
   // The sizes on offer: the best finished ones, never two that look alike, and no wide gaps.
   const keep = []; all.forEach((p, i) => {
     const last = keep.at(-1), next = all[i + 1]; if (p === first) { while (keep.length && keep.at(-1).size > p.size * 0.8) keep.pop(); keep.push(p); return; }
