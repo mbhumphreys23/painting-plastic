@@ -8,6 +8,9 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&a
 export const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 
 const P = {
+  guides: "M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20",
+  models: "M12 3.5c-4 0-6.5 2.7-6.5 6.5v4l2 1.5V19h9v-3.5l2-1.5v-4c0-3.8-2.5-6.5-6.5-6.5zM8 11h8M12 11v4", minus: "M5 12h14", out: "M10 5H5v14h14v-5M14 4.5h5.5V10M19 5l-8.5 8.5",
+  shelf: "M4 4v16M20 4v16M4 11h16M4 19h16M8 11V7h3.5v4M12.5 19v-4H16v4",
   home: "M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z",
   paints: "M9 3h6v4l2 3v11H7V10l2-3zM7 13h10",
   palettes: "M12 3a9 9 0 1 0 0 18c1.6 0 2-1 1.6-2.2-.5-1.5.3-2.8 1.9-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 12h.01M10 7.5h.01M15 7.8h.01",
@@ -70,8 +73,9 @@ export function row(p, { tick = false, extra = "", act = "" } = {}) {
 export const rows = (ps, o) => `<ul class="rows">${ps.map((p) => row(p, typeof o === "function" ? o(p) : o)).join("")}</ul>`;
 
 export function head(title, { back, right = "", lead = "" } = {}) {
-  return `<header class="top">${back ? `<a class="ib" href="${back}" data-act="back" aria-label="Back">${icon("back")}</a>` : ""}<h1>${esc(title)}</h1><div class="tr">${right}</div></header>${lead ? `<p class="lead">${lead}</p>` : ""}`;
+  return `<header class="top">${back ? `<a class="ib" href="${back}" data-act="back" aria-label="Back">${icon("back")}</a>` : ""}${title ? `<h1>${esc(title)}</h1>` : `<span class="grow"></span>`}<div class="tr">${right}</div></header>${lead ? `<p class="lead">${lead}</p>` : ""}`;
 }
+export const listThumb = (ph, ic) => `<span class="pot photo own ${ph ? "" : "blank"}">${ph ? `<img data-ph="${esc(ph)}" alt="">` : icon(ic)}</span>`;
 export const searchBox = (ph, q = "") => `<label class="search">${icon("search")}<input id="q" type="search" placeholder="${esc(ph)}" aria-label="${esc(ph)}" value="${esc(q)}" autocomplete="off" enterkeyhint="search"></label>`;
 export const empty = (t, body, btn = "") => `<div class="empty"><h2>${t}</h2><p>${body}</p>${btn}</div>`;
 

@@ -1,6 +1,6 @@
 // The seven brands' paint lists, plus any paints you add by hand.
 import { S, mine } from "./store.js";
-import { deltaE, family, lab, hsl, FAMILIES } from "./color.js";
+import { deltaE, family, lab, hsl, mixPaint, FAMILIES } from "./color.js";
 
 export const BRAND_KEYS = ["citadel", "armypainter", "vallejo", "proacryl", "twothincoats", "ak", "p3"];
 export const TYPES = { base: "Base", layer: "Layer", standard: "Acrylic", wash: "Wash", contrast: "Contrast", dry: "Dry", metallic: "Metallic", ink: "Ink", air: "Airbrush", technical: "Technical", primer: "Primer", spray: "Spray" };
@@ -24,6 +24,7 @@ export const paint = (id) => byId.get(id) || S().custom[id] || { id, n: "Unknown
 export const owned = () => all().filter((p) => mine(p.id).own);
 // Older ranges stay in the catalog for pots people still have, but are only suggested to someone who owns them.
 export const current = (p) => !/\(older\)$/.test(p.r) || !!mine(p.id).own;
+export const labOf = (p) => lab(p.h);
 export const fam = (p) => (p.f ||= family(p.h));
 export const FAM_ORDER = Object.fromEntries(FAMILIES.map((f, i) => [f[0], i]));
 export const byColor = (a, b) => FAM_ORDER[fam(a)] - FAM_ORDER[fam(b)] || lab(b.h)[0] - lab(a.h)[0];
@@ -52,7 +53,40 @@ export function equivalents(p) {
   for (const b of brands) { if (b.key === p.bk) continue; const m = nearest(p.h, b.items.filter(current), { kindOf: kind(p), n: 1 })[0]; if (m) out.push(m); }
   return out.sort((a, b) => a.d - b.d);
 }
-export function substitute(p) { const m = nearest(p.h, owned(), { kindOf: kind(p), n: 1, not: p.id })[0]; return m && m.d < 10 ? m : null; }
+export function substitute(p) { const m = alternatives(p)[0]; return m && m.d < 10 ? m : null; }
+
+// Paints you own that could stand in for one you don't. The same sort of paint wins a near tie: a wash for a wash.
+export function alternatives(p, own = owned(), n = 4) {
+  if (kind(p) === "tech") return []; // texture and effect paints aren't about color
+  return own.filter((q) => q.id !== p.id && kind(q) === kind(p)).map((q) => ({ p: q, d: deltaE(p.h, q.h) })).filter((x) => x.d < 18)
+    .sort((a, b) => a.d + (a.p.t === p.t ? 0 : 1.5) - (b.d + (b.p.t === p.t ? 0 : 1.5))).slice(0, n);
+}
+// What you'd reach for at every step of a recipe: the paint itself, your chosen or closest stand-in, or nothing.
+// A stand-in is never a paint the recipe already uses, unless it's nearly identical: a highlight in the base color wouldn't show.
+export function matchSteps(steps, own = owned()) {
+  const out = new Map(), taken = new Set(), open = [];
+  const chosen = new Map(steps.filter((s) => s.sub).map((s) => [s.p, s.sub]));
+  for (const id of new Set(steps.map((s) => s.p))) {
+    const p = paint(id), sub = chosen.get(id);
+    if (p.gone || mine(id).own) { out.set(id, { p, state: "own", use: p, d: 0 }); taken.add(id); }
+    else if (sub && sub !== "none" && mine(sub).own) { const q = paint(sub); out.set(id, { p, state: "sub", use: q, d: deltaE(p.h, q.h) }); taken.add(sub); }
+    else { out.set(id, { p, state: "none" }); if (sub !== "none") alternatives(p, own, 8).filter((m) => m.d < 10).forEach((m) => open.push({ id, ...m, q: m.p })); }
+  }
+  open.sort((a, b) => a.d - b.d);
+  for (const { id, q, d } of open) { const r = out.get(id); if (r.state !== "none" || (taken.has(q.id) && d >= 2)) continue; out.set(id, { p: r.p, state: "sub", use: q, d }); taken.add(q.id); }
+  return out;
+}
+// Two of your paints mixed, when that lands clearly closer than any single one.
+export function mixFor(p, own = owned()) {
+  if (kind(p) !== "solid") return null;
+  const near = nearest(p.h, own, { n: 60, not: p.id }); if (near.length < 2) return null;
+  let best = null;
+  for (let i = 0; i < near.length; i++) for (let j = i + 1; j < near.length; j++) for (const [a, b] of [[1, 1], [2, 1], [1, 2], [3, 1], [1, 3]]) {
+    const h = mixPaint([{ h: near[i].p.h, parts: a }, { h: near[j].p.h, parts: b }]), d = deltaE(p.h, h);
+    if (!best || d < best.d) best = { d, h, parts: a >= b ? [[near[i].p, a], [near[j].p, b]] : [[near[j].p, b], [near[i].p, a]] };
+  }
+  return best.d < 8 && best.d < near[0].d - 1.5 ? best : null;
+}
 
 // A shadow and highlights for a color: same hue, a step darker or lighter.
 export function ladder(p, from) {

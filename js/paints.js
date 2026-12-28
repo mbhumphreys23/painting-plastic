@@ -1,7 +1,10 @@
 // Home, your paints, the catalog and a single paint's page.
-import { S, mine, usedIn, palettes, palettePaints, paletteSteps, today } from "./store.js";
+import { S, mine, usedIn, guidesWith, guides, models, palettes, palettePaints, paletteSteps, today } from "./store.js";
 import { FAMILIES, ink, deltaE } from "./color.js";
 import * as C from "./catalog.js";
+import { guideCard, plan } from "./guides.js";
+import { stageBar, tally, modelRow } from "./models.js";
+import { toolLinks } from "./tools.js";
 import { esc, icon, pot, chip, strip, finish, row, rows, head, searchBox, empty, plural, sub } from "./ui.js";
 
 const link = (p) => `#/paint/${encodeURIComponent(p.id)}`;
@@ -24,17 +27,22 @@ export function home() {
     h += `<a class="hero wide" href="#/palette/${star.id}">${shot(star.photos[0])}<div class="cap"><h2>${esc(star.name || "Untitled palette")}</h2><p>${esc([star.kit, plural(ps.length, "paint")].filter(Boolean).join(", "))}</p></div>${ps.length ? strip(ps) : ""}</a><div class="btns"><button class="btn pri" data-act="new-palette">${icon("plus")}New palette</button></div>`;
   } else {
     const demo = ["#8F1D1F", "#C8A24A", "#2B4C8C", "#E2D3AE", "#3F6B3B", "#5B3A26"];
-    h += `<div class="frame"><div class="runner" aria-hidden="true">${(own.length > 5 ? recent.slice(0, 6).map(finish) : demo).map((c) => `<span style="background:${c}"></span>`).join("")}</div><h2>Remember how you painted it</h2><p>Take a photo of a finished model and keep the exact paints next to it.</p><div class="btns"><button class="btn pri" data-act="new-palette">Make a palette</button>${own.length ? "" : `<a class="btn" href="#/catalog">Add your paints</a>`}</div></div>`;
+    h += `<div class="intro"><div class="band tallband" aria-hidden="true">${(own.length > 5 ? recent.slice(0, 7).map(finish) : demo).map((c) => `<span class="bc"><i style="background:${c}"></i></span>`).join("")}</div><h2>Every paint, every model, every recipe</h2><p>Keep track of what you own, follow guides with the paints you have, and remember exactly how you painted it.</p><div class="btns">${own.length ? `<button class="btn pri" data-act="new-palette">Make a palette</button><a class="btn" href="#/new-guide">Add a guide</a>` : `<a class="btn pri" href="#/catalog">Add my paints</a><a class="btn" href="#/import">Import from another app</a>`}</div></div>`;
   }
+  const t = tally(), ready = guides().map((g) => [g, plan(g, own)]).filter(([, p]) => p.all.length).sort((a, b) => a[1].none.length - b[1].none.length).slice(0, 3), going = models().filter((m) => m.n.painting || m.n.primed || m.n.built).slice(0, 4);
   h += `<section>${searchBox("Search every paint")}<div id="results"></div></section><div id="rest">`;
-  if (bench.length) h += `<section><div class="sh"><h2>On your bench</h2><a href="#/palettes">All palettes</a></div><div class="scrollx bench">${bench.map(palCard).join("")}</div></section>`;
+  h += `<section class="inv"><div class="sh"><h2>My inventory</h2></div><div class="invs"><a href="#/paints"><b>${own.length}</b><span>${own.length === 1 ? "paint" : "paints"}${low.length ? `, ${low.length} running low` : ""}</span>${own.length ? strip([...own].sort(C.byColor).filter((_, i, a) => i % Math.ceil(a.length / 40) === 0)) : ""}</a><a href="#/models"><b>${t.all}</b><span>${t.all === 1 ? "model" : "models"}${t.n.done ? `, ${t.n.done} finished` : ""}</span>${t.all ? stageBar(t.n, t.all) : `<em>Add your models</em>`}</a></div></section>`;
+  h += `<section><div class="sh"><h2>${ready.length ? "Guides to paint next" : "Paint guides"}</h2>${ready.length ? `<a href="#/guides">All guides</a>` : ""}</div>${ready.length ? `<div class="gcards">${ready.map(([g]) => guideCard(g)).join("")}</div>` : `<p class="lead">Save a guide you found online and see which of its paints you already have.</p><div class="btns"><a class="btn" href="#/new-guide">Add a guide</a></div>`}</section>`;
+  if (going.length) h += `<section><div class="sh"><h2>Models in progress</h2><a href="#/models">All models</a></div><ul class="rows">${going.map((m) => modelRow(m)).join("")}</ul></section>`;
+  if (bench.length) h += `<section><div class="sh"><h2>Palettes in progress</h2><a href="#/palettes">All palettes</a></div><div class="scrollx bench">${bench.map(palCard).join("")}</div></section>`;
   if (sch) h += `<section><div class="sh"><h2>Try this scheme</h2><button data-act="shuffle">Show another</button></div><p class="lead">${sch.label}, all from paints you own.</p><div class="lad">${sch.parts.map(([part, p]) => `<a href="${link(p)}" style="background:${finish(p)};color:${ink(p.h)}"><span>${part}</span><span>${esc(p.n)}</span></a>`).join("")}</div><div class="btns"><button class="btn" data-act="use-scheme">Start a palette with these</button></div></section>`;
   if (low.length) h += `<section><div class="sh"><h2>Running low</h2><a href="#/paints/low">See all</a></div><div class="scrollx">${low.slice(0, 12).map((p) => card(p)).join("")}</div></section>`;
-  if (recent.length) h += `<section><div class="sh"><h2>Newest on your rack</h2><a href="#/paints">All ${own.length}</a></div><div class="scrollx">${recent.map((p) => card(p)).join("")}</div></section>`;
+  if (recent.length) h += `<section><div class="sh"><h2>Newest paints</h2><a href="#/paints">All ${own.length}</a></div><div class="scrollx">${recent.map((p) => card(p)).join("")}</div></section>`;
+  h += `<section class="phone"><div class="sh"><h2>Tools</h2></div>${toolLinks()}</section>`;
   return h + `</div>`;
 }
 
-// ---------- my paints ----------
+// ---------- my inventory: paints ----------
 export const view = { q: "", by: "name", lay: "list", brand: "", type: "" };
 const BY = [["name", "A to Z"], ["brand", "Brand"], ["type", "Type"], ["color", "Color"], ["new", "Recently added"], ["unused", "Not in a palette"]];
 
@@ -59,17 +67,20 @@ export function paintsList(which) {
   const have = new Set(gs.map((g) => g[0]));
   return `<div class="railed"><div>${body}</div><div class="rail" id="rail" aria-label="Jump to a letter">${[..."#ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((c) => `<button data-k="${c}" ${have.has(c) ? "" : "disabled"} aria-label="Jump to ${c === "#" ? "numbers" : c}">${c}</button>`).join("")}</div></div>`;
 }
+export function invHead(on) {
+  const n = Object.values(S().paints).filter((p) => p.own).length, m = tally().all;
+  return head("My inventory", { right: on === "paints" ? `<a class="btn" href="#/catalog">${icon("plus")}Add paints</a>` : "" }) + `<nav class="seg" aria-label="My inventory">${[["paints", "Paints", n], ["models", "Models", m]].map(([k, l, c]) => `<a href="#/${k}" data-replace ${on === k ? "aria-current=page" : ""}>${icon(k)}${l} <small>${c}</small></a>`).join("")}</nav>`;
+}
 export function paints(which = "own") {
   const count = (k) => Object.values(S().paints).filter((p) => p[k]).length;
-  const seg = [["own", "", "Owned"], ["low", "/low", "Low"], ["wish", "/wish", "Wishlist"]].map(([k, u, l]) => `<a href="#/paints${u}" data-replace ${which === k ? "aria-current=page" : ""}>${l} ${count(k)}</a>`).join("");
-  let h = head("My paints", { right: `<a class="ib" href="#/new" aria-label="Add a paint that isn't in the catalog">${icon("plus")}</a>` }) + `<nav class="seg" aria-label="Which paints">${seg}</nav>`;
+  const seg = [["own", "", "Owned"], ["low", "/low", "Low"], ["wish", "/wish", "Wishlist"]].map(([k, u, l]) => `<a href="#/paints${u}" data-replace ${which === k ? "aria-current=page" : ""}>${l} <small>${count(k)}</small></a>`).join("");
+  let h = invHead("paints") + `<nav class="pills" aria-label="Which paints">${seg}</nav>`;
   if (!count(which)) {
-    return h + { own: empty("Your rack is empty", "Open a brand in the catalog and tick off the paints you have. It goes quickly.", `<div class="btns"><a class="btn pri" href="#/catalog">Open the catalog</a><a class="btn" href="#/import">Import from another app</a></div>`), low: empty("Nothing is running low", "When a paint is nearly gone, open it and tap Running low. It waits here until you restock."), wish: empty("Your wishlist is empty", "Tap Wishlist on any paint you want to buy. Palettes can add their missing paints here too.") }[which];
+    return h + { own: empty("No paints here yet", "Open a brand in the catalog and tick off the paints you have. It goes quickly.", `<div class="btns"><a class="btn pri" href="#/catalog">Open the catalog</a><a class="btn" href="#/import">Import from another app</a></div>`), low: empty("Nothing is running low", "When a paint is nearly gone, open it and tap Running low. It waits here until you restock."), wish: empty("Your wishlist is empty", "Tap Wishlist on any paint you want to buy. Guides and palettes can add their missing paints here too.") }[which];
   }
   const bs = [...new Set(C.all().filter((p) => mine(p.id)[which]).map((p) => p.b))].sort();
-  h += searchBox("Search my paints", view.q);
-  if (bs.length > 1) h += `<div class="pills">${["", ...bs].map((b) => `<button data-act="v-brand" data-v="${esc(b)}" aria-pressed="${view.brand === b}">${esc(b || "All brands")}</button>`).join("")}</div>`;
-  h += `<div class="bar"><label>Sort by<select data-ch="v-by">${BY.map(([k, l]) => `<option value="${k}" ${view.by === k ? "selected" : ""}>${l}</option>`).join("")}</select></label><span class="sp"></span>${which !== "own" ? `<button class="btn" data-act="share-list" data-v="${which}">${icon("share")}Share list</button>` : ""}<button class="ib" data-act="v-lay" aria-label="${view.lay === "list" ? "Show as a paint rack" : "Show as a list"}">${icon(view.lay === "list" ? "rack" : "list")}</button></div>`;
+  h += searchBox("Search my inventory", view.q);
+  h += `<div class="bar"><label>Sort by<select data-ch="v-by">${BY.map(([k, l]) => `<option value="${k}" ${view.by === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>${bs.length > 1 ? `<select data-ch="v-brand" aria-label="Brand">${["", ...bs].map((b) => `<option value="${esc(b)}" ${view.brand === b ? "selected" : ""}>${esc(b || "All brands")}</option>`).join("")}</select>` : ""}<span class="sp"></span>${which !== "own" ? `<button class="btn" data-act="share-list" data-v="${which}">${icon("share")}Share list</button>` : ""}<button class="ib" data-act="v-lay" aria-label="${view.lay === "list" ? "Show as a paint rack" : "Show as a list"}">${icon(view.lay === "list" ? "rack" : "list")}</button></div>`;
   return h + `<div id="list">${paintsList(which)}</div>`;
 }
 
@@ -120,13 +131,15 @@ export function paintPage(id) {
 <section><label class="f"><span>Notes</span><textarea class="in" data-in="paint-note" data-id="${esc(id)}" placeholder="Thin 2:1, great over Wraithbone…">${esc(m.note || "")}</textarea></label></section>`;
   let right = "";
   if (used.length) right += `<section><h2 class="sh">Used on</h2><div class="scrollx bench">${used.map(palCard).join("")}</div></section>`;
-  if (nearMine.length) right += `<section><h2 class="sh">Closest paints you own</h2>${rows(nearMine.map((x) => x.p), (q) => ({ extra: dn(nearMine.find((x) => x.p === q)) }))}</section>`;
+  const inG = guidesWith(id);
+  if (inG.length) right += `<section><h2 class="sh">In your guides</h2><div class="gcards">${inG.map(guideCard).join("")}</div></section>`;
+  if (nearMine.length) right += `<section><h2 class="sh">Closest in your inventory</h2>${rows(nearMine.map((x) => x.p), (q) => ({ extra: dn(nearMine.find((x) => x.p === q)) }))}</section>`;
   if (eq.length) right += `<section><h2 class="sh">Matches in other brands</h2>${rows(eq.map((x) => x.p), (q) => ({ extra: dn(eq.find((x) => x.p === q)) }))}<p class="lead" style="margin-top:10px">Compared by on-screen color. Test on a spare part before you commit.</p></section>`;
   if (lad && (lad.shadow || lad.highlight)) {
     const st = [["Shadow", lad.shadow?.p], ["This paint", p], ["Highlight", lad.highlight?.p], ["Edge", lad.edge?.p]].filter((x) => x[1]);
     right += `<section><h2 class="sh">Shade and highlight with ${esc(p.b)}</h2><div class="lad" style="grid-template-columns:repeat(${st.length},1fr)">${st.map(([l, q]) => `<a href="${link(q)}" style="background:${q.h};color:${ink(q.h)}"><span>${l}</span><span>${esc(q.n)}</span></a>`).join("")}</div></section>`;
   }
-  return head("", { back: "#/paints" }).replace("<h1></h1>", `<span style="flex:1"></span>`) + `<div class="split"><div class="stick">${left}</div><div>${right}</div></div>`;
+  return head("", { back: "#/paints" }) + `<div class="split"><div class="stick">${left}</div><div>${right}</div></div>`;
 }
 
 export function customForm(id) {

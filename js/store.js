@@ -1,6 +1,6 @@
-// What you own, your palettes and settings live on this device: localStorage for the lists, IndexedDB for photos.
+// What you own, your models, guides, palettes and settings live on this device: localStorage for the lists, IndexedDB for photos.
 const KEY = "painting-plastic-paints-v1";
-const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, set: { primer: "auto" }, seen: null });
+const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, set: { primer: "auto" }, seen: null });
 
 let state = EMPTY();
 try { const raw = localStorage.getItem(KEY); if (raw) state = { ...EMPTY(), ...JSON.parse(raw) }; } catch (e) { console.warn("saved data could not be read", e); }
@@ -41,7 +41,9 @@ export function newPalette(init = {}) {
   save(true);
   return state.palettes[id];
 }
-export function editPalette(id, f) { const p = state.palettes[id]; if (!p) return; f(p); p.updated = Date.now(); save(); }
+// Palettes and guides are both recipes: parts, each with paints in order. Editing works the same on either.
+export const recipe = (id) => state.palettes[id] || state.guides[id];
+export function editPalette(id, f) { const p = recipe(id); if (!p) return; f(p); p.updated = Date.now(); save(); }
 export const palettes = () => Object.values(state.palettes).sort((a, b) => b.updated - a.updated);
 export const paletteSteps = (p) => p.sections.flatMap((s) => s.steps);
 export const palettePaints = (p) => [...new Set(paletteSteps(p).map((s) => s.p))];
@@ -51,6 +53,42 @@ export function addStep(palId, secId, paint, note) {
     const s = p.sections.find((x) => x.id === secId) || p.sections[p.sections.length - 1];
     s.steps.push({ id: uid(), p: paint.id, role: roleFor(paint.t), ...(note ? { note } : {}) });
   });
+}
+
+// ---- guides ----
+export function newGuide(init = {}) {
+  const id = "g" + uid(), now = Date.now();
+  state.guides[id] = { id, name: "", url: "", kit: "", notes: "", photos: [], created: now, updated: now, sections: [], ...init };
+  save(true);
+  return state.guides[id];
+}
+export const guides = () => Object.values(state.guides).sort((a, b) => b.updated - a.updated);
+export const guidesWith = (id) => guides().filter((g) => paletteSteps(g).some((s) => s.p === id));
+
+// ---- models ----
+// A set of models can be at different stages, so each one keeps a count per stage: { boxed: 5, primed: 3, done: 2 }.
+export const STAGES = [["boxed", "Not built"], ["built", "Built"], ["primed", "Primed"], ["painting", "Painting"], ["done", "Finished"]];
+export const total = (m) => STAGES.reduce((n, [k]) => n + (m.n[k] || 0), 0);
+export const stageOf = (m) => STAGES.find(([k]) => m.n[k])?.[0] || "boxed"; // the one furthest behind
+export function newModel(init = {}) {
+  const id = "m" + uid(), now = Date.now();
+  state.models[id] = { id, name: "", army: "", game: "", spot: "", notes: "", photos: [], links: [], n: { boxed: 1 }, created: now, updated: now, ...init };
+  save(true);
+  return state.models[id];
+}
+export function editModel(id, f) { const m = state.models[id]; if (!m) return; f(m); m.updated = Date.now(); save(); }
+export const models = () => Object.values(state.models).sort((a, b) => b.updated - a.updated);
+export const modelsWith = (recipeId) => models().filter((m) => m.links.includes(recipeId));
+/** Moves `k` models from one stage to the next (or back). */
+export function moveStage(m, from, by, k = 1) {
+  const i = STAGES.findIndex((s) => s[0] === from), to = STAGES[i + by]?.[0]; if (!to) return;
+  k = Math.min(k, m.n[from] || 0); if (!k) return;
+  m.n[from] -= k; m.n[to] = (m.n[to] || 0) + k; if (!m.n[from]) delete m.n[from];
+}
+/** New ones start unbuilt; taking one away removes the least finished first, and never the last. */
+export function resize(m, by) {
+  if (by > 0) m.n.boxed = (m.n.boxed || 0) + by;
+  else if (total(m) > 1) { const k = stageOf(m); if (!--m.n[k]) delete m.n[k]; }
 }
 
 // ---- photos ----
@@ -86,7 +124,7 @@ export async function addPhoto(file, max = 1600) {
 }
 // Photos nothing points at any more are cleared when the app next opens, so Undo always has them.
 export async function sweepPhotos() {
-  const used = new Set([...Object.values(state.palettes).flatMap((p) => p.photos), ...Object.values(state.paints).map((p) => p.photo), ...Object.values(state.custom).map((p) => p.photo)]);
+  const used = new Set([...[state.palettes, state.guides, state.models].flatMap((o) => Object.values(o)).flatMap((p) => p.photos), ...Object.values(state.paints).map((p) => p.photo), ...Object.values(state.custom).map((p) => p.photo)]);
   for (const k of await tx("readonly", (s) => s.getAllKeys())) if (!used.has(k)) await tx("readwrite", (s) => s.delete(k));
 }
 

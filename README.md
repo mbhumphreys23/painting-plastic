@@ -1,11 +1,13 @@
 # Painting Plastic
 
-A miniature paint collection app you can install on your phone from GitHub Pages. Track the paints you own, and keep a palette for every model: a photo of the finished thing next to the exact paints you used on each part.
+A miniature paint collection app you can install on your phone from GitHub Pages. Track the paints and models you own, follow guides with the paints you have, and keep a palette for every model: a photo of the finished thing next to the exact paints you used on each part.
 
 ## What's in it
 
 - **Palettes**: photos, parts (armour, cloth, skin…), numbered steps with technique and notes, share as a picture.
-- **My paints**: owned, running low and wishlist, as an A to Z list or a paint rack.
+- **My inventory, paints**: owned, running low and wishlist, as an A to Z list or a paint rack.
+- **My inventory, models**: single models or whole units, with how many are not built, built, primed, painting and finished.
+- **Paint guides**: save a guide from any website, paste its text to pick out the paints, and see which you own and the closest stand-in from your inventory for the rest.
 - **Catalog**: Citadel, Army Painter, Vallejo, Pro Acryl, Two Thin Coats, AK Interactive and P3.
 - **Import**: bring in a collection from another app (paintRack and similar) as a CSV file.
 - **Tools**: match a color (or tap one in a photo), try a mix, color wheel, near twins, and what you're missing.

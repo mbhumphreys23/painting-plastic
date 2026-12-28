@@ -2,6 +2,7 @@
 import { S, mine, palettes, palettePaints, paletteSteps, ROLES, SECTION_IDEAS } from "./store.js";
 import * as C from "./catalog.js";
 import { palCard } from "./paints.js";
+import { modelsWith, recipe } from "./store.js";
 import { $, esc, icon, pot, chip, strip, finish, head, searchBox, empty, plural, rows, openSheet } from "./ui.js";
 import { photoURL } from "./store.js";
 import { ink } from "./color.js";
@@ -23,18 +24,26 @@ export function galleryList() {
   return ps.length ? `<div class="pals">${ps.map(palCard).join("")}</div>` : `<p class="lead">No palettes match.</p>`;
 }
 
-function part(pal, sec, st, i, n) {
-  const p = C.paint(st.p), m = mine(p.id), sb = m.own || p.gone ? null : C.substitute(p);
-  if (pv.edit) return `<li class="part"><span class="no">${n}</span><div class="editrow"><span class="nm">${chip(p)}${esc(p.n)}</span><select data-ch="step-role" data-sec="${sec.id}" data-id="${st.id}" aria-label="How you used ${esc(p.n)}">${ROLES.map((r) => `<option ${r === st.role ? "selected" : ""}>${r}</option>`).join("")}</select><span class="mv"><button class="ib" data-act="step-up" data-sec="${sec.id}" data-id="${st.id}" aria-label="Move ${esc(p.n)} up" ${i ? "" : "disabled"}>${icon("up")}</button><button class="ib" data-act="step-x" data-sec="${sec.id}" data-id="${st.id}" aria-label="Remove ${esc(p.n)}">${icon("trash")}</button></span><input class="in" style="grid-column:1/-1" data-in="step-note" data-sec="${sec.id}" data-id="${st.id}" value="${esc(st.note || "")}" placeholder="Note: thinned, mixed 2:1, recesses only…" maxlength="200" aria-label="Note for ${esc(p.n)}"></div></li>`;
-  return `<li class="part"><button class="no" data-act="step-done" data-sec="${sec.id}" data-id="${st.id}" aria-pressed="${!!st.done}" aria-label="Step ${n}, ${esc(p.n)}: ${st.done ? "done" : "mark as done"}">${st.done ? icon("check") : n}</button><a class="pcard" href="#/paint/${encodeURIComponent(p.id)}"><i class="sw" style="background:${finish(p)}"></i><span class="rt"><span class="role">${esc(st.role)}</span><strong>${esc(p.n)}</strong><small>${esc([p.b, p.r === p.b ? "" : p.r].filter(Boolean).join(", "))}</small>${st.note ? `<em>${esc(st.note)}</em>` : ""}${m.low ? `<b class="flag low">Running low</b>` : !m.own && !p.gone ? `<b class="flag low">${m.wish ? "On your wishlist" : "You don't have this"}</b>${sb ? `<em>You own ${esc(sb.p.n)}, ${C.closeness(sb.d).toLowerCase()}</em>` : ""}` : ""}</span>${pot(p)}</a></li>`;
+// One paint in a recipe. The swatch is the paint it calls for; if you don't own it, the right half is what you'd use.
+function part(rec, sec, st, i, n, fit) {
+  const r = fit.get(st.p), p = r.p, m = mine(p.id), at = `data-sec="${sec.id}" data-id="${st.id}"`;
+  if (pv.edit) return `<li class="part"><span class="no">${n}</span><div class="editrow"><span class="nm">${chip(p)}${esc(p.n)}</span><select data-ch="step-role" ${at} aria-label="How ${esc(p.n)} is used">${ROLES.map((x) => `<option ${x === st.role ? "selected" : ""}>${x}</option>`).join("")}</select><span class="mv"><button class="ib" data-act="step-up" ${at} aria-label="Move ${esc(p.n)} up" ${i ? "" : "disabled"}>${icon("up")}</button><button class="ib" data-act="step-x" ${at} aria-label="Remove ${esc(p.n)}">${icon("trash")}</button></span><input class="in" data-in="step-note" ${at} value="${esc(st.note || "")}" placeholder="Note: thinned, mixed 2:1, recesses only…" maxlength="200" aria-label="Note for ${esc(p.n)}"></div></li>`;
+  const sw = r.state === "own" ? `<span class="sw"><i style="background:${finish(p)}"></i></span>` : `<span class="sw"><i style="background:${finish(p)}"></i>${r.use ? `<i style="background:${finish(r.use)}"></i>` : `<i class="gap"></i>`}</span>`;
+  const foot = p.gone ? "" : r.state === "own" ? `<b class="flag ${m.low ? "low" : "ok"}">${m.low ? "Running low" : `${icon("check")}In your inventory`}</b>` : "";
+  const alt = r.state === "own" ? "" : `<button class="instead ${r.use ? "" : "miss"}" data-act="swap" data-rec="${rec.id}" data-id="${st.id}">${r.use ? `${pot(r.use)}<span class="rt"><small>Use yours instead</small><strong>${esc(r.use.n)}</strong><b class="flag">${C.closeness(r.d)}</b></span>` : `<span class="rt"><strong>${m.wish ? "Missing, on your wishlist" : "Missing"}</strong><small>No good match in your inventory</small></span>`}<span class="more">${r.use ? "Change" : "Options"}</span></button>`;
+  return `<li class="part ${st.done ? "isdone" : ""}"><button class="no" data-act="step-done" ${at} aria-pressed="${!!st.done}" aria-label="Step ${n}, ${esc(p.n)}: ${st.done ? "done" : "mark as done"}">${st.done ? icon("check") : n}</button><div class="pcard"><a class="pmain" href="#/paint/${encodeURIComponent(p.id)}">${sw}<span class="rt"><span class="role">${esc(st.role)}</span><strong>${esc(p.n)}</strong><small>${esc([p.b, p.r === p.b ? "" : p.r].filter(Boolean).join(", "))}</small>${st.note ? `<em>${esc(st.note)}</em>` : ""}${foot}</span>${pot(p)}</a>${alt}</div></li>`;
+}
+export function recipeParts(p) {
+  const fit = C.matchSteps(paletteSteps(p));
+  return p.sections.map((s, si) => `<div class="sech">${pv.edit ? `<input class="in" list="secs" data-in="sec-name" data-sec="${s.id}" value="${esc(s.name)}" aria-label="Part name" maxlength="40"><button class="ib" data-act="sec-up" data-sec="${s.id}" aria-label="Move ${esc(s.name)} up" ${si ? "" : "disabled"}>${icon("up")}</button><button class="ib" data-act="sec-x" data-sec="${s.id}" aria-label="Remove ${esc(s.name)}">${icon("trash")}</button>` : `<h2>${esc(s.name || "Unnamed part")}</h2>`}</div><ol class="recipe">${s.steps.map((st, i) => part(p, s, st, i, i + 1, fit)).join("")}<li class="part end"><button class="btn line" data-act="add-paints" data-id="${p.id}" data-sec="${s.id}">${icon("plus")}Add paints</button></li></ol>`).join("") + `<datalist id="secs">${SECTION_IDEAS.map((x) => `<option>${x}</option>`).join("")}</datalist>`;
 }
 
 export function palette(id) {
   const p = S().palettes[id]; if (!p) return head("Palette not found", { back: "#/palettes" });
   const ids = palettePaints(p), ps = ids.map(C.paint), missing = ps.filter((x) => !mine(x.id).own && !x.gone), steps = paletteSteps(p), done = steps.filter((s) => s.done).length, toBuy = missing.filter((x) => !mine(x.id).wish);
   const right = pv.edit ? `<button class="btn pri" data-act="p-edit">Done</button>` : `<button class="ib" data-act="p-share" data-id="${id}" aria-label="Share as a picture">${icon("share")}</button><button class="btn" data-act="p-edit">${icon("edit")}Edit</button>`;
-  let h = head("", { back: "#/palettes", right }).replace("<h1></h1>", `<span style="flex:1"></span>`);
-  let left = `<div class="big">${p.photos.length ? p.photos.map((ph, i) => `<button data-act="zoom" data-ph="${ph}" aria-label="Photo ${i + 1} of ${p.photos.length}, open larger"><span class="shot"><img data-ph="${ph}" alt=""></span></button>`).join("") : `<button class="nophoto" data-act="p-photo" data-id="${id}">${icon("camera")}Add a photo of what you painted</button>`}</div>${ps.length ? `<div class="pstrip strip">${ps.map((x) => `<i style="background:${finish(x)}"></i>`).join("")}</div>` : `<div style="height:16px"></div>`}`;
+  let h = head("", { back: "#/palettes", right });
+  let left = `<div class="big">${p.photos.length ? p.photos.map((ph, i) => `<button data-act="zoom" data-ph="${ph}" aria-label="Photo ${i + 1} of ${p.photos.length}, open larger"><span class="shot"><img data-ph="${ph}" alt=""></span></button>`).join("") : `<button class="nophoto" data-act="p-photo" data-id="${id}">${icon("camera")}Add a photo of what you painted</button>`}</div>${ps.length ? `<div class="pstrip strip">${ps.map((x) => `<i style="background:${finish(x)}"></i>`).join("")}</div>` : ""}<div class="under">`;
   if (pv.edit) {
     left += `<div><input class="tname" data-in="p-name" data-id="${id}" value="${esc(p.name)}" placeholder="Name this palette" aria-label="Palette name" maxlength="80">
 <label class="f"><span>Army, game or kit</span><input class="in" data-in="p-kit" data-id="${id}" value="${esc(p.kit)}" placeholder="Blood Angels, Kill Team…" maxlength="80"></label></div><div class="seg" role="group" aria-label="Status">${STATUS.map(([k, l]) => `<button data-act="p-set-status" data-v="${k}" aria-pressed="${p.status === k}">${l}</button>`).join("")}</div>
@@ -46,8 +55,9 @@ export function palette(id) {
     if (p.notes) left += `<p class="notes" style="margin-top:14px">${esc(p.notes)}</p>`;
     left += `<div class="btns">${p.photos.length ? `<button class="btn" data-act="pick-photo" data-id="${id}">${icon("drop")}Find paints from the photo</button>` : ""}<button class="btn" data-act="p-photo" data-id="${id}">${icon("camera")}Add photos</button></div>`;
   }
-  const secs = p.sections.map((s, si) => `<div class="sech">${pv.edit ? `<input class="in" list="secs" data-in="sec-name" data-sec="${s.id}" value="${esc(s.name)}" aria-label="Part name" maxlength="40"><button class="ib" data-act="sec-up" data-sec="${s.id}" aria-label="Move ${esc(s.name)} up" ${si ? "" : "disabled"}>${icon("up")}</button><button class="ib" data-act="sec-x" data-sec="${s.id}" aria-label="Remove ${esc(s.name)}">${icon("trash")}</button>` : `<h2>${esc(s.name || "Unnamed part")}</h2>`}</div><ol class="sprue">${s.steps.map((st, i) => part(p, s, st, i, i + 1)).join("")}<li class="part end"><button class="btn" data-act="add-paints" data-id="${id}" data-sec="${s.id}">${icon("plus")}Add paints</button></li></ol>`).join("");
-  return h + `<div class="split"><div class="stick">${left}</div><div>${secs}<datalist id="secs">${SECTION_IDEAS.map((x) => `<option>${x}</option>`).join("")}</datalist><div class="btns" style="margin-top:22px"><button class="btn" data-act="sec-add" data-id="${id}">${icon("plus")}Add another part</button></div></div></div>`;
+  const ms = modelsWith(id), from = p.guide && S().guides[p.guide];
+  if (!pv.edit && (ms.length || from)) left += `<p class="meta">${from ? `From the guide <a class="link" href="#/guide/${from.id}">${esc(from.name)}</a>. ` : ""}${ms.length ? `Used for ${ms.map((m) => `<a class="link" href="#/model/${m.id}">${esc(m.name)}</a>`).join(", ")}.` : ""}</p>`;
+  return h + `<div class="split"><div class="stick">${left}</div></div><div>${recipeParts(p)}<div class="btns"><button class="btn" data-act="sec-add" data-id="${id}">${icon("plus")}Add another part</button></div></div></div>`;
 }
 
 export function sectionSheet(p) {
@@ -59,11 +69,11 @@ export function sectionSheet(p) {
 export const pk = { pal: "", sec: "", q: "", own: true };
 export function paintSheet(pal, sec) {
   Object.assign(pk, { pal, sec, q: "", own: C.owned().length > 0 });
-  const s = S().palettes[pal].sections.find((x) => x.id === sec);
-  openSheet(`<h2 id="sheetT">Paints for ${esc(s?.name || "this part")}</h2><div class="seg" role="group" aria-label="Which paints"><button data-act="pk-own" data-v="1" aria-pressed="${pk.own}">My paints</button><button data-act="pk-own" data-v="" aria-pressed="${!pk.own}">Every brand</button></div><label class="search">${icon("search")}<input id="pkq" type="search" placeholder="Name, brand or type" aria-label="Search paints" autocomplete="off"></label><div id="pkl">${pkList()}</div><div class="addbar"><button class="btn pri" data-act="close-sheet">Done</button></div>`, "tall");
+  const s = recipe(pal).sections.find((x) => x.id === sec);
+  openSheet(`<h2 id="sheetT">Paints for ${esc(s?.name || "this part")}</h2><div class="seg" role="group" aria-label="Which paints"><button data-act="pk-own" data-v="1" aria-pressed="${pk.own}">My inventory</button><button data-act="pk-own" data-v="" aria-pressed="${!pk.own}">Every brand</button></div><label class="search">${icon("search")}<input id="pkq" type="search" placeholder="Name, brand or type" aria-label="Search paints" autocomplete="off"></label><div id="pkl">${pkList()}</div><div class="addbar"><button class="btn pri" data-act="close-sheet">Done</button></div>`, "tall");
 }
 export function pkList() {
-  const sec = S().palettes[pk.pal]?.sections.find((s) => s.id === pk.sec), inn = new Set(sec?.steps.map((s) => s.p));
+  const sec = recipe(pk.pal)?.sections.find((s) => s.id === pk.sec), inn = new Set(sec?.steps.map((s) => s.p));
   const from = pk.own ? C.owned() : C.all(), ps = pk.q ? C.search(pk.q, from) : [...from].sort(C.byColor);
   if (!ps.length) return pk.own && !pk.q ? empty("You haven't added any paints yet", "Switch to Every brand to pick from the full catalog.") : `<p class="lead">No paints match.</p>`;
   return `<ul class="rows">${ps.slice(0, 120).map((p) => `<li class="row"><button class="rmain" data-act="pk-add" data-id="${esc(p.id)}">${pot(p)}<span class="rt"><strong>${esc(p.n)}</strong><small>${esc([p.b, p.r === p.b ? "" : p.r].filter(Boolean).join(", "))}</small>${inn.has(p.id) ? `<b class="flag ok">Added</b>` : ""}</span>${chip(p)}</button></li>`).join("")}</ul>${ps.length > 120 ? `<p class="lead" style="margin-top:12px">Showing 120 of ${ps.length}. Search to narrow it down.</p>` : ""}`;
@@ -81,28 +91,28 @@ export async function shareCard(p) {
   let im = null; if (url) { im = new Image(); im.src = url; await im.decode(); }
   const ph = im ? Math.round(Math.min(1240, Math.max(640, W * im.height / im.width))) : 0, lh = 84, rowsH = secs.reduce((n, s) => n + 84 + Math.ceil(s.steps.length / 2) * lh, 0);
   const c = document.createElement("canvas"), x = c.getContext("2d");
-  x.font = "60px Dela";
+  x.font = "60px Glyphic";
   const lines = wrap(x, p.name || "Untitled palette", W - pad * 2);
   c.width = W; c.height = ph + 90 + pad + lines.length * 70 + (p.kit ? 50 : 0) + rowsH + 100;
-  x.fillStyle = "#C3C8C9"; x.fillRect(0, 0, W, c.height);
+  x.fillStyle = "#F4F5F6"; x.fillRect(0, 0, W, c.height);
   if (im) { const k = Math.max(W / im.width, ph / im.height), w = im.width * k, h = im.height * k; x.save(); x.beginPath(); x.rect(0, 0, W, ph); x.clip(); x.drawImage(im, (W - w) / 2, (ph - h) / 2, w, h); x.restore(); }
   ps.forEach((q, i) => { x.fillStyle = q.h; x.fillRect(Math.floor(i * W / ps.length), ph, Math.ceil(W / ps.length), 90); });
   let y = ph + 90 + pad + 46;
-  x.fillStyle = "#171D1F"; x.font = "60px Dela"; for (const l of lines) { x.fillText(l, pad, y); y += 70; }
-  if (p.kit) { x.fillStyle = "#465154"; x.font = "600 34px MPlus"; x.fillText(fit(x, p.kit, W - pad * 2), pad, y - 8); y += 50; }
+  x.fillStyle = "#1A1D26"; x.font = "60px Glyphic"; for (const l of lines) { x.fillText(l, pad, y); y += 70; }
+  if (p.kit) { x.fillStyle = "#565B66"; x.font = "600 34px Hanken"; x.fillText(fit(x, p.kit, W - pad * 2), pad, y - 8); y += 50; }
   const cw = (W - pad * 2) / 2;
   for (const s of secs) {
-    x.fillStyle = "#171D1F"; x.font = "32px Dela"; x.fillText(fit(x, s.name, W - pad * 2), pad, y + 22); y += 60;
+    x.fillStyle = "#1A1D26"; x.font = "32px Glyphic"; x.fillText(fit(x, s.name, W - pad * 2), pad, y + 22); y += 60;
     s.steps.forEach((st, i) => {
       const q = C.paint(st.p), px = pad + (i % 2) * cw, py = y + Math.floor(i / 2) * lh;
       x.fillStyle = q.h; x.beginPath(); x.roundRect(px, py - 14, 60, 60, 10); x.fill(); x.strokeStyle = "rgba(0,0,0,.25)"; x.lineWidth = 2; x.stroke();
-      x.fillStyle = ink(q.h); x.font = "24px Dela"; x.textAlign = "center"; x.fillText(i + 1, px + 30, py + 25); x.textAlign = "left";
-      x.fillStyle = "#171D1F"; x.font = "800 28px MPlus"; x.fillText(fit(x, q.n, cw - 90), px + 76, py + 14);
-      x.fillStyle = "#465154"; x.font = "600 23px MPlus"; x.fillText(fit(x, `${st.role}, ${q.b}`, cw - 90), px + 76, py + 43);
+      x.fillStyle = ink(q.h); x.font = "24px Glyphic"; x.textAlign = "center"; x.fillText(i + 1, px + 30, py + 25); x.textAlign = "left";
+      x.fillStyle = "#1A1D26"; x.font = "800 28px Hanken"; x.fillText(fit(x, q.n, cw - 90), px + 76, py + 14);
+      x.fillStyle = "#565B66"; x.font = "600 23px Hanken"; x.fillText(fit(x, `${st.role}, ${q.b}`, cw - 90), px + 76, py + 43);
     });
     y += Math.ceil(s.steps.length / 2) * lh + 24;
   }
-  x.fillStyle = "#465154"; x.font = "26px Dela"; x.fillText("Painting Plastic", pad, c.height - 40);
+  x.fillStyle = "#565B66"; x.font = "26px Glyphic"; x.fillText("Painting Plastic", pad, c.height - 40);
   return new Promise((ok) => c.toBlob(ok, "image/png"));
 }
 function wrap(x, t, w) { const out = []; let l = ""; for (const word of t.split(/\s+/)) { if (l && x.measureText(l + " " + word).width > w) { out.push(l); l = word; } else l = l ? l + " " + word : word; } out.push(fit(x, l, w)); return out.slice(0, 3); }

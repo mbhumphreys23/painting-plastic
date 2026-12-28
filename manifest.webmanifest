@@ -1,14 +1,14 @@
 {
   "name": "Painting Plastic",
   "short_name": "Painting Plastic",
-  "description": "Your miniature paints, and the colors you used on every model.",
+  "description": "Your miniature paints and models, and guides matched to the paints you own.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#C3C8C9",
-  "theme_color": "#C3C8C9",
+  "background_color": "#E5E7EA",
+  "theme_color": "#E5E7EA",
   "categories": [
     "lifestyle",
     "utilities"
@@ -32,5 +32,14 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
 }
