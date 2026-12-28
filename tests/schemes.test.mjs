@@ -1,0 +1,48 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { film, glaze, linearOf } from "../js/pigment.js";
+import { findParts, maskOf, partAt } from "../js/regions.js";
+import { blur, bounds, paintAll, readShape, setLight, soften } from "../js/shade.js";
+import { photoRefs } from "../js/store.js";
+
+const over = (paint, under, d) => { const A = Float32Array.from(linearOf(under)); glaze(A, 0, film(paint), d); return [...A]; };
+const light = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
+test("one coat of a see-through paint over white is the color on the bottle, and more is darker", () => {
+  const one = over("#1F4FA8", "#EEEEEE", 1); linearOf("#1F4FA8").forEach((v, i) => assert.ok(Math.abs(v - one[i]) < 0.02));
+  assert.ok(light(over("#1F4FA8", "#EEEEEE", 0.4)) > light(one)); assert.ok(light(over("#1F4FA8", "#EEEEEE", 2)) < light(one));
+  over("#1F4FA8", "#C08040", 0).forEach((v, i) => assert.ok(Math.abs(v - linearOf("#C08040")[i]) < 1e-3), "no paint changes nothing");
+});
+test("blue contrast over yellow turns green, and barely shows over black", () => {
+  const [r, g, b] = over("#1F4FA8", "#F5C400", 0.7); assert.ok(g > r && g > b);
+  assert.ok(light(over("#1F4FA8", "#101010", 1)) < 0.02);
+});
+test("a blur keeps the overall level", () => { for (const r of [1, 4, 9]) blur(new Float32Array(900).fill(-1.05), 30, 30, r).forEach((v) => assert.ok(Math.abs(v + 1.05) < 1e-4)); });
+
+// A made-up model: two lit domes with a dark crease between them, on a plain backdrop.
+const W = 240, H = 160, px = new Uint8ClampedArray(W * H * 4);
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+  const cx = x < 120 ? 80 : 160, d = Math.hypot((x - cx) / 40, (y - 80) / 50), v = d < 1 ? 60 + 130 * Math.sqrt(1 - d * d) : 235, i = (y * W + x) * 4;
+  px[i] = px[i + 1] = px[i + 2] = v; px[i + 3] = 255;
+}
+const parts = findParts(px, W, H), at = (x, y) => (y * W + x);
+test("tapping a part picks it, not its neighbour or the backdrop", () => {
+  const { levels, at: k } = partAt(parts, 80, 80), m = maskOf(parts, levels[k]);
+  assert.ok(m[at(80, 80)] && m[at(65, 90)]); assert.ok(!m[at(160, 80)] && !m[at(10, 10)]);
+  const sizes = levels.map((v) => maskOf(parts, v).filter(Boolean).length); assert.deepEqual(sizes, [...sizes].sort((a, b) => a - b), "Bigger always grows");
+  assert.ok(maskOf(parts, [parts.leaf[parts.lab[at(80, 80)]], parts.leaf[parts.lab[at(160, 80)]]])[at(160, 80)], "a size can be several pieces");
+});
+test("each coverage goes where it should and shading survives", () => {
+  const sh = setLight(readShape(px, W, H, parts.subject)), { levels, at: k } = partAt(parts, 80, 80), mask = soften(maskOf(parts, levels[k]), W, H), box = bounds(mask, W, H);
+  const go = (...cs) => paintAll(sh, cs.map((c) => ({ mask, box, amt: 0.5, ...c })), new Uint8ClampedArray(px.length)), lum = (o, x, y) => o[at(x, y) * 4] + o[at(x, y) * 4 + 1] + o[at(x, y) * 4 + 2];
+  const count = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 12) n++; return n; };
+  for (const h of ["#000000", "#8B1A1A", "#FFFFFF"]) { const o = go({ cov: "base", amt: 1, h }); assert.ok(lum(o, 80, 80) > lum(o, 50, 100) + 10, `${h} keeps its shading`); assert.deepEqual([...o.slice(0, 4)], [235, 235, 235, 255]); }
+  const base = { cov: "base", amt: 1, h: "#1A2F6B" }, b = go(base), full = count(b, px), layer = count(go(base, { cov: "layer", h: "#E0E0A0" }), b), edge = count(go(base, { cov: "edge", h: "#E0E0A0" }), b);
+  assert.ok(layer < full * 0.85 && layer > edge, `${full} ${layer} ${edge}`);
+  const m = go({ cov: "base", amt: 1, h: "#8A8F94", metal: true }), flat = go({ cov: "base", amt: 1, h: "#8A8F94" });
+  assert.ok(lum(m, 80, 70) - lum(m, 48, 100) > lum(flat, 80, 70) - lum(flat, 48, 100), "metal has more contrast than flat paint");
+});
+test("a scheme's photo and areas are never swept away", () => {
+  const refs = photoRefs({ palettes: {}, guides: {}, models: {}, paints: {}, custom: {}, schemes: { s: { photo: "a", shot: "b", areas: [{ mask: "c" }, { mask: "" }] } } });
+  assert.deepEqual([...refs], ["a", "b", "c"]);
+});

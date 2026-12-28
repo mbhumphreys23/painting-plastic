@@ -74,6 +74,7 @@ export function join(empty, mine, theirs) {
     mine.custom[id] = { ...mine.custom[from], id }; delete mine.custom[from];
     if (mine.paints[from]) { mine.paints[id] = mine.paints[from]; delete mine.paints[from]; }
   }
+  if (to.size) for (const x of Object.values(mine.schemes || {})) for (const c of x.coats) c.p = to.get(c.p) || c.p;
   if (to.size) for (const r of [...Object.values(mine.palettes), ...Object.values(mine.guides)]) for (const st of r.sections.flatMap((s) => s.steps)) { st.p = to.get(st.p) || st.p; if (st.sub) st.sub = to.get(st.sub) || st.sub; }
   const paints = { ...theirs.paints };
   for (const [id, p] of Object.entries(mine.paints)) {

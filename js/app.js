@@ -10,13 +10,14 @@ import { cleanLink, readModels, siteOf, titleFrom } from "./guidetext.js";
 import * as T from "./tools.js";
 import * as Im from "./importer.js";
 import * as Sy from "./sync.js";
+import * as Sc from "./schemes.js";
 import * as Sw from "./swipe.js";
 import { mixPaint, onPaint } from "./color.js";
 import { $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } from "./ui.js";
 
 const S = St.S, main = $("#main");
 const TABS = [["", "Home", "home"], ["paints", "Inventory", "shelf"], ["guides", "Guides", "guides"], ["palettes", "Palettes", "palettes"], ["catalog", "Catalog", "catalog"], ["tools", "Tools", "tools"]];
-const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", guides: "guides", guide: "guides", "new-guide": "guides", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools" };
+const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", guides: "guides", guide: "guides", "new-guide": "guides", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools", schemes: "tools", scheme: "tools" };
 const route = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
 
 function screen([a, b]) {
@@ -29,6 +30,8 @@ function screen([a, b]) {
     case "brand": return Pn.brand(b);
     case "palettes": return Pl.gallery();
     case "palette": return Pl.palette(b);
+    case "schemes": return Sc.gallery();
+    case "scheme": return Sc.screen(b);
     case "tools": return ({ match: T.match, mix: T.mixer, wheel: T.wheel, twins: T.twins, range: T.coverage, new: T.news }[b] || T.tools)();
     case "models": return Md.list();
     case "model": return Md.model(b);
@@ -70,6 +73,7 @@ const turnTo = Sw.swiping(main, {
   },
 });
 function ready(r) {
+  if (r[0] === "scheme") Sc.mount(r[1]);
   main.classList.toggle("turns", r[0] === "paint");
   if (r[0] === "paint") for (const d of [1, -1]) { const p = C.paint(beside(d) || ""); if (p.i) new Image().src = `catalog/img/${p.id}.webp`; }
 }
@@ -80,6 +84,7 @@ addEventListener("keydown", (e) => {
 addEventListener("hashchange", () => {
   Sw.arrive(); closeSheet(); if ($("#light").open) $("#light").close();
   const r = route();
+  if (shown?.startsWith("scheme/") && r.join("/") !== shown) Sc.leave();
   if (!["import", "paint"].includes(r[0])) Im.clear();
   if (r.join("/") !== editing) Pl.pv.edit = false;
   if (r[0] !== "model") Md.mv.edit = false;
@@ -248,6 +253,19 @@ const act = {
   "m-links": () => Md.linkSheet(curModel()),
   "m-link": ({ id }, e, b) => { const on = !curModel().links.includes(id); b.setAttribute("aria-pressed", on); St.editModel(curModel().id, (m) => { m.links = on ? [...m.links, id] : m.links.filter((x) => x !== id); }); },
   "m-palette": ({ id }) => { const m = S().models[id], p = St.newPalette({ name: m.name, kit: m.army, photos: m.photos.slice(0, 1) }); m.links.push(p.id); St.save(true); startEdit(`palette/${p.id}`); },
+  // schemes
+  "sc-new": async () => { const [f] = await pick("#file"); if (!f) return; toast("Adding photo…"); try { go(`#/scheme/${await Sc.create(await St.addPhoto(f))}`); $("#toast").classList.remove("on"); } catch (e) { toast(e.message || "That photo couldn't be saved."); } },
+  "sc-from": async ({ id }) => { const m = S().models[id]; go(`#/scheme/${await Sc.create(m.photos[curShot()] || m.photos[0], m.name)}`); },
+  "sc-paints": () => Sc.paintSheet(),
+  "sc-own": ({ v }, e, b) => { Sc.pick.own = !!v; b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); redo("#scl", Sc.paintList()); },
+  "sc-load": ({ id }) => Sc.load(id), "sc-putdown": () => Sc.putDown(), "sc-hold": ({ v }) => Sc.holdCov(v), "sc-again": () => Sc.again(),
+  "sc-area": ({ id }) => Sc.select(id), "sc-start": () => Sc.startArea(), "sc-whole": () => { Sc.startArea("Whole model"); Sc.whole(); }, "sc-edit": () => Sc.editArea(), "sc-drop": () => Sc.dropArea(),
+  "sc-tool": ({ v }) => Sc.tool(v), "sc-side": ({ v }) => Sc.side(v), "sc-step": ({ v }) => Sc.step(+v), "sc-back": () => Sc.undoEdit(), "sc-all": () => Sc.whole(), "sc-done": () => Sc.finishEdit(), "sc-zoom": ({ v }) => Sc.zoom(+v),
+  "sc-cov": ({ id, v }) => Sc.coatCov(id, v), "sc-hide": ({ id }) => Sc.coatHide(id), "sc-x": ({ id }) => Sc.coatDrop(id), "sc-up": ({ id }) => Sc.coatDown(id),
+  "sc-share": async () => { const s = Sc.current(); if (s) await hand(await Sc.picture(), `${(s.name || "color-scheme").replace(/[^\w-]+/g, "-").toLowerCase()}.jpg`, s.name); },
+  "sc-palette": async () => { const p = await Sc.toPalette(); go(`#/palette/${p.id}`); toast("Palette made from this scheme"); },
+  "sc-copy": async () => { await Sc.leave(); const id = Sc.copyOf(route()[1]); go(`#/scheme/${id}`); toast("This is a copy. The first version is safe."); },
+  "sc-del": () => { Sc.drop(); go("#/schemes"); },
   "import-pick": async () => {
     const [f] = await pick("#csvFile"); if (!f) return;
     try { Im.load(await f.arrayBuffer(), f.name); } catch (e) { return toast(e.message); }
@@ -261,6 +279,10 @@ const act = {
   "restore-go": async () => { closeSheet(); try { await St.restore(pending); prime(); toast("Backup restored"); } catch { toast("The backup couldn't be restored. Your current paints are unchanged."); } pending = null; },
 };
 let pending = null;
+function scIn(k, t, done) {
+  if (k === "amt") Sc.coatAmt(t.dataset.id, +t.value, done); else if (k === "size") Sc.brushSize(t.value); else if (k === "light" || k === "depth") Sc.setPhoto(k, +t.value, done);
+  else if (!done) Sc.rename(k, t.value);
+}
 // Puts found paints into a guide, under the part the text listed them in.
 function fold(g, found) {
   for (const x of found) {
@@ -295,6 +317,8 @@ document.addEventListener("input", (e) => {
   if (t.id === "mxq") return redo("#mxl", T.mixList(t.value));
   if (t.id === "mCol") { T.mt.h = t.value.toUpperCase(); const s = $("#mSw"); s.style.background = T.mt.h; s.textContent = T.mt.h; return redo("#mList", T.matchList()); }
   if (d.in === "paint-note") return St.setPaint(d.id, { note: t.value }, true);
+  if (t.id === "scq") { Sc.pick.q = t.value; return redo("#scl", Sc.paintList()); }
+  if (d.in?.startsWith("sc-")) return scIn(d.in.slice(3), t, false);
   const p = curPal(); if (!p || !d.in) return;
   if (d.in === "p-name") p.name = t.value; else if (d.in === "p-kit") p.kit = t.value; else if (d.in === "p-notes") p.notes = t.value; else if (d.in === "g-url") p.url = cleanLink(t.value);
   else if (d.in === "sec-name") secOf(p, d.sec).name = t.value;
@@ -303,6 +327,8 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("change", (e) => {
   const t = e.target, k = t.dataset.ch;
+  if (t.dataset.in?.startsWith("sc-")) return scIn(t.dataset.in.slice(3), t, true);
+  if (k === "sc-primer") Sc.setPhoto("primer", t.value, true);
   if (k === "im-pick") Im.im.found[t.dataset.i].pick = t.value;
   if (k === "im-keep") Im.im.keep = t.checked;
   if (k === "im-pick" || k === "im-keep") { $("#imGo").textContent = Im.label(); $("#imGo").disabled = !Im.anyNew(); }
