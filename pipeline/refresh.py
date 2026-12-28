@@ -6,7 +6,7 @@
 
 Paints already in the catalog keep their id and color, so nobody's collection breaks. A paint the
 shops stop listing stays too. New paints get a color read from the shop's swatch or the bottle.
-Needs Pillow.
+extra_photos.py adds the photos these shops don't have. Needs Pillow.
 """
 import datetime, io, json, re, statistics, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -27,15 +27,16 @@ SKIP = re.compile(r"\bset\b|bundle|\bpack\b|brush set|\bmega\b|\(\d+ colors\)|ma
 # Each rule: shop, collection, brand, title pattern (n = name, c = code), range, type, photo crop, where to read the color.
 # crop: whole = trim the white border; right = bottle on the right of a swatch card; left = bottle on the left; keep = leave the backdrop.
 # trust: the shop's color replaces the starting one, because the label shows the maker's own swatch.
+# splash: show the second photo, the bottle splashing into its own paint, when there is one; the color still comes from the plain bottle.
 # color: dot-left / dot-right = the round swatch on the card; edge = the backdrop; hexagon = the label card; triangle = the shaded sample; body = the paint seen in the container.
 R = []
-def rule(shop, coll, brand, pat, rng, typ, crop="whole", color="body", img=0, only=None, trust=False):
-    R.append(dict(shop=shop, coll=coll, brand=brand, pat=re.compile(pat, re.I), rng=rng, typ=typ, crop=crop, color=color, img=img, only=only, trust=trust))
+def rule(shop, coll, brand, pat, rng, typ, crop="whole", color="body", img=0, only=None, trust=False, splash=False):
+    R.append(dict(shop=shop, coll=coll, brand=brand, pat=re.compile(pat, re.I), rng=rng, typ=typ, crop=crop, color=color, img=img, only=only, trust=trust, splash=splash))
 
-rule(AP, "all", "armypainter", r"^Warpaints Fanatic Metallic: (?P<n>.+)", "Warpaints Fanatic", "metallic")
-rule(AP, "all", "armypainter", r"^Warpaints Fanatic Wash: (?P<n>.+)", "Warpaints Fanatic", "wash")
-rule(AP, "all", "armypainter", r"^Warpaints Fanatic Effects: (?P<n>.+)", "Warpaints Fanatic", "technical")
-rule(AP, "all", "armypainter", r"^Warpaints Fanatic(?::| -) (?P<n>.+)", "Warpaints Fanatic", "standard", trust=True)
+rule(AP, "all", "armypainter", r"^Warpaints Fanatic Metallic: (?P<n>.+)", "Warpaints Fanatic", "metallic", splash=True)
+rule(AP, "all", "armypainter", r"^Warpaints Fanatic Wash: (?P<n>.+)", "Warpaints Fanatic", "wash", splash=True)
+rule(AP, "all", "armypainter", r"^Warpaints Fanatic Effects: (?P<n>.+)", "Warpaints Fanatic", "technical", splash=True)
+rule(AP, "all", "armypainter", r"^Warpaints Fanatic(?::| -) (?P<n>.+)", "Warpaints Fanatic", "standard", trust=True, splash=True)
 rule(AP, "all", "armypainter", r"^Speedpaint: (?P<n>.+)", "Speedpaint", "contrast", trust=True)
 rule(AP, "all", "armypainter", r"^Warpaints Air Metallics: (?P<n>.+)", "Warpaints Air", "metallic")
 rule(AP, "all", "armypainter", r"^Warpaints Air(?: Fluorescent)?(?::| -) (?P<n>.+)", "Warpaints Air", "air", trust=True)
@@ -240,6 +241,8 @@ def photo(r, prod):
         if r["rng"] == "Metal Color":  # the card shows a shiny highlight, the bottle shows the metal
             col = hx(region(out, 0.3, 0.92, 0.7, 0.96))
         out = square(out)
+    if r["splash"] and len(ims) > 1:
+        out = square(trim(load(ims[1])))
     return out, col
 
 
