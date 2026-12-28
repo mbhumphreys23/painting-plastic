@@ -12,6 +12,7 @@ export function tools() { return head("Tools") + toolLinks(); }
 export function toolLinks() {
   const wheel = `conic-gradient(#B3202A,#E4701E,#EDBE2B,#3B8A45,#178C8C,#2459B0,#6A3A93,#D2558F,#B3202A)`;
   const t = [
+    ["../schemes", flat("#4E1218", "#8B1F24", "#C9A050"), "Test a color scheme", "Put paints on a photo of your unpainted model and see how they look."],
     ["match", flat("#7E1F22", "#A83A2E", "#D26B46"), "Match a color", "Pick any color, or tap it in a photo, and see the closest paints."],
     ["mix", flat("#2459B0", "#3B7A4F", "#EDBE2B"), "Try a mix", "See roughly what two or three paints make together."],
     ["wheel", `<span class="art" style="background:${wheel};border-radius:50%"></span>`, "Color wheel", "Your paints laid out by hue, so gaps and contrasts show up."],
@@ -19,7 +20,7 @@ export function toolLinks() {
     ["range", flat("#C8A24A", "#929C9F"), "What you're missing", "How much of each color and type your inventory covers."],
   ];
   if (fresh().length) t.push(["new", flat("#6A3A93", "#D2558F"), "New in the shops", "Paints the brands added recently."]);
-  return `<nav class="tl" aria-label="Tools">${t.map(([k, a, n, d]) => `<a href="#/tools/${k}">${a}<span><strong>${n}</strong><small>${d}</small></span></a>`).join("")}</nav>`;
+  return `<nav class="tl" aria-label="Tools">${t.map(([k, a, n, d]) => `<a href="#/${k.startsWith("../") ? k.slice(3) : `tools/${k}`}">${a}<span><strong>${n}</strong><small>${d}</small></span></a>`).join("")}</nav>`;
 }
 export const fresh = () => { const cut = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10); return C.all().filter((p) => p.d && p.d >= cut).sort((a, b) => b.d.localeCompare(a.d)); };
 

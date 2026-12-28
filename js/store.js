@@ -4,7 +4,7 @@ import { openPhoto } from "./photo.js";
 import { merge3, same } from "./merge.js";
 
 const KEY = "painting-plastic-paints-v1";
-export const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, set: { primer: "auto" }, seen: null });
+export const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, schemes: {}, set: { primer: "auto" }, seen: null });
 
 let state = EMPTY(), last = null; // `last` is what this tab last read or wrote
 try { const raw = last = localStorage.getItem(KEY); if (raw) state = { ...EMPTY(), ...JSON.parse(raw) }; } catch (e) { console.warn("saved data could not be read", e); }
@@ -126,6 +126,9 @@ export function resize(m, by) {
   else if (total(m) > 1) { const k = stageOf(m); if (!--m.n[k]) delete m.n[k]; }
 }
 
+// ---- schemes ----
+export const schemes = () => Object.values(state.schemes).sort((a, b) => b.updated - a.updated);
+
 // ---- photos ----
 const db = new Promise((ok, no) => {
   const r = indexedDB.open("painting-plastic-photos", 1);
@@ -154,7 +157,7 @@ export async function addPhoto(file, max = 1600) {
   return id;
 }
 // Photos nothing points at any more are cleared when the app next opens, so Undo always has them.
-export const photoRefs = (s) => new Set([...[s.palettes, s.guides, s.models].flatMap((o) => Object.values(o)).flatMap((p) => p.photos), ...Object.values(s.paints).map((p) => p.photo), ...Object.values(s.custom).map((p) => p.photo)].filter(Boolean));
+export const photoRefs = (s) => new Set([...[s.palettes, s.guides, s.models].flatMap((o) => Object.values(o)).flatMap((p) => p.photos), ...Object.values(s.schemes || {}).flatMap((x) => [x.photo, x.shot, ...x.areas.map((a) => a.mask)]), ...Object.values(s.paints).map((p) => p.photo), ...Object.values(s.custom).map((p) => p.photo)].filter(Boolean));
 export const photoKeys = () => tx("readonly", (s) => s.getAllKeys());
 export const getPhoto = (id) => tx("readonly", (s) => s.get(id));
 export const putPhoto = (id, blob) => tx("readwrite", (s) => s.put(blob, id));

@@ -8,6 +8,7 @@ A miniature paint collection app you can install on your phone from GitHub Pages
 - **My inventory, paints**: owned, running low and wishlist, as an A to Z list or a paint rack.
 - **My inventory, models**: single models or whole units, with how many are not built, built, primed, painting and finished.
 - **Paint guides**: save a guide from any website, paste its text to pick out the paints, and see which you own and the closest stand-in from your inventory for the rest.
+- **Color schemes**: put paints on a photo of an unpainted model, area by area, before opening a pot.
 - **Catalog**: Citadel, Army Painter, Vallejo, Pro Acryl, Two Thin Coats, AK Interactive and P3.
 - **Import**: bring in a collection from another app (paintRack and similar) as a CSV file.
 - **Tools**: match a color (or tap one in a photo), try a mix, color wheel, near twins, and what you're missing.
@@ -24,6 +25,7 @@ Plain HTML, CSS and JavaScript modules, no build step. Serve the folder with `py
 
 - `js/` screens and logic, `css/app.css` all styling, `sw.js` offline support (raise `VERSION` when app files are added or removed)
 - `js/photo.js` opens photos the browser can't: HEIC through `vendor/libheif` (loaded only when needed), camera RAW through its built-in preview
+- `js/schemes.js` the scheme tester's screens and selection tools. `js/regions.js` finds a model's parts in a photo, `js/shade.js` reads its light and relief and lays the paint, `js/pigment.js` mixes see-through paint (Kubelka-Munk, 12 bands of light). `js/shape-worker.js` runs the slow part off the screen. Areas are saved as PNG masks beside the photos
 - `catalog/*.json` paint lists, `catalog/img/` pot photos
 - `catalog/charts/` the Warhammer Colour chart. `pipeline/warhammer_chart.py` reads each paint's color from it into `catalog/citadel.json` (`g` the paint page's background, `gs` the chart's fade, kept for later)
 - `pipeline/seed.py` builds the starting lists from the open data in `pipeline/sources`; `pipeline/refresh.py` adds shop photos and new paints; `pipeline/extra_photos.py` adds photos from other shops for the paints it can't find, listed in `pipeline/extra_photos.json`. A GitHub Action (`.github/workflows/refresh.yml`) runs it every Monday
