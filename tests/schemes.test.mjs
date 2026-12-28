@@ -45,6 +45,13 @@ test("a tap fills up to a faint dark line and leaves out holes", () => {
     assert.ok(n > 200 * 160 * 0.85 && n < 200 * 160 * 1.05, `fills the plate, got ${n}`); assert.ok(!m[g(70, 200)] && !m[g(200, 90)], "stops at the line"); assert.ok(!m[g(200, 165)] && !m[g(150, 235)], "leaves holes out");
   }
 });
+// A light bar in front of a darker one, with no dark line between them.
+test("a sharp jump in tone is a border too, and zooming in picks smaller parts", () => {
+  const w = 400, h = 400, p = new Uint8ClampedArray(w * h * 4), bar = (x, y) => x > 180 && x < 220 && y > 192 && y < 208;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; p[i] = p[i + 1] = p[i + 2] = bar(x, y) ? 190 : x > 60 && x < 340 && y > 60 && y < 340 ? 100 + (x - 200) * 0.1 : 12; p[i + 3] = 255; }
+  const { levels, at: k } = partAt(findParts(p, w, h), 200, 200, 3), m = maskOf(findParts(p, w, h), levels[k]); let n = 0, off = 0; for (let i = 0; i < m.length; i++) if (m[i]) { n++; if (!bar(i % w, (i / w) | 0)) off++; }
+  assert.ok(n > 39 * 15 * 0.6 && off < n * 0.25, `picks the bar alone, got ${n} with ${off} outside`);
+});
 test("each coverage goes where it should and shading survives", () => {
   const sh = setLight(readShape(px, W, H, parts.subject)), { levels, at: k } = partAt(parts, 80, 80), mask = soften(maskOf(parts, levels[k]), W, H), box = bounds(mask, W, H);
   const go = (...cs) => paintAll(sh, cs.map((c) => ({ mask, box, amt: 0.5, ...c })), new Uint8ClampedArray(px.length)), lum = (o, x, y) => o[at(x, y) * 4] + o[at(x, y) * 4 + 1] + o[at(x, y) * 4 + 2];
