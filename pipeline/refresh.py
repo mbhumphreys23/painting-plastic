@@ -12,7 +12,7 @@ import datetime, io, json, re, statistics, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 import seed
 
@@ -53,7 +53,7 @@ rule(GN, "monument-hobbies", "proacryl", G + r"PRIME - (?P<n>.+?) \(\d+ml\) \((?
 rule(GN, "monument-hobbies", "proacryl", G + r"1-Step (?P<c>5\d\d) - (?P<n>.+)", "1-Step", "contrast")
 rule(GN, "monument-hobbies", "proacryl", G + r"Expert Acrylics (?P<c>\d+) - (?P<n>.+)", "Expert Acrylics", "standard")
 A = r"^AK Interactive "
-rule(GN, "all", "ak", A + r"3GEN Figures: (?P<n>.+?) \(1\dml\) \((?P<c>AK\d+)\)", "3rd Gen Figures", "standard", "card", "edge")
+rule(GN, "all", "ak", A + r"3GEN Figures: (?P<n>.+?) \(1\dml\) \((?P<c>AK\d+)\)", "3rd Gen Figures", "standard", color="edge")
 rule(GN, "all", "ak", A + r"3GEN: (?P<n>.+?)(?: - (?:Metallic|Intense|Color Punch|Auxiliary|Pastel))? \(18ml\) \((?P<c>AK\d+)\)", "3rd Gen", "standard", color="edge", img=1)
 rule(GN, "all", "ak", A + r"Quick Gen: (?P<n>.+?) \(18ml\) \((?P<c>AK\d+)\)", "Quick Gen", "contrast", color="triangle", img=1, trust=True)
 rule(GN, "all", "ak", A + r"The Inks: (?P<n>.+?) \(30ml\) \((?P<c>AK\d+)\)", "The Inks", "ink")
@@ -129,6 +129,10 @@ def hx(px):
     return "#%02X%02X%02X" % tuple(int(statistics.median(p[i] for p in px)) for i in range(3))
 
 
+def gap(a, b):
+    return max(abs(x - y) for x, y in zip(a, b))
+
+
 def region(im, x0, y0, x1, y1):
     w, h = im.size
     return list(im.crop((int(x0 * w), int(y0 * h), max(int(x0 * w) + 1, int(x1 * w)), max(int(y0 * h) + 1, int(y1 * h)))).resize((24, 24)).getdata())
@@ -173,6 +177,21 @@ def load(u):
         bg.paste(im, mask=im.split()[3])
         return bg
     return im.convert("RGB")
+
+
+# AK prints some bottles on a card in the paint's color, always in the same spot. This is the bottle's outline there, on a 700 pixel card.
+BOTTLE = [(440, 64), (552, 64), (555, 100), (556, 154), (559, 170), (560, 226), (562, 230), (561, 262), (574, 268), (574, 550), (419, 550), (419, 268), (431, 262), (430, 230), (433, 226), (434, 170), (436, 154), (438, 100)]
+
+
+def lift(im):
+    """Take the bottle off AK's colored card and put it on white. The foot of the card is white already, so its shadow stays."""
+    k, (w, h) = 700 / im.width, im.size
+    mask = Image.new("L", (1400, 1400))
+    ImageDraw.Draw(mask).polygon([(2 * x, 2 * y) for x, y in BOTTLE], fill=255)
+    ImageDraw.Draw(mask).rectangle((760, 1106, 1240, 1400), fill=255)
+    out = Image.new("RGB", (w, h), "white")
+    out.paste(im, mask=mask.resize((w, h), Image.LANCZOS))
+    return square(out.crop((int(380 / k), int(60 / k), int(620 / k), int(625 / k))))
 
 
 # Where the paint itself shows in each container, as fractions of the trimmed photo.
@@ -221,9 +240,10 @@ def photo(r, prod):
         col = hx(region(load(ims[1]), 0.42, 0.22, 0.58, 0.3))
     elif r["color"] == "triangle":
         col = hx(region(load(ims[0]), 0.3, 0.27, 0.38, 0.35))
-    if c == "card":  # bottle on the right of a card in the paint's own color
-        im = trim(im)
-        return im.crop((max(0, im.width - im.height), 0, im.width, im.height)).resize((SIZE, SIZE), Image.LANCZOS), col
+    if r["brand"] == "ak" and w == h and min(im.getpixel((int(w * 0.55), h // 2))) < 235 and gap(im.getpixel((int(w * 0.55), h // 2)), im.getpixel((int(w * 0.9), h // 2))) < 12:
+        return lift(im), col  # the bottle on a card in the paint's own color
+    if r["rng"] == "John Blanche Masterclass":  # a little color scale beside the bottle
+        im.paste("white", (int(w * 0.7), 0, w, h))
     if c == "keep":
         s = min(w, h)
         out = im.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2)).resize((SIZE, SIZE), Image.LANCZOS)

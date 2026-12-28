@@ -21,6 +21,8 @@ export async function loadCatalog() {
 export const custom = () => Object.values(S().custom);
 export const all = () => [...list, ...custom()];
 export const paint = (id) => byId.get(id) || S().custom[id] || { id, n: "Unknown paint", b: "", r: "", t: "standard", h: "#808080", pot: "dropper", gone: true };
+// The color a paint's own page is painted in: the maker's chart for Citadel, the paint itself for Army Painter.
+export const pageColor = (p) => p.g || (p.bk === "armypainter" ? p.h : "");
 export const owned = () => all().filter((p) => mine(p.id).own);
 // Older ranges stay in the catalog for pots people still have, but are only suggested to someone who owns them.
 export const current = (p) => !/\(older\)$/.test(p.r) || !!mine(p.id).own;

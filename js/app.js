@@ -10,6 +10,7 @@ import { cleanLink, readModels, siteOf, titleFrom } from "./guidetext.js";
 import * as T from "./tools.js";
 import * as Im from "./importer.js";
 import * as Sy from "./sync.js";
+import * as Sw from "./swipe.js";
 import { mixPaint, onPaint } from "./color.js";
 import { $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } from "./ui.js";
 
@@ -50,15 +51,34 @@ function render() {
   main.innerHTML = screen(r);
   $("#tabs").innerHTML = TABS.map(([k, l, i]) => `<a href="#/${k}" class="${k === "tools" ? "desk" : ""}" ${OWNER[r[0]] === k ? "aria-current=page" : ""}>${icon(i)}<span>${l}</span></a>`).join("");
   document.title = (r[0] && $("h1", main)?.textContent ? $("h1", main).textContent + " | " : "") + "Painting Plastic";
-  fillPhotos(main); rail(); wear(r[0] === "paint" ? C.paint(r[1]).g : "");
+  fillPhotos(main); rail(); wear(r[0] === "paint" ? C.pageColor(C.paint(r[1])) : ""); ready(r);
   if (typing) { const n = $("#q"); if (n) { n.value = typing; n.focus(); onSearch(typing); } }
   scrollTo(0, moved ? spots.get(key) || 0 : y);
   if ($(".big")) $(".big").scrollLeft = bigX;
   if (moved && shown !== null) main.focus({ preventScroll: true });
   shown = key;
 }
+// Swiping sideways on a paint, its arrows or the arrow keys go to the next paint in the list it was opened from.
+const beside = (dir) => { const [a, id] = route(); if (a !== "paint") return; const at = Sw.around(id); return dir < 0 ? at.prev : at.next; };
+const turnTo = Sw.swiping(main, {
+  on: () => route()[0] === "paint", can: (dir) => !!beside(dir),
+  turn(dir) {
+    const id = beside(dir), arrow = document.activeElement?.dataset.act === "turn"; if (!id) return;
+    const path = "paint/" + encodeURIComponent(id);
+    spots.delete("paint/" + id); history.replaceState(history.state, "", "#/" + path); render(); // Back still leads to the list
+    if (arrow) ($(`[data-act=turn][data-dir="${dir}"]:not([disabled])`) || $("[data-act=turn]:not([disabled])"))?.focus({ preventScroll: true });
+  },
+});
+function ready(r) {
+  main.classList.toggle("turns", r[0] === "paint");
+  if (r[0] === "paint") for (const d of [1, -1]) { const p = C.paint(beside(d) || ""); if (p.i) new Image().src = `catalog/img/${p.id}.webp`; }
+}
+addEventListener("keydown", (e) => {
+  const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (dir && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && !$("dialog[open]") && !e.target.closest?.("input,textarea,select") && beside(dir)) { e.preventDefault(); turnTo(dir); }
+});
 addEventListener("hashchange", () => {
-  closeSheet(); if ($("#light").open) $("#light").close();
+  Sw.arrive(); closeSheet(); if ($("#light").open) $("#light").close();
   const r = route();
   if (!["import", "paint"].includes(r[0])) Im.clear();
   if (r.join("/") !== editing) Pl.pv.edit = false;
@@ -124,6 +144,7 @@ const redo = (sel, html) => { const e = $(sel); if (e) { e.innerHTML = html; fil
 // ---------- taps ----------
 const act = {
   back(d, e) { if (depth > 0) { e.preventDefault(); depth--; history.back(); } },
+  turn: ({ dir }) => { turnTo(+dir); },
   "close-sheet": () => { closeSheet(); },
   own: ({ id }, e, b) => {
     const p = C.paint(id);
@@ -257,7 +278,7 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("a[href^='#']");
   if (a && !e.ctrlKey && !e.metaKey) {
     if (a.getAttribute("href") === "#main") { e.preventDefault(); main.focus(); return; }
-    if (a.hasAttribute("data-replace")) { e.preventDefault(); location.replace(a.href); } else { if (a.closest("#tabs")) spots.delete(a.getAttribute("href").replace(/^#\/?/, "")); depth++; }
+    if (a.hasAttribute("data-replace")) { e.preventDefault(); location.replace(a.href); } else { if (a.closest("#tabs")) spots.delete(a.getAttribute("href").replace(/^#\/?/, "")); if (a.getAttribute("href").startsWith("#/paint/")) Sw.opened(a); depth++; }
   }
   if (e.target === $("#sheet")) closeSheet();
 });
@@ -338,7 +359,7 @@ addEventListener("hashchange", () => { waiting = false; });
 addEventListener("storage", () => { if (St.catchUp()) arrived(); });
 
 function prime() { document.documentElement.dataset.primer = S().set.primer || "auto"; bar(); }
-// A paint on the maker's chart colors its whole page; every other screen goes back to the chosen look.
+// Citadel and Army Painter paints color their whole page; every other screen goes back to the chosen look.
 let worn = "";
 function wear(g = "") {
   if (g === worn) return;
