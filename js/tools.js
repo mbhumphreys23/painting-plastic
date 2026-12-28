@@ -1,5 +1,6 @@
 // Bench tools: match a color, pick from a photo, mix, color wheel, near-twins, coverage, new paints, settings.
 import { S, mine, photoURL, recipe, models, total } from "./store.js";
+import * as Sy from "./sync.js";
 import { FAMILIES, hex, hsl, ink, lab, mainColors, mixPaint } from "./color.js";
 import * as C from "./catalog.js";
 import { $, esc, icon, pot, chip, finish, head, empty, plural, rows, row, openSheet } from "./ui.js";
@@ -116,12 +117,26 @@ export function coverage() {
 export const news = () => head("New in the shops", { back: "#/tools" }) + rows(fresh().slice(0, 150), { tick: true });
 
 // ---------- settings ----------
+const ago = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? `${plural(m, "minute")} ago` : new Date(t).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }); };
+export function syncLine() {
+  const s = Sy.now(), a = Sy.account(), last = a?.last ? `Last synced ${ago(a.last)}.` : "";
+  return s.state === "busy" ? `<strong>${esc(s.msg || "Syncing")}…</strong>` : s.state === "ok" ? `<strong>Up to date.</strong> ${last}` : `${esc(s.msg || "Waiting to sync.")} ${last}`;
+}
+function syncing() {
+  const a = Sy.account();
+  if (a) return `<section><h2 class="sh">Sync between devices</h2><p id="syncNow" role="status">${syncLine()}</p><p class="lead">Changes here carry over to every device you connect, through your private <a class="link" href="https://github.com/${esc(a.owner)}/${Sy.REPO}" target="_blank" rel="noopener">${Sy.REPO}</a> repo. To add a device, copy the key and paste it in Settings there. Treat it like a password.</p><div class="btns"><button class="btn pri" data-act="sync-now">Sync now</button><button class="btn" data-act="sync-key">Copy key</button><button class="btn" data-act="sync-off">Stop syncing</button></div></section>`;
+  const make = `https://github.com/settings/personal-access-tokens/new?${new URLSearchParams({ name: "Painting Plastic sync", description: "Lets the Painting Plastic app sync between devices", expires_in: "none", contents: "write" })}`;
+  return `<section><h2 class="sh">Sync between devices</h2><p class="lead">Make a change on one device and it shows up on the others. Your collection is kept in a private GitHub repo named ${Sy.REPO}. The first time, what's on each device is combined.</p>
+<ol class="lead steps"><li><a class="link" href="${esc(make)}" target="_blank" rel="noopener">Make a key on GitHub</a>. Under Repository access, choose Only select repositories, then ${Sy.REPO}. Then press Generate token and copy it.</li><li>Paste the key here.</li><li>Do step 2 on your other device with the same key.</li></ol>
+<form id="syncForm"><label class="f"><span>Key</span><input class="in" name="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" required></label><p id="syncErr" role="alert"></p><div class="btns"><button class="btn pri">Connect</button></div></form></section>`;
+}
 export function settings() {
   const pr = S().set.primer || "auto", st = S();
   const sw = [["auto", "Automatic", "linear-gradient(90deg,#E5E7EA 50%,#22252D 50%)"], ["grey", "Grey", "#E5E7EA"], ["black", "Black", "#22252D"], ["bone", "Bone", "#E3DAC5"], ["red", "Red", "#561A1E"]];
   return head("Settings", { back: "#/" }) + `<h2 class="sh">Prime the app</h2><div class="primers" role="group" aria-label="App color">${sw.map(([k, l, c]) => `<button data-act="primer" data-v="${k}" aria-pressed="${pr === k}"><i style="background:${c}"></i>${l}</button>`).join("")}</div><p class="lead" style="margin-top:12px">Automatic is grey by day and black when your phone is in dark mode.</p>
+${syncing()}
 <section><h2 class="sh">Import paints</h2><p class="lead">Coming from another paint app, such as paintRack? Bring your collection in from a CSV file.</p><div class="btns"><a class="btn" href="#/import">Import from another app</a></div></section>
-<section><h2 class="sh">Backup</h2><p class="lead">Your paints, models, guides, palettes and photos are saved only on this device. Save a backup file now and then, and use it to move to a new phone.</p><div class="btns"><button class="btn pri" data-act="backup">Save a backup</button><button class="btn" data-act="restore">Restore from a backup</button></div></section>
+<section><h2 class="sh">Backup</h2><p class="lead">${Sy.account() ? "Your collection is synced, but a file of your own is a good extra copy." : "Your paints, models, guides, palettes and photos are saved only on this device. Save a backup file now and then, and use it to move to a new phone."}</p><div class="btns"><button class="btn pri" data-act="backup">Save a backup</button><button class="btn" data-act="restore">Restore from a backup</button></div></section>
 <section><h2 class="sh">What's saved here</h2><p>${plural(Object.values(st.paints).filter((p) => p.own).length, "paint")}, ${plural(models().reduce((n, m) => n + total(m), 0), "model")}, ${plural(Object.keys(st.guides).length, "guide")} and ${plural(Object.keys(st.palettes).length, "palette")}. ${plural([st.palettes, st.guides, st.models].flatMap((o) => Object.values(o)).reduce((n, p) => n + p.photos.length, 0), "photo")}.</p></section>
 <section><h2 class="sh">About the colors</h2><p class="lead">The catalog has ${C.all().length.toLocaleString()} paints. On-screen colors are approximate. This is a personal hobby app and isn't connected to any of the paint brands or guide authors. <a class="link" href="pipeline/sources/README.md">Color data credits</a></p></section>`;
 }

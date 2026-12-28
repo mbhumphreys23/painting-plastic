@@ -215,3 +215,4 @@ dialog::backdrop{background:rgb(16 18 24/.55)}
 }
 @media (max-width:420px){.stage .btn.sm{padding:8px 11px}.stage .ib{width:36px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.steps{padding-left:1.3em;margin:14px 0 18px;list-style:decimal}.steps li{margin-bottom:8px}#syncErr{color:var(--warn);font-weight:600}#syncErr:empty{display:none}
