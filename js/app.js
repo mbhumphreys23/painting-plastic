@@ -1,5 +1,6 @@
 // Starts the app, picks the screen for the address, and handles every tap.
 import * as St from "./store.js";
+import { openPhoto } from "./photo.js";
 import * as C from "./catalog.js";
 import * as Pn from "./paints.js";
 import * as Pl from "./palettes.js";
@@ -97,13 +98,15 @@ function onSearch(q) {
 }
 
 // ---------- files ----------
+// On a computer the file window hides HEIC and RAW unless they're named. Phones already offer every photo, and an iPhone turns HEIC into JPG only when it isn't named.
+if (matchMedia("(pointer:fine)").matches && !/iPhone|iPad/.test(navigator.userAgent)) for (const f of ["#file", "#files"]) $(f).accept = "image/*,.heic,.heif,.dng,.cr2,.cr3,.nef,.arw,.raf,.orf,.rw2";
 const pick = (id) => new Promise((ok) => { const f = $(id); f.value = ""; f.onchange = () => ok([...f.files]); f.click(); });
 async function addPhotos(id, edit = St.editPalette) {
   const fs = await pick("#files"); if (!fs.length) return;
   toast(fs.length > 1 ? "Adding photos…" : "Adding photo…");
-  let n = 0, err = null;
-  for (const f of fs) try { const ph = await St.addPhoto(f); edit(id, (p) => p.photos.push(ph)); n++; } catch (e) { err = e; }
-  toast(err ? err.message || "That photo couldn't be saved." : n > 1 ? `${n} photos added` : "Photo added");
+  let n = 0, err = null, bad = 0;
+  for (const f of fs) try { const ph = await St.addPhoto(f); edit(id, (p) => p.photos.push(ph)); n++; } catch (e) { err = e; bad++; }
+  toast(err && fs.length > 1 ? `${plural(bad, "photo")} of ${fs.length} couldn't be added. ${err.message || ""}` : err ? err.message || "That photo couldn't be saved." : n > 1 ? `${n} photos added` : "Photo added");
   const b = $(".big"); if (n && b) b.scrollLeft = b.scrollWidth;
 }
 async function hand(blob, name, title) {
@@ -172,7 +175,7 @@ const act = {
   "step-x": ({ sec, id }) => undoable("Paint removed", () => St.editPalette(curPal().id, (p) => { const s = secOf(p, sec); s.steps = s.steps.filter((x) => x.id !== id); })),
   zoom: async ({ ph }, e, b) => { const id = b.dataset.zoom || ph, u = await St.photoURL(id); if (!u) return; const l = $("#light"); l.innerHTML = `<button class="ib" aria-label="Close photo">${icon("x")}</button><img src="${u}" alt="">`; l.onclick = () => l.close(); l.showModal(); },
   // tools
-  "match-photo": async () => { const [f] = await pick("#file"); if (!f) return; const u = URL.createObjectURL(f); try { await T.photoPicker(u); } catch { toast("That file isn't a photo this browser can open."); } },
+  "match-photo": async () => { const [f] = await pick("#file"); if (!f) return; try { await T.photoPicker((await openPhoto(f, 900)).toDataURL("image/png")); } catch (e) { toast(e.message); } },
   "match-use": () => { T.mt.h = T.ph.h; closeSheet(); render(); },
   "m-kind": ({ v }) => { T.mt.kind = v; render(); },
   "ph-kind": ({ v }, e, b) => { T.ph.kind = v; b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); T.setPick(T.ph.h); },

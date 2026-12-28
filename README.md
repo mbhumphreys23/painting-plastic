@@ -23,6 +23,7 @@ Everything you add is saved on the device, so it works with no signal. Settings 
 Plain HTML, CSS and JavaScript modules, no build step. Serve the folder with `python3 -m http.server` and open it.
 
 - `js/` screens and logic, `css/app.css` all styling, `sw.js` offline support (raise `VERSION` when app files are added or removed)
+- `js/photo.js` opens photos the browser can't: HEIC through `vendor/libheif` (loaded only when needed), camera RAW through its built-in preview
 - `catalog/*.json` paint lists, `catalog/img/` pot photos
 - `pipeline/seed.py` builds the starting lists from the open data in `pipeline/sources`; `pipeline/refresh.py` adds shop photos and new paints; `pipeline/extra_photos.py` adds photos from other shops for the paints it can't find, listed in `pipeline/extra_photos.json`. A GitHub Action (`.github/workflows/refresh.yml`) runs it every Monday
 - `node --test tests/*.test.mjs` runs the tests
