@@ -142,6 +142,16 @@ function backdrop(px, g, w, h) {
   return out;
 }
 
+/**
+ * The model without the dark rim it keeps in front of a dark backdrop, where glow holds the backdrop's flood back. Tapping is better off
+ * with that rim, but paint on it would show as a halo.
+ */
+export function snug(px, subject, w, h) {
+  const out = Uint8Array.from(subject), q = [], n = w * h, tone = (i) => px[i * 4] + px[i * 4 + 1] + px[i * 4 + 2], sides = MOVES(w), ref = new Int32Array(n);
+  for (let i = w; i < n - w; i++) if (!out[i] && tone(i) < 110 && sides.some((d) => out[i + d])) { ref[i] = i; q.push(i); }
+  let from = 0; for (let step = Math.round(Math.max(w, h) / 45); step > 0; step--) for (const end = q.length; from < end; from++) { const i = q[from]; for (const d of sides) { const j = i + d; if (j < 0 || j >= n || !out[j] || tone(j) > 78 || Math.abs(tone(ref[i]) - tone(j)) > 34) continue; out[j] = 0; ref[j] = ref[i]; q.push(j); } }
+  return out;
+}
 /** Splits the photo into a tree of parts. */
 export function findParts(px, w, h) {
   const n = w * h, l = logLight(px), step = lines(l, w, h), back = backdrop(px, step, w, h), g = darkLines(l, w, h, back && back.map((v) => 1 - v));

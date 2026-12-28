@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { film, glaze, linearOf } from "../js/pigment.js";
 import { findParts, maskOf, partAt } from "../js/regions.js";
 import { blur, bounds, paintAll, readShape, setLight, soften } from "../js/shade.js";
+import { BRUSHES, stroke } from "../js/brush.js";
 import { photoRefs } from "../js/store.js";
 
 const over = (paint, under, d) => { const A = Float32Array.from(linearOf(under)); glaze(A, 0, film(paint), d); return [...A]; };
@@ -68,4 +69,28 @@ test("each coverage goes where it should and shading survives", () => {
 test("a scheme's photo and areas are never swept away", () => {
   const refs = photoRefs({ palettes: {}, guides: {}, models: {}, paints: {}, custom: {}, schemes: { s: { photo: "a", shot: "b", areas: [{ mask: "c" }, { mask: "" }] } } });
   assert.deepEqual([...refs], ["a", "b", "c"]);
+});
+
+test("every effect keeps the model's shading, stays in its area and comes out the same each time", () => {
+  const sh = setLight(readShape(px, W, H, parts.subject)), { levels, at: k } = partAt(parts, 80, 80), mask = soften(maskOf(parts, levels[k]), W, H), box = bounds(mask, W, H); sh.unit = 0.6;
+  const go = (...cs) => paintAll(sh, cs.map((c, i) => ({ id: i, mask: mask.slice(), box, amt: 0.6, ...c })), new Uint8ClampedArray(px.length)), base = { cov: "base", amt: 1, h: "#7A1F1C" }, b = go(base);
+  for (const cov of ["glaze", "blend", "dry", "stipple", "chips", "streaks", "spatter"]) {
+    const o = go(base, { cov, h: "#E8D8A0" }), lum = (x0, y0) => { let s = 0; for (let y = -4; y < 5; y++) for (let x = -4; x < 5; x++) s += o[at(x0 + x, y0 + y) * 4]; return s; };
+    let n = 0; for (let i = 0; i < W * H; i++) { const d = Math.abs(o[i * 4 + 1] - b[i * 4 + 1]) > 4; if (d) n++; if (!mask[i]) assert.equal(o[i * 4], px[i * 4], `${cov} stays inside`); }
+    assert.ok(n > 20, `${cov} shows, got ${n}`); assert.ok(lum(80, 80) > lum(50, 96), `${cov} keeps the shading`); assert.deepEqual(go(base, { cov, h: "#E8D8A0" }), o, `${cov} is steady`);
+  }
+  const top = go(base, { cov: "blend", h: "#E8D8A0", dir: "top" }), low = go(base, { cov: "blend", h: "#E8D8A0", dir: "bottom" }); assert.ok(top[at(80, 45) * 4 + 1] > low[at(80, 45) * 4 + 1] + 20, "a blend starts from the side you choose");
+});
+test("redrawing one box gives the same picture as redrawing it all", () => {
+  const sh = setLight(readShape(px, W, H, parts.subject)), m = new Uint8Array(W * H).fill(200), cs = ["base", "layer", "dry", "wash"].map((cov, i) => ({ id: i, mask: m, box: { x0: 0, y0: 0, x1: W, y1: H }, hand: true, h: "#3355AA", cov, amt: 0.5 }));
+  const all = paintAll(sh, cs, new Uint8ClampedArray(px.length)), part = all.slice(); for (let y = 40; y < 90; y++) part.fill(0, at(60, y) * 4, at(130, y) * 4);
+  paintAll(sh, cs, part, { x0: 60, y0: 40, x1: 130, y1: 90 }); assert.deepEqual(part, all);
+});
+test("every brush leaves paint near its path, keeps to its limit, and can be erased", () => {
+  let q = 5; const rand = () => ((q = (q * 16807) % 2147483647) / 2147483647), w = 160, h = 80, limit = new Uint8Array(w * h); for (let i = 0; i < limit.length; i++) limit[i] = i % w < 80 ? 255 : 0;
+  for (const [brush] of BRUSHES) {
+    const m = new Uint8Array(w * h), s = stroke({ m, w, h, limit, brush, r: 12, rand }); for (let x = 20; x <= 140; x += 4) s.to(x, 40);
+    let n = 0; m.forEach((v, i) => { if (!v) return; n++; assert.ok(i % w < 80, `${brush} keeps to the limit`); assert.ok(Math.abs(((i / w) | 0) - 40) < 20, `${brush} stays near`); }); assert.ok(n > 60, `${brush} paints, got ${n}`);
+    const e = stroke({ m, w, h, brush: "round", r: 40, erase: true }); e.to(0, 40); e.to(100, 40); assert.ok(m.reduce((a, v) => a + v, 0) < n * 4, `${brush} comes off`);
+  }
 });
