@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 const root = new URL("..", import.meta.url), read = (p) => readFileSync(new URL(p, root), "utf8");
 const TYPES = ["base", "layer", "standard", "wash", "contrast", "dry", "metallic", "ink", "air", "technical", "primer", "spray"];
-const LISTS = ["barcodes.json", "sets.json", "carts.json", "recipes.json"], files = readdirSync(new URL("catalog/", root)).filter((f) => f.endsWith(".json") && !LISTS.includes(f));
+const LISTS = ["barcodes.json", "sets.json", "carts.json", "recipes.json", "community.json"], files = readdirSync(new URL("catalog/", root)).filter((f) => f.endsWith(".json") && !LISTS.includes(f));
 
 test("every paint has what the app needs, with unique ids", () => {
   const ids = new Set();
@@ -41,5 +41,5 @@ test("barcodes, boxed sets, carts and recipes only name paints that exist", asyn
   for (const x of JSON.parse(read("catalog/sets.json"))) { assert.ok(x.n && x.ids.length > 2 && x.of >= x.ids.length, x.n); assert.ok(x.ids.every((i) => all.get(i)?.b), x.n); assert.match(x.u, /^https:\/\//); }
   const carts = JSON.parse(read("catalog/carts.json"));
   for (const [id, v] of Object.entries(carts.items)) { assert.ok(all.has(id), id); assert.ok(v.every(([s, n, ok]) => carts.shops[s] && Number.isInteger(n) && (ok === 0 || ok === 1)), id); }
-  for (const r of JSON.parse(read("catalog/recipes.json"))) for (const [, steps] of r.s) for (const [id] of steps) assert.ok(all.has(id), `${r.n} ${id}`);
+  for (const r of [...JSON.parse(read("catalog/recipes.json")), ...JSON.parse(read("catalog/community.json"))]) for (const [, steps] of r.s) for (const [id] of steps) assert.ok(all.has(id), `${r.n} ${id}`);
 });
