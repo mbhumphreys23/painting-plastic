@@ -10,7 +10,7 @@ A miniature paint collection app you can install on your phone from GitHub Pages
 - **Painting time and 360° views** on palettes and models. The turntable is made on the device from a short video or a set of photos.
 - **Scan bottles**: barcodes from the camera, a photo or typed in. The app remembers any it had to ask about.
 - **Boxed sets**: add a whole box at once.
-- **Recipe book**: starter recipes, and ones people send in (issues here with the `recipe` label).
+- **Recipe book**: starter recipes, and ones people send in through a form, no account needed.
 - **Buy my wishlist** fills a hobby shop's cart. **Export** saves a spreadsheet that can be imported again.
 - **Paint guides**: save a guide from any website, paste its text to pick out the paints, and see which you own and the closest stand-in from your inventory for the rest.
 - **Color schemes**: put paints on a photo of an unpainted model, area by area, before opening a pot.
@@ -35,6 +35,7 @@ Plain HTML, CSS and JavaScript modules, no build step. Serve the folder with `py
 - `js/scan.js` uses the browser's barcode reader, or `vendor/zxing` where there is none (iPhone, most computers)
 - `js/share.js` packs a recipe into its link. `js/spin.js` keeps a turntable as one sheet of frames
 - `catalog/barcodes.json`, `sets.json` and `carts.json` come from hobby shops' public pages through `pipeline/shops.py`, weekly. `catalog/recipes.json` is written by `pipeline/recipes.py`, the extra brands by `pipeline/more_brands.py`
+- `pipeline/inbox.mjs` checks recipes from the form's answer sheet and adds the good ones to `catalog/community.json`. `pipeline/inbox.json` remembers which row comes next
 - `catalog/swatch/` paint samples made by the makers
 - `catalog/*.json` paint lists, `catalog/img/` pot photos
 - `catalog/charts/` the Warhammer Colour chart. `pipeline/warhammer_chart.py` reads each paint's color from it into `catalog/citadel.json` (`g` the paint page's background, `gs` the chart's fade, kept for later)

@@ -31,17 +31,40 @@ export function tidyRecipe(j) {
   return { name: str(j.n, 80), kit: str(j.k, 80), notes: str(j.x, 4000), url: /^https?:\/\//.test(j.u || "") ? str(j.u, 500) : "", sections, own };
 }
 export const linkFor = (code) => `${location.origin}${location.pathname}#/r/${code}`;
-export const codeIn = (text) => /#\/r\/(1[\w-]{20,})/.exec(text || "")?.[1] || "";
 
 // ---------- the recipe book ----------
-// Recipes people send in are issues on the app's public repo. One shows here once its owner gives it the "recipe" label.
-export const submitURL = (name, link) => `https://github.com/${REPO}/issues/new?${new URLSearchParams({ title: `Recipe: ${name || "Untitled"}`, body: `${link}\n\nAnything worth adding? A photo of the finished model is welcome.` })}`;
-let sent = null;
-export async function community() {
-  if (sent) return sent;
-  const r = await fetch(`https://api.github.com/repos/${REPO}/issues?labels=recipe&state=all&per_page=100`, { headers: { Accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(15000) });
-  if (!r.ok) throw new Error("offline");
-  const out = [];
-  for (const x of await r.json()) { const code = codeIn(x.body); if (!code || x.pull_request) continue; try { out.push({ ...(await unpack(code)), code, by: str(x.user?.login, 40) }); } catch { /* a broken link in an issue is just left out */ } }
-  return (sent = out);
+// Recipes people send in go through a Google Form. pipeline/inbox.mjs checks them, and the good ones land in catalog/community.json.
+export const FORM = { id: "1FAIpQLScwNAvBn9c8pAcThOY3dj4zbKEyUIeM2Bi8fJ5c8a12rc6DeQ", recipe: "entry.355705871", by: "entry.236767790" };
+const line = (v, n) => str(v, n).replace(/\s+/g, " ").trim();
+/** The recipe as plain text, so people can see what they're sending. `fromText` reads it back. */
+export function toText(r, paint) {
+  const parts = r.sections.filter((s) => s.steps.length).map((s) => [`# ${line(s.name, 40) || "Paints"}`, ...s.steps.map((st) => `${line(st.role, 24).replace(/:/g, "") || "Base"}: ${line(paint(st.p).n, 80)} [${st.p}]${st.note ? ` - ${line(st.note, 200)}` : ""}`)].join("\n"));
+  return [`Name: ${line(r.name, 80)}`, ...(r.kit ? [`For: ${line(r.kit, 80)}`] : []), "", parts.join("\n\n"), ...(r.notes?.trim() ? ["", "Notes:", str(r.notes, 4000).trim()] : [])].join("\n");
 }
+export function fromText(text) {
+  const j = { n: "", k: "", x: "", s: [] }, rows = String(text ?? "").slice(0, 20000).split(/\r?\n/), odd = [];
+  for (let i = 0; i < rows.length; i++) {
+    const t = rows[i].trim(); let m;
+    if (!t) continue;
+    if (/^notes:/i.test(t)) { j.x = [t.slice(6), ...rows.slice(i + 1)].join("\n").trim(); break; }
+    if ((m = /^#\s*(.*)$/.exec(t))) j.s.push([m[1], []]);
+    else if ((m = /^([^:]{1,24}):.*?\[([a-z0-9]{2}-[\w-]{1,80})\](?:\s*-\s*(.*))?$/i.exec(t))) { if (!j.s.length) j.s.push(["Paints", []]); j.s.at(-1)[1].push([m[2], m[1].trim(), ...(m[3] ? [m[3]] : [])]); }
+    else if (!j.s.length && (m = /^name:\s*(.*)$/i.exec(t))) j.n = m[1];
+    else if (!j.s.length && (m = /^for:\s*(.*)$/i.exec(t))) j.k = m[1];
+    else odd.push(t);
+  }
+  return { j, odd };
+}
+const LINK = /https?:|www\.|\b[\w-]+\.(?:com|net|org|io|co|gg|me|ly|shop|store|xyz|info|app|dev|ru|uk|de|tv)\b|\S@\S+\.\S/i;
+/** What stops a recipe going in the book, in words for the person sending it. `known` says whether a paint is in the catalog. */
+export function problems(r, known) {
+  const steps = r.sections.flatMap((s) => s.steps), out = [];
+  if (!/\p{L}.*\p{L}/su.test(r.name || "")) out.push("Give the recipe a name first.");
+  if (new Set(steps.map((s) => s.p)).size < 2) out.push("A recipe needs at least two different paints.");
+  if (steps.some((s) => !known(s.p))) out.push("The recipe book only takes paints from the catalog, not ones you added yourself.");
+  if ([r.name, r.kit, r.notes, r.by, ...r.sections.map((s) => s.name), ...steps.flatMap((s) => [s.role, s.note])].some((t) => LINK.test(t || ""))) out.push("Take out any web or email addresses first.");
+  return out;
+}
+/** Two recipes with the same paints used the same way, in the same order, are the same recipe. */
+export const sameAs = (r) => r.sections.flatMap((s) => s.steps.map((x) => `${x.p}/${x.role.toLowerCase()}`)).join(" ");
+export const submitURL = (text) => `https://docs.google.com/forms/d/e/${FORM.id}/viewform?${new URLSearchParams({ usp: "pp_url", [FORM.recipe]: text })}`;
