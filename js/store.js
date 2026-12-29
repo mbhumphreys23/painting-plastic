@@ -4,7 +4,7 @@ import { openPhoto } from "./photo.js";
 import { merge3, same } from "./merge.js";
 
 const KEY = "painting-plastic-paints-v1";
-export const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, schemes: {}, set: { primer: "auto" }, seen: null });
+export const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, schemes: {}, codes: {}, run: null, set: { primer: "auto" }, seen: null });
 
 let state = EMPTY(), last = null; // `last` is what this tab last read or wrote
 try { const raw = last = localStorage.getItem(KEY); if (raw) state = { ...EMPTY(), ...JSON.parse(raw) }; } catch (e) { console.warn("saved data could not be read", e); }
@@ -34,7 +34,7 @@ export function save(quiet) {
 /** A separate copy of everything, without the lookups the catalog leaves on your own paints. */
 export function plain() {
   const s = JSON.parse(JSON.stringify(state));
-  for (const p of Object.values(s.custom)) { delete p.f; delete p.sx; }
+  for (const p of Object.values(s.custom)) { delete p.f; delete p.sx; delete p.h0; }
   return s;
 }
 /** Puts the synced copy in place, keeping anything done since `sent` was read. */
@@ -50,11 +50,30 @@ export const today = () => new Date().toISOString().slice(0, 10);
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 // ---- paints ----
+export const POT = ["low", "added", "qty", "opened", "checked"]; // these belong to the bottle, so they go when it does
+/** How many bottles of a paint you have. One isn't written down. */
+export const bottles = (id) => (mine(id).own ? mine(id).qty || 1 : 0);
+/** One bottle used up: the count drops, and the last one leaves for the wishlist. */
+export function useUp(id) {
+  const n = bottles(id);
+  setPaint(id, n > 1 ? { qty: n - 1, opened: null, checked: null, low: null } : { own: false, wish: true });
+}
+/** Before bottles were counted, an import noted "3 pots" in words. */
+export function countPots(s) {
+  let n = 0;
+  for (const p of Object.values(s.paints)) {
+    const m = p.own && !p.qty && (p.note || "").match(/(?:^|\n)(\d+) pots(?:\n|$)/); if (!m) continue;
+    if (+m[1] > 1) p.qty = +m[1];
+    p.note = p.note.split("\n").filter((l) => !/^\d+ pots$/.test(l)).join("\n"); if (!p.note) delete p.note; n++;
+  }
+  return n;
+}
 export const mine = (id) => state.paints[id] || {};
 export function setPaint(id, ch, quiet) {
   const p = { ...mine(id), ...ch };
   if (ch.own) { p.added ||= Date.now(); delete p.wish; }
-  if (ch.own === false) { delete p.low; delete p.added; }
+  if (ch.own === false) for (const k of POT) delete p[k];
+  if (p.qty < 2) delete p.qty;
   for (const k of Object.keys(p)) if (p[k] === false || p[k] === "" || p[k] == null) delete p[k];
   if (Object.keys(p).length) state.paints[id] = p; else delete state.paints[id];
   save(quiet);
@@ -119,12 +138,27 @@ export function moveStage(m, from, by, k = 1) {
   const i = STAGES.findIndex((s) => s[0] === from), to = STAGES[i + by]?.[0]; if (!to) return;
   k = Math.min(k, m.n[from] || 0); if (!k) return;
   m.n[from] -= k; m.n[to] = (m.n[to] || 0) + k; if (!m.n[from]) delete m.n[from];
+  if (to === "done") (m.fin ||= []).push({ id: uid(), d: today(), k });
+  if (from === "done") for (let left = k; left && m.fin?.length;) { const x = m.fin.at(-1), y = Math.min(left, x.k); left -= y; if (!(x.k -= y)) m.fin.pop(); }
 }
 /** New ones start unbuilt; taking one away removes the least finished first, and never the last. */
 export function resize(m, by) {
   if (by > 0) m.n.boxed = (m.n.boxed || 0) + by;
   else if (total(m) > 1) { const k = stageOf(m); if (!--m.n[k]) delete m.n[k]; }
 }
+
+// ---- time spent ----
+// The running clock is a start time, not a counter, so it keeps going with the app closed.
+export const timed = (id) => state.palettes[id] || state.models[id];
+export const spent = (x) => (x.log || []).reduce((n, l) => n + l.m, 0); // minutes
+export function startClock(id) { if (state.run) stopClock(); if (!timed(id)) return; state.run = { id, t: Date.now() }; save(); }
+export function stopClock(minutes) {
+  const r = state.run; state.run = null; if (!r) return 0;
+  const m = minutes ?? Math.round((Date.now() - r.t) / 60000), x = timed(r.id);
+  if (x && m > 0) { (x.log ||= []).push({ id: uid(), t: r.t, m }); x.updated = Date.now(); }
+  save(); return m;
+}
+export function logTime(id, m, t = Date.now()) { const x = timed(id); if (!x || !(m > 0)) return; (x.log ||= []).push({ id: uid(), t, m: Math.round(m) }); save(); }
 
 // ---- schemes ----
 export const schemes = () => Object.values(state.schemes).sort((a, b) => b.updated - a.updated);
@@ -151,13 +185,16 @@ export async function photoURL(id) {
 }
 export async function addPhoto(file, max = 1600) {
   const c = await openPhoto(file, max);
-  const b = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.86)), id = "ph-" + uid();
+  return addBlob(await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.86)));
+}
+export async function addBlob(b) {
+  const id = "ph-" + uid();
   await tx("readwrite", (s) => s.put(b, id));
   navigator.storage?.persist?.();
   return id;
 }
 // Photos nothing points at any more are cleared when the app next opens, so Undo always has them.
-export const photoRefs = (s) => new Set([...[s.palettes, s.guides, s.models].flatMap((o) => Object.values(o)).flatMap((p) => p.photos), ...Object.values(s.schemes || {}).flatMap((x) => [x.photo, x.shot, ...x.areas.map((a) => a.mask)]), ...Object.values(s.paints).map((p) => p.photo), ...Object.values(s.custom).map((p) => p.photo)].filter(Boolean));
+export const photoRefs = (s) => new Set([...[s.palettes, s.guides, s.models].flatMap((o) => Object.values(o)).flatMap((p) => [...p.photos, p.spin?.ph, ...(p.sections || []).flatMap((x) => x.steps.map((y) => y.ph))]), ...Object.values(s.schemes || {}).flatMap((x) => [x.photo, x.shot, ...x.areas.map((a) => a.mask)]), ...Object.values(s.paints).flatMap((p) => [p.photo, p.sw]), ...Object.values(s.custom).map((p) => p.photo)].filter(Boolean));
 export const photoKeys = () => tx("readonly", (s) => s.getAllKeys());
 export const getPhoto = (id) => tx("readonly", (s) => s.get(id));
 export const putPhoto = (id, blob) => tx("readwrite", (s) => s.put(blob, id));

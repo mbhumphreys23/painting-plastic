@@ -18,7 +18,7 @@ const of = (state) => im.found.filter((m) => m.state === state);
 const said = (r) => [r.brand, r.range].filter(Boolean).map(esc).join(", ");
 // Everything ticked to go in: [row, paint id], or [row, null] for one to add by hand.
 const going = () => [...im.found.filter((m) => m.pick).map((m) => [m.row, m.pick]), ...(im.keep ? of("none").map((m) => [m.row, null]) : [])];
-const isNew = ([r, id]) => !id || (r.own ? !mine(id).own || (r.low && !mine(id).low) : !mine(id).own && !mine(id).wish);
+const isNew = ([r, id]) => !id || (r.own ? !mine(id).own || (r.low && !mine(id).low) || (r.count > 1 && r.count > (mine(id).qty || 1)) : !mine(id).own && !mine(id).wish);
 export const label = () => { const g = going(), n = new Set(g.filter(isNew).map(([r, id]) => id || r)).size; return n ? `Add ${plural(n, "paint")}` : "Nothing new to add"; };
 export const anyNew = () => going().some(isNew);
 
@@ -40,8 +40,8 @@ export function apply() {
     let id = known;
     if (isNew([r, id])) added.add(id || r);
     if (!id) { id = "my-" + uid(); S().custom[id] = { id, n: r.name.slice(0, 80), b: r.brand.slice(0, 60) || "My paints", r: r.range.slice(0, 60), t: typeFor(r), h: r.hex || "#808080", pot: "dropper" }; }
-    const m = mine(id), note = m.note || [r.note, r.own && r.count > 1 ? `${r.count} pots` : ""].filter(Boolean).join("\n");
-    setPaint(id, { ...(r.own ? { own: true } : m.own ? {} : { wish: true }), ...(r.low ? { low: true } : {}), note }, true);
+    const m = mine(id), note = m.note || r.note;
+    setPaint(id, { ...(r.own ? { own: true } : m.own ? {} : { wish: true }), ...(r.low ? { low: true } : {}), ...(r.own && r.count > 1 ? { qty: Math.max(r.count, m.qty || 1) } : {}), ...(r.own && r.opened && !m.opened ? { opened: r.opened } : {}), note }, true);
   }
   save();
   return added.size;

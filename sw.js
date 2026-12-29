@@ -1,12 +1,12 @@
 // Painting Plastic: keeps the app and the paint lists on the phone so it works in the garage with no signal.
-// Shop photos are kept once you've seen them, up to a limit.
-const VERSION = "12";
+// Shop photos are kept once you've seen them, up to a limit. Extra brands, shop carts and the barcode reader are kept after their first use.
+const VERSION = "13";
 const POTS = "3"; // change this when photos already on the site are replaced, or phones keep the old ones
 const CACHE = "painting-plastic-paints-" + VERSION, PHOTOS = "painting-plastic-pots-" + POTS;
 const MAX_PHOTOS = 1500;
-const SHELL = ["./", "index.html", "manifest.webmanifest", "css/app.css", "js/app.js", "js/ui.js", "js/color.js", "js/store.js", "js/photo.js", "js/heic-worker.js", "js/merge.js", "js/sync.js", "js/catalog.js", "js/paints.js", "js/palettes.js", "js/tools.js", "js/guides.js", "js/swipe.js", "js/guidetext.js", "js/models.js", "js/schemes.js", "js/shade.js", "js/brush.js", "js/regions.js", "js/pigment.js", "js/shape-worker.js", "js/csv.js", "js/importer.js",
+const SHELL = ["./", "index.html", "manifest.webmanifest", "css/app.css", "js/app.js", "js/ui.js", "js/color.js", "js/store.js", "js/photo.js", "js/heic-worker.js", "js/merge.js", "js/sync.js", "js/catalog.js", "js/paints.js", "js/palettes.js", "js/tools.js", "js/guides.js", "js/swipe.js", "js/guidetext.js", "js/models.js", "js/schemes.js", "js/shade.js", "js/brush.js", "js/regions.js", "js/pigment.js", "js/shape-worker.js", "js/csv.js", "js/importer.js", "js/match.js", "js/scan.js", "js/sets.js", "js/shop.js", "js/timer.js", "js/spin.js", "js/stats.js", "js/book.js", "js/share.js",
   "fonts/faculty-glyphic.woff2", "fonts/hanken-grotesk.woff2", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png",
-  ...["citadel", "armypainter", "vallejo", "proacryl", "twothincoats", "ak", "p3"].map((b) => `catalog/${b}.json`)];
+  ...["citadel", "armypainter", "vallejo", "proacryl", "twothincoats", "ak", "p3", "barcodes", "sets", "recipes"].map((b) => `catalog/${b}.json`)];
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys()
@@ -29,6 +29,6 @@ async function fresh(req) {
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== self.location.origin) return;
-  if (u.pathname.includes("/catalog/img/")) return e.respondWith(photo(e.request));
+  if (/\/catalog\/(img|swatch)\//.test(u.pathname)) return e.respondWith(photo(e.request));
   e.respondWith(fresh(e.request));
 });

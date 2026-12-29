@@ -1,0 +1,93 @@
+[
+  {
+    "name": "Magenta",
+    "hex": "#A1195B",
+    "manufacturer": "Kimera Kolors",
+    "set": "Kimera Kolors Pure Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Violet",
+    "hex": "#3E0F7F",
+    "manufacturer": "Kimera Kolors",
+    "set": "Kimera Kolors Pure Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Phthalo Blu (Red Shade)",
+    "hex": "#44307B",
+    "manufacturer": "Kimera Kolors",
+    "set": "Kimera Kolors Pure Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Phthalo Blu (Green Shade)",
+    "hex": "#203479",
+    "manufacturer": "Kimera Kolors",
+    "set": "Kimera Kolors Pure Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Phtalo Green",
+    "hex": "#344C50",
+    "manufacturer": "Kimera Kolors",
+    "set": "Kimera Kolors Pure Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Cold Yellow",
+    "hex": "#E5D828",
+    "manufacturer": "Kimera Kolors",
+    "set": "Kimera Kolors Pure Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Oxide",
+    "hex": "#C69825",
+    "manufacturer": "Kimera Kolors",
+    "set": "Kimera Kolors Pure Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Warm Yellow",
+    "hex": "#E6A91D",
+    "manufacturer": "Kimera Kolors",
+    "set": "Kimera Kolors Pure Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Red Oxide",
+    "hex": "#6B2F0C",
+    "manufacturer": "Kimera Kolors",
+    "set": "Kimera Kolors Pure Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Orange",
+    "hex": "#CB552E",
+    "manufacturer": "Kimera Kolors",
+    "set": "Kimera Kolors Pure Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "The Red",
+    "hex": "#A82135",
+    "manufacturer": "Kimera Kolors",
+    "set": "Kimera Kolors Pure Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "Carbon Black",
+    "hex": "#2D2A2D",
+    "manufacturer": "Kimera Kolors",
+    "set": "Kimera Kolors Pure Pigments",
+    "type": "standard"
+  },
+  {
+    "name": "The White",
+    "hex": "#E4E4E4",
+    "manufacturer": "Kimera Kolors",
+    "set": "Kimera Kolors Pure Pigments",
+    "type": "standard"
+  }
+]

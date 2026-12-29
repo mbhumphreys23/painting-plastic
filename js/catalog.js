@@ -1,26 +1,67 @@
-// The seven brands' paint lists, plus any paints you add by hand.
+// Every brand's paint list, plus any paints you add by hand. Seven brands are always here; the rest load when you turn them on.
 import { S, mine } from "./store.js";
-import { deltaE, family, lab, hsl, mixPaint, FAMILIES } from "./color.js";
+import { apart as deltaE, family, lab, hsl, mixPaint, FAMILIES } from "./color.js";
+import { unlike, differs } from "./match.js";
 
 export const BRAND_KEYS = ["citadel", "armypainter", "vallejo", "proacryl", "twothincoats", "ak", "p3"];
 export const TYPES = { base: "Base", layer: "Layer", standard: "Acrylic", wash: "Wash", contrast: "Contrast", dry: "Dry", metallic: "Metallic", ink: "Ink", air: "Airbrush", technical: "Technical", primer: "Primer", spray: "Spray" };
+// Brands you can turn on: [file, name, how many paints, the start of its ids].
+export const MORE = [["scale75", "Scale75", 342, "sc"], ["reaper", "Reaper", 437, "rp"], ["greenstuff", "Green Stuff World", 188, "gs"], ["turbodork", "Turbo Dork", 80, "td"], ["kimera", "Kimera Kolors", 13, "km"], ["warcolours", "Warcolours", 178, "wc"], ["foundry", "Foundry", 360, "fo"], ["coatdarms", "Coat d'Arms", 157, "cd"], ["tamiya", "Tamiya", 234, "tm"], ["ammo", "Ammo by Mig", 252, "am"]];
 export const brands = [];
 const byId = new Map();
 let list = [];
+export const guest = new Map(); // paints that came with a shared recipe and aren't yours
 
-export async function loadCatalog() {
-  const got = await Promise.all(BRAND_KEYS.map((k) => fetch(`catalog/${k}.json`).then((r) => { if (!r.ok) throw new Error(k); return r.json(); }).catch((e) => { console.warn("paint list missing", e); return null; })));
+const files = new Map(); // each list is fetched once
+async function take(keys) {
+  const got = await Promise.all(keys.map((k) => fetch(`catalog/${k}.json`).then((r) => { if (!r.ok) throw new Error(k); return r.json(); }).catch((e) => { console.warn("paint list missing", e); return null; })));
   for (const b of got) {
     if (!b) continue;
+    if (files.has(b.key)) continue;
+    files.set(b.key, b);
     b.items.forEach((p) => { p.b = b.brand; p.bk = b.key; p.pot = b.pot; byId.set(p.id, p); });
-    if (b.items.length) brands.push(b);
-    list.push(...b.items);
   }
   return got.every(Boolean);
 }
+/** The brands you turned on, and any whose paints your collection already uses. */
+export function wanted(s = S()) {
+  const on = new Set(s.set.brands || []), used = new Set();
+  const see = (id) => { const m = /^([a-z]{2})-/.exec(id || ""); if (m) used.add(m[1]); };
+  Object.keys(s.paints).forEach(see);
+  for (const r of [...Object.values(s.palettes), ...Object.values(s.guides)]) for (const x of r.sections) for (const st of x.steps) { see(st.p); see(st.sub); }
+  for (const x of Object.values(s.schemes || {})) for (const c of x.coats || []) see(c.p);
+  return MORE.filter(([k, , , pre]) => on.has(k) || used.has(pre)).map((m) => m[0]);
+}
+/** Puts the right brands in the catalog. Call again when the collection or the choice of brands changes. */
+export async function loadCatalog(also = []) {
+  const want = [...BRAND_KEYS, ...wanted()], need = [...want, ...also].filter((k) => !files.has(k)), ok = !need.length || await take(need);
+  brands.length = 0; list = [];
+  for (const k of want) { const b = files.get(k); if (b?.items.length) { brands.push(b); list.push(...b.items); } }
+  dress();
+  return ok;
+}
+export const missingBrands = () => wanted().some((k) => !files.has(k));
+export const everyPaint = () => [...[...files.values()].flatMap((b) => b.items), ...custom()];
+export const brandOfId = (id) => MORE.find((m) => id.startsWith(m[3] + "-"))?.[0];
+
+// Lists only some screens need: barcodes, boxed sets, shop carts, starter recipes.
+const lazy = new Map();
+export function data(name) {
+  if (!lazy.has(name)) lazy.set(name, fetch(`catalog/${name}.json`).then((r) => { if (!r.ok) throw new Error(name); return r.json(); }).catch((e) => { lazy.delete(name); throw e; }));
+  return lazy.get(name);
+}
+
+// A color picked from your own painted swatch replaces the catalog's.
+let dressed = new Set();
+export function dress() {
+  const now = new Set();
+  for (const [id, m] of Object.entries(S().paints)) { const p = m.sh && byId.get(id); if (!p) continue; p.h0 ??= p.h; if (p.h !== m.sh) { p.h = m.sh; delete p.f; } now.add(id); }
+  for (const id of dressed) if (!now.has(id)) { const p = byId.get(id); if (p?.h0) { p.h = p.h0; delete p.h0; delete p.f; } }
+  dressed = now;
+}
 export const custom = () => Object.values(S().custom);
 export const all = () => [...list, ...custom()];
-export const paint = (id) => byId.get(id) || S().custom[id] || { id, n: "Unknown paint", b: "", r: "", t: "standard", h: "#808080", pot: "dropper", gone: true };
+export const paint = (id) => byId.get(id) || S().custom[id] || guest.get(id) || { id, n: "Unknown paint", b: "", r: "", t: "standard", h: "#808080", pot: "dropper", gone: true };
 // The color a paint's own page is painted in: the maker's chart for Citadel, the paint itself for Army Painter.
 export const pageColor = (p) => p.g || (p.bk === "armypainter" ? p.h : "");
 export const owned = () => all().filter((p) => mine(p.id).own);
@@ -46,13 +87,18 @@ export function search(q, from = all()) {
 
 // Metallics only match metallics, see-through paints only match see-through paints.
 export const kind = (p) => (p.t === "metallic" ? "metal" : ["wash", "contrast", "ink"].includes(p.t) ? "clear" : p.t === "technical" ? "tech" : p.t === "primer" || p.t === "spray" ? "prime" : "solid");
-export function nearest(hex, from, { kindOf = "solid", n = 6, not } = {}) {
-  return from.filter((p) => p.id !== not && kind(p) === kindOf).map((p) => ({ p, d: deltaE(hex, p.h) })).sort((a, b) => a.d - b.d).slice(0, n);
+// Color decides, then how alike two paints dry and cover, when it's known what they should be `like`.
+const rate = (id) => mine(id).rate || 0;
+export const unalike = (p, q) => differs(p, q, rate);
+export function nearest(hex, from, { kindOf = "solid", n = 6, not, like } = {}) {
+  const r = from.filter((p) => p.id !== not && kind(p) === kindOf).map((p) => ({ p, d: deltaE(hex, p.h) }));
+  if (like) for (const x of r) x.s = x.d + (x.d < 20 ? unlike(like, x.p, rate) : 9);
+  return r.sort((a, b) => (a.s ?? a.d) - (b.s ?? b.d)).slice(0, n);
 }
 export const closeness = (d) => (d < 2 ? "Nearly identical" : d < 5 ? "Very close" : d < 10 ? "Close" : d < 18 ? "Similar" : "Not close");
 export function equivalents(p) {
   const out = [];
-  for (const b of brands) { if (b.key === p.bk) continue; const m = nearest(p.h, b.items.filter(current), { kindOf: kind(p), n: 1 })[0]; if (m) out.push(m); }
+  for (const b of brands) { if (b.key === p.bk) continue; const m = nearest(p.h, b.items.filter(current), { kindOf: kind(p), n: 1, like: p })[0]; if (m) out.push(m); }
   return out.sort((a, b) => a.d - b.d);
 }
 export function substitute(p) { const m = alternatives(p)[0]; return m && m.d < 10 ? m : null; }
@@ -61,7 +107,7 @@ export function substitute(p) { const m = alternatives(p)[0]; return m && m.d < 
 export function alternatives(p, own = owned(), n = 4) {
   if (kind(p) === "tech") return []; // texture and effect paints aren't about color
   return own.filter((q) => q.id !== p.id && kind(q) === kind(p)).map((q) => ({ p: q, d: deltaE(p.h, q.h) })).filter((x) => x.d < 18)
-    .sort((a, b) => a.d + (a.p.t === p.t ? 0 : 1.5) - (b.d + (b.p.t === p.t ? 0 : 1.5))).slice(0, n);
+    .map((x) => ({ ...x, s: x.d + (x.p.t === p.t ? 0 : 1) + unlike(p, x.p, rate) })).sort((a, b) => a.s - b.s).slice(0, n);
 }
 // What you'd reach for at every step of a recipe: the paint itself, your chosen or closest stand-in, or nothing.
 // A stand-in is never a paint the recipe already uses, unless it's nearly identical: a highlight in the base color wouldn't show.

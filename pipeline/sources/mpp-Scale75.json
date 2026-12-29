@@ -1,0 +1,2298 @@
+[
+  {
+    "name": "Fuchsia",
+    "hex": "#AA336B",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Magenta",
+    "hex": "#C60A85",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Bloodfest Crimson",
+    "hex": "#6A033B",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Purple",
+    "hex": "#912360",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Acid Pink",
+    "hex": "#F81DFE",
+    "manufacturer": "Scale75",
+    "set": "FX Range",
+    "type": "standard"
+  },
+  {
+    "name": "African Shadow",
+    "hex": "#56424B",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sunset Purple",
+    "hex": "#622E54",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Kunzite Alchemy",
+    "hex": "#CA9FBB",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Violet",
+    "hex": "#481A3F",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Psychedelic Purple",
+    "hex": "#BB1CFF",
+    "manufacturer": "Scale75",
+    "set": "FX Range",
+    "type": "standard"
+  },
+  {
+    "name": "Pastel Violet",
+    "hex": "#804A95",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Arcane Purple",
+    "hex": "#350D4C",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Inktense Violet",
+    "hex": "#49196F",
+    "manufacturer": "Scale75",
+    "set": "Inktensity Range",
+    "type": "standard"
+  },
+  {
+    "name": "Violet Blue",
+    "hex": "#604673",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Amethyst Alchemy",
+    "hex": "#9F8EB0",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Eldandil Violet",
+    "hex": "#2B1A3C",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Ultramarine",
+    "hex": "#32297A",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Electric Blue",
+    "hex": "#021AFE",
+    "manufacturer": "Scale75",
+    "set": "FX Range",
+    "type": "standard"
+  },
+  {
+    "name": "Braineater Azure",
+    "hex": "#676AAF",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Airnrhod Blue",
+    "hex": "#39398F",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Lendanis Grey",
+    "hex": "#8B8DA4",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Tesla Blue",
+    "hex": "#414D97",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Fairy Blood",
+    "hex": "#414874",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Blue",
+    "hex": "#383B4A",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Light Ultramarine",
+    "hex": "#263E88",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Navy Blue",
+    "hex": "#253B6D",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Artic Blue",
+    "hex": "#888FA1",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Replenish Blue",
+    "hex": "#01479C",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Spell",
+    "hex": "#808FB0",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Leaden Sky",
+    "hex": "#404F70",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Mediterranean Blue",
+    "hex": "#4D73B2",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Shadow Blue",
+    "hex": "#2A3245",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Inktense Blue",
+    "hex": "#012861",
+    "manufacturer": "Scale75",
+    "set": "Inktensity Range",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Ocean",
+    "hex": "#000B2B",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Light Sky",
+    "hex": "#7890B4",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Paralyze Blue",
+    "hex": "#3579C0",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ocean Blue",
+    "hex": "#0C2140",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Mana Regeneration",
+    "hex": "#0184D2",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ocean Gray",
+    "hex": "#556477",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Primary Blue",
+    "hex": "#1A76B5",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Amarth Blue",
+    "hex": "#0582C5",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Cobalt Blue",
+    "hex": "#005E91",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Cantabric Blue",
+    "hex": "#164765",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sky Blue",
+    "hex": "#2496C8",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Prusian Blue",
+    "hex": "#06293D",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Huldra Blue",
+    "hex": "#234256",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Jorildyn Turquoise",
+    "hex": "#067DA7",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Remove Mana",
+    "hex": "#0D2736",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Flight Blue",
+    "hex": "#01688B",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Cobalt Metal",
+    "hex": "#7FA2B5",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Magic Blue",
+    "hex": "#147797",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Bering Blue",
+    "hex": "#6C8997",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ancestral Blue",
+    "hex": "#61ABC4",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Artic Blue",
+    "hex": "#9FB3BC",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Kraken",
+    "hex": "#194A5B",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Pastel Blue",
+    "hex": "#44646F",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Hiril Blue",
+    "hex": "#4AA9BF",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Innsmouth Blue",
+    "hex": "#00596B",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Leviathan Blue",
+    "hex": "#005E70",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Adriatic Blue",
+    "hex": "#128A9B",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Caspian Blue",
+    "hex": "#2A4F58",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Despair Green",
+    "hex": "#17383D",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise Blue",
+    "hex": "#15998E",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Caribbean Blue",
+    "hex": "#75B6B0",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Arphen Jade",
+    "hex": "#035D53",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Surfer Orc Flesh",
+    "hex": "#00A58B",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Emerald Alchemy",
+    "hex": "#78A098",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Elixir Green",
+    "hex": "#005C4D",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Riff Green",
+    "hex": "#1A2D29",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Inktense Green",
+    "hex": "#043E32",
+    "manufacturer": "Scale75",
+    "set": "Inktensity Range",
+    "type": "standard"
+  },
+  {
+    "name": "Emerald Green",
+    "hex": "#165341",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Boreal Green",
+    "hex": "#00563E",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Black Forest Green",
+    "hex": "#004834",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Belladonna Green",
+    "hex": "#4CA579",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Misfits Green",
+    "hex": "#004B31",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Techno Green",
+    "hex": "#44FA05",
+    "manufacturer": "Scale75",
+    "set": "FX Range",
+    "type": "standard"
+  },
+  {
+    "name": "Greenskin Flesh",
+    "hex": "#006F34",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Irati Green",
+    "hex": "#008721",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Undead Dragon",
+    "hex": "#B6C8BC",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sap Green",
+    "hex": "#033417",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Green Moss",
+    "hex": "#1C7C23",
+    "manufacturer": "Scale75",
+    "set": "Soil Works",
+    "type": "standard"
+  },
+  {
+    "name": "Field Grey 1",
+    "hex": "#39553C",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Spring Green",
+    "hex": "#5D9F35",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Goblin Flesh",
+    "hex": "#77B840",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Spring Green",
+    "hex": "#7FB953",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Slimer Green",
+    "hex": "#5A9032",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Corrupted Stamina",
+    "hex": "#699D0C",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Zucchini Green",
+    "hex": "#405B32",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ss Camo Italian Green",
+    "hex": "#3F5232",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Merm Green",
+    "hex": "#455236",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Acid Green",
+    "hex": "#C4D964",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ardenes Green",
+    "hex": "#566345",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Toxic Waste Green",
+    "hex": "#C7D538",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Speed Yellow",
+    "hex": "#FFFE00",
+    "manufacturer": "Scale75",
+    "set": "FX Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ss Camo Dark Green",
+    "hex": "#2A331E",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Toad Green",
+    "hex": "#475139",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Olivegrun 44",
+    "hex": "#93A45D",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Light Moss Green",
+    "hex": "#61701B",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Fall Green",
+    "hex": "#C9D161",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Olivegrun Green",
+    "hex": "#5A6432",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Primary Yellow",
+    "hex": "#F4E915",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Full Healing",
+    "hex": "#FEEF00",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Marduk Yellow",
+    "hex": "#FFEF00",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sherwood Green",
+    "hex": "#7D853A",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Undead Flesh",
+    "hex": "#A8B170",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Moss Green",
+    "hex": "#43492F",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ss Camo Light Green",
+    "hex": "#7E8126",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Zombie Skin",
+    "hex": "#A6A869",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ss Camo Medium Green",
+    "hex": "#4D5025",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Brown",
+    "hex": "#434631",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Peridot Alchemy",
+    "hex": "#8A8D78",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dust In Summertime",
+    "hex": "#727556",
+    "manufacturer": "Scale75",
+    "set": "Soil Works",
+    "type": "standard"
+  },
+  {
+    "name": "Vanilla Yellow",
+    "hex": "#D8CC68",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Estus Yellow",
+    "hex": "#FEE459",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sol Yellow",
+    "hex": "#ECCB00",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sulfur Yellow",
+    "hex": "#FED500",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Cremeweiss",
+    "hex": "#FCFCE0",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Lilith Yellow",
+    "hex": "#FDEA83",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Intense Yellow",
+    "hex": "#F2CB02",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Inktense Yellow",
+    "hex": "#E3BE15",
+    "manufacturer": "Scale75",
+    "set": "Inktensity Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb Yellow",
+    "hex": "#CBB550",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Us Green",
+    "hex": "#474632",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Green Ochre",
+    "hex": "#948123",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Code",
+    "hex": "#FFCB06",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sahara Sand",
+    "hex": "#EFD066",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Mojave White",
+    "hex": "#D2CEB5",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Panzer Yellow",
+    "hex": "#D6C78C",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Savage Beige",
+    "hex": "#F3D783",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Tenere Yellow",
+    "hex": "#E5C76F",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Naples Yellow",
+    "hex": "#DAAC22",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Green",
+    "hex": "#584F26",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Elven Gold",
+    "hex": "#CDAB47",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "American Olive",
+    "hex": "#736737",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Green",
+    "hex": "#585135",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Light Green",
+    "hex": "#635111",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Vanilla White",
+    "hex": "#EDE8D4",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Hykey Yellow",
+    "hex": "#EFD491",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Graugrun Gray",
+    "hex": "#A08848",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Uniform",
+    "hex": "#695928",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ss Camo Ocher Brown",
+    "hex": "#CFAE5F",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Necro Gold",
+    "hex": "#574E31",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Rotten Pus",
+    "hex": "#FBB400",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Arabic Shadow",
+    "hex": "#7C6833",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sahara Yellow",
+    "hex": "#AA852D",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Moonray Flesh",
+    "hex": "#F0D7A1",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb 44",
+    "hex": "#DED1B1",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Phoenix Egg",
+    "hex": "#E5D0A3",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ss Camo Yellow Sand",
+    "hex": "#C0A56E",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sand Yellow",
+    "hex": "#EAC581",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Iroko",
+    "hex": "#B28F4D",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Off White",
+    "hex": "#DFD3B9",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Peanut Butter",
+    "hex": "#BB8103",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "SS Camo Golden Brown",
+    "hex": "#F0A001",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Raw Umber",
+    "hex": "#765F33",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Mid Ground / Earth",
+    "hex": "#C8AD7E",
+    "manufacturer": "Scale75",
+    "set": "Soil Works",
+    "type": "standard"
+  },
+  {
+    "name": "Ss Camo Grey",
+    "hex": "#8F8063",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Citrine Alchemy",
+    "hex": "#EFE1C7",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Thar Brown",
+    "hex": "#B09F81",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sand",
+    "hex": "#D4BB92",
+    "manufacturer": "Scale75",
+    "set": "Soil Works",
+    "type": "standard"
+  },
+  {
+    "name": "Ss Camo Top Lights",
+    "hex": "#FBC77E",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ss Camo Highlights",
+    "hex": "#FAB861",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Slate Gray",
+    "hex": "#372B15",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Victorian Brass",
+    "hex": "#B6843B",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Braun",
+    "hex": "#E5C89E",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Yellow",
+    "hex": "#D9AF75",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Cokum Copper",
+    "hex": "#A37021",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Gelbraun Brown",
+    "hex": "#D5AC74",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Ocre",
+    "hex": "#A0702E",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dwarven Gold",
+    "hex": "#D68D2F",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ogre Brown",
+    "hex": "#C07704",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "White Sands",
+    "hex": "#F6E1C6",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Skin",
+    "hex": "#EDC89C",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Gobi Brown",
+    "hex": "#6E5A3F",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Buff",
+    "hex": "#B29D82",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Birch",
+    "hex": "#EFD2B0",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ss Camo Medium Brown",
+    "hex": "#825D31",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Basic Flesh",
+    "hex": "#D0B393",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Us Medium Brown",
+    "hex": "#D4AD84",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Flesh",
+    "hex": "#E2A76D",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Umber",
+    "hex": "#51402C",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Viking Gold",
+    "hex": "#8D591F",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Light Skin",
+    "hex": "#E2B890",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Amber Alchemy",
+    "hex": "#B89E85",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dubai Brown",
+    "hex": "#583D22",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ss Camo Red Brown",
+    "hex": "#593A1B",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Dust",
+    "hex": "#EAD1BB",
+    "manufacturer": "Scale75",
+    "set": "Soil Works",
+    "type": "standard"
+  },
+  {
+    "name": "Wild Beast",
+    "hex": "#CA854E",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Grau",
+    "hex": "#E8D5C4",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Chink Orange",
+    "hex": "#B2621B",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Earth",
+    "hex": "#5F4125",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Resurrection Flesh",
+    "hex": "#BB8B65",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Earth Green",
+    "hex": "#4A3C2F",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Rotbraun Red",
+    "hex": "#52341A",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Mars Orange",
+    "hex": "#AF6631",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Walnut",
+    "hex": "#7D6450",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Leather",
+    "hex": "#A06337",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Blackert Brown",
+    "hex": "#B8825C",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Tiamat Orange",
+    "hex": "#E97329",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Raw Sienna",
+    "hex": "#654226",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ss Camo Gray Brown",
+    "hex": "#6F4F36",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Light Rust",
+    "hex": "#C1682C",
+    "manufacturer": "Scale75",
+    "set": "Soil Works",
+    "type": "standard"
+  },
+  {
+    "name": "Phoenix Feather",
+    "hex": "#D18A5C",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Orange",
+    "hex": "#E9670F",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Skin",
+    "hex": "#654023",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Neon",
+    "hex": "#F96401",
+    "manufacturer": "Scale75",
+    "set": "FX Range",
+    "type": "standard"
+  },
+  {
+    "name": "Drain Life",
+    "hex": "#E69464",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Frenzy Orange",
+    "hex": "#EC6001",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ragweed Orange",
+    "hex": "#DF6A27",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Rotbraun 44",
+    "hex": "#905024",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Us Dark Brown",
+    "hex": "#AE8A72",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Orange",
+    "hex": "#D45B14",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Evil Root",
+    "hex": "#F07E4A",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ishtar Pink",
+    "hex": "#FC9363",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Endurance Brown",
+    "hex": "#773F1C",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Bosh Chesnut",
+    "hex": "#69452F",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Inktense Chesnut",
+    "hex": "#803C15",
+    "manufacturer": "Scale75",
+    "set": "Inktensity Range",
+    "type": "standard"
+  },
+  {
+    "name": "Pure Copper",
+    "hex": "#CC744C",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Harvester Flesh",
+    "hex": "#D0A791",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Inktense Wood",
+    "hex": "#493326",
+    "manufacturer": "Scale75",
+    "set": "Inktensity Range",
+    "type": "standard"
+  },
+  {
+    "name": "Moonstone Alchemy",
+    "hex": "#BC937F",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Beherit Red",
+    "hex": "#E2390E",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Red Ecstasy",
+    "hex": "#F81803",
+    "manufacturer": "Scale75",
+    "set": "FX Range",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Sienna",
+    "hex": "#7C2D06",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Life Red",
+    "hex": "#E63217",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Earth",
+    "hex": "#643722",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Human Flesh",
+    "hex": "#DAAB97",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Smoke Gray",
+    "hex": "#886859",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sharpnel Red",
+    "hex": "#6E290A",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Kalahari Orange",
+    "hex": "#A3563C",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Leather",
+    "hex": "#4D2C1D",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Red Label",
+    "hex": "#DF0617",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelbraun Brown",
+    "hex": "#413028",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Grease",
+    "hex": "#3E2D25",
+    "manufacturer": "Scale75",
+    "set": "Soil Works",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Skin",
+    "hex": "#F1D9CF",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Old Copper",
+    "hex": "#97604C",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Aldebaran Red",
+    "hex": "#BE331E",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Health Red",
+    "hex": "#C31610",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Wood",
+    "hex": "#60483E",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Rage Brown",
+    "hex": "#7C2B16",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Love Affair",
+    "hex": "#E92B37",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Antares Red",
+    "hex": "#C11E21",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Arbuckles Brown",
+    "hex": "#3C2922",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Salmon Fury",
+    "hex": "#EB5650",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Primary Red",
+    "hex": "#D53036",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Rust",
+    "hex": "#6B3729",
+    "manufacturer": "Scale75",
+    "set": "Soil Works",
+    "type": "standard"
+  },
+  {
+    "name": "Baal Crimson",
+    "hex": "#E11A39",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Inktense Red",
+    "hex": "#A91E21",
+    "manufacturer": "Scale75",
+    "set": "Inktensity Range",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Sienna Umber",
+    "hex": "#4C2A20",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Rotbraun Primer Red",
+    "hex": "#925447",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ss Camo Dark Brown",
+    "hex": "#220B05",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Light Skin",
+    "hex": "#D3B5AD",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sandalwood",
+    "hex": "#B89086",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Decayed Metal",
+    "hex": "#5D4038",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Werewolf Brown",
+    "hex": "#553C35",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Crimsom",
+    "hex": "#C22335",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Mayhem Red",
+    "hex": "#9F0D20",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Orcish Dermis",
+    "hex": "#DB7D73",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Demon Brown",
+    "hex": "#66271E",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Red Ochre",
+    "hex": "#80362D",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Blood Red",
+    "hex": "#912727",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Pink Flesh",
+    "hex": "#BD7066",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Mud",
+    "hex": "#210200",
+    "manufacturer": "Scale75",
+    "set": "Soil Works",
+    "type": "standard"
+  },
+  {
+    "name": "Tindalos Red",
+    "hex": "#5B2922",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Red",
+    "hex": "#701B20",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Pink Flesh",
+    "hex": "#D1928D",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dead Flesh",
+    "hex": "#7F6662",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dragon Blood",
+    "hex": "#810622",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Red Leather",
+    "hex": "#5F3634",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Grizzly Brown",
+    "hex": "#50181B",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Indian Shadow",
+    "hex": "#673D3F",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Black Leather",
+    "hex": "#422A2A",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ruby Alchemy",
+    "hex": "#D37887",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Garnet Alchemy",
+    "hex": "#88424D",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Hastur Purple",
+    "hex": "#740331",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Tourmaline Alchemy",
+    "hex": "#E7A8B3",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Brown Ochre",
+    "hex": "#1E1317",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Pearl Grey",
+    "hex": "#867980",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Speed Metal",
+    "hex": "#D4D4D6",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Violet Grey",
+    "hex": "#72727C",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Winter Grey",
+    "hex": "#6E6E70",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Anthartic Grey",
+    "hex": "#42424C",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Necro Grey",
+    "hex": "#303038",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Abyssal Blue",
+    "hex": "#292A2F",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Heavy Metal",
+    "hex": "#9C9DA1",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgrau Gray",
+    "hex": "#57585A",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Primer Surface Black",
+    "hex": "#101318",
+    "manufacturer": "Scale75",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "Graphene Gray",
+    "hex": "#4A515B",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Primer Surface White",
+    "hex": "#C9CFD5",
+    "manufacturer": "Scale75",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "Green Grey",
+    "hex": "#2C3033",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Rlyeh Grey",
+    "hex": "#464B4E",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Panzer Grey",
+    "hex": "#30383B",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Golem Grey",
+    "hex": "#2C3031",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Basilisk Green",
+    "hex": "#3D5152",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Hellbound Flesh",
+    "hex": "#9CB1AC",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Pastel Green",
+    "hex": "#929D97",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Field Gray",
+    "hex": "#66736C",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Field Grey 2",
+    "hex": "#3F4C45",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Winter Shadow",
+    "hex": "#3A3C39",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Shadow Black",
+    "hex": "#1D1F1C",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Nacar",
+    "hex": "#9B9F90",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Graphite",
+    "hex": "#8B8C87",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ss Camo Top Shadows",
+    "hex": "#343428",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "City Dust",
+    "hex": "#C6C1BD",
+    "manufacturer": "Scale75",
+    "set": "Soil Works",
+    "type": "standard"
+  },
+  {
+    "name": "Miskatonic Grey",
+    "hex": "#BBB7B4",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Titanium Gray",
+    "hex": "#41342B",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Rainy Gray",
+    "hex": "#8B8683",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Thrash Metal",
+    "hex": "#544943",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Fuel And Grease",
+    "hex": "#EEEAE9",
+    "manufacturer": "Scale75",
+    "set": "Soil Works",
+    "type": "standard"
+  },
+  {
+    "name": "Petroleum Gray",
+    "hex": "#554D4B",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Gray",
+    "hex": "#7B7170",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Spectral Wolf",
+    "hex": "#AB9FA1",
+    "manufacturer": "Scale75",
+    "set": "Instant Colors Range",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Wet",
+    "hex": "#FFFFFF",
+    "manufacturer": "Scale75",
+    "set": "Soil Works",
+    "type": "standard"
+  },
+  {
+    "name": "Purity White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Art White",
+    "hex": "#FEFEFE",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Brilli White",
+    "hex": "#FEFEFE",
+    "manufacturer": "Scale75",
+    "set": "FX Range",
+    "type": "standard"
+  },
+  {
+    "name": "White Metal",
+    "hex": "#F1F1F1",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Odorless Thinner",
+    "hex": "#DFDFDF",
+    "manufacturer": "Scale75",
+    "set": "Soil Works",
+    "type": "standard"
+  },
+  {
+    "name": "Primer Surface Gray",
+    "hex": "#646464",
+    "manufacturer": "Scale75",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "Black Metal",
+    "hex": "#484848",
+    "manufacturer": "Scale75",
+    "set": "Metal N Alchemy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Eclipse Grey",
+    "hex": "#363636",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#2C2C2C",
+    "manufacturer": "Scale75",
+    "set": "Scale Color Range",
+    "type": "standard"
+  },
+  {
+    "name": "Inktense Black",
+    "hex": "#292929",
+    "manufacturer": "Scale75",
+    "set": "Inktensity Range",
+    "type": "standard"
+  },
+  {
+    "name": "Decay Black",
+    "hex": "#1C1C1C",
+    "manufacturer": "Scale75",
+    "set": "Fantasy & Games Range",
+    "type": "standard"
+  },
+  {
+    "name": "Flat Black",
+    "hex": "#1C1C1C",
+    "manufacturer": "Scale75",
+    "set": "Warfront  Range",
+    "type": "standard"
+  },
+  {
+    "name": "Art Black",
+    "hex": "#101010",
+    "manufacturer": "Scale75",
+    "set": "Artist Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Stains",
+    "hex": "#000000",
+    "manufacturer": "Scale75",
+    "set": "Soil Works",
+    "type": "standard"
+  }
+]

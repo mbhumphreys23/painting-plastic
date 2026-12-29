@@ -13,6 +13,20 @@ export function hsl(h) {
   return [(hue * 60 + 360) % 360, s, l];
 }
 
+// The painter's wheel: red faces green, blue faces orange, yellow faces purple. Screens put those at other angles.
+const RYB = [[0, 0], [35, 60], [60, 120], [135, 180], [218, 240], [280, 300], [360, 360]];
+const along = (v, a, b) => { v = ((v % 360) + 360) % 360; const i = RYB.findIndex((r) => v < r[a]) - 1, p = RYB[i], q = RYB[i + 1]; return p[b] + ((v - p[a]) / (q[a] - p[a])) * (q[b] - p[b]); };
+export const toWheel = (hue) => along(hue, 0, 1);
+export const fromWheel = (at) => along(at, 1, 0);
+export function fromHsl(h, s, l) { const f = (n) => { const k = (n + h / 30) % 12; return 255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1))); }; return hex(f(0), f(8), f(4)); }
+export const HARMONIES = [["opposite", "Opposite", [180]], ["split", "Split opposite", [150, 210]], ["beside", "Neighbors", [-30, 30]], ["triad", "Triad", [120, 240]], ["square", "Four-way", [90, 180, 270]], ["mono", "One color", []]];
+/** The colors that go with `h`, as hex. "mono" is the same color darker and lighter. */
+export function harmony(h, name) {
+  const [hue, s, l] = hsl(h);
+  if (name === "mono") return [-0.2, 0.17, 0.32].map((d) => fromHsl(hue, s * (d > 0.3 ? 0.8 : 1), Math.min(0.92, Math.max(0.08, l + d))));
+  return HARMONIES.find((x) => x[0] === name)[2].map((t) => fromHsl(fromWheel(toWheel(hue) + t), s, l));
+}
+
 const labCache = new Map();
 export function lab(h) {
   if (labCache.has(h)) return labCache.get(h);
@@ -39,6 +53,9 @@ export function deltaE(h1, h2) {
   const RT = -2 * Math.sqrt(C ** 7 / (C ** 7 + 25 ** 7)) * Math.sin(60 * Math.exp(-(((H - 275) / 25) ** 2)) * R);
   return Math.sqrt((dL / SL) ** 2 + (dC / SC) ** 2 + (dH / SH) ** 2 + RT * (dC / SC) * (dH / SH));
 }
+
+// How far apart two paints look. CIEDE2000 is made for small differences and can call neon pink close to grey, so plain Lab distance sets a floor.
+export const apart = (a, b) => { const [x, y] = [lab(a), lab(b)]; return Math.max(deltaE(a, b), 0.3 * Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2])); };
 
 // Paint darkens as it mixes, unlike light. Kubelka-Munk per channel: average the absorption, not the color.
 export function mixPaint(parts) {

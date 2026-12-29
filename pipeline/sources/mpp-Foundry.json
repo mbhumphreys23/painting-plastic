@@ -1,0 +1,2522 @@
+[
+  {
+    "name": "Deep Mauve Light",
+    "hex": "#9C0C58",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Maroon Light",
+    "hex": "#BA6E8A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Shadow Pink Light",
+    "hex": "#D7679F",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Wine Stain Red Light",
+    "hex": "#BE7995",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Shadow Pink Shade",
+    "hex": "#6A1D47",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Shadow Pink",
+    "hex": "#B33A89",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Mauve Shade",
+    "hex": "#2F0219",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Maroon Shade",
+    "hex": "#390F25",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Maroon",
+    "hex": "#662E55",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Winter Brown Light",
+    "hex": "#6C5461",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Winter Brown",
+    "hex": "#44323E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Winter Brown Shade",
+    "hex": "#473646",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Royal Purple Shade",
+    "hex": "#45135A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Royal Purple Light",
+    "hex": "#8D7CA0",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Royal Purple",
+    "hex": "#664C95",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Violet Light",
+    "hex": "#7362CA",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Violet Shade",
+    "hex": "#1C175A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Violet",
+    "hex": "#434A81",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bavarian Cornflower Blue",
+    "hex": "#0B72DB",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Blue",
+    "hex": "#1D3460",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Prussian Blue",
+    "hex": "#111D37",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Hussar Sky Blue Shade",
+    "hex": "#2C5A95",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Royal Blue Light",
+    "hex": "#0F386C",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Prussian Blue Light",
+    "hex": "#0F274B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Sky Blue Shade",
+    "hex": "#025297",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bavarian Cornflower Blue Light",
+    "hex": "#2395ED",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bavarian Cornflower Blue Shade",
+    "hex": "#1E3E67",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Blue Light",
+    "hex": "#005192",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Sky Blue Light",
+    "hex": "#7D9DC4",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Union Trouser Blue Shade",
+    "hex": "#577192",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Blue",
+    "hex": "#003E72",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Sky Blue",
+    "hex": "#4A8AC7",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Blue Shade",
+    "hex": "#152437",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Hussar Sky Blue",
+    "hex": "#9EC8F2",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Confederate Grey Light",
+    "hex": "#5A6E85",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Royal Blue",
+    "hex": "#213953",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Prussian Gun Mid Blue Shade",
+    "hex": "#45607D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Confederate Grey Shade",
+    "hex": "#4C5866",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Confederate Grey",
+    "hex": "#526477",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Hussar Sky Blue Light",
+    "hex": "#7EAAD1",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Equipment Black Light",
+    "hex": "#3B4C5E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Prussian Gun Mid Blue",
+    "hex": "#46769E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Tomb Blue Shade",
+    "hex": "#3D7BAA",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Blue Grey Shade",
+    "hex": "#0E456C",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Blue Shade",
+    "hex": "#052A47",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Union Trouser Blue Light",
+    "hex": "#5EBCFA",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Blue Grey",
+    "hex": "#5D7790",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Blue Light",
+    "hex": "#19496D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Vivid Blue",
+    "hex": "#20A7E9",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Blue Grey Light",
+    "hex": "#7896B0",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Vivid Blue Shade",
+    "hex": "#0893CE",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Storm Blue",
+    "hex": "#324E64",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Stone Light",
+    "hex": "#8297A8",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Night Sky Shade",
+    "hex": "#2B5470",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Prussian Gun Mid Blue Light",
+    "hex": "#5C98BC",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Union Blue Shade",
+    "hex": "#26343F",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Vivid Blue Light",
+    "hex": "#87C3E7",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Union Blue Light",
+    "hex": "#2D5066",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Tomb Blue",
+    "hex": "#57A6CD",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Union Blue",
+    "hex": "#2A404D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Storm Blue Light",
+    "hex": "#576973",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Union Trouser Blue",
+    "hex": "#2A93B0",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Night Sky",
+    "hex": "#326576",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Gun Grey Shade",
+    "hex": "#7997A2",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Night Sky Light",
+    "hex": "#4A7887",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Royal Blue Shade",
+    "hex": "#283B42",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Gun Grey",
+    "hex": "#89A0A8",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Tomb Blue Light",
+    "hex": "#7CB7C7",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Teal Blue Shade",
+    "hex": "#004A57",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Storm Blue Shade",
+    "hex": "#254047",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Teal Blue",
+    "hex": "#008483",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Chasseur A Cheval Green Shade",
+    "hex": "#172B2C",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Teal Blue Light",
+    "hex": "#0A9C92",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Chasseur A Cheval Green",
+    "hex": "#1A3B34",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "American Olive Green Light",
+    "hex": "#37594F",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Gun Apple Green Shade",
+    "hex": "#3D5E53",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Chasseur A Cheval Green Light",
+    "hex": "#2D5143",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Green Light",
+    "hex": "#63C686",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Cadaverous Green Shade",
+    "hex": "#629979",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Early Field Grey",
+    "hex": "#798D82",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Green",
+    "hex": "#00963B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Early Field Grey Light",
+    "hex": "#859B8E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Green Shade",
+    "hex": "#056E33",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Dragoon Green Shade",
+    "hex": "#627F6D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Storm Green",
+    "hex": "#445A4D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Forest Green Shade",
+    "hex": "#153422",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Blanco Green Light",
+    "hex": "#65806D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Blanco Green",
+    "hex": "#7A8F80",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Green",
+    "hex": "#223428",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Gun Apple Green Light",
+    "hex": "#72A27A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Bottle Green Light",
+    "hex": "#207125",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Gun Apple Green",
+    "hex": "#497551",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Forest Green Light",
+    "hex": "#7E9C84",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Gun Olive Green Shade",
+    "hex": "#508655",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Cadaverous Green",
+    "hex": "#8FC590",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Splinter Green Light",
+    "hex": "#5A7F5D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Bottle Green",
+    "hex": "#0D4613",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Splinter Green",
+    "hex": "#425B45",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Cadaverous Green Light",
+    "hex": "#B8DEB7",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Forest Green",
+    "hex": "#497945",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Dragoon Green",
+    "hex": "#356332",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Storm Green Light",
+    "hex": "#566C57",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Green Light",
+    "hex": "#303E31",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Bottle Green Shade",
+    "hex": "#001A00",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Gun Olive Green",
+    "hex": "#89B26E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Denison Green Light",
+    "hex": "#626D5C",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Gun Olive Green Light",
+    "hex": "#A5BF82",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "French Dragoon Green Light",
+    "hex": "#D2E9B5",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Austrian Gun Ochre Shade",
+    "hex": "#A1B669",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Storm Green Shade",
+    "hex": "#353F24",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Phlegm Green Light",
+    "hex": "#8E9C44",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Pea Pattern Green",
+    "hex": "#85933E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Pea Pattern Green Light",
+    "hex": "#9EAA56",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Phlegm Green",
+    "hex": "#667033",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Phlegm Green Shade",
+    "hex": "#525B26",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Pea Pattern Green Shade",
+    "hex": "#727B46",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Austrian Gun Ochre",
+    "hex": "#C0C46D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Equipment Green",
+    "hex": "#555B39",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Lemon",
+    "hex": "#FFEB2B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Equipment Green Light",
+    "hex": "#7B8151",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Lemon Light",
+    "hex": "#FFF77B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Quagmire",
+    "hex": "#464938",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Raw Linen Light",
+    "hex": "#E5D961",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Equipment Green Shade",
+    "hex": "#3F422F",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Burning Gold",
+    "hex": "#FFFFBA",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Light",
+    "hex": "#FEE958",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Helmet Green Shade",
+    "hex": "#848559",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Austrian Gun Ochre Light",
+    "hex": "#DCCF66",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Moss Shade",
+    "hex": "#605F27",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Raw Linen Shade",
+    "hex": "#817D34",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Burning Gold Shade",
+    "hex": "#ECE07C",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Helmet Green",
+    "hex": "#A3A26A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Helmet Green Light",
+    "hex": "#B3B27C",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Shiny",
+    "hex": "#FFFAB8",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow",
+    "hex": "#FFD60B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Burning Gold Light",
+    "hex": "#F8F6D0",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Equipment Canvas",
+    "hex": "#CBC385",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Quagmire Light",
+    "hex": "#6E6D51",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Equipment Canvas Light",
+    "hex": "#F2EBB7",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Burnished Copper Light",
+    "hex": "#F3EEC4",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Moss",
+    "hex": "#978942",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Summer Drab Shade",
+    "hex": "#A19F88",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Summer Tan Shade",
+    "hex": "#6D6B54",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bone yard Light",
+    "hex": "#FDF7D3",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre Light",
+    "hex": "#FFD352",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Summer Drab",
+    "hex": "#ADA88A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Summer Drab Light",
+    "hex": "#C9C3A3",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Summer Tan",
+    "hex": "#81784F",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Moss Light",
+    "hex": "#B0A474",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Drab Shade",
+    "hex": "#5A4E1A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Raw Linen",
+    "hex": "#D5A505",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Splinter Tan Shade",
+    "hex": "#666352",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Gold Shade",
+    "hex": "#9F7F12",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Lemon Shade",
+    "hex": "#E1AB03",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Spearshaft Light",
+    "hex": "#B39B53",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Light",
+    "hex": "#FFBF0F",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Summer Tan Light",
+    "hex": "#998C5F",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze Barrel Light",
+    "hex": "#C1A454",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Palomino Light",
+    "hex": "#D9BC6E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Splinter Tan Light",
+    "hex": "#9A9377",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Equipment Canvas Shade",
+    "hex": "#585135",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Gold",
+    "hex": "#E0C580",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bone yard",
+    "hex": "#E3CE95",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Shade",
+    "hex": "#F8B409",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Drab",
+    "hex": "#917B41",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "American Tan Shade",
+    "hex": "#AD9F7A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Expert Flesh Final Highlight",
+    "hex": "#F9EDCE",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Buff Leather",
+    "hex": "#EDBB5A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Splinter Tan",
+    "hex": "#7F7865",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Uniform Brown Shade",
+    "hex": "#63583C",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bone yard Shade",
+    "hex": "#D2A552",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "American Tan Light",
+    "hex": "#DCCAA4",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "American Tan",
+    "hex": "#C2B08A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Burnished Copper",
+    "hex": "#AC915C",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Base Sand Light",
+    "hex": "#F5DEB2",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Base Sand",
+    "hex": "#E9C384",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Drab Light",
+    "hex": "#B7A37E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre",
+    "hex": "#F1B04C",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Butter Fudge Light",
+    "hex": "#E99B05",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Buff Leather Light",
+    "hex": "#F6CD8D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre Shade",
+    "hex": "#E39411",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Canvas",
+    "hex": "#FCD296",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Rawhide",
+    "hex": "#9F8459",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Brown Leather Light",
+    "hex": "#9E6808",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Base Sand Shade",
+    "hex": "#D7A96B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Denison Brown Shade",
+    "hex": "#B2A289",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Rawhide Light",
+    "hex": "#AC9B81",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Rich Butternut Light",
+    "hex": "#A2855B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Palomino Shade",
+    "hex": "#9E670A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze Barrel Shade",
+    "hex": "#74644B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Equipment Tan Light",
+    "hex": "#AA9C87",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Burnished Copper Shade",
+    "hex": "#795219",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Dusky Flesh Light",
+    "hex": "#CE9552",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Peaty Brown Light",
+    "hex": "#72634E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Orange",
+    "hex": "#FA9414",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Drab Butternut Shade",
+    "hex": "#776246",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Buff Leather Shade",
+    "hex": "#D79750",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Canvas Shade",
+    "hex": "#DBA366",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Splinter Brown Light",
+    "hex": "#6A553A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Palomino",
+    "hex": "#DE9A53",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Oriental Flesh",
+    "hex": "#E29F5B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Drab Butternut Light",
+    "hex": "#8A7154",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Brown Leather",
+    "hex": "#BA936A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Butter Fudge",
+    "hex": "#D87A08",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Rawhide Shade",
+    "hex": "#775937",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Denison Brown Light",
+    "hex": "#EDD7C0",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Chestnut Light",
+    "hex": "#CC8543",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Dusky Flesh",
+    "hex": "#93591A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh",
+    "hex": "#FC9D4D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Butter Fudge Shade",
+    "hex": "#915203",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Brown Leather Shade",
+    "hex": "#3F2504",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Dark African Flesh Light",
+    "hex": "#786755",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Shade",
+    "hex": "#E17A13",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze Barrel",
+    "hex": "#836241",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Tan Light",
+    "hex": "#C57B3A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Pea Pattern Tan",
+    "hex": "#AC8460",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Expert Flesh Ultra Light",
+    "hex": "#FCC89D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Pea Pattern Tan Light",
+    "hex": "#CBA380",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh Light",
+    "hex": "#FDCDA5",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Tan",
+    "hex": "#9F5913",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Uniform Brown Light",
+    "hex": "#886341",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Conker Brown",
+    "hex": "#603606",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Splinter Brown",
+    "hex": "#4E3E2E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Leather & Metal Washes",
+    "hex": "#B6A18E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Conker Brown Light",
+    "hex": "#804509",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Pea Pattern Tan Shade",
+    "hex": "#987C64",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Drab Butternut",
+    "hex": "#7E6651",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Denison Tan Light",
+    "hex": "#B3957C",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Denison Brown",
+    "hex": "#6A5746",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Leather & Metal Washes Shade",
+    "hex": "#DDBA9E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Expert Flesh Light",
+    "hex": "#FBB27F",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Oriental Flesh Light",
+    "hex": "#F0B58B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Expert Flesh",
+    "hex": "#FEA36A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Oak Leaf Orange Shade",
+    "hex": "#BB7C51",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh Shade",
+    "hex": "#C26424",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Chestnut",
+    "hex": "#833F00",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Red Light",
+    "hex": "#CA5B09",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Oak Leaf Orange",
+    "hex": "#D9763B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Oriental Flesh Shade",
+    "hex": "#C17E54",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Denison Tan",
+    "hex": "#9D7960",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bay Brown Light",
+    "hex": "#823C00",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Spearshaft",
+    "hex": "#A0623B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Uniform Brown",
+    "hex": "#75553F",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Rich Butternut",
+    "hex": "#976C51",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Tan Shade",
+    "hex": "#542F15",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Scarlet Light",
+    "hex": "#F15606",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Oak Leaf Orange Light",
+    "hex": "#F29367",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Mediterranean Flesh Light",
+    "hex": "#FB966A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Near Eastern Flesh Light",
+    "hex": "#C19278",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Dusky Flesh Shade",
+    "hex": "#6E3B20",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Scarlet",
+    "hex": "#E23300",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Native American Flesh Light",
+    "hex": "#F88862",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Rich Butternut Shade",
+    "hex": "#815C49",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Mediterranean Flesh Shade",
+    "hex": "#D76C4A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Spearshaft Shade",
+    "hex": "#68341C",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Red",
+    "hex": "#E22915",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Chestnut Shade",
+    "hex": "#56392B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Redcoat",
+    "hex": "#E5040C",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Redcoat Light",
+    "hex": "#F39174",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Expert Flesh Shade",
+    "hex": "#ED775B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Denison Tan Shade",
+    "hex": "#7F6B62",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Near Eastern Flesh",
+    "hex": "#AF8473",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Mediterranean Flesh",
+    "hex": "#E48066",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Native American Flesh",
+    "hex": "#E96F57",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "North African Flesh Light",
+    "hex": "#D17961",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Scarlet Shade",
+    "hex": "#B60002",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "North African Flesh Shade",
+    "hex": "#865544",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Expert Flesh Deep Shade",
+    "hex": "#D45947",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Madder Red Light",
+    "hex": "#B31E18",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "South American Flesh",
+    "hex": "#B26E5B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Teracotta",
+    "hex": "#791A06",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "South American Flesh Light",
+    "hex": "#D08572",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Madder Red",
+    "hex": "#8E2313",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bay Brown",
+    "hex": "#6B3020",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Redcoat Shade",
+    "hex": "#AD181E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Red Shade",
+    "hex": "#962B23",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Near Eastern Flesh Shade",
+    "hex": "#A07064",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Bay Brown Shade",
+    "hex": "#2C110A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Native American Flesh Shade",
+    "hex": "#B95851",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "North African Flesh",
+    "hex": "#B66961",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Madder Red Shade",
+    "hex": "#560A0A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Nipple Pink Light",
+    "hex": "#ECD3CE",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Teracotta Shade",
+    "hex": "#5D2822",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Peaty Brown",
+    "hex": "#563D38",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Nipple Pink Shade",
+    "hex": "#EF5A6D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Nipple Pink",
+    "hex": "#F4A5A1",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "South American Flesh Shade",
+    "hex": "#955553",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Wine Stain Red Shade",
+    "hex": "#763032",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "African Flesh Light",
+    "hex": "#8F4F50",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Musket Stock Brown",
+    "hex": "#513230",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Teracotta Light",
+    "hex": "#915354",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Musket Stock Brown Light",
+    "hex": "#5F3938",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Conker Brown Shade",
+    "hex": "#371718",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Peaty Brown Shade",
+    "hex": "#2F1D1D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Wine Stain Red",
+    "hex": "#C2446A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Red Oxide Light",
+    "hex": "#674448",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Red Oxide",
+    "hex": "#594345",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "African Flesh",
+    "hex": "#73484F",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Mauve",
+    "hex": "#560029",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "African Flesh Shade",
+    "hex": "#5B444A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Musket Stock Brown Shade",
+    "hex": "#2C1F26",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Winter Green Shade",
+    "hex": "#504E51",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Equipment Black Shade",
+    "hex": "#2A2E39",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Slate Grey Light",
+    "hex": "#7A7B7D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Denison Green Shade",
+    "hex": "#303133",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Stone Shade",
+    "hex": "#49515E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Equipment Black",
+    "hex": "#323941",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "American Olive Green Shade",
+    "hex": "#2F363E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Gun Metal Light",
+    "hex": "#E7E8E9",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Gun Metal",
+    "hex": "#9D9E9F",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Rebel Grey Light",
+    "hex": "#6C7883",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Gun Metal Shade",
+    "hex": "#656667",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Prussian Blue Shade",
+    "hex": "#080F15",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Rebel Grey",
+    "hex": "#606970",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Rebel Grey Shade",
+    "hex": "#515A61",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Slate Grey Shade",
+    "hex": "#484D51",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Armour Light",
+    "hex": "#C5C9CC",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Slate Grey",
+    "hex": "#606467",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Stone",
+    "hex": "#66757C",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "American Olive Green",
+    "hex": "#313E44",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Late Field Grey Light",
+    "hex": "#828A8D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Gun Grey Light",
+    "hex": "#9FB2B8",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Late Field Grey",
+    "hex": "#687878",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Late Field Grey Shade",
+    "hex": "#5F6565",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Early Field Grey Shade",
+    "hex": "#69726F",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Armour",
+    "hex": "#D1D3D2",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Arctic Grey",
+    "hex": "#BEC0BF",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Austrian White",
+    "hex": "#DCE1DD",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Green Shade",
+    "hex": "#1E2A20",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Splinter Green Shade",
+    "hex": "#4F5950",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Blanco Green Shade",
+    "hex": "#4C564B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Austrian White Shade",
+    "hex": "#CDD4CC",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Denison Green",
+    "hex": "#4E5447",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "American Green Light",
+    "hex": "#808274",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Granite Light",
+    "hex": "#868779",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Granite",
+    "hex": "#5D5B4E",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Charcoal Black Light",
+    "hex": "#595856",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Dark African Flesh Shade",
+    "hex": "#4D4C4A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Winter Green Light",
+    "hex": "#7F776A",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Canvas Light",
+    "hex": "#FFF3E3",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "American Green",
+    "hex": "#76716B",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "American Green Shade",
+    "hex": "#5A554F",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Granite Shade",
+    "hex": "#4C4741",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Equipment Tan",
+    "hex": "#85796D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "British Equipment Tan Shade",
+    "hex": "#7D7369",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Dark African Flesh",
+    "hex": "#5B4F43",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Charcoal Black",
+    "hex": "#433F3C",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "German Splinter Brown Shade",
+    "hex": "#3B322D",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Red Oxide Shade",
+    "hex": "#514644",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Quagmire Shade",
+    "hex": "#3A3434",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Austrian White Light",
+    "hex": "#E6E6E6",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Leather & Metal Washes Light",
+    "hex": "#BEBEBE",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Soviet Winter Green",
+    "hex": "#676364",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Arctic Grey Shade",
+    "hex": "#929292",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Armour Shade",
+    "hex": "#919191",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Blackened Barrel Light",
+    "hex": "#323232",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Blackened Barrel",
+    "hex": "#191919",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Blackened Barrel Shade",
+    "hex": "#010101",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  },
+  {
+    "name": "Charcoal Black Shade",
+    "hex": "#000000",
+    "manufacturer": "Foundry",
+    "set": "Foundry Paint System",
+    "type": "standard"
+  }
+]

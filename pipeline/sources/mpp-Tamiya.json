@@ -1,0 +1,1661 @@
+[
+  {
+    "name": "Pink",
+    "hex": "#F881AC",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Pearl light red",
+    "hex": "#CC86A3",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Lavender",
+    "hex": "#6A2990",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Purple",
+    "hex": "#474BA0",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Purple",
+    "hex": "#474BA0",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Racing blue",
+    "hex": "#0E1E7D",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Mica blue",
+    "hex": "#0B3A8B",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Blue violet",
+    "hex": "#5172B3",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Blue",
+    "hex": "#09347B",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Blue",
+    "hex": "#09347B",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Royal blue",
+    "hex": "#1D2D53",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic blue",
+    "hex": "#0A50A1",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Pearl blue",
+    "hex": "#0C3E80",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Light sea grey",
+    "hex": "#7A8BA9",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Flat blue",
+    "hex": "#284C7B",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Brilliant blue",
+    "hex": "#0860A8",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Dark mica blue",
+    "hex": "#0A1423",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Dark blue",
+    "hex": "#02142E",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Deep metallic blue",
+    "hex": "#112135",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Pearl light blue",
+    "hex": "#7396BA",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Navy blue",
+    "hex": "#28425E",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Gray violet",
+    "hex": "#405367",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "French blue",
+    "hex": "#3690C0",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Sky blue",
+    "hex": "#1D99C4",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic blue",
+    "hex": "#1E7497",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Gunship gray 2",
+    "hex": "#3D4E59",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Light blue",
+    "hex": "#28AECF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Ocean gray 2",
+    "hex": "#6C8C99",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Clear blue",
+    "hex": "#34B3D1",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Light metallic blue",
+    "hex": "#10667A",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Intermediate blue",
+    "hex": "#5B8E98",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Dark ghost grey",
+    "hex": "#6C898E",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Clear blue",
+    "hex": "#34B0B9",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Light ghost grey",
+    "hex": "#85A0A3",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Coral blue",
+    "hex": "#4EB8A3",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Light blue",
+    "hex": "#8FB5AD",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Light blue",
+    "hex": "#99C2B5",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Green",
+    "hex": "#163126",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic green",
+    "hex": "#279E4F",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Clear green",
+    "hex": "#1A9641",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Park green",
+    "hex": "#33A44D",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Gray green",
+    "hex": "#253A2E",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Park green",
+    "hex": "#33A23D",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Light gray (IJA)",
+    "hex": "#A1B7A7",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Green",
+    "hex": "#00441B",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Dark green 2",
+    "hex": "#00250F",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Dark green 2 (IJN)",
+    "hex": "#002C12",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Black green",
+    "hex": "#00260F",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "British green",
+    "hex": "#002B11",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Field grey",
+    "hex": "#4F6C56",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Candy lime green",
+    "hex": "#4DAC26",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Field grey",
+    "hex": "#67866B",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Light green",
+    "hex": "#66B821",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "RLM grey",
+    "hex": "#7B8D7D",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Dark green",
+    "hex": "#113915",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Light green (Luftwaffe)",
+    "hex": "#33701F",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Pearl green",
+    "hex": "#99CA90",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Dark green (IJA)",
+    "hex": "#184316",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Racing green",
+    "hex": "#184316",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Light green",
+    "hex": "#7FC31C",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Dark green (JGSDF)",
+    "hex": "#1A4316",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Dark green 2",
+    "hex": "#355533",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Olive green",
+    "hex": "#1A3B14",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "NATO green",
+    "hex": "#33601A",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "NATO green",
+    "hex": "#33601A",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "J.N. grey",
+    "hex": "#B3CBAE",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Flat green",
+    "hex": "#244313",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Cockpit green (IJN)",
+    "hex": "#74925D",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Olive green",
+    "hex": "#335016",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Dark green",
+    "hex": "#1A2D0F",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Dark green",
+    "hex": "#1A2D0F",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Dark green",
+    "hex": "#2E4814",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "J.A. green",
+    "hex": "#334A1F",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Medium sea gray",
+    "hex": "#8F9D87",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Dark green (Luftwaffe)",
+    "hex": "#18280D",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Olive drab (JGSDF)",
+    "hex": "#2E4112",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "J.A. grey",
+    "hex": "#B3CA8E",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow green",
+    "hex": "#B3C60F",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "J.N. green",
+    "hex": "#26330B",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Gray green (IJN)",
+    "hex": "#B8C3A7",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Gray green (IJN)",
+    "hex": "#B8C3A7",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Olive drab (JGSDF)",
+    "hex": "#334012",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki drab",
+    "hex": "#29330E",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Olive drab",
+    "hex": "#404B13",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Olive drab",
+    "hex": "#404B13",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Olive drab",
+    "hex": "#404B13",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Light gray",
+    "hex": "#CCD4BC",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Light gray",
+    "hex": "#A3AA96",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Medium grey",
+    "hex": "#A3AA96",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Olive drab 2",
+    "hex": "#4D5613",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Sky",
+    "hex": "#B8BE77",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Clear yellow",
+    "hex": "#FFE600",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Lemon yellow",
+    "hex": "#FFE600",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow",
+    "hex": "#FFE600",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Buff",
+    "hex": "#B8B36A",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Pearl clear",
+    "hex": "#E6E6CF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Dark yellow",
+    "hex": "#C7B140",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Titanium silver",
+    "hex": "#CCCCB8",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki",
+    "hex": "#7E783F",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Chrome yellow",
+    "hex": "#FFCC00",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Flat yellow",
+    "hex": "#FFCC00",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Titanium gold",
+    "hex": "#CBBB72",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Deck tan",
+    "hex": "#B7B187",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Champagne gold",
+    "hex": "#C3B87E",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic gold",
+    "hex": "#DDD29D",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Titanium gold",
+    "hex": "#C7BA82",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Gold",
+    "hex": "#CCA208",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Gold leaf",
+    "hex": "#CCA208",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Dark yellow",
+    "hex": "#CBAF5B",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Camel yellow",
+    "hex": "#FFB300",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Light sand",
+    "hex": "#CBA458",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Wooden deck tan",
+    "hex": "#D3B685",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Desert yellow",
+    "hex": "#D89C42",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Brown (JGSDF)",
+    "hex": "#826636",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Wooden deck tan",
+    "hex": "#CBA46C",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Tan",
+    "hex": "#A68354",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Brown (JGSDF)",
+    "hex": "#734C0C",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Flat brown",
+    "hex": "#3E2A09",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Deep green",
+    "hex": "#2E1F09",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Flat flesh",
+    "hex": "#FDC086",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Clear orange",
+    "hex": "#FE8C14",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Dark earth",
+    "hex": "#674B2B",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Flat flesh",
+    "hex": "#FDCDA1",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Brilliant orange",
+    "hex": "#FF7F00",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Orange",
+    "hex": "#FF7F00",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Clear orange",
+    "hex": "#FF7300",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Red brown",
+    "hex": "#66370A",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Red brown",
+    "hex": "#66370A",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Copper",
+    "hex": "#CC5C03",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Dark copper",
+    "hex": "#995F3B",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Orange",
+    "hex": "#FF5900",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic brown",
+    "hex": "#993F06",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Linoleum deck brown",
+    "hex": "#784629",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "NATO brown",
+    "hex": "#733007",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "NATO brown",
+    "hex": "#733007",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Brown",
+    "hex": "#4D2207",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Bright red",
+    "hex": "#FF0000",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Flat red",
+    "hex": "#FF0000",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Italian red",
+    "hex": "#FF0000",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Red",
+    "hex": "#FF0000",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Bright orange",
+    "hex": "#FE1B0E",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Flat earth",
+    "hex": "#734834",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Mica red",
+    "hex": "#E60000",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent red",
+    "hex": "#FC0019",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Linoleum deck brown",
+    "hex": "#5C2105",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Bright mica red",
+    "hex": "#E50012",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Pure red",
+    "hex": "#E50012",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Clear red",
+    "hex": "#FA0026",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic red",
+    "hex": "#E30017",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Maroon",
+    "hex": "#4D1202",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Hull red",
+    "hex": "#3E0E02",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Dull red",
+    "hex": "#660000",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze",
+    "hex": "#672622",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Clear red",
+    "hex": "#F0027F",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Pink",
+    "hex": "#FA9AB8",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Smoke",
+    "hex": "#B3AAAE",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic silver",
+    "hex": "#D9DADE",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Dark sea grey",
+    "hex": "#5C5D61",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Rubber black",
+    "hex": "#444648",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Sky grey",
+    "hex": "#ADB7C0",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "IJN gray (Sasebo Arsenal)",
+    "hex": "#686D71",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "IJN graySasebo Arsenal",
+    "hex": "#686D71",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Dark grey",
+    "hex": "#3E4448",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Sea blue",
+    "hex": "#2E3B43",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Ocean gray",
+    "hex": "#525A5F",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "IJN gray (Kure Arsenal)",
+    "hex": "#828D93",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "IJN gray (Kure Arsenal)",
+    "hex": "#828D93",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Field blue",
+    "hex": "#364146",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Gun metal",
+    "hex": "#505557",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Gun metal",
+    "hex": "#505557",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Bare-metal silver",
+    "hex": "#C2C8CA",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Chrome silver",
+    "hex": "#C2C8CA",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Gloss aluminum",
+    "hex": "#C2C8CA",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "German grey",
+    "hex": "#3E474A",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "German grey",
+    "hex": "#3E474A",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic grey",
+    "hex": "#5C6264",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Light gun metal",
+    "hex": "#737A7C",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Neutral grey",
+    "hex": "#6C787B",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Gunship grey",
+    "hex": "#464A4B",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic black",
+    "hex": "#393D3E",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Haze grey",
+    "hex": "#7B8E92",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Neutral gray",
+    "hex": "#7E8789",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Medium blue",
+    "hex": "#485B5F",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Light grey",
+    "hex": "#667679",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Medium gray",
+    "hex": "#727D7D",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "NATO black",
+    "hex": "#222424",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "NATO black",
+    "hex": "#222424",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Royal light gray",
+    "hex": "#C1CAC8",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Royal light gray",
+    "hex": "#C1CAC8",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Medium sea gray 2",
+    "hex": "#AABEB9",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Titanium silver",
+    "hex": "#C6CDC2",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Smoke",
+    "hex": "#8F918C",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Insignia white",
+    "hex": "#F2F2E5",
+    "manufacturer": "Tamiya",
+    "set": "Aircraft Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Pearl white",
+    "hex": "#F2F2E5",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Acrylic thinner",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Base white",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Clear",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Clear",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Dark green (JGSDF)",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Dark green 2",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Dark green 2 (RAF)",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Dark iron",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Dark yellow 2",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Flat base",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Flat clear",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Flat clear",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Flat white",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent orange",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "IJN gray (Maizuru Arsenal)",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "IJN gray (Maizuru Arsenal)",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "IJN gray (Yokosuka Arsenal)",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Matt white",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Medium sea gray 2 (RAF)",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic gray",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic orange",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Ocean gray 2 (RAF)",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Pearl yellow",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Pure blue",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Pure metallic red",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Pure orange",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Pure white",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Red brown 2",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Rubber black",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Semi gloss clear",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Semi-gloss bright gun metal",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Semi-gloss clear",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Racing white",
+    "hex": "#E6E6E6",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Flat aluminum",
+    "hex": "#CCCCCC",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Mica silver",
+    "hex": "#CCCCCC",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Silver leaf",
+    "hex": "#CCCCCC",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#333333",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Flat black",
+    "hex": "#333333",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Flat",
+    "type": "standard"
+  },
+  {
+    "name": "Matt black",
+    "hex": "#333333",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Semi gloss black",
+    "hex": "#333333",
+    "manufacturer": "Tamiya",
+    "set": "Tamiya Spray",
+    "type": "standard"
+  },
+  {
+    "name": "Semi gloss black",
+    "hex": "#333333",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#000000",
+    "manufacturer": "Tamiya",
+    "set": "Acrylics Mini Gloss",
+    "type": "standard"
+  }
+]

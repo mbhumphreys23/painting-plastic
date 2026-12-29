@@ -1,0 +1,1045 @@
+[
+  {
+    "name": "Rose",
+    "hex": "#F470A1",
+    "manufacturer": "Green Stuff World",
+    "set": "Fluor Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Lollipop Magenta",
+    "hex": "#AB0061",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Majin Pink",
+    "hex": "#E46598",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Quartz Magenta",
+    "hex": "#EA86AA",
+    "manufacturer": "Green Stuff World",
+    "set": "Candy Ink Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Solar Anomalie",
+    "hex": "#D154A2",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Nebula Copper",
+    "hex": "#C94FA6",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Orchid Purple",
+    "hex": "#734472",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Violet",
+    "hex": "#BE68E3",
+    "manufacturer": "Green Stuff World",
+    "set": "Fluor Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Toxic Purple",
+    "hex": "#7A398D",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Black Stallion",
+    "hex": "#050006",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Amethyst Purple",
+    "hex": "#D7A7F1",
+    "manufacturer": "Green Stuff World",
+    "set": "Candy Ink Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Liche Purple",
+    "hex": "#451D5B",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Vicious Purple",
+    "hex": "#8767BA",
+    "manufacturer": "Green Stuff World",
+    "set": "Wash Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Sacra Purple",
+    "hex": "#8869B9",
+    "manufacturer": "Green Stuff World",
+    "set": "Intensity Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Persian Violet",
+    "hex": "#412480",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Tenebris Blue",
+    "hex": "#676FD1",
+    "manufacturer": "Green Stuff World",
+    "set": "Intensity Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Aether Blue",
+    "hex": "#666ED0",
+    "manufacturer": "Green Stuff World",
+    "set": "Wash Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Malefic Purple",
+    "hex": "#181648",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Blue",
+    "hex": "#5E88FF",
+    "manufacturer": "Green Stuff World",
+    "set": "Fluor Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Imperium Blue",
+    "hex": "#1A2E85",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Bluegrey Dusk",
+    "hex": "#2A2D40",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Darth Blue",
+    "hex": "#4476D9",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Cobalt Blue",
+    "hex": "#4476D7",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Summersea Blue",
+    "hex": "#1C64D0",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Abyss Blue",
+    "hex": "#01004C",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Sapphire Blue",
+    "hex": "#ACC9FF",
+    "manufacturer": "Green Stuff World",
+    "set": "Candy Ink Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Marine Blue",
+    "hex": "#154283",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Mirage Blue",
+    "hex": "#354459",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Neptunus Blue",
+    "hex": "#60BAF8",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Sharkfin Blue",
+    "hex": "#95CAF6",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Zima Blue",
+    "hex": "#48ACCC",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Celestial Azure",
+    "hex": "#7CC8D6",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Borealis Green",
+    "hex": "#7AC9D6",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Psychotic Illusions",
+    "hex": "#69ACB5",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Pinky Blue",
+    "hex": "#78CDD2",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Aqua Turquoise",
+    "hex": "#9BD1D1",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Tropical Turquoise",
+    "hex": "#2DC0B0",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Emerald Getaway",
+    "hex": "#33AE92",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Storm Surge Green",
+    "hex": "#61A694",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Viridis Green",
+    "hex": "#5AA38F",
+    "manufacturer": "Green Stuff World",
+    "set": "Intensity Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Sirenscale Green",
+    "hex": "#05C18E",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Jade Green",
+    "hex": "#9BFFD4",
+    "manufacturer": "Green Stuff World",
+    "set": "Candy Ink Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Kraken Green",
+    "hex": "#034E3A",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Lime",
+    "hex": "#4EFF71",
+    "manufacturer": "Green Stuff World",
+    "set": "Fluor Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Gorgon Dark Green",
+    "hex": "#6EA87F",
+    "manufacturer": "Green Stuff World",
+    "set": "Intensity Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Flubber Green",
+    "hex": "#69E52B",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Hunter Green",
+    "hex": "#009014",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Forest Green",
+    "hex": "#003A08",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Moss Green",
+    "hex": "#6EAC56",
+    "manufacturer": "Green Stuff World",
+    "set": "Wash Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Field Green-grey",
+    "hex": "#2E4729",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Prussian Green",
+    "hex": "#243022",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Warcry Green",
+    "hex": "#3E6400",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Tropical Green",
+    "hex": "#B3D924",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Rocket Green",
+    "hex": "#4C602D",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Royal Burgundy",
+    "hex": "#90A375",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Martian Green",
+    "hex": "#869B62",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Primer Green",
+    "hex": "#485A04",
+    "manufacturer": "Green Stuff World",
+    "set": "Matt Surface",
+    "type": "standard"
+  },
+  {
+    "name": "Olivegrove Green",
+    "hex": "#1E280F",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Red Goblin",
+    "hex": "#A9BA73",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow",
+    "hex": "#F8FB48",
+    "manufacturer": "Green Stuff World",
+    "set": "Fluor Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Citrine Yellow",
+    "hex": "#FFF64F",
+    "manufacturer": "Green Stuff World",
+    "set": "Candy Ink Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Banana Split",
+    "hex": "#EAE041",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Gangrene",
+    "hex": "#3F441C",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Burning Gold",
+    "hex": "#F2DE2F",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Mystic Gold",
+    "hex": "#F2DE2F",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Hydromiel Yellow",
+    "hex": "#F5F092",
+    "manufacturer": "Green Stuff World",
+    "set": "Intensity Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Valkyrie Yellow",
+    "hex": "#E2D974",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Camouflage Green",
+    "hex": "#656100",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Cyber Yellow",
+    "hex": "#FBD713",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Military Green",
+    "hex": "#272816",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Ivory Tusk",
+    "hex": "#FFFDD7",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Sepia Vetus",
+    "hex": "#ABA269",
+    "manufacturer": "Green Stuff World",
+    "set": "Intensity Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Ancient Sepia",
+    "hex": "#AAA168",
+    "manufacturer": "Green Stuff World",
+    "set": "Wash Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Shiny Gold",
+    "hex": "#BFA22C",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "El Dorado",
+    "hex": "#BA931C",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Antique Gold",
+    "hex": "#957E38",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Overlord Olive",
+    "hex": "#373425",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Olive-brown Ops",
+    "hex": "#373014",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Coyote Brown",
+    "hex": "#6E6137",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Gengis Khaki",
+    "hex": "#645B3E",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Camo",
+    "hex": "#846F36",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Amber Orange",
+    "hex": "#F4B11A",
+    "manufacturer": "Green Stuff World",
+    "set": "Candy Ink Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Sandstorm",
+    "hex": "#B39C68",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Deck Grey",
+    "hex": "#CABFA3",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Zombie Flesh",
+    "hex": "#D0AF6C",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Go Mango",
+    "hex": "#FFA800",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Mustard Yellow",
+    "hex": "#976701",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre Desert",
+    "hex": "#C88400",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Bestial Brown",
+    "hex": "#2D1E01",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow-brown Ops",
+    "hex": "#7D5C29",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Walnut Brown",
+    "hex": "#776C5A",
+    "manufacturer": "Green Stuff World",
+    "set": "Intensity Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Andalusian Earth",
+    "hex": "#766B59",
+    "manufacturer": "Green Stuff World",
+    "set": "Wash Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Beige",
+    "hex": "#6C5C43",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "English Field Brown",
+    "hex": "#644820",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Sun-bleached Bone",
+    "hex": "#C08E53",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Gladius Bronze",
+    "hex": "#E1A767",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Tiger Eye Brown",
+    "hex": "#E8C196",
+    "manufacturer": "Green Stuff World",
+    "set": "Candy Ink Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Komodo Khaki",
+    "hex": "#845E31",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Elder Bronze",
+    "hex": "#3E2C14",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Phoenix Orange",
+    "hex": "#F1A760",
+    "manufacturer": "Green Stuff World",
+    "set": "Intensity Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Leather Brown",
+    "hex": "#AE6715",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Peach Flesh",
+    "hex": "#D97400",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Quicksand Brown",
+    "hex": "#7B4918",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Ruby Red",
+    "hex": "#F5904C",
+    "manufacturer": "Green Stuff World",
+    "set": "Candy Ink Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Foxhide Brown",
+    "hex": "#C15E00",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Flaming Orange",
+    "hex": "#FF7200",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow-orange",
+    "hex": "#F89D68",
+    "manufacturer": "Green Stuff World",
+    "set": "Fluor Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Steampunk Copper",
+    "hex": "#DDA37E",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Elven Flesh",
+    "hex": "#F2AA82",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Orange",
+    "hex": "#F96E33",
+    "manufacturer": "Green Stuff World",
+    "set": "Fluor Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Dwarven Flesh",
+    "hex": "#E47B4C",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Ember Orange",
+    "hex": "#E6471D",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Red",
+    "hex": "#F03C25",
+    "manufacturer": "Green Stuff World",
+    "set": "Fluor Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Flesh",
+    "hex": "#E7B8A4",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Hellfire Red",
+    "hex": "#E10109",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Swamp Brown",
+    "hex": "#A85D46",
+    "manufacturer": "Green Stuff World",
+    "set": "Intensity Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Sanguinem Red",
+    "hex": "#FF6050",
+    "manufacturer": "Green Stuff World",
+    "set": "Intensity Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Cutthroat Red",
+    "hex": "#BB0009",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Blushing Flesh",
+    "hex": "#BD523E",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Scorched Wood",
+    "hex": "#2A1912",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Redwood Brown",
+    "hex": "#3F0E00",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Primer Red",
+    "hex": "#882A1E",
+    "manufacturer": "Green Stuff World",
+    "set": "Matt Surface",
+    "type": "standard"
+  },
+  {
+    "name": "Blush Red",
+    "hex": "#DB746D",
+    "manufacturer": "Green Stuff World",
+    "set": "Wash Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Sangria Red",
+    "hex": "#7B0118",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Choco Brown",
+    "hex": "#280000",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Evil Forest",
+    "hex": "#531516",
+    "manufacturer": "Green Stuff World",
+    "set": "Chameleon Colorshift Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Caesar Red",
+    "hex": "#C8606B",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Pecatum Flesh",
+    "hex": "#F4929F",
+    "manufacturer": "Green Stuff World",
+    "set": "Wash Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Crimson Magenta",
+    "hex": "#FF5A94",
+    "manufacturer": "Green Stuff World",
+    "set": "Intensity Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Mystic White",
+    "hex": "#EFF0F4",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Wolven Grey",
+    "hex": "#AFB5C5",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Chrome Paint",
+    "hex": "#FCFDFF",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Quicksilver",
+    "hex": "#E0E3E8",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Anthrax Metal",
+    "hex": "#7B7E83",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Steel Grey",
+    "hex": "#29313C",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Gunmetal Grey",
+    "hex": "#ACB1B7",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Barrel Grey",
+    "hex": "#292621",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Umber",
+    "hex": "#3C2E2D",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Tinmetal Grey",
+    "hex": "#B9ADAD",
+    "manufacturer": "Green Stuff World",
+    "set": "Metallic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Green Stuff World",
+    "set": "Fluor Metallic",
+    "type": "standard"
+  },
+  {
+    "name": "Nuclear White",
+    "hex": "#FEFEFE",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Primer White",
+    "hex": "#FDFDFD",
+    "manufacturer": "Green Stuff World",
+    "set": "Matt Surface",
+    "type": "standard"
+  },
+  {
+    "name": "Primer Grey",
+    "hex": "#CCCCCC",
+    "manufacturer": "Green Stuff World",
+    "set": "Matt Surface",
+    "type": "standard"
+  },
+  {
+    "name": "Moonstone Grey",
+    "hex": "#8C8C8C",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Slate Grey",
+    "hex": "#565656",
+    "manufacturer": "Green Stuff World",
+    "set": "Acrylic Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Atramentum Black",
+    "hex": "#515151",
+    "manufacturer": "Green Stuff World",
+    "set": "Wash Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Opulentus Black",
+    "hex": "#515151",
+    "manufacturer": "Green Stuff World",
+    "set": "Intensity Ink",
+    "type": "standard"
+  },
+  {
+    "name": "Primer Black",
+    "hex": "#202020",
+    "manufacturer": "Green Stuff World",
+    "set": "Gloss Surface",
+    "type": "standard"
+  },
+  {
+    "name": "Primer Black",
+    "hex": "#1A1A1A",
+    "manufacturer": "Green Stuff World",
+    "set": "Matt Surface",
+    "type": "standard"
+  }
+]

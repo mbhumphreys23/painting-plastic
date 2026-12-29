@@ -57,7 +57,7 @@ export function tidy(s) {
   const paints = {};
   for (const [id, x] of Object.entries(s.paints)) {
     const p = { ...x };
-    if (p.own) delete p.wish; else { delete p.low; delete p.added; }
+    if (p.own) delete p.wish; else for (const k of ["low", "added", "qty", "opened", "checked"]) delete p[k];
     if (Object.keys(p).length) paints[id] = p;
   }
   return { ...s, paints };
@@ -74,6 +74,7 @@ export function join(empty, mine, theirs) {
     mine.custom[id] = { ...mine.custom[from], id }; delete mine.custom[from];
     if (mine.paints[from]) { mine.paints[id] = mine.paints[from]; delete mine.paints[from]; }
   }
+  for (const [c, id] of Object.entries(mine.codes || {})) if (to.has(id)) mine.codes[c] = to.get(id);
   if (to.size) for (const x of Object.values(mine.schemes || {})) for (const c of x.coats) c.p = to.get(c.p) || c.p;
   if (to.size) for (const r of [...Object.values(mine.palettes), ...Object.values(mine.guides)]) for (const st of r.sections.flatMap((s) => s.steps)) { st.p = to.get(st.p) || st.p; if (st.sub) st.sub = to.get(st.sub) || st.sub; }
   const paints = { ...theirs.paints };
