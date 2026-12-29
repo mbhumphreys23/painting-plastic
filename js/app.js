@@ -20,7 +20,7 @@ import * as Sp from "./spin.js";
 import * as Tt from "./stats.js";
 import * as Bk from "./book.js";
 import * as Sr from "./share.js";
-import { mixPaint, tint } from "./color.js";
+import { ink, mixPaint, tint } from "./color.js";
 import { $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } from "./ui.js";
 
 const S = St.S, main = $("#main");
@@ -69,7 +69,7 @@ function render() {
   main.innerHTML = screen(r);
   $("#tabs").innerHTML = TABS.map(([k, l, i]) => `<a href="#/${k}" ${OWNER[r[0]] === k ? "aria-current=page" : ""}>${icon(i)}<span>${l}</span></a>`).join("");
   document.title = (r[0] && $("h1", main)?.textContent ? $("h1", main).textContent + " | " : "") + "Painting Plastic";
-  fillPhotos(main); Sp.mount(main); Tm.bar(); rail(); wear(r[0] === "paint" ? C.pageColor(C.paint(r[1])) : ""); ready(r);
+  fillPhotos(main); Sp.mount(main); Tm.bar(); rail(); wear(r[0] === "paint" ? C.pageColor(C.paint(r[1])) || C.paint(r[1]).h || "" : ""); ready(r);
   if (typing) { const n = $("#q"); if (n) { n.value = typing; n.focus(); onSearch(typing); } }
   scrollTo(0, moved ? spots.get(key) || 0 : y);
   if ($(".big")) $(".big").scrollLeft = bigX;
@@ -498,6 +498,7 @@ function wear(g = "", again) {
   const st = document.documentElement.style; st.cssText = "";
   const now = getComputedStyle(document.documentElement);
   if (g) for (const [k, v] of ["--ground", "--raise", "--bar"].map((k) => [k, tint(g, now.getPropertyValue(k).trim(), now.getPropertyValue("--dim").trim())])) st.setProperty(k, v);
+  if (g) st.setProperty("--on", ink(g));
   worn = g; $("meta[name=theme-color]").setAttribute("content", now.getPropertyValue("--ground").trim());
 }
 { // film grain, drawn once

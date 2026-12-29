@@ -1,6 +1,6 @@
 // Small building blocks shared by every screen.
 import { shade, ink, seen } from "./color.js";
-import { TYPES, paint } from "./catalog.js";
+import { TYPES, paint, pageColor } from "./catalog.js";
 import { coverOf } from "./match.js";
 import { bottles, mine, photoURL } from "./store.js";
 
@@ -51,12 +51,14 @@ function drawn(p) {
   else body = `<path d="M46 6h8l5 22H41z" fill="#F2F4F4"/><rect x="38" y="27" width="24" height="8" rx="2" fill="#D3D9DA"/><path d="M29 48q0-11 11-13h20q11 2 11 13v37q0 7-7 7H36q-7 0-7-7z" fill="url(#${id})"/>${label}`;
   return `<svg viewBox="0 0 100 100" aria-hidden="true">${grad}${body}</svg>`;
 }
-// Your own photo first, then the shop's, then a drawn pot in the paint's color.
+// What a bottle stands in front of: its paint, with a sheen for metallics.
+export const backdrop = (p) => (p.t === "metallic" ? finish(p) : pageColor(p) || p.h);
+// Your own photo first, then the shop's, then a drawn pot. The photo is whole: its white backdrop turns into light behind the bottle and melts into the paint.
 export function pot(p, cls = "") {
   const own = mine(p.id).photo || p.photo;
-  if (own) return `<span class="pot photo own ${cls}"><img data-ph="${esc(own)}" alt=""></span>`;
-  if (p.i) return `<span class="pot photo ${p.x ? "cut" : ""} ${cls}"><img src="catalog/img/${p.id}.webp" alt="" loading="lazy" decoding="async"></span>`;
-  return `<span class="pot ${cls}">${drawn(p)}</span>`;
+  if (own) return `<span class="pot glow edge own ${cls}" style="--c:${backdrop(p)}"><img data-ph="${esc(own)}" alt=""></span>`;
+  if (p.i) return `<span class="pot glow ${p.e ? `edge e${p.e}` : p.l ? "soft" : ""} ${cls}" style="--c:${backdrop(p)};--w:${p.w || 30}">${p.e ? "" : "<i></i>"}<img src="catalog/img/${p.id}.webp" alt="" loading="lazy" decoding="async"${p.l ? ` style="filter:brightness(${Math.min(p.l, 108)}%)"` : ""}></span>`;
+  return `<span class="pot glow ${cls}" style="--c:${backdrop(p)};--w:24"><i></i>${drawn(p)}</span>`;
 }
 export function fillPhotos(el = document) {
   el.querySelectorAll("img[data-ph]").forEach(async (im) => {
@@ -71,11 +73,11 @@ export const sub = (p) => [p.b, p.r === p.b ? "" : p.r, typeOf(p)].filter(Boolea
 export const flag = (p) => { const m = mine(p.id); const n = bottles(p.id); return m.low ? `<b class="flag low">Running low${n > 1 ? `, ${n} bottles` : ""}</b>` : n > 1 ? `<b class="flag">${n} bottles</b>` : m.own ? "" : m.wish ? `<b class="flag">On wishlist</b>` : ""; };
 
 /** The bottle standing in front of its own color. */
-export const pic = (p, n = 0) => `<span class="pic">${dab(p, n)}${pot(p)}</span>`;
+export const pic = (p) => pot(p, "wide");
 export const cover = (p) => { const m = mine(p.id); return `<span class="cv"><b>${coverOf(p, m.rate)}/4</b>cover</span>`; };
 export function row(p, { tick = false, extra = "", act = "", end = "" } = {}, i = 0) {
   const m = mine(p.id);
-  const inner = `${pic(p, i)}<span class="rt"><strong>${esc(p.n)}</strong><small>${sub(p)}</small>${extra || flag(p)}</span>${end || (tick || extra || act ? "" : cover(p))}`;
+  const inner = `${pic(p)}<span class="rt"><strong>${esc(p.n)}</strong><small>${sub(p)}</small>${extra || flag(p)}</span>${end || (tick || extra || act ? "" : cover(p))}`;
   return `<li class="row">${act ? `<button class="rmain unit" data-act="${act}" data-id="${esc(p.id)}">${inner}</button>` : `<a class="rmain unit" href="#/paint/${encodeURIComponent(p.id)}">${inner}</a>`}${tick ? `<button class="tick" data-act="own" data-id="${esc(p.id)}" aria-pressed="${!!m.own}" aria-label="I own ${esc(p.n)}">${icon(m.own ? "check" : "plus")}</button>` : ""}</li>`;
 }
 export const rows = (ps, o) => `<ul class="rows">${ps.map((p, i) => row(p, typeof o === "function" ? o(p) : o, i)).join("")}</ul>`;
