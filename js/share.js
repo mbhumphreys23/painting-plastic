@@ -34,7 +34,7 @@ export const linkFor = (code) => `${location.origin}${location.pathname}#/r/${co
 
 // ---------- the recipe book ----------
 // Recipes people send in go through a Google Form. pipeline/inbox.mjs checks them, and the good ones land in catalog/community.json.
-export const FORM = { id: "FORM_ID", recipe: "entry.1", by: "entry.2" };
+export const FORM = { id: "1FAIpQLScwNAvBn9c8pAcThOY3dj4zbKEyUIeM2Bi8fJ5c8a12rc6DeQ", recipe: "entry.355705871", by: "entry.236767790" };
 const line = (v, n) => str(v, n).replace(/\s+/g, " ").trim();
 /** The recipe as plain text, so people can see what they're sending. `fromText` reads it back. */
 export function toText(r, paint) {
