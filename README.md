@@ -38,6 +38,8 @@ Plain HTML, CSS and JavaScript modules, no build step. Serve the folder with `py
 - `pipeline/inbox.mjs` checks recipes from the form's answer sheet and adds the good ones to `catalog/community.json`. `pipeline/inbox.json` remembers which row comes next
 - `catalog/swatch/` paint samples made by the makers
 - `catalog/*.json` paint lists, `catalog/img/` pot photos
+- `pipeline/cutouts.py` cuts the bottles out of their photo backgrounds and marks each good one with `x` in the paint list; the rest keep their background and show in a frame. It runs after the weekly refresh
+- The look: one layout in three settings (Sci-fi, Fantasy, Historical), picked in Settings and set as `data-look` on the page. Their colors and headline fonts are at the top of `css/app.css`; `look/` holds the brush strokes and map lines, `fonts/` the typefaces
 - `catalog/charts/` the Warhammer Colour chart. `pipeline/warhammer_chart.py` reads each paint's color from it into `catalog/citadel.json` (`g` the paint page's background, `gs` the chart's fade, kept for later)
 - `pipeline/seed.py` builds the starting lists from the open data in `pipeline/sources`; `pipeline/refresh.py` adds shop photos and new paints; `pipeline/extra_photos.py` adds photos from other shops for the paints it can't find, listed in `pipeline/extra_photos.json`. A GitHub Action (`.github/workflows/refresh.yml`) runs it every Monday
 - `node --test tests/*.test.mjs` runs the tests

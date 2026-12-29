@@ -88,34 +88,35 @@ export function choosePalette(p) {
 
 // ---------- share picture ----------
 export async function shareCard(p) {
-  await document.fonts.ready;
+  const css = getComputedStyle(document.documentElement), v = (k) => css.getPropertyValue(k).trim(), big = (n) => `${v("--dw")} ${Math.round(n * v("--k"))}px ${v("--disp")}`, txt = (n, w = 500) => `${w} ${n}px "Sofia Semi"`;
+  await Promise.all([document.fonts.load(big(60)), document.fonts.load(txt(30))]);
   const W = 1080, pad = 56, secs = p.sections.filter((s) => s.steps.length), ps = palettePaints(p).map(C.paint);
   const url = p.photos[0] && await photoURL(p.photos[0]);
   let im = null; if (url) { im = new Image(); im.src = url; await im.decode(); }
   const ph = im ? Math.round(Math.min(1240, Math.max(640, W * im.height / im.width))) : 0, lh = 84, rowsH = secs.reduce((n, s) => n + 84 + Math.ceil(s.steps.length / 2) * lh, 0);
   const c = document.createElement("canvas"), x = c.getContext("2d");
-  x.font = "60px Glyphic";
+  x.font = big(72);
   const lines = wrap(x, p.name || "Untitled palette", W - pad * 2);
   c.width = W; c.height = ph + 90 + pad + lines.length * 70 + (p.kit ? 50 : 0) + rowsH + 100;
-  x.fillStyle = "#F4F5F6"; x.fillRect(0, 0, W, c.height);
+  x.fillStyle = v("--ground"); x.fillRect(0, 0, W, c.height);
   if (im) { const k = Math.max(W / im.width, ph / im.height), w = im.width * k, h = im.height * k; x.save(); x.beginPath(); x.rect(0, 0, W, ph); x.clip(); x.drawImage(im, (W - w) / 2, (ph - h) / 2, w, h); x.restore(); }
   ps.forEach((q, i) => { x.fillStyle = q.h; x.fillRect(Math.floor(i * W / ps.length), ph, Math.ceil(W / ps.length), 90); });
   let y = ph + 90 + pad + 46;
-  x.fillStyle = "#1A1D26"; x.font = "60px Glyphic"; for (const l of lines) { x.fillText(l, pad, y); y += 70; }
-  if (p.kit) { x.fillStyle = "#565B66"; x.font = "600 34px Hanken"; x.fillText(fit(x, p.kit, W - pad * 2), pad, y - 8); y += 50; }
+  x.fillStyle = v("--ink"); x.font = big(72); for (const l of lines) { x.fillText(l, pad, y); y += 70; }
+  if (p.kit) { x.fillStyle = v("--dim"); x.font = txt(36); x.fillText(fit(x, p.kit, W - pad * 2), pad, y - 8); y += 50; }
   const cw = (W - pad * 2) / 2;
   for (const s of secs) {
-    x.fillStyle = "#1A1D26"; x.font = "32px Glyphic"; x.fillText(fit(x, s.name, W - pad * 2), pad, y + 22); y += 60;
+    x.fillStyle = v("--ink"); x.font = big(42); x.fillText(fit(x, s.name, W - pad * 2), pad, y + 22); y += 60;
     s.steps.forEach((st, i) => {
       const q = C.paint(st.p), px = pad + (i % 2) * cw, py = y + Math.floor(i / 2) * lh;
       x.fillStyle = q.h; x.beginPath(); x.roundRect(px, py - 14, 60, 60, 10); x.fill(); x.strokeStyle = "rgba(0,0,0,.25)"; x.lineWidth = 2; x.stroke();
-      x.fillStyle = ink(q.h); x.font = "24px Glyphic"; x.textAlign = "center"; x.fillText(i + 1, px + 30, py + 25); x.textAlign = "left";
-      x.fillStyle = "#1A1D26"; x.font = "800 28px Hanken"; x.fillText(fit(x, q.n, cw - 90), px + 76, py + 14);
-      x.fillStyle = "#565B66"; x.font = "600 23px Hanken"; x.fillText(fit(x, `${st.role}, ${q.b}`, cw - 90), px + 76, py + 43);
+      x.fillStyle = ink(q.h); x.font = big(28); x.textAlign = "center"; x.fillText(i + 1, px + 30, py + 25); x.textAlign = "left";
+      x.fillStyle = v("--ink"); x.font = txt(31, 650); x.fillText(fit(x, q.n, cw - 90), px + 76, py + 14);
+      x.fillStyle = v("--dim"); x.font = txt(26); x.fillText(fit(x, `${st.role}, ${q.b}`, cw - 90), px + 76, py + 43);
     });
     y += Math.ceil(s.steps.length / 2) * lh + 24;
   }
-  x.fillStyle = "#565B66"; x.font = "26px Glyphic"; x.fillText("Painting Plastic", pad, c.height - 40);
+  x.fillStyle = v("--dim"); x.font = big(32); x.fillText("Painting Plastic", pad, c.height - 40);
   return new Promise((ok) => c.toBlob(ok, "image/png"));
 }
 function wrap(x, t, w) { const out = []; let l = ""; for (const word of t.split(/\s+/)) { if (l && x.measureText(l + " " + word).width > w) { out.push(l); l = word; } else l = l ? l + " " + word : word; } out.push(fit(x, l, w)); return out.slice(0, 3); }

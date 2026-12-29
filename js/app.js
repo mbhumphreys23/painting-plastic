@@ -20,7 +20,7 @@ import * as Sp from "./spin.js";
 import * as Tt from "./stats.js";
 import * as Bk from "./book.js";
 import * as Sr from "./share.js";
-import { mixPaint, onPaint } from "./color.js";
+import { mixPaint, tint } from "./color.js";
 import { $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } from "./ui.js";
 
 const S = St.S, main = $("#main");
@@ -113,7 +113,7 @@ addEventListener("hashchange", () => {
   if (r[0] !== "model") Md.mv.edit = false;
   if (r[0] !== "new-guide") Gd.resetNew();
   if (r[0] === "brand" && r[1] !== lastBrand) { Object.assign(Pn.cat, { q: "", range: "" }); lastBrand = r[1]; }
-  if (r[0] === "paints" && !shown?.startsWith("paint")) Object.assign(Pn.view, { q: "", brand: "" });
+  if (r[0] === "paints" && !shown?.startsWith("paint")) Object.assign(Pn.view, { q: "", brand: "", type: "", fam: "" });
   render();
 });
 let lastBrand = "", editing = "";
@@ -247,6 +247,8 @@ const act = {
   "custom-x": ({ id }) => { const n = C.paint(id).n; undoable(`${n} deleted`, () => { delete S().custom[id]; delete S().paints[id]; St.save(); }); go("#/paints"); },
   shuffle: () => { Pn.nextScheme(); render(); },
   "use-scheme": () => { const s = Pn.tonight(); const p = St.newPalette({ status: "planned", sections: s.parts.map(([name, x]) => ({ id: St.uid(), name, steps: [{ id: St.uid(), p: x.id, role: "Base" }] })) }); startEdit(`palette/${p.id}`); },
+  "v-fam": ({ v }) => { Pn.view.fam = Pn.view.fam === v ? "" : v; render(); }, "v-type": () => { Pn.view.type = ""; render(); },
+  kw: ({ k, v }) => { Object.assign(Pn.view, { q: "", brand: "", type: "", fam: "", [k]: v }); go("#/paints"); },
   "v-lay": ({ v }) => { Pn.view.lay = v; render(); }, "c-lay": ({ v }) => { Pn.cat.lay = v; render(); },
   "share-list": ({ v }) => openSheet(`<h2 id="sheetT">Share this list</h2><ul class="rows opts"><li class="row"><button class="rmain" data-act="share-text" data-v="${v}">${icon("share")}<span class="rt"><strong>Send as text</strong><small>For a message to a friend or a shop.</small></span></button></li><li class="row"><button class="rmain" data-act="export-csv" data-v="${v}">${icon("list")}<span class="rt"><strong>Save as a spreadsheet</strong><small>With counts, dates and notes. Opens in Excel or Google Sheets.</small></span></button></li></ul>`),
   "share-text": async ({ v }) => {
@@ -292,7 +294,7 @@ const act = {
   "mx-more": ({ v }) => { T.mx.parts[v].n++; render(); },
   "mx-less": ({ v }) => { if (--T.mx.parts[v].n < 1) T.mx.parts.splice(v, 1); render(); },
   "mx-save": () => { const ps = T.mx.parts.map((x) => ({ ...x, p: C.paint(x.id) })), id = "my-" + St.uid(); S().custom[id] = { id, n: ps.map((x) => x.p.n).join(" + ").slice(0, 80), b: "My mixes", r: "", t: "standard", h: mixOf(ps), pot: "pot" }; St.setPaint(id, { own: true, note: ps.map((x) => `${x.n} ${x.n > 1 ? "parts" : "part"} ${x.p.n} (${x.p.b})`).join("\n") }); go(`#/paint/${id}`); toast("Mix saved to your inventory"); },
-  primer: ({ v }) => { S().set.primer = v; prime(); St.save(); },
+  look: ({ v }) => { S().set.look = v; prime(); St.save(); },
   backup: async () => { try { await hand(await St.backupBlob(), `painting-plastic-backup-${St.today()}.json`, "Painting Plastic backup"); } catch { toast("The backup couldn't be made on this device."); } },
   restore: async () => {
     const [f] = await pick("#backupFile"); if (!f) return;
@@ -488,19 +490,23 @@ document.addEventListener("focusout", () => setTimeout(() => { if (waiting && !t
 addEventListener("hashchange", () => { waiting = false; });
 addEventListener("storage", () => { if (St.catchUp()) arrived(); });
 
-function prime() { document.documentElement.dataset.primer = S().set.primer || "auto"; bar(); }
-// Citadel and Army Painter paints color their whole page; every other screen goes back to the chosen look.
-let worn = "";
-function wear(g = "") {
-  if (g === worn) return;
-  const st = document.documentElement.style;
-  if (g) for (const [k, v] of Object.entries(onPaint(g))) st.setProperty(k, v); else st.cssText = "";
-  worn = g; bar();
+// The setting picked in Settings. A paint's own page takes on a little of that paint's color.
+let worn = null;
+function prime() { document.documentElement.dataset.look = S().set.look || "scifi"; wear(worn || "", true); }
+function wear(g = "", again) {
+  if (g === worn && !again) return;
+  const st = document.documentElement.style; st.cssText = "";
+  const now = getComputedStyle(document.documentElement);
+  if (g) for (const [k, v] of ["--ground", "--raise", "--bar"].map((k) => [k, tint(g, now.getPropertyValue(k).trim(), now.getPropertyValue("--dim").trim())])) st.setProperty(k, v);
+  worn = g; $("meta[name=theme-color]").setAttribute("content", now.getPropertyValue("--ground").trim());
 }
-const bar = () => $("meta[name=theme-color]").setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--ground").trim());
-matchMedia("(prefers-color-scheme:dark)").addEventListener("change", bar);
+{ // film grain, drawn once
+  const c = document.createElement("canvas"), n = (c.width = c.height = 200), x = c.getContext("2d"), im = x.createImageData(n, n);
+  for (let i = 0; i < im.data.length; i += 4) { const v = Math.random(); im.data[i] = im.data[i + 1] = im.data[i + 2] = v > 0.5 ? 255 : 0; im.data[i + 3] = Math.abs(v - 0.5) * 22; }
+  x.putImageData(im, 0, 0); const s = document.createElement("style"); s.textContent = `:root{--grain:url(${c.toDataURL()})}`; document.head.append(s);
+}
 
-bar();
+prime();
 // Android can share a web page straight to the installed app; it arrives as ?title=&text=&url=.
 const sent = new URLSearchParams(location.search);
 if (["url", "text", "title"].some((k) => sent.get(k))) {

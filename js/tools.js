@@ -4,7 +4,7 @@ import * as Sy from "./sync.js";
 import { FAMILIES, HARMONIES, fromWheel, harmony, hex, hsl, ink, lab, mainColors, mixPaint, toWheel } from "./color.js";
 import { oldPots } from "./stats.js";
 import * as C from "./catalog.js";
-import { $, esc, icon, pot, chip, finish, head, empty, plural, rows, row, openSheet } from "./ui.js";
+import { $, esc, icon, pot, chip, strip, finish, head, empty, plural, rows, row, openSheet } from "./ui.js";
 
 const link = (p) => `#/paint/${encodeURIComponent(p.id)}`;
 const flat = (...c) => `<span class="art" style="background:${c.length > 1 ? `linear-gradient(90deg,${c.map((x, i) => `${x} ${100 * i / c.length}% ${100 * (i + 1) / c.length}%`).join(",")})` : c[0]}"></span>`;
@@ -155,9 +155,9 @@ function syncing() {
 <form id="syncForm"><label class="f"><span>Key</span><input class="in" name="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" required></label><p id="syncErr" role="alert"></p><div class="btns"><button class="btn pri">Connect</button></div></form></section>`;
 }
 export function settings() {
-  const pr = S().set.primer || "auto", st = S();
-  const sw = [["auto", "Automatic", "linear-gradient(90deg,#E5E7EA 50%,#22252D 50%)"], ["grey", "Grey", "#E5E7EA"], ["black", "Black", "#22252D"], ["bone", "Bone", "#E3DAC5"], ["red", "Red", "#561A1E"]];
-  return head("Settings", { back: "#/" }) + `<h2 class="sh">Prime the app</h2><div class="primers" role="group" aria-label="App color">${sw.map(([k, l, c]) => `<button data-act="primer" data-v="${k}" aria-pressed="${pr === k}"><i style="background:${c}"></i>${l}</button>`).join("")}</div><p class="lead" style="margin-top:12px">Automatic is grey by day and black when your phone is in dark mode.</p>
+  const on = S().set.look || "scifi", st = S();
+  const looks = [["scifi", "Sci-fi", "Cold steel and rust orange", ["#e8703a", "#8c979a", "#3f6f7a"]], ["fantasy", "Fantasy", "Old ink and dried blood", ["#c5493a", "#b08d57", "#4a5a3a"]], ["historical", "Historical", "Olive drab over a map", ["#d8a93a", "#6b7048", "#8a6a4a"]]];
+  return head("Settings", { back: "#/" }) + `<h2 class="sh">Setting</h2><div class="looks" role="group" aria-label="Setting">${looks.map(([k, l, d, cs]) => `<button data-look="${k}" data-act="look" data-v="${k}" aria-pressed="${on === k}"><strong>${l}</strong><small>${d}</small>${strip(cs.map((h) => ({ h })))}</button>`).join("")}</div><p class="lead" style="margin-top:12px">Changes the lettering and colors on every screen. It carries over to your synced devices.</p>
 ${syncing()}
 <section><h2 class="sh">Import paints</h2><p class="lead">Coming from another paint app, such as paintRack? Bring your collection in from a CSV file.</p><div class="btns"><a class="btn" href="#/import">Import from another app</a></div></section>
 <section><h2 class="sh">Export to a spreadsheet</h2><p class="lead">Every paint you own or want, with counts, dates and notes. Opens in Excel, Google Sheets or Numbers, and this app can import it again.</p><div class="btns"><button class="btn" data-act="export-csv" data-v="all">Save as a spreadsheet</button></div></section>

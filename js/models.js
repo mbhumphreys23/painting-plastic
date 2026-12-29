@@ -14,7 +14,7 @@ const BY = [["army", "Army"], ["stage", "Stage"], ["name", "A to Z"], ["new", "R
 // One bar for a whole set: each stage takes its share, from bare plastic to finished.
 export const stageBar = (n, tot) => `<span class="stages" aria-hidden="true">${STAGES.map(([k]) => (n[k] ? `<i class="st-${k}" style="flex:${n[k]}"></i>` : "")).join("")}${tot ? "" : `<i class="st-boxed" style="flex:1"></i>`}</span>`;
 export const tally = () => { const n = {}; for (const m of models()) for (const [k] of STAGES) n[k] = (n[k] || 0) + (m.n[k] || 0); return { n, all: Object.values(n).reduce((a, b) => a + b, 0) }; };
-const said = (m) => { const t = total(m); if (t === 1) return label[stageOf(m)]; if (m.n.done === t) return `All ${t} finished`; if (!m.n.done) return Object.keys(m.n).filter((k) => m.n[k]).length === 1 ? `${t}, ${label[stageOf(m)].toLowerCase()}` : `${t} models`; return `${m.n.done} of ${t} finished`; };
+export const said = (m) => { const t = total(m); if (t === 1) return label[stageOf(m)]; if (m.n.done === t) return `All ${t} finished`; if (!m.n.done) return Object.keys(m.n).filter((k) => m.n[k]).length === 1 ? `${t}, ${label[stageOf(m)].toLowerCase()}` : `${t} models`; return `${m.n.done} of ${t} finished`; };
 
 export function modelRow(m, { plain = false } = {}) {
   return `<li class="row"><a class="rmain" href="#/model/${m.id}">${listThumb(m.photos[0], "models")}<span class="rt"><strong>${esc(m.name || "Unnamed model")}</strong><small>${esc([plain ? "" : m.army, said(m)].filter(Boolean).join(", "))}</small>${stageBar(m.n, total(m))}</span>${icon("next")}</a></li>`;

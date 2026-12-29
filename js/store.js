@@ -4,7 +4,7 @@ import { openPhoto } from "./photo.js";
 import { merge3, same } from "./merge.js";
 
 const KEY = "painting-plastic-paints-v1";
-export const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, schemes: {}, codes: {}, run: null, set: { primer: "auto" }, seen: null });
+export const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, schemes: {}, codes: {}, run: null, set: { look: "scifi" }, seen: null });
 
 let state = EMPTY(), last = null; // `last` is what this tab last read or wrote
 try { const raw = last = localStorage.getItem(KEY); if (raw) state = { ...EMPTY(), ...JSON.parse(raw) }; } catch (e) { console.warn("saved data could not be read", e); }
