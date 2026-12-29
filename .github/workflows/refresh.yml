@@ -19,10 +19,11 @@ jobs:
         with: { node-version: "22" }
       - run: pip install "pillow>=11,<13"
       - run: python3 pipeline/refresh.py
+      - run: python3 pipeline/shops.py # barcodes, boxed sets and shop carts
       - run: node --test tests/*.test.mjs
       - name: Save anything new
         run: |
-          git add catalog
+          git add catalog pipeline/looked.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

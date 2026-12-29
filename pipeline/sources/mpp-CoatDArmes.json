@@ -1,0 +1,1101 @@
+[
+  {
+    "name": "Shocking Pink",
+    "hex": "#DFA8C7",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Super Wash Purple",
+    "hex": "#5F3E5B",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range - Ink Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Poison Purple",
+    "hex": "#5D4569",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Amethest Purple",
+    "hex": "#675A92",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Enchanted Blue",
+    "hex": "#7B74AA",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Blue",
+    "hex": "#48508F",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Nauseous Blue",
+    "hex": "#3D4A90",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Light Blue",
+    "hex": "#6377B4",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Royal Blue",
+    "hex": "#324669",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Wizard Blue",
+    "hex": "#396298",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Super Wash Blue",
+    "hex": "#384861",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Marine Blue",
+    "hex": "#2F67A4",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "High Elf Blue",
+    "hex": "#3D6799",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Bavarian Blue",
+    "hex": "#2F9CF1",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Shadow Grey",
+    "hex": "#637FA4",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Hideous Blue",
+    "hex": "#3F7EAA",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Fester Blue",
+    "hex": "#37698C",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Lupin Grey",
+    "hex": "#BEE0F9",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Hawk Turquoise",
+    "hex": "#0291B9",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Aquamarine",
+    "hex": "#3A7289",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Uniform Grey",
+    "hex": "#6A8893",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Jade Green",
+    "hex": "#149D8B",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sea Grey",
+    "hex": "#97C9C0",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Grey",
+    "hex": "#526760",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Green Grey",
+    "hex": "#4C665D",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green",
+    "hex": "#456A59",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Military Green",
+    "hex": "#3D5C4D",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green",
+    "hex": "#35614A",
+    "manufacturer": "Coat D Armes",
+    "set": "Brushscape Range",
+    "type": "standard"
+  },
+  {
+    "name": "Us Dark Green",
+    "hex": "#455B4F",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Emerald Green",
+    "hex": "#398C54",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Black Green",
+    "hex": "#405046",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Scorpion Green",
+    "hex": "#4FC60A",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Tank Green",
+    "hex": "#397D4A",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Green",
+    "hex": "#7BB783",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Enchanted Green",
+    "hex": "#8EB894",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Jungle Green",
+    "hex": "#3F8431",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Bogey Green",
+    "hex": "#487149",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Forest Green",
+    "hex": "#4B8634",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Super Wash Green",
+    "hex": "#81AB7B",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Faded Olive",
+    "hex": "#6F926A",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Grass Green",
+    "hex": "#68905C",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Field Grey",
+    "hex": "#5A6658",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Field Grey",
+    "hex": "#5A6658",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Camouflage Green",
+    "hex": "#6B845C",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Olive",
+    "hex": "#54674B",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Olive",
+    "hex": "#54674B",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Army Green",
+    "hex": "#4C5947",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Grass Green",
+    "hex": "#799855",
+    "manufacturer": "Coat D Armes",
+    "set": "Brushscape Range",
+    "type": "standard"
+  },
+  {
+    "name": "Goblin Green",
+    "hex": "#657C52",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Green",
+    "hex": "#4D5D38",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sun Yellow",
+    "hex": "#FFFF00",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sun Yellow",
+    "hex": "#FFFF00",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ink Wash Yellow",
+    "hex": "#FFFD32",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range - Ink Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Putrid Green",
+    "hex": "#A5B183",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Super Wash Yellow",
+    "hex": "#FFFF69",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range - Ink Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Brown",
+    "hex": "#7A8461",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Muddy Green",
+    "hex": "#434A21",
+    "manufacturer": "Coat D Armes",
+    "set": "Brushscape Range",
+    "type": "standard"
+  },
+  {
+    "name": "Unbleached Wool",
+    "hex": "#D9E0B7",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab",
+    "hex": "#545744",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Tank Drab",
+    "hex": "#6C6D4D",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Light Earth",
+    "hex": "#6F7051",
+    "manufacturer": "Coat D Armes",
+    "set": "Brushscape Range",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki",
+    "hex": "#C0B973",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sand",
+    "hex": "#7D7640",
+    "manufacturer": "Coat D Armes",
+    "set": "Brushscape Range",
+    "type": "standard"
+  },
+  {
+    "name": "Field Drab",
+    "hex": "#797864",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Japanese Uniform",
+    "hex": "#B59816",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Faded Khaki",
+    "hex": "#838270",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Earth",
+    "hex": "#42412F",
+    "manufacturer": "Coat D Armes",
+    "set": "Brushscape Range",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Yellow",
+    "hex": "#E1C96F",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dusky Yellow",
+    "hex": "#FDCA31",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Sand",
+    "hex": "#CAB876",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Buff",
+    "hex": "#DED19D",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Linen",
+    "hex": "#F2E9C2",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Gold",
+    "hex": "#ABA073",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Tan Earth",
+    "hex": "#91824B",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh",
+    "hex": "#FFF4CE",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Sand",
+    "hex": "#E7CD90",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Mid Stone",
+    "hex": "#9A7C33",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Yellow",
+    "hex": "#FEB101",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Horse Tone – Brown",
+    "hex": "#665C43",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Chocolate Brown",
+    "hex": "#5A5444",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Bone",
+    "hex": "#F4DAA7",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Light Sand",
+    "hex": "#E7CFA1",
+    "manufacturer": "Coat D Armes",
+    "set": "Brushscape Range",
+    "type": "standard"
+  },
+  {
+    "name": "Festering Brown",
+    "hex": "#B5955C",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Horse Tone – Dun",
+    "hex": "#BC9D66",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "British Khaki",
+    "hex": "#7A6844",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Oriental Flesh",
+    "hex": "#F6C77F",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Leather",
+    "hex": "#5E533D",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Sand",
+    "hex": "#DFA96B",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Sandy Brown",
+    "hex": "#85643B",
+    "manufacturer": "Coat D Armes",
+    "set": "Brushscape Range",
+    "type": "standard"
+  },
+  {
+    "name": "Brass",
+    "hex": "#CAA07A",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Bronze",
+    "hex": "#D1C0B0",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Tanned Flesh",
+    "hex": "#DD9A65",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Leather Brown",
+    "hex": "#BE8E66",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Billous Brown",
+    "hex": "#C98651",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Super Wash Dark Brown",
+    "hex": "#66584B",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range - Ink Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Horse Tone – Roan",
+    "hex": "#AD9887",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Wood Brown",
+    "hex": "#59371C",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Super Wash Mid Brown",
+    "hex": "#825D42",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range - Ink Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Leprous Brown",
+    "hex": "#FC7B37",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Beige Brown",
+    "hex": "#8A654B",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Italian Red Earth",
+    "hex": "#D66C30",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Orange",
+    "hex": "#FF8041",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Magic Metal",
+    "hex": "#62422B",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Barbarian Leather",
+    "hex": "#8B5D43",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Horse Tone – Bay",
+    "hex": "#DB7E55",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dwarven Bronze",
+    "hex": "#D6A48B",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Chesnut Brown",
+    "hex": "#543E31",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Gun Metal",
+    "hex": "#917F75",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Ruby Red",
+    "hex": "#FE0000",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Flame Orange",
+    "hex": "#E87651",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Orange",
+    "hex": "#E87651",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Beaten Copper",
+    "hex": "#C96F4D",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Suntanned Flesh",
+    "hex": "#DDA78F",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Angel Red",
+    "hex": "#FE5339",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Elven Flesh",
+    "hex": "#FFA88A",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Hairy Brown",
+    "hex": "#6C4C3D",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Vampire Red",
+    "hex": "#B32E1F",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "British Scarlet",
+    "hex": "#F5333C",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Blood Red",
+    "hex": "#D83F37",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Red",
+    "hex": "#D83F37",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dwarven Flesh",
+    "hex": "#D58C7B",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Brick Red",
+    "hex": "#794D40",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Red Brown",
+    "hex": "#79493D",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Primer",
+    "hex": "#8A584D",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Russet Red",
+    "hex": "#BA4244",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Rat Brown",
+    "hex": "#7E4941",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Horse Tone – Chesnut",
+    "hex": "#754F4C",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Warlock Purple",
+    "hex": "#C6385E",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Super Wash Light Brown",
+    "hex": "#6C4645",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range - Ink Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Super Wash Red",
+    "hex": "#9C5158",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Purple",
+    "hex": "#C74B6D",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Flesh",
+    "hex": "#3E373E",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Chainmail",
+    "hex": "#BAB8C3",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Silver",
+    "hex": "#D5D9E4",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Enchanted Silver",
+    "hex": "#AEB2BD",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Deadly Nightshade",
+    "hex": "#404B4F",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Field Blue",
+    "hex": "#616F6F",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Slate Grey",
+    "hex": "#556363",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Tank Blue Grey",
+    "hex": "#4D5B5B",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Iron Grey",
+    "hex": "#475555",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Elven Grey",
+    "hex": "#CED7D4",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Horse Tone – Grey",
+    "hex": "#B0BBB7",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Angel Green",
+    "hex": "#3B413F",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Elf Green",
+    "hex": "#394A44",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Panzer Grey",
+    "hex": "#3A453D",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Armour",
+    "hex": "#6D746D",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range - Ink Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#646B64",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range - Ink Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Tank Light Grey",
+    "hex": "#F0F5EF",
+    "manufacturer": "Coat D Armes",
+    "set": "World War II Range",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Earth",
+    "hex": "#55584F",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Light Grey",
+    "hex": "#FCFDF7",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Urban Grey",
+    "hex": "#6D5C55",
+    "manufacturer": "Coat D Armes",
+    "set": "Brushscape Range",
+    "type": "standard"
+  },
+  {
+    "name": "Mid Grey",
+    "hex": "#B2A7A5",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#000000",
+    "manufacturer": "Coat D Armes",
+    "set": "Military Range",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#000000",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range",
+    "type": "standard"
+  },
+  {
+    "name": "Super Wash Black",
+    "hex": "#000000",
+    "manufacturer": "Coat D Armes",
+    "set": "Fantasy Range - Ink Wash",
+    "type": "standard"
+  }
+]

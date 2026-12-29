@@ -4,14 +4,19 @@ A miniature paint collection app you can install on your phone from GitHub Pages
 
 ## What's in it
 
-- **Palettes**: photos, parts (armour, cloth, skin…), numbered steps with technique and notes, share as a picture.
-- **My inventory, paints**: owned, running low and wishlist, as an A to Z list or a paint rack.
+- **Palettes**: photos, parts (armour, cloth, skin…), numbered steps with technique and notes, a photo per step, share as a picture or a link.
+- **My inventory, paints**: owned, running low and wishlist, with bottle counts, the date opened, a coverage rating and your own painted swatch. As a list, a paint rack or a dense grid of colors.
 - **My inventory, models**: single models or whole units, with how many are not built, built, primed, painting and finished.
+- **Painting time and 360° views** on palettes and models. The turntable is made on the device from a short video or a set of photos.
+- **Scan bottles**: barcodes from the camera, a photo or typed in. The app remembers any it had to ask about.
+- **Boxed sets**: add a whole box at once.
+- **Recipe book**: starter recipes, and ones people send in (issues here with the `recipe` label).
+- **Buy my wishlist** fills a hobby shop's cart. **Export** saves a spreadsheet that can be imported again.
 - **Paint guides**: save a guide from any website, paste its text to pick out the paints, and see which you own and the closest stand-in from your inventory for the rest.
 - **Color schemes**: put paints on a photo of an unpainted model, area by area, before opening a pot.
-- **Catalog**: Citadel, Army Painter, Vallejo, Pro Acryl, Two Thin Coats, AK Interactive and P3.
+- **Catalog**: Citadel, Army Painter, Vallejo, Pro Acryl, Two Thin Coats, AK Interactive and P3. Ten more brands can be turned on under More brands.
 - **Import**: bring in a collection from another app (paintRack and similar) as a CSV file.
-- **Tools** also has: match a color (or tap one in a photo), try a mix, color wheel, near twins, and what you're missing.
+- **Tools** also has: match a color (or tap one in a photo), try a mix, color wheel with schemes, stats, a check on old pots, near twins, and what you're missing.
 
 Everything you add is saved on the device, so it works with no signal. Settings > Sync between devices keeps a phone and a computer the same through a private GitHub repo named `painting-plastic-data`. Settings > Save a backup makes a file of your own.
 
@@ -26,6 +31,11 @@ Plain HTML, CSS and JavaScript modules, no build step. Serve the folder with `py
 - `js/` screens and logic, `css/app.css` all styling, `sw.js` offline support (raise `VERSION` when app files are added or removed)
 - `js/photo.js` opens photos the browser can't: HEIC through `vendor/libheif` (loaded only when needed), camera RAW through its built-in preview
 - `js/schemes.js` the scheme tester's screens and selection tools. `js/brush.js` is the brushes for painting by hand. `js/regions.js` finds a model's parts in a photo, `js/shade.js` reads its light and relief and lays the paint, `js/pigment.js` mixes see-through paint (Kubelka-Munk, 12 bands of light). `js/shape-worker.js` runs the slow part off the screen. Areas are saved as PNG masks beside the photos
+- `js/match.js` what each range is known for: finish and coverage, used to break near ties between colors
+- `js/scan.js` uses the browser's barcode reader, or `vendor/zxing` where there is none (iPhone, most computers)
+- `js/share.js` packs a recipe into its link. `js/spin.js` keeps a turntable as one sheet of frames
+- `catalog/barcodes.json`, `sets.json` and `carts.json` come from hobby shops' public pages through `pipeline/shops.py`, weekly. `catalog/recipes.json` is written by `pipeline/recipes.py`, the extra brands by `pipeline/more_brands.py`
+- `catalog/swatch/` paint samples made by the makers
 - `catalog/*.json` paint lists, `catalog/img/` pot photos
 - `catalog/charts/` the Warhammer Colour chart. `pipeline/warhammer_chart.py` reads each paint's color from it into `catalog/citadel.json` (`g` the paint page's background, `gs` the chart's fade, kept for later)
 - `pipeline/seed.py` builds the starting lists from the open data in `pipeline/sources`; `pipeline/refresh.py` adds shop photos and new paints; `pipeline/extra_photos.py` adds photos from other shops for the paints it can't find, listed in `pipeline/extra_photos.json`. A GitHub Action (`.github/workflows/refresh.yml`) runs it every Monday

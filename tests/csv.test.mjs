@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { decode, matchRows, parseCSV, readRows } from "../js/csv.js";
 
 const dir = new URL("../catalog/", import.meta.url);
-const items = readdirSync(dir).filter((f) => f.endsWith(".json")).flatMap((f) => { const b = JSON.parse(readFileSync(new URL(f, dir), "utf8")); return b.items.map((p) => ({ ...p, b: b.brand, bk: b.key })); });
+const items = readdirSync(dir).filter((f) => f.endsWith(".json")).flatMap((f) => { const b = JSON.parse(readFileSync(new URL(f, dir), "utf8")); return (Array.isArray(b.items) ? b.items : []).map((p) => ({ ...p, b: b.brand, bk: b.key })); });
 const match = (csv) => matchRows(readRows(csv), items);
 const HEAD = "Brand,SKU,Paint Name,Paint Class,Size,Count\r\n";
 const one = (line) => match(HEAD + line)[0];

@@ -1,22 +1,29 @@
 // Bench tools: match a color, pick from a photo, mix, color wheel, near-twins, coverage, new paints, settings.
 import { S, mine, photoURL, recipe, models, total } from "./store.js";
 import * as Sy from "./sync.js";
-import { FAMILIES, hex, hsl, ink, lab, mainColors, mixPaint } from "./color.js";
+import { FAMILIES, HARMONIES, fromWheel, harmony, hex, hsl, ink, lab, mainColors, mixPaint, toWheel } from "./color.js";
+import { oldPots } from "./stats.js";
 import * as C from "./catalog.js";
 import { $, esc, icon, pot, chip, finish, head, empty, plural, rows, row, openSheet } from "./ui.js";
 
 const link = (p) => `#/paint/${encodeURIComponent(p.id)}`;
 const flat = (...c) => `<span class="art" style="background:${c.length > 1 ? `linear-gradient(90deg,${c.map((x, i) => `${x} ${100 * i / c.length}% ${100 * (i + 1) / c.length}%`).join(",")})` : c[0]}"></span>`;
 
+const art = (k) => `<span class="art icart">${icon(k)}</span>`;
 export function tools() {
+  const old = oldPots().length;
   const wheel = `conic-gradient(#B3202A,#E4701E,#EDBE2B,#3B8A45,#178C8C,#2459B0,#6A3A93,#D2558F,#B3202A)`;
   const t = [
     ["../guides", flat("#8B1A17", "#C6A14A", "#2B4C8C"), "Paint guides", "Save guides you find online and see which of their paints you have."],
     ["../schemes", flat("#4E1218", "#8B1F24", "#C9A050"), "Test a color scheme", "Put paints on a photo of your unpainted model and see how they look."],
+    ["../scan", art("scan"), "Scan bottles", "Read barcodes with your camera to add paints, or to check what you have at home."],
+    ["../book", flat("#0E3F6B", "#1C6FA8", "#9CC3DD"), "Recipe book", "Ready recipes, and ones other painters share, matched to your paints."],
     ["match", flat("#7E1F22", "#A83A2E", "#D26B46"), "Match a color", "Pick any color, or tap it in a photo, and see the closest paints."],
     ["mix", flat("#2459B0", "#3B7A4F", "#EDBE2B"), "Try a mix", "See roughly what two or three paints make together."],
-    ["wheel", `<span class="art" style="background:${wheel};border-radius:50%"></span>`, "Color wheel", "Your paints laid out by hue, so gaps and contrasts show up."],
+    ["wheel", `<span class="art" style="background:${wheel};border-radius:50%"></span>`, "Color wheel", "Tap a paint and see which of yours go with it."],
     ["twins", flat("#3F6B3B", "#426E3D"), "Near twins", "Paints you own that are almost the same color."],
+    ["stats", art("stats"), "My stats", "Time painted, models finished, and what your collection is made of."],
+    ["pots", art("paints"), "Check old pots", old ? `${plural(old, "pot")} ${old === 1 ? "hasn't" : "haven't"} been checked in a long while.` : "Keeps an eye on paints that may have dried out."],
     ["range", flat("#C8A24A", "#929C9F"), "What you're missing", "How much of each color and type your inventory covers."],
   ];
   if (fresh().length) t.push(["new", flat("#6A3A93", "#D2558F"), "New in the shops", "Paints the brands added recently."]);
@@ -40,12 +47,12 @@ export function match() {
 
 // ---------- pick colors from a photo ----------
 export const ph = { h: "#808080", kind: "solid", own: true, pal: "", sec: "", ctx: null, mains: [] };
-export async function photoPicker(src, { pal = "", sec = "" } = {}) {
+export async function photoPicker(src, { pal = "", sec = "", sw = "" } = {}) {
   const im = new Image(); im.src = src; await im.decode();
   const k = Math.min(1, 900 / Math.max(im.width, im.height)), w = Math.round(im.width * k), h = Math.round(im.height * k);
   const p = recipe(pal);
   Object.assign(ph, { pal, sec: sec || p?.sections[0]?.id || "", own: pal ? C.owned().length > 0 : mt.own });
-  openSheet(`<h2 id="sheetT">${pal ? "Find paints from the photo" : "Tap a color"}</h2><p class="lead">Tap or drag on the photo. The circle shows the color under your finger.</p><div class="picker" id="phBox"><canvas id="phC" width="${w}" height="${h}"></canvas><span class="dot" id="phDot" hidden></span></div><div class="dots" id="phMains" role="group" aria-label="Main colors in the photo"></div>${pal ? `<label class="f"><span>Add to</span><select data-ch="ph-sec">${p.sections.map((s) => `<option value="${s.id}" ${s.id === ph.sec ? "selected" : ""}>${esc(s.name || "Unnamed part")}</option>`).join("")}</select></label>${kindPick(ph, "ph")}<div id="phList"></div>` : ""}<div class="addbar"><button class="btn pri" data-act="${pal ? "close-sheet" : "match-use"}">${pal ? "Done" : "Match this color"}</button></div>`, "tall");
+  openSheet(`<h2 id="sheetT">${pal ? "Find paints from the photo" : sw ? "Tap the dry paint" : "Tap a color"}</h2><p class="lead">Tap or drag on the photo. The circle shows the color under your finger.${sw ? " Daylight gives the truest color." : ""}</p><div class="picker" id="phBox"><canvas id="phC" width="${w}" height="${h}"></canvas><span class="dot" id="phDot" hidden></span></div><div class="dots" id="phMains" role="group" aria-label="Main colors in the photo"></div>${pal ? `<label class="f"><span>Add to</span><select data-ch="ph-sec">${p.sections.map((s) => `<option value="${s.id}" ${s.id === ph.sec ? "selected" : ""}>${esc(s.name || "Unnamed part")}</option>`).join("")}</select></label>${kindPick(ph, "ph")}<div id="phList"></div>` : ""}<div class="addbar"><button class="btn pri" data-act="${pal ? "close-sheet" : sw ? "swatch-use" : "match-use"}" data-id="${esc(sw)}">${pal ? "Done" : sw ? "Use this color for this paint" : "Match this color"}</button></div>`, "tall");
   const c = $("#phC"), x = c.getContext("2d", { willReadFrequently: true });
   x.drawImage(im, 0, 0, w, h); ph.ctx = x;
   const s = document.createElement("canvas"), sk = Math.min(1, 120 / Math.max(w, h)); s.width = Math.max(8, Math.round(w * sk)); s.height = Math.max(8, Math.round(h * sk));
@@ -85,14 +92,29 @@ export function mixSheet() {
 export const mixList = (q) => { const own = C.owned(), from = q || !own.length ? C.all() : own; return `<ul class="rows">${(q ? C.search(q, from) : [...from].sort(C.byColor)).slice(0, 100).map((p) => row(p, { act: "mx-pick" })).join("")}</ul>`; };
 
 // ---------- color wheel ----------
+export const wh = { id: "", how: "opposite", all: false };
+/** The chosen paint and the paints nearest each color that goes with it. */
+export function harmonize() {
+  const own = C.owned(), base = C.paint(wh.id), from = (wh.all ? C.all().filter(C.current) : own).filter((p) => C.kind(p) === "solid" && p.id !== base.id), used = new Set();
+  return harmony(base.h, wh.how).map((h) => { const hit = C.nearest(h, from, { n: 8 }).find((x) => !used.has(x.p.id)); if (hit) used.add(hit.p.id); return { h, p: hit?.p, d: hit?.d }; });
+}
 export function wheel() {
   const ps = C.owned(), R = 250;
   if (ps.length < 3) return head("Color wheel", { back: "#/tools" }) + empty("Your wheel needs paints", "Mark at least three paints as owned and they appear here by hue.", `<a class="btn pri" href="#/catalog">Open the catalog</a>`);
-  const dots = ps.map((p) => { const [hu] = hsl(p.h), [, a, b] = lab(p.h), C0 = Math.hypot(a, b), r = 40 + Math.min(1, C0 / 78) * (R - 62), t = (hu - 90) * Math.PI / 180; return { p, x: R + Math.cos(t) * r, y: R + Math.sin(t) * r }; });
+  if (!ps.some((p) => p.id === wh.id)) { const vivid = ps.filter((p) => C.kind(p) === "solid").sort((a, b) => Math.hypot(...lab(b.h).slice(1)) - Math.hypot(...lab(a.h).slice(1))); wh.id = (vivid[0] || ps[0]).id; }
+  const spot = (h) => { const [hu] = hsl(h), [, a, b] = lab(h), r = 40 + Math.min(1, Math.hypot(a, b) / 78) * (R - 62), t = (toWheel(hu) - 90) * Math.PI / 180; return { x: R + Math.cos(t) * r, y: R + Math.sin(t) * r }; };
+  const dots = ps.map((p) => ({ p, ...spot(p.h) }));
   for (let i = 0; i < 24; i++) for (let a = 0; a < dots.length; a++) for (let b = a + 1; b < dots.length; b++) { const dx = dots[b].x - dots[a].x, dy = dots[b].y - dots[a].y, d = Math.hypot(dx, dy) || 0.1, m = 17 - d; if (m > 0) { const k = m / d / 4; dots[a].x -= dx * k; dots[a].y -= dy * k; dots[b].x += dx * k; dots[b].y += dy * k; } }
-  const ring = Array.from({ length: 36 }, (_, i) => { const a = (i * 10 - 95) * Math.PI / 180, b = a + 0.18, P = (t, r) => `${(R + Math.cos(t) * r).toFixed(1)} ${(R + Math.sin(t) * r).toFixed(1)}`; return `<path d="M${P(a, R)}A${R} ${R} 0 0 1 ${P(b, R)}L${P(b, R - 14)}A${R - 14} ${R - 14} 0 0 0 ${P(a, R - 14)}Z" fill="hsl(${i * 10} 62% 46%)"/>`; }).join("");
-  const missing = FAMILIES.filter(([k]) => !ps.some((p) => C.fam(p) === k)).map((f) => f[1].toLowerCase());
-  return head("Color wheel", { back: "#/tools", lead: "Strong colors sit near the rim, muted ones near the middle. Colors straight across from each other contrast most." }) + `<svg class="wheel" viewBox="-6 -6 512 512" role="group" aria-label="Your paints by hue">${ring}${dots.map(({ p, x, y }) => `<a href="${link(p)}" aria-label="${esc(p.n)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${p.h}"/></a>`).join("")}</svg>${missing.length ? `<p class="lead" style="margin-top:16px">You have no ${missing.length > 1 ? missing.slice(0, -1).join(", ") + " or " + missing.at(-1) : missing[0]}.</p>` : ""}`;
+  const ring = Array.from({ length: 72 }, (_, i) => { const a = (i * 5 - 92.5) * Math.PI / 180, b = a + 0.09, P = (t, r) => `${(R + Math.cos(t) * r).toFixed(1)} ${(R + Math.sin(t) * r).toFixed(1)}`; return `<path d="M${P(a, R)}A${R} ${R} 0 0 1 ${P(b, R)}L${P(b, R - 14)}A${R - 14} ${R - 14} 0 0 0 ${P(a, R - 14)}Z" fill="hsl(${fromWheel(i * 5).toFixed(0)} 66% 46%)"/>`; }).join("");
+  const base = C.paint(wh.id), set = harmonize(), missing = FAMILIES.filter(([k]) => !ps.some((p) => C.fam(p) === k)).map((f) => f[1].toLowerCase());
+  const rim = (h) => { const t = (toWheel(hsl(h)[0]) - 90) * Math.PI / 180; return `${(R + Math.cos(t) * (R - 16)).toFixed(1)} ${(R + Math.sin(t) * (R - 16)).toFixed(1)}`; };
+  const spokes = (wh.how === "mono" ? [base.h] : [base.h, ...set.map((x) => x.h)]).map((h) => `<path d="M${R} ${R}L${rim(h)}" class="spoke"/>`).join("");
+  const parts = [[base, "Your main color"], ...set.map((x) => [x.p, x.p ? C.closeness(x.d) : "Nothing close", x.h])];
+  const svg = `<svg class="wheel" viewBox="-6 -6 512 512" role="group" aria-label="Your paints by hue">${ring}${spokes}${dots.sort((a, b) => (a.p.id === wh.id) - (b.p.id === wh.id)).map(({ p, x, y }) => `<circle role="button" tabindex="0" data-act="wh-base" data-id="${esc(p.id)}" aria-label="${esc(p.n)}" aria-pressed="${p.id === wh.id}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.id === wh.id ? 17 : 11}" fill="${p.h}"/>`).join("")}</svg>`;
+  return head("Color wheel", { back: "#/tools", lead: "Tap one of your paints to build a scheme around it. Strong colors sit near the rim, muted ones near the middle." }) + `<div class="split"><div>${svg}</div><div><div class="pills wrap" role="group" aria-label="Kind of scheme" style="margin-top:18px">${HARMONIES.map(([k, l]) => `<button data-act="wh-how" data-v="${k}" aria-pressed="${wh.how === k}">${l}</button>`).join("")}</div>
+<div class="bar"><label><input type="checkbox" class="cb" data-ch="wh-all" ${wh.all ? "" : "checked"}> Only paints I own</label></div>
+<ul class="rows">${parts.map(([p, say, want], i) => (p ? `<li class="row"><a class="rmain" href="${link(p)}">${want ? `<span class="seam"><i style="background:${want}"></i><i style="background:${finish(p)}"></i></span>` : `<span class="seam"><i style="background:${finish(p)}"></i></span>`}<span class="rt"><strong>${esc(p.n)}</strong><small>${esc(p.b)}</small><b class="flag ${mine(p.id).own ? "ok" : ""}">${i ? `${say} to the ideal color` : say}</b></span>${pot(p)}</a></li>` : `<li class="row"><span class="rmain"><span class="seam"><i style="background:${want}"></i><i class="gap"></i></span><span class="rt"><strong>${say}</strong></span></span></li>`)).join("")}</ul>
+<div class="btns"><button class="btn pri" data-act="wh-use">Start a palette with these</button></div>${missing.length ? `<p class="lead" style="margin-top:16px">You own no ${missing.length > 1 ? missing.slice(0, -1).join(", ") + " or " + missing.at(-1) : missing[0]}.</p>` : ""}</div></div>`;
 }
 
 // ---------- near twins ----------
@@ -138,8 +160,9 @@ export function settings() {
   return head("Settings", { back: "#/" }) + `<h2 class="sh">Prime the app</h2><div class="primers" role="group" aria-label="App color">${sw.map(([k, l, c]) => `<button data-act="primer" data-v="${k}" aria-pressed="${pr === k}"><i style="background:${c}"></i>${l}</button>`).join("")}</div><p class="lead" style="margin-top:12px">Automatic is grey by day and black when your phone is in dark mode.</p>
 ${syncing()}
 <section><h2 class="sh">Import paints</h2><p class="lead">Coming from another paint app, such as paintRack? Bring your collection in from a CSV file.</p><div class="btns"><a class="btn" href="#/import">Import from another app</a></div></section>
+<section><h2 class="sh">Export to a spreadsheet</h2><p class="lead">Every paint you own or want, with counts, dates and notes. Opens in Excel, Google Sheets or Numbers, and this app can import it again.</p><div class="btns"><button class="btn" data-act="export-csv" data-v="all">Save as a spreadsheet</button></div></section>
 <section><h2 class="sh">Backup</h2><p class="lead">${Sy.account() ? "Your collection is synced, but a file of your own is a good extra copy." : "Your paints, models, guides, palettes and photos are saved only on this device. Save a backup file now and then, and use it to move to a new phone."}</p><div class="btns"><button class="btn pri" data-act="backup">Save a backup</button><button class="btn" data-act="restore">Restore from a backup</button></div></section>
 <section><h2 class="sh">What's saved here</h2><p>${plural(Object.values(st.paints).filter((p) => p.own).length, "paint")}, ${plural(models().reduce((n, m) => n + total(m), 0), "model")}, ${plural(Object.keys(st.guides).length, "guide")} and ${plural(Object.keys(st.palettes).length, "palette")}. ${plural([st.palettes, st.guides, st.models].flatMap((o) => Object.values(o)).reduce((n, p) => n + p.photos.length, 0), "photo")}.</p></section>
-<section><h2 class="sh">About the colors</h2><p class="lead">The catalog has ${C.all().length.toLocaleString()} paints. On-screen colors are approximate. This is a personal hobby app and isn't connected to any of the paint brands or guide authors. <a class="link" href="pipeline/sources/README.md">Color data credits</a></p></section>`;
+<section><h2 class="sh">About the colors</h2><p class="lead">The catalog has ${C.all().length.toLocaleString()} paints. On-screen colors are approximate. Barcodes and stock come from hobby shops' public pages. This is a personal hobby app and isn't connected to any of the paint brands or guide authors. <a class="link" href="pipeline/sources/README.md">Color data credits</a></p></section>`;
 }
 export { finish };

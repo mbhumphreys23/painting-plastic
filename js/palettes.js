@@ -3,6 +3,8 @@ import { S, mine, palettes, palettePaints, paletteSteps, ROLES, SECTION_IDEAS } 
 import * as C from "./catalog.js";
 import { palCard } from "./paints.js";
 import { modelsWith, recipe } from "./store.js";
+import * as Tm from "./timer.js";
+import { view as spinView } from "./spin.js";
 import { $, esc, icon, pot, chip, strip, finish, head, searchBox, empty, plural, rows, openSheet } from "./ui.js";
 import { photoURL } from "./store.js";
 import { ink } from "./color.js";
@@ -27,11 +29,11 @@ export function galleryList() {
 // One paint in a recipe. The swatch is the paint it calls for; if you don't own it, the right half is what you'd use.
 function part(rec, sec, st, i, n, fit) {
   const r = fit.get(st.p), p = r.p, m = mine(p.id), at = `data-sec="${sec.id}" data-id="${st.id}"`;
-  if (pv.edit) return `<li class="part"><span class="no">${n}</span><div class="editrow"><span class="nm">${chip(p)}${esc(p.n)}</span><select data-ch="step-role" ${at} aria-label="How ${esc(p.n)} is used">${ROLES.map((x) => `<option ${x === st.role ? "selected" : ""}>${x}</option>`).join("")}</select><span class="mv"><button class="ib" data-act="step-up" ${at} aria-label="Move ${esc(p.n)} up" ${i ? "" : "disabled"}>${icon("up")}</button><button class="ib" data-act="step-x" ${at} aria-label="Remove ${esc(p.n)}">${icon("trash")}</button></span><input class="in" data-in="step-note" ${at} value="${esc(st.note || "")}" placeholder="Note: thinned, mixed 2:1, recesses only…" maxlength="200" aria-label="Note for ${esc(p.n)}"></div></li>`;
+  if (pv.edit) return `<li class="part"><span class="no">${n}</span><div class="editrow"><span class="nm">${chip(p)}${esc(p.n)}</span><select data-ch="step-role" ${at} aria-label="How ${esc(p.n)} is used">${ROLES.map((x) => `<option ${x === st.role ? "selected" : ""}>${x}</option>`).join("")}</select><span class="mv"><button class="ib" data-act="step-up" ${at} aria-label="Move ${esc(p.n)} up" ${i ? "" : "disabled"}>${icon("up")}</button><button class="ib" data-act="step-x" ${at} aria-label="Remove ${esc(p.n)}">${icon("trash")}</button></span><input class="in" data-in="step-note" ${at} value="${esc(st.note || "")}" placeholder="Note: thinned, mixed 2:1, recesses only…" maxlength="200" aria-label="Note for ${esc(p.n)}">${st.ph ? `<div class="btns" style="margin:0;grid-column:1/-1"><button class="btn sm" data-act="step-photo" data-rec="${rec.id}" ${at}>${icon("camera")}Change step photo</button><button class="btn sm" data-act="step-photo-x" data-rec="${rec.id}" ${at}>Remove it</button></div>` : ""}</div></li>`;
   const sw = r.state === "own" ? `<span class="sw"><i style="background:${finish(p)}"></i></span>` : `<span class="sw"><i style="background:${finish(p)}"></i>${r.use ? `<i style="background:${finish(r.use)}"></i>` : `<i class="gap"></i>`}</span>`;
   const foot = p.gone ? "" : r.state === "own" ? `<b class="flag ${m.low ? "low" : "ok"}">${m.low ? "Running low" : `${icon("check")}In your inventory`}</b>` : "";
   const alt = r.state === "own" ? "" : `<button class="instead ${r.use ? "" : "miss"}" data-act="swap" data-rec="${rec.id}" data-id="${st.id}">${r.use ? `${pot(r.use)}<span class="rt"><small>Use yours instead</small><strong>${esc(r.use.n)}</strong><b class="flag">${C.closeness(r.d)}</b></span>` : `<span class="rt"><strong>${m.wish ? "Missing, on your wishlist" : "Missing"}</strong><small>No good match in your inventory</small></span>`}<span class="more">${r.use ? "Change" : "Options"}</span></button>`;
-  return `<li class="part ${st.done ? "isdone" : ""}"><button class="no" data-act="step-done" ${at} aria-pressed="${!!st.done}" aria-label="Step ${n}, ${esc(p.n)}: ${st.done ? "done" : "mark as done"}">${st.done ? icon("check") : n}</button><div class="pcard"><a class="pmain" href="#/paint/${encodeURIComponent(p.id)}">${sw}<span class="rt"><span class="role">${esc(st.role)}</span><strong>${esc(p.n)}</strong><small>${esc([p.b, p.r === p.b ? "" : p.r].filter(Boolean).join(", "))}</small>${st.note ? `<em>${esc(st.note)}</em>` : ""}${foot}</span>${pot(p)}</a>${alt}</div></li>`;
+  return `<li class="part ${st.done ? "isdone" : ""}"><button class="no" data-act="step-done" ${at} aria-pressed="${!!st.done}" aria-label="Step ${n}, ${esc(p.n)}: ${st.done ? "done" : "mark as done"}">${st.done ? icon("check") : n}</button>${st.ph ? "" : `<button class="ib stepcam" data-act="step-photo" data-rec="${rec.id}" ${at} aria-label="Add a photo of step ${n}, ${esc(p.n)}">${icon("camera")}</button>`}<div class="pcard"><a class="pmain" href="#/paint/${encodeURIComponent(p.id)}">${sw}<span class="rt"><span class="role">${esc(st.role)}</span><strong>${esc(p.n)}</strong><small>${esc([p.b, p.r === p.b ? "" : p.r].filter(Boolean).join(", "))}</small>${st.note ? `<em>${esc(st.note)}</em>` : ""}${foot}</span>${pot(p)}</a>${st.ph ? `<button class="stepshot" data-act="zoom" data-ph="${esc(st.ph)}" aria-label="Photo of step ${n}, ${esc(p.n)}, open larger"><img data-ph="${esc(st.ph)}" alt=""></button>` : ""}${alt}</div></li>`;
 }
 export function recipeParts(p) {
   const fit = C.matchSteps(paletteSteps(p));
@@ -41,7 +43,7 @@ export function recipeParts(p) {
 export function palette(id) {
   const p = S().palettes[id]; if (!p) return head("Palette not found", { back: "#/palettes" });
   const ids = palettePaints(p), ps = ids.map(C.paint), missing = ps.filter((x) => !mine(x.id).own && !x.gone), steps = paletteSteps(p), done = steps.filter((s) => s.done).length, toBuy = missing.filter((x) => !mine(x.id).wish);
-  const right = pv.edit ? `<button class="btn pri" data-act="p-edit">Done</button>` : `<button class="ib" data-act="p-share" data-id="${id}" aria-label="Share as a picture">${icon("share")}</button><button class="btn" data-act="p-edit">${icon("edit")}Edit</button>`;
+  const right = pv.edit ? `<button class="btn pri" data-act="p-edit">Done</button>` : `<button class="ib" data-act="p-send" data-id="${id}" aria-label="Share this palette">${icon("share")}</button><button class="btn" data-act="p-edit">${icon("edit")}Edit</button>`;
   let h = head("", { back: "#/palettes", right });
   let left = `<div class="big">${p.photos.length ? p.photos.map((ph, i) => `<button data-act="zoom" data-ph="${ph}" aria-label="Photo ${i + 1} of ${p.photos.length}, open larger"><span class="shot"><img data-ph="${ph}" alt=""></span></button>`).join("") : `<button class="nophoto" data-act="p-photo" data-id="${id}">${icon("camera")}Add a photo of what you painted</button>`}</div>${ps.length ? `<div class="pstrip strip">${ps.map((x) => `<i style="background:${finish(x)}"></i>`).join("")}</div>` : ""}<div class="under">`;
   if (pv.edit) {
@@ -53,13 +55,14 @@ export function palette(id) {
     left += `<h1>${esc(p.name || "Untitled palette")}</h1><p class="meta">${esc([p.kit, STATUS.find((s) => s[0] === p.status)[1]].filter(Boolean).join(", "))}</p>`;
     if (ps.length) left += `<p class="have"><span>${missing.length ? `You have ${ps.length - missing.length} of ${ps.length} paints` : ps.length === 1 ? "You have this paint" : `You have all ${ps.length} paints`}</span>${toBuy.length ? `<button class="link" data-act="p-wish" data-id="${id}">Add ${toBuy.length === 1 ? "the missing one" : `the missing ${toBuy.length}`} to my wishlist</button>` : ""}</p>${done ? `<p class="meta">${done} of ${plural(steps.length, "step")} done. <button class="link" data-act="p-reset" data-id="${id}">Start over</button></p>` : ""}`;
     if (p.notes) left += `<p class="notes" style="margin-top:14px">${esc(p.notes)}</p>`;
-    left += `<div class="btns">${p.photos.length ? `<button class="btn" data-act="pick-photo" data-id="${id}">${icon("drop")}Find paints from the photo</button>` : ""}<button class="btn" data-act="p-photo" data-id="${id}">${icon("camera")}Add photos</button></div>`;
+    left += `<div class="btns">${p.photos.length ? `<button class="btn" data-act="pick-photo" data-id="${id}">${icon("drop")}Find paints from the photo</button>` : ""}<button class="btn" data-act="p-photo" data-id="${id}">${icon("camera")}Add photos</button>${spinButton(p)}</div>${Tm.box(p)}${p.spin ? spinView(p.spin) : ""}`;
   }
   const ms = modelsWith(id), from = p.guide && S().guides[p.guide];
   if (!pv.edit && (ms.length || from)) left += `<p class="meta">${from ? `From the guide <a class="link" href="#/guide/${from.id}">${esc(from.name)}</a>. ` : ""}${ms.length ? `Used for ${ms.map((m) => `<a class="link" href="#/model/${m.id}">${esc(m.name)}</a>`).join(", ")}.` : ""}</p>`;
   return h + `<div class="split"><div class="stick">${left}</div></div><div>${recipeParts(p)}<div class="btns"><button class="btn" data-act="sec-add" data-id="${id}">${icon("plus")}Add another part</button></div></div></div>`;
 }
 
+export const spinButton = (x) => `<button class="btn" data-act="spin" data-id="${x.id}">${icon("spin")}${x.spin ? "Change 360° view" : "Make a 360° view"}</button>`;
 export function sectionSheet(p) {
   const have = new Set(p.sections.map((s) => s.name));
   openSheet(`<h2 id="sheetT">Which part?</h2><div class="btns">${SECTION_IDEAS.filter((x) => !have.has(x)).map((x) => `<button class="btn" data-act="sec-new" data-id="${p.id}" data-v="${x}">${x}</button>`).join("")}</div><form id="secForm" data-id="${p.id}" style="margin-top:18px"><label class="f"><span>Or name it yourself</span><input class="in" name="v" maxlength="40" required></label><button class="btn pri">Add part</button></form>`);

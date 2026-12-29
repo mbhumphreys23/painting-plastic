@@ -1,15 +1,16 @@
 // Small building blocks shared by every screen.
 import { shade, ink } from "./color.js";
 import { TYPES, paint } from "./catalog.js";
-import { mine, photoURL } from "./store.js";
+import { bottles, mine, photoURL } from "./store.js";
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 export const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 
 const P = {
+  stats: "M5 20v-7M12 20V5M19 20v-11M3.5 20h17", scan: "M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M8 9v6M11 9v6M13.5 9v6M16.5 9v6", box: "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8", play: "M8 5.5v13l10.5-6.5z", stop: "M7 7h10v10H7z", spin: "M4 12c0-2 3.5-3.5 8-3.5s8 1.5 8 3.5-3.5 3.5-8 3.5M14.5 13 12 15.5l2.5 2.5", book: "M6 4h12v16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 4v16M11 8h4", dense: "M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z", cart: "M3 5h2.5l2 10h10l2-7.5H6.5M9 19h.01M16.5 19h.01",
   guides: "M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20",
-  eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z", hidden: "M4 4l16 16M9 6.1A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.6M6 7.7A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 3.6-.7", undo: "M8.5 5 4 9.5 8.5 14M4 9.5h10a5.5 5.5 0 0 1 0 11h-3", lasso: "M12 4c5 0 8.5 2.4 8.5 5.5S17 15 12 15s-8.5-2.4-8.5-5.5S7 4 12 4zM7 14c-1.5 1-1.5 3 .5 3.500s2.500 2 1 3.500",
+  eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z", hidden: "M4 4l16 16M9 6.1A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.6M6 7.7A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 3.6-.7", undo: "M8.5 5 4 9.5 8.5 14M4 9.5h10a5.5 5.5 0 0 1 0 11h-3", lasso: "M12 4c5 0 8.5 2.4 8.5 5.5S17 15 12 15s-8.5-2.4-8.5-5.5S7 4 12 4zM7 14c-1.5 1-1.5 3 .5 3.5s2.5 2 1 3.5",
   models: "M12 3.5c-4 0-6.5 2.7-6.5 6.5v4l2 1.5V19h9v-3.5l2-1.5v-4c0-3.8-2.5-6.5-6.5-6.5zM8 11h8M12 11v4", minus: "M5 12h14", out: "M10 5H5v14h14v-5M14 4.5h5.5V10M19 5l-8.5 8.5",
   shelf: "M4 4v16M20 4v16M4 11h16M4 19h16M8 11V7h3.5v4M12.5 19v-4H16v4",
   home: "M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z",
@@ -64,7 +65,7 @@ export function fillPhotos(el = document) {
 const SAID = { wash: /shade|wash/i, air: /air/i, contrast: /contrast|speed|quick|xpress/i, layer: /layer|tone pro/i, standard: /./ };
 const typeOf = (p) => ((SAID[p.t] || new RegExp(TYPES[p.t] || "$", "i")).test(p.r || "") ? "" : TYPES[p.t]);
 export const sub = (p) => [p.b, p.r === p.b ? "" : p.r, typeOf(p)].filter(Boolean).map(esc).join(", ");
-export const flag = (p) => { const m = mine(p.id); return m.low ? `<b class="flag low">Running low</b>` : m.own ? "" : m.wish ? `<b class="flag">On wishlist</b>` : ""; };
+export const flag = (p) => { const m = mine(p.id); const n = bottles(p.id); return m.low ? `<b class="flag low">Running low${n > 1 ? `, ${n} bottles` : ""}</b>` : n > 1 ? `<b class="flag">${n} bottles</b>` : m.own ? "" : m.wish ? `<b class="flag">On wishlist</b>` : ""; };
 
 export function row(p, { tick = false, extra = "", act = "" } = {}) {
   const m = mine(p.id);

@@ -22,6 +22,7 @@ UA = {"User-Agent": "Mozilla/5.0 (paint catalog refresh)"}
 SIZE = 288
 
 AP, P3, MIL, GN, WG, TI = "thearmypainter.com", "warmachine.gg", "shop.millenniumgames.com", "gnomishbazaar.com", "www.wargamesusa.com", "tistaminis.com"
+MIE = "mierce-miniatures.com"
 SKIP = re.compile(r"\bset\b|bundle|\bpack\b|brush set|\bmega\b|\(\d+ colors\)|marker|sponge|freeze warning|varnish, 100|\b200 ?ml|apron|mug\b|\bbox\b| ork skin$|^historical: wwii|vol\. \d", re.I)
 
 # Each rule: shop, collection, brand, title pattern (n = name, c = code), range, type, photo crop, where to read the color.
@@ -81,6 +82,11 @@ rule(TI, "vallejo-1", "vallejo", r"Mecha Colour Paint (?!Primer)(?P<n>.+?)" + C,
 rule(TI, "vallejo-1", "vallejo", r"True Metallic (?P<n>.+? (?:Base|Light|Shade|Airbrush))$", "True Metallic Metal", "metallic")
 rule(TI, "vallejo-1", "vallejo", r"Hobby Primer (?P<n>.+?)(?: New)?$", "Hobby Paint", "spray")
 rule(TI, "vallejo-1", "vallejo", r"Surface Primer Acrylic- ?(?P<n>.+?) 60ml", "Surface Primer", "primer")
+
+# Gnomish Bazaar has the newer Vallejo paints the shop above doesn't, Mierce the Squidmar range.
+for coll, name, pre, typ in (("vallejo-model-color", "Model Color", "70", "standard"), ("vallejo-game-color", "Game Color", "72", "standard"), ("vallejo-game-air", "Game Air", "76", "air")):
+    rule(GN, coll, "vallejo", rf"^Vallejo {name}: (?P<n>.+?) \((?P<c>{pre}\.\d+)\)", name, typ)
+rule(MIE, "all-hobby-brands", "vallejo", r"^Vallejo Squidmar Color (?P<n>.+?)(?<! Set)$", "Squidmar Color", "standard", "dark", "bottle")
 
 SPELL = ((r"\barmor\b", "armour"), (r"\bgray", "grey"), (r"aluminum", "aluminium"), (r"\bmatte\b", "matt"), (r"flour", "fluor"), (r"turqoise", "turquoise"), (r"vermillion", "vermilion"), (r"inmaculate", "immaculate"),
          (r"\boff white", "offwhite"), (r"fleshtone", "flesh tone"), (r"silvergrey", "silver grey"), (r"\bij([an])\b|\blj([an])\b", r"ij\1\2"), (r"tanker", "tank crew"), (r"[.']", ""))
@@ -248,6 +254,15 @@ def photo(r, prod):
         s = min(w, h)
         out = im.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2)).resize((SIZE, SIZE), Image.LANCZOS)
     else:
+        if c == "dark":  # a small bottle on black: clear everything black that touches the corner
+            from PIL import ImageDraw, ImageFilter
+            m = im.convert("L").point(lambda v: 255 if v > 10 else 0).filter(ImageFilter.MaxFilter(3))
+            ImageDraw.floodfill(m, (0, 0), 128)
+            m = m.point(lambda v: 0 if v == 128 else 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.7))
+            white = Image.new("RGB", im.size, "white")
+            white.paste(im, (0, 0), m)
+            out = square(trim(white))
+            return out, hx(region(out, 0.42, 0.4, 0.58, 0.45))
         out = trim(im)
         if c == "right" and out.width > out.height * 0.75:
             out = trim(im.crop((int(w * 0.52), 0, w, h)))
@@ -257,7 +272,7 @@ def photo(r, prod):
                 im.paste("white", (int(w * 0.82), 0, w, int(h * 0.2)))  # the maker's logo in the corner
                 out = trim(im.crop((int(w * 0.52), 0, w, h)))
             else:
-                col = hx(region(out, *(POT if r["brand"] == "citadel" else SPOTS[r["rng"]])))
+                col = hx(region(out, *(POT if r["brand"] == "citadel" else SPOTS.get(r["rng"], SPOTS["Game Color"]))))
         if r["rng"] == "Metal Color":  # the card shows a shiny highlight, the bottle shows the metal
             col = hx(region(out, 0.3, 0.92, 0.7, 0.96))
         out = square(out)
@@ -267,6 +282,8 @@ def photo(r, prod):
 
 
 def kind(r, n):
+    if r["rng"] == "Squidmar Color" and re.search(r" Ink$|^Fluorescent|Yellow", n):
+        return "ink" if n.endswith("Ink") else "standard"
     if r["typ"] in ("standard", "air", "layer", "base") and METAL.search(n) and not NOT_METAL.search(n):
         return "metallic"
     if r["brand"] == "twothincoats" and (n.endswith("Wash")):
@@ -287,6 +304,7 @@ def match(lists):
     cats = {b: json.loads((CAT / f"{b}.json").read_text()) for b in seed.BRANDS}
     by = {b: {(p["r"], key(p["n"])): p for p in c["items"]} for b, c in cats.items()}
     ids = {p["id"]: p for c in cats.values() for p in c["items"]}
+    coded = {(p["r"], p["c"]): p for p in cats["vallejo"]["items"] if p.get("c")}
     taken, todo = set(), []
     for r in R:
         for prod in lists[(r["shop"], r["coll"])]:
@@ -315,6 +333,10 @@ def match(lists):
                 e = by["vallejo"].get((r["rng"], k + "-ink"))
             if not e:  # same paint, punctuated differently ("Off-white" and "Off White")
                 e = ids.get(seed.pid(r["brand"], r["rng"], n))
+            code = m.groupdict().get("c") or (prod["variants"][0].get("sku") if r["rng"] == "Squidmar Color" else None)
+            if not e and r["brand"] == "vallejo" and (r["rng"], code) in coded:  # the same number under a new name: keep the paint, note the name
+                e = coded[(r["rng"], code)]
+                e["a"] = n
             new = e is None
             if new:
                 e = {"id": seed.pid(r["brand"], r["rng"], n), "n": n, "r": r["rng"], "t": kind(r, n)}
@@ -323,7 +345,6 @@ def match(lists):
             elif e.get("_seen"):
                 continue
             e["_seen"] = 1
-            code = m.groupdict().get("c")
             if code:
                 e["c"] = code
             e["u"] = f"https://{r['shop']}/products/{prod['handle']}"

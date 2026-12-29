@@ -45,6 +45,7 @@ const HEADS = {
   wish: ["wishlist", "wish list", "wish", "wanted", "want", "to buy", "shopping list"],
   low: ["running low", "low", "low stock", "restock"],
   status: ["status", "state", "list", "collection"],
+  opened: ["opened", "date opened", "opened on"],
   note: ["notes", "note", "comment", "comments"],
   hex: ["hex", "hex code", "hex color", "color hex", "rgb hex", "color", "color code"],
 };
@@ -66,12 +67,12 @@ export function readRows(text) {
     const st = get(r, "status"), hex = get(r, "hex"), wish = col.wish != null && !no(get(r, "wish")) || /wish|want|to buy/i.test(st);
     const low = col.low != null && !no(get(r, "low")) || /\blow\b|restock/i.test(st), out = /not owned|don.?t (own|have)|used up|empty/i.test(st);
     const own = low || (col.own != null && (ownFilled || get(r, "own")) ? !no(get(r, "own")) : !wish && !out && !(col.status != null && st && no(st)));
-    return { name: get(r, "name"), brand: get(r, "brand"), range: get(r, "range"), code: get(r, "code"), note: get(r, "note"), hex: isHex(hex) ? "#" + hex.replace("#", "").toUpperCase() : "", count: Math.floor(Number(get(r, "own"))) || 1, own, wish: wish && !own, low };
+    return { name: get(r, "name"), brand: get(r, "brand"), range: get(r, "range"), code: get(r, "code"), note: get(r, "note").replace(/^'(?=[=+@-])/, ""), opened: /^\d{4}-\d\d-\d\d$/.test(get(r, "opened")) ? get(r, "opened") : "", hex: isHex(hex) ? "#" + hex.replace("#", "").toUpperCase() : "", count: Math.floor(Number(get(r, "own"))) || 1, own, wish: wish && !own, low };
   });
 }
 
 // ---------- pairing with the catalog ----------
-const BRANDS = [["citadel", /citadel|games workshop|warhammer|^gw$/], ["armypainter", /army painter|warpaint|speedpaint/], ["vallejo", /vallejo/], ["proacryl", /pro ?acryl|monument/], ["twothincoats", /two thin coats|duncan rhodes|^ttc$/], ["ak", /^ak\b/], ["p3", /\bp3\b|privateer/]];
+const BRANDS = [["citadel", /citadel|games workshop|warhammer|^gw$/], ["armypainter", /army painter|warpaint|speedpaint/], ["vallejo", /vallejo/], ["proacryl", /pro ?acryl|monument/], ["twothincoats", /two thin coats|duncan rhodes|^ttc$/], ["ak", /^ak\b/], ["scale75", /scale ?(75|color)/], ["reaper", /reaper/], ["greenstuff", /green stuff/], ["turbodork", /turbo ?dork/], ["kimera", /kimera/], ["warcolours", /warcolou?rs/], ["foundry", /foundry/], ["coatdarms", /coat d ?arms/], ["tamiya", /tamiya/], ["ammo", /\bammo\b|\bmig\b/], ["p3", /\bp3\b|privateer/]];
 export const brandKey = (s) => BRANDS.find(([, re]) => re.test(flat(s).replace(/[^a-z0-9]+/g, " ").trim()))?.[0];
 // The Army Painter reuses names across ranges, and the product code says which range it is.
 const CODES = [[/^wp1\d{3}/, "Warpaints"], [/^wp2\d{3}/, "Speedpaint"], [/^wp3\d{3}/, "Warpaints Fanatic"], [/^aw\d/, "Warpaints Air"]];

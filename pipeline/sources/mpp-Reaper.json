@@ -1,0 +1,3061 @@
+[
+  {
+    "name": "Clear Magenta",
+    "hex": "#E2017B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Punk Rock Pink",
+    "hex": "#C80E73",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Thuvian Sun Orchid",
+    "hex": "#E21E8E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Blush Pink",
+    "hex": "#FD42AD",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Runic Glow",
+    "hex": "#E759A1",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Violet Red",
+    "hex": "#92335B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Royal Purple",
+    "hex": "#840053",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Tendril Pink",
+    "hex": "#F498C1",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Milani Rose",
+    "hex": "#F8B9D4",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Braaaains Pink",
+    "hex": "#C881A3",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Violet Red",
+    "hex": "#611E47",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Monarch Purple",
+    "hex": "#4D0036",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Regal Purple",
+    "hex": "#2E001D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Burgundy Wine",
+    "hex": "#462035",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Sorcerous Mist",
+    "hex": "#B98DA4",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Arclord Purple",
+    "hex": "#AC4398",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Seugathi Purple",
+    "hex": "#873276",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Violet Shadow",
+    "hex": "#440039",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Witchcraft Purple",
+    "hex": "#8B4D7C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Eldritch Purple",
+    "hex": "#92278F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Runic Purple",
+    "hex": "#6F3366",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Elf Shadow",
+    "hex": "#463440",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Pharasma Purple",
+    "hex": "#90419A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Purple",
+    "hex": "#5F0D7B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Amethyst Purple",
+    "hex": "#9E7DAA",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Drow Silver",
+    "hex": "#9884A0",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Imperial Purple",
+    "hex": "#634871",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Nightshade Purple",
+    "hex": "#26192D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Styx Purple",
+    "hex": "#200434",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Gem Purple",
+    "hex": "#47286E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Azlanti Violet",
+    "hex": "#472E8C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Malvernian Purple",
+    "hex": "#37266A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Icy Violet",
+    "hex": "#7F77A8",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Ghoul Violet",
+    "hex": "#6660AA",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Kraken Purple",
+    "hex": "#B8B4D9",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Sparkling Amethyst",
+    "hex": "#B2AFCA",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Nightsky Indigo",
+    "hex": "#3D3860",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Sunset Purple",
+    "hex": "#5961B2",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Blue",
+    "hex": "#334496",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Desna Blue",
+    "hex": "#4D60AC",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Violet Light",
+    "hex": "#162874",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Sapphire Blue",
+    "hex": "#29458F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Twilight",
+    "hex": "#080C27",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Twilight Purple",
+    "hex": "#213165",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Denim Blue",
+    "hex": "#001C5B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Void Blue",
+    "hex": "#021B54",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Nightmare Black",
+    "hex": "#080F1F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Twilight Blue",
+    "hex": "#384963",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dragon Blue",
+    "hex": "#086CB7",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Coal Black",
+    "hex": "#202835",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Andoran Blue",
+    "hex": "#0171BB",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Ezren Blue",
+    "hex": "#0171BB",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Ultramarine Highlight",
+    "hex": "#0175BE",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Oceanic Blue",
+    "hex": "#005490",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Snow Shadow",
+    "hex": "#7F93AC",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Cyan Blue",
+    "hex": "#0288D1",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Brilliant Blue",
+    "hex": "#02578E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Ritterlich Blue",
+    "hex": "#003760",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Ultramarine Blue",
+    "hex": "#014D7E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "True Blue",
+    "hex": "#007CBA",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Ultramarine Shadow",
+    "hex": "#00223D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Sparkling Blue",
+    "hex": "#A8B9C9",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Templar Blue",
+    "hex": "#314659",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Black Ink",
+    "hex": "#001121",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Sky Blue",
+    "hex": "#4BA3D5",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Gunmetal Blue",
+    "hex": "#13374F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Tropical Blue",
+    "hex": "#0275A2",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Morning-After Blues",
+    "hex": "#00739F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Marid Blue",
+    "hex": "#01A8DF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Heather Blue",
+    "hex": "#537B95",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Liner",
+    "hex": "#011422",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Glacial Mist",
+    "hex": "#618095",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Breonne Blue",
+    "hex": "#01273C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Soft Blue",
+    "hex": "#124560",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Frosty Blue",
+    "hex": "#6ED0F7",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Glacier Blue",
+    "hex": "#549BB9",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Frost Blue",
+    "hex": "#8CC2DA",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Ocean",
+    "hex": "#1C3947",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Flame",
+    "hex": "#D4EEFB",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Ashen Blue",
+    "hex": "#557E90",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Hobgoblin Blue",
+    "hex": "#6BA2B7",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Akata Blue",
+    "hex": "#A5C5D2",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Irrisen Blue",
+    "hex": "#CCE8F3",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Marine Teal",
+    "hex": "#025E6D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Emerald Green",
+    "hex": "#85B9C4",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Moonstone Blue",
+    "hex": "#B8D5DB",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Light Blue",
+    "hex": "#72DAE5",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Surf Aqua",
+    "hex": "#64B3BA",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Ice Devil Blue",
+    "hex": "#8CD3D9",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Turquoise",
+    "hex": "#005B5C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Grindylow Blue",
+    "hex": "#00B4A9",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Siren's Song",
+    "hex": "#41B5AC",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Spectral Glow",
+    "hex": "#58B9AE",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Military Blue",
+    "hex": "#13514C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Copper Verdigris",
+    "hex": "#6BC4AE",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Phantom Glow",
+    "hex": "#01AD87",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Highland Moss",
+    "hex": "#3D504A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Grass Green",
+    "hex": "#067A55",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Lichen",
+    "hex": "#7D978C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Tian Xia Jade",
+    "hex": "#00955E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Jade Green",
+    "hex": "#05AD62",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "LED Blue",
+    "hex": "#76D9A0",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Boggard Green",
+    "hex": "#A7BBB0",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Elven Green",
+    "hex": "#264033",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Forest Green",
+    "hex": "#004528",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Leaf Green",
+    "hex": "#168944",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Green",
+    "hex": "#049F3A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Green",
+    "hex": "#35B44B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Mint Green",
+    "hex": "#81FE80",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Viper Green",
+    "hex": "#008F37",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Brilliant Green",
+    "hex": "#01642D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Lini Green",
+    "hex": "#40AF49",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Pine Green",
+    "hex": "#005929",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Turf Green",
+    "hex": "#28813F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Jungle Moss",
+    "hex": "#27372D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Christmas Wreath",
+    "hex": "#29743B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dragon Green",
+    "hex": "#023B1B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Moth Green",
+    "hex": "#6BBF29",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Naga Green",
+    "hex": "#438837",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Maggot White",
+    "hex": "#DDFFDE",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Black Green",
+    "hex": "#011F07",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Ancient Oak",
+    "hex": "#002106",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Alien Goo",
+    "hex": "#B6FF00",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Cats-Eye Green",
+    "hex": "#5A9541",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Green Liner",
+    "hex": "#152A17",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Muddy Olive",
+    "hex": "#407036",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Shadow Green",
+    "hex": "#29610A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Adonese Green",
+    "hex": "#1F4C11",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Alchemical Green",
+    "hex": "#91C964",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Neon Yellow",
+    "hex": "#CBFF17",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Wilderness Green",
+    "hex": "#173708",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Jungle Mist",
+    "hex": "#97AF8F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Green",
+    "hex": "#729656",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Meadow Green",
+    "hex": "#6B933B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "IMEF Olive",
+    "hex": "#3C5C09",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Goblin Green",
+    "hex": "#799C48",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Dungeon Slime",
+    "hex": "#BAD874",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Olive",
+    "hex": "#A5B58E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Yellow",
+    "hex": "#F9F404",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Military Green",
+    "hex": "#445020",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Lemon Yellow",
+    "hex": "#F8ED1F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Lone Star Leather",
+    "hex": "#575E00",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dirty Bone",
+    "hex": "#9DA14D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Camouflage Green",
+    "hex": "#8C8D27",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Canary Yellow",
+    "hex": "#F8E002",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Hodag Green",
+    "hex": "#6E702F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Ghoul Skin",
+    "hex": "#909473",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Moldy Skin",
+    "hex": "#B7B87F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Graveyard Bone",
+    "hex": "#C5C483",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Troll Hide",
+    "hex": "#555205",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Saffron",
+    "hex": "#FEDD2C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Splintered Bone",
+    "hex": "#DAD9A9",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab",
+    "hex": "#5C5602",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "NMM Gold Highlight",
+    "hex": "#FDDC43",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Bloodless Skin",
+    "hex": "#D2CF9A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Gnoll Pelt",
+    "hex": "#978C3C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Mold",
+    "hex": "#FCF8C8",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Reliquary Gold",
+    "hex": "#A89E57",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Medusa Green",
+    "hex": "#A19857",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Calistria Yellow",
+    "hex": "#F8D44A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Worn Olive",
+    "hex": "#837417",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Skin Highlight",
+    "hex": "#F1D45F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Blonde",
+    "hex": "#F2E294",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Vampiric Shadow",
+    "hex": "#A1A08B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "New Gold",
+    "hex": "#E8C543",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Candlelight Yellow",
+    "hex": "#FFCB05",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Orc Skin",
+    "hex": "#898770",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Swamp Green",
+    "hex": "#2A2400",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Skin Highlight",
+    "hex": "#BEA551",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Glow",
+    "hex": "#FFD664",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Sun Yellow",
+    "hex": "#F7C027",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Cairn Stone",
+    "hex": "#D1C392",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Keleshite Gold",
+    "hex": "#BD9E44",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Buckskin Pale",
+    "hex": "#DCB85A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Osirian Sand",
+    "hex": "#F4E4B1",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Palomino Gold",
+    "hex": "#BB962E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Creamy Ivory",
+    "hex": "#E9D8A4",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki Highlight",
+    "hex": "#DBD5BD",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Vampiric Highlight",
+    "hex": "#E9E2C8",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Antique Gold",
+    "hex": "#D0B161",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Bathalian Chitin",
+    "hex": "#E7BD59",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Yellow",
+    "hex": "#F7B717",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Aged Pewter",
+    "hex": "#575036",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Faded Khaki",
+    "hex": "#BB9123",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Rotting Wood",
+    "hex": "#554921",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Muddy Soil",
+    "hex": "#1B1603",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Yellowed Ivory",
+    "hex": "#D3BD84",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dragon Bronze",
+    "hex": "#9F8D5B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Clockwork Brass",
+    "hex": "#B8A471",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Blonde Highlight",
+    "hex": "#F2C260",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Shadow",
+    "hex": "#4A3901",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Aged Bone",
+    "hex": "#E1D7BC",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Sarenrae Yellow",
+    "hex": "#FEBD3F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Sophie Champagne",
+    "hex": "#EBD5A3",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Skin",
+    "hex": "#A97F1D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Uniform Brown",
+    "hex": "#6A4F00",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Ogre Skin",
+    "hex": "#F2AF2A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Terran Khaki",
+    "hex": "#C7BA9A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Green Ochre",
+    "hex": "#9B7419",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Skeleton Bone",
+    "hex": "#D8D1BF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Saffron Sunset",
+    "hex": "#EEA501",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Tarnished Brass",
+    "hex": "#513B01",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Old Bronze",
+    "hex": "#332910",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "NMM Gold Base",
+    "hex": "#D59728",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Vampiric Skin",
+    "hex": "#D0C4AC",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki Shadow",
+    "hex": "#B4A07B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Amber Gold",
+    "hex": "#CEA35E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Lantern Yellow",
+    "hex": "#F8A517",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Fair Highlights",
+    "hex": "#F4E6CC",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Bronzed Skin Highlight",
+    "hex": "#E5A23A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Stained Ivory",
+    "hex": "#C7A369",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Sandy Brown",
+    "hex": "#B88532",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dragon Gold",
+    "hex": "#C59448",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Polished Bone",
+    "hex": "#ECE1CD",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Kyonin Beige",
+    "hex": "#F3DAB2",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Valeros Gold",
+    "hex": "#A4834E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Skin Shadow",
+    "hex": "#745213",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "NMM Gold Shadow",
+    "hex": "#8C6627",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Highlight",
+    "hex": "#F2CE9A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Bugbear Fur",
+    "hex": "#D8A053",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Stone",
+    "hex": "#9B7E52",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Sand",
+    "hex": "#C5B49A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Skin",
+    "hex": "#ECAB59",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Heartwood Brown",
+    "hex": "#C58835",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Bone Shadow",
+    "hex": "#D6C6AF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Blonde Hair",
+    "hex": "#D78D2E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Sand",
+    "hex": "#8A693C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Driftwood Brown",
+    "hex": "#A47E4D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Maiden Flesh",
+    "hex": "#F1DFC7",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Shadow",
+    "hex": "#BD9564",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Stark Naked",
+    "hex": "#FDC78B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Golden Skin",
+    "hex": "#D2AD81",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Hearth Fire",
+    "hex": "#F7941D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Rich Leather",
+    "hex": "#7A592E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Marigold Yellow",
+    "hex": "#EE922B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Woodland Brown",
+    "hex": "#A17036",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Tanned Leather",
+    "hex": "#B78349",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Fair Shadow",
+    "hex": "#E7BE92",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Basic Dirt",
+    "hex": "#58442B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Caucasian Flesh",
+    "hex": "#E6B17B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Ginger Cookie",
+    "hex": "#C69B6E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dwarven Gold",
+    "hex": "#A96617",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Chestnut Gold",
+    "hex": "#986A39",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Polished Leather",
+    "hex": "#9B6326",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Fair Skin",
+    "hex": "#F1D2B3",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Cursed Gold",
+    "hex": "#B16B23",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Explosion Orange",
+    "hex": "#DE7C1B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Suntan Flesh",
+    "hex": "#B26D2A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Brevoy Copper",
+    "hex": "#A7815D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Youthful Flesh",
+    "hex": "#FCBD88",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Shield Brown",
+    "hex": "#7D5329",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Highlight Orange",
+    "hex": "#E27812",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Sepia Liner",
+    "hex": "#4F3212",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Alien Flesh",
+    "hex": "#A0866D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Woodstain Brown",
+    "hex": "#573F27",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Turkey Brown",
+    "hex": "#764C24",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Tanned Highlight",
+    "hex": "#D2A681",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Leather Brown",
+    "hex": "#A5754D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Scholar Flesh",
+    "hex": "#E4B895",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Kellid Tan",
+    "hex": "#D0A787",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Ancient Bronze",
+    "hex": "#AE805C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Ruddy Flesh",
+    "hex": "#7B4F2A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Orange",
+    "hex": "#E18749",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Muddy Brown",
+    "hex": "#432E1B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Earth Brown",
+    "hex": "#785336",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Warrior Flesh",
+    "hex": "#AB754F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Sunrise Orange",
+    "hex": "#F37022",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Fireball Orange",
+    "hex": "#EF6F24",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Fire Orange",
+    "hex": "#EA712C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Barbarian Flesh",
+    "hex": "#A96A41",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Sepia Wash",
+    "hex": "#2F1F12",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Highlights",
+    "hex": "#422B19",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Bronzed Skin",
+    "hex": "#D05E17",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Orange Brown",
+    "hex": "#C85B16",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Charred Brown",
+    "hex": "#261609",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Tanned Skin",
+    "hex": "#BC8D6F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Ink",
+    "hex": "#612C00",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Harvest Brown",
+    "hex": "#8E3E01",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Cavalier Orange",
+    "hex": "#F2682A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Saddle Brown",
+    "hex": "#583924",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Coppery Orange",
+    "hex": "#D3A083",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Flesh",
+    "hex": "#FED2B9",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Goblin Skin",
+    "hex": "#B0582A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Bronze",
+    "hex": "#D09170",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Blonde Shadow",
+    "hex": "#A74100",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "New Copper",
+    "hex": "#F7966B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Ruby Red",
+    "hex": "#EDB091",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Lava Orange",
+    "hex": "#DE5622",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Rosy Highlight",
+    "hex": "#E8BBA4",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Carrottop Red",
+    "hex": "#C14917",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Tanned Shadow",
+    "hex": "#A3755E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Numeria Rust",
+    "hex": "#C15026",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Volcanic Orange",
+    "hex": "#E24920",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Intense Brown",
+    "hex": "#8D3102",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Redstone Highlight",
+    "hex": "#A85837",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Oiled Leather",
+    "hex": "#965336",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Holly Berry",
+    "hex": "#EE4423",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Scorched Metal",
+    "hex": "#975F46",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Bronzed Skin Shadow",
+    "hex": "#A63201",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dragon Copper",
+    "hex": "#B97F67",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Nut Brown",
+    "hex": "#492D1F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Red Neon Glow",
+    "hex": "#F2674A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Taldan Pink",
+    "hex": "#E2B7A6",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Magma Red",
+    "hex": "#DB3A28",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Fresh Blood",
+    "hex": "#BE0000",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Tarnished Copper",
+    "hex": "#96381F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Cinnamon Red",
+    "hex": "#9F270E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Rach Red",
+    "hex": "#BD0004",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Brilliant Red",
+    "hex": "#EC202B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Mwangi Brown",
+    "hex": "#663B2B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Skin Shadow",
+    "hex": "#DE8871",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Clear Red",
+    "hex": "#E00024",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Shoanti Sienna",
+    "hex": "#BA6954",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Phoenix Red",
+    "hex": "#D23830",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Rosy Shadow",
+    "hex": "#CF9685",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Kobold Scale",
+    "hex": "#812B1A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Russet Brown",
+    "hex": "#531000",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Auburn Shadow",
+    "hex": "#81301F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Seoni Scarlet",
+    "hex": "#EF3743",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Gnome Flesh",
+    "hex": "#D79483",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Clotted Red",
+    "hex": "#890101",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Wash",
+    "hex": "#74483B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Redstone",
+    "hex": "#7E392A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Carnage Red",
+    "hex": "#B10F1E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Rosy Skin",
+    "hex": "#ECAE9F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Red Ink",
+    "hex": "#780001",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Heraldic Red",
+    "hex": "#97161A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Gory Red",
+    "hex": "#790206",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Bloodstain Red",
+    "hex": "#680001",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Blackened Brown",
+    "hex": "#5D0501",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Rust Brown",
+    "hex": "#B24A41",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Merisiel Red",
+    "hex": "#C32033",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Ruddy Leather",
+    "hex": "#6A342A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Crimson Red",
+    "hex": "#711313",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Walnut Brown",
+    "hex": "#460000",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Minotaur Hide",
+    "hex": "#77453C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh Wash",
+    "hex": "#A44B45",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Chestnut Brown",
+    "hex": "#7F433B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Skin",
+    "hex": "#41241E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Wyvern Leather",
+    "hex": "#6E352E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Blood Red",
+    "hex": "#AD1732",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Fire Red",
+    "hex": "#C0083C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Asmodeus Red",
+    "hex": "#9D1C30",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Shelyn Blush",
+    "hex": "#F7B0AA",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Red",
+    "hex": "#9F373E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Spattered Crimson",
+    "hex": "#5E0010",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Red Liner",
+    "hex": "#421210",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dragon Black",
+    "hex": "#060000",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Monster Maw",
+    "hex": "#E98286",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Dusky Skin",
+    "hex": "#76615E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Prom Night Pink",
+    "hex": "#C3164E",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Mahogany Brown",
+    "hex": "#241210",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Succubus Kiss",
+    "hex": "#7A0025",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Old West Rose",
+    "hex": "#9C1F3D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dragon Red",
+    "hex": "#510915",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Rose Gold",
+    "hex": "#AF8684",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Shadow",
+    "hex": "#220D0C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Red Shadow",
+    "hex": "#56001D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Volcano Brown",
+    "hex": "#482428",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Sinspawn Pink",
+    "hex": "#E5BBBF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Cailean Wine",
+    "hex": "#A13159",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Red Brick",
+    "hex": "#501325",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Urgathoa Red",
+    "hex": "#6F2A3D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Redstone Shadow",
+    "hex": "#3A1F24",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Elf Skin",
+    "hex": "#63565F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Ancient Wood",
+    "hex": "#BFB4BC",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Elf Highlight",
+    "hex": "#867F87",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Vampiric Mist",
+    "hex": "#EAEAEC",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Gozreh Gray",
+    "hex": "#78787A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Tempest Grey",
+    "hex": "#47484D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Foggy Grey",
+    "hex": "#D2D3D5",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Besmara Black",
+    "hex": "#262729",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Steel Wash",
+    "hex": "#212224",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Worn Navy",
+    "hex": "#121315",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Midnight Blue",
+    "hex": "#0B141D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Black Wash",
+    "hex": "#383C3F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Gargoyle Grey",
+    "hex": "#9EB0BA",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Ghost White",
+    "hex": "#EAF5FB",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Sparkling Snow",
+    "hex": "#C3D0D6",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Brush-On Grey Primer",
+    "hex": "#BCCCCC",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Peacock Green",
+    "hex": "#1E2E2B",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Skeleton Key",
+    "hex": "#535A53",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Skeleton White",
+    "hex": "#F2F2E8",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Unicorn White",
+    "hex": "#F2F2E8",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Linen White",
+    "hex": "#FEFCEF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Undead Flesh",
+    "hex": "#DFDDD1",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "True Silver",
+    "hex": "#B2B1AF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Tarnished Steel",
+    "hex": "#8B8A88",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Bleached Linen",
+    "hex": "#F1E8D9",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Leather White",
+    "hex": "#E9E1D4",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Shadowed Stone",
+    "hex": "#64615C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Wolf Grey",
+    "hex": "#7C7469",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Mountain Stone",
+    "hex": "#4B4338",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Ebony Flesh",
+    "hex": "#130C04",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Stone Grey",
+    "hex": "#7C7771",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Adamantine",
+    "hex": "#90867D",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Stone Wash",
+    "hex": "#282421",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors Wash",
+    "type": "standard"
+  },
+  {
+    "name": "Filigree Silver",
+    "hex": "#B2ADAA",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Weathered Stone",
+    "hex": "#948F8C",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dungeon Grey",
+    "hex": "#534640",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Liner",
+    "hex": "#241711",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Shining Mithril",
+    "hex": "#C8C4C3",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Blade Steel",
+    "hex": "#908886",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Gug Umber",
+    "hex": "#61524F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Cold Iron",
+    "hex": "#827877",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Blackened Steel",
+    "hex": "#2B2525",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dusky Skin Highlight",
+    "hex": "#A89496",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Dusky Skin Shadow",
+    "hex": "#463639",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Mana Waste Gray",
+    "hex": "#C2B3B6",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Anti-Shine Additive",
+    "hex": "#FFFFFF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Brush-on Sealer",
+    "hex": "#FFFFFF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Brush-on White Primer",
+    "hex": "#FFFFFF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Dragon White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Drying Retarder",
+    "hex": "#FFFFFF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Flow Improver",
+    "hex": "#FFFFFF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Gloss Sealer",
+    "hex": "#FFFFFF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Pearl White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Peppermint White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Pure White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Solid White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  },
+  {
+    "name": "Wash Medium",
+    "hex": "#FFFFFF",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Polished Silver",
+    "hex": "#E4E4E4",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Misty Grey",
+    "hex": "#CCCCCC",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Aircraft Grey",
+    "hex": "#B3B3B3",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Honed Steel",
+    "hex": "#B0B0B0",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Crusader Silver",
+    "hex": "#9F9F9F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Pathfinder",
+    "type": "standard"
+  },
+  {
+    "name": "Rainy Grey",
+    "hex": "#959595",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Shadowed Steel",
+    "hex": "#7A7A7A",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Cloudy Grey",
+    "hex": "#707070",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Stormy Grey",
+    "hex": "#464646",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Carbon Grey",
+    "hex": "#414141",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Liner",
+    "hex": "#363636",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Noir Black",
+    "hex": "#151515",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Adamantium Black",
+    "hex": "#0F0F0F",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Brush-On Black Primer",
+    "hex": "#000000",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors Primer",
+    "type": "standard"
+  },
+  {
+    "name": "Pure Black",
+    "hex": "#000000",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Core Colors",
+    "type": "standard"
+  },
+  {
+    "name": "Solid Black",
+    "hex": "#000000",
+    "manufacturer": "Reaper",
+    "set": "Master Series Paints Bones",
+    "type": "standard"
+  }
+]

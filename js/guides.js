@@ -3,7 +3,7 @@ import { S, mine, guides, palettePaints, paletteSteps, modelsWith, roleFor } fro
 import * as C from "./catalog.js";
 import { cleanLink, findPaints, siteOf } from "./guidetext.js";
 import { esc, icon, pot, finish, head, searchBox, empty, plural, openSheet } from "./ui.js";
-import { deltaE } from "./color.js";
+import { apart as deltaE } from "./color.js";
 import { recipeParts, pv } from "./palettes.js";
 import { shot } from "./paints.js";
 

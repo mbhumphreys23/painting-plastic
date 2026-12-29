@@ -1,0 +1,1766 @@
+[
+  {
+    "name": "Purple",
+    "hex": "#9154A4",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Violet",
+    "hex": "#56439C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Blue",
+    "hex": "#294888",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Warhead Metallic Blue",
+    "hex": "#237EE9",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Cyan",
+    "hex": "#2495FB",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Blue (RAL 5019)",
+    "hex": "#1B4F88",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 36375 Light Compass Ghost Gray",
+    "hex": "#8390A3",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Marine Blue",
+    "hex": "#18568F",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "French Blue",
+    "hex": "#445366",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Crystal Light Blue",
+    "hex": "#0784BE",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 15102 Dark Gray Blue",
+    "hex": "#2489BD",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs35237 Blue Gray Amt-11",
+    "hex": "#6D7D8A",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Crystal Black Blue",
+    "hex": "#022334",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Light Blue ",
+    "hex": "#B4CEDB",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs35260 Sky Line Blue A II ",
+    "hex": "#71C6E3",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 36320 Dark Compass Ghost Gray",
+    "hex": "#70878D",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Blue Amt-7",
+    "hex": "#2F737E",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 78 Hellblau",
+    "hex": "#819B9C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dull Green",
+    "hex": "#3D595A",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Bluish Titanium",
+    "hex": "#619185",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Interior Turquoise Green",
+    "hex": "#1C8368",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 76 Pale Grey",
+    "hex": "#9AC4B6",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Waffen Ss",
+    "hex": "#42685B",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 34226 (bs283) Interior Green",
+    "hex": "#729182",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 24277 Green",
+    "hex": "#6B8778",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 36314 (bs 626)",
+    "hex": "#83978C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Lime Green",
+    "hex": "#109F45",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Deep Green",
+    "hex": "#0B562D",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Matt Aluminum",
+    "hex": "#AABCB0",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Signal Green",
+    "hex": "#28812D",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Protective Mc 1200",
+    "hex": "#18341B",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Polished Metal",
+    "hex": "#5B6C5C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 34092 Medium Green",
+    "hex": "#3A523A",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "One Shot Primer - Green",
+    "hex": "#263427",
+    "manufacturer": "Mig",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "Crystal Periscope Green",
+    "hex": "#40770F",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Pale Green",
+    "hex": "#3A6327",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 34424 Light Gray Green",
+    "hex": "#B1CAAA",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Green",
+    "hex": "#283C23",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Apc Interior Light Green",
+    "hex": "#8DA186",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Bright Green Amt-4",
+    "hex": "#5E7D3A",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Light Green",
+    "hex": "#93AF75",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Steel",
+    "hex": "#B7C2B1",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Crystal Green",
+    "hex": "#2D4410",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Green Base",
+    "hex": "#4E6338",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 80 Olivgrün",
+    "hex": "#3B4930",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 6011 Resedagrün",
+    "hex": "#677D4C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Green Slate (RLM 02)",
+    "hex": "#2A381E",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Light Green Khv-553m",
+    "hex": "#A5BB8A",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Protective Green",
+    "hex": "#5E733B",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 70 Schwartzgrün",
+    "hex": "#333C2B",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Forest Green",
+    "hex": "#384527",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green (bs 241)",
+    "hex": "#455330",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "US Olive Drab Vietnam Era (fs 24087)",
+    "hex": "#424A35",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 6003 Olivgrün Opt.1",
+    "hex": "#353D26",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 6011 B Resedagrün",
+    "hex": "#525D33",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 81",
+    "hex": "#47512C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Duck Egg Green (bs 216)",
+    "hex": "#AFB985",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 34151 Zinc Chromate Green (interior Green)",
+    "hex": "#666E45",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 6003 Olivgrün Opt.2",
+    "hex": "#4E5536",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Nato Green",
+    "hex": "#424733",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Scc 15 (british 1944-45 Olive Drab)",
+    "hex": "#353B19",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 71 Dunkelgrün",
+    "hex": "#51563F",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Gold",
+    "hex": "#B8B021",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Dark Base",
+    "hex": "#4A4F27",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 84 Graublau",
+    "hex": "#B9B97B",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Gold Yellow (RLM 04 Gelb)",
+    "hex": "#D7C012",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "4bo Russian Green",
+    "hex": "#4F5129",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Green Base",
+    "hex": "#5D5C19",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 82 Camo Green",
+    "hex": "#3E3E00",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 6014 Gelboliv",
+    "hex": "#454732",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb High Light",
+    "hex": "#D0CE93",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Xb-518 Zashchitniy Zeleno (russian Postwar Green)",
+    "hex": "#4E4F30",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Faded Yellow",
+    "hex": "#D8CD73",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Light Green Khaki",
+    "hex": "#7C7B4D",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Shadow",
+    "hex": "#30300E",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Green Moss",
+    "hex": "#6A6837",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 34086 (ana 613)",
+    "hex": "#3F402E",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 37886",
+    "hex": "#F0F0D8",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7008 Graugrün Opt.2",
+    "hex": "#8A854D",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 9001 Cremeweiss",
+    "hex": "#F2EFC2",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Idf Green",
+    "hex": "#56542E",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab Shine",
+    "hex": "#898761",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb Shine",
+    "hex": "#E2E1C5",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow",
+    "hex": "#EBC30B",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7028 Dunkelgelb (mid War)",
+    "hex": "#A4943F",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab  Light Base",
+    "hex": "#686542",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab  High Lights",
+    "hex": "#797653",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab  Base",
+    "hex": "#524F2E",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Real Idf Sinai Grey 82",
+    "hex": "#534F2A",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Sky Type S (bs 210)",
+    "hex": "#B4B299",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Olive Drab Shadow",
+    "hex": "#323017",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 23070 Dark Olive Drab",
+    "hex": "#6C6845",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Russian High Light",
+    "hex": "#8C8557",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Light Base",
+    "hex": "#797244",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7028 Dunkelgelb AUS ’44 Dg I",
+    "hex": "#C9BE86",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Russian Shine",
+    "hex": "#9E976D",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 81 Olive Drab Dark",
+    "hex": "#413D20",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Green Khaki",
+    "hex": "#545035",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb Base",
+    "hex": "#8E814A",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7028 Dunkelgelb AUS ’44 Dg IIi",
+    "hex": "#D7CEA5",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb Light Base",
+    "hex": "#B7AB79",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 33481 Zinc Chromate Yellow",
+    "hex": "#B19846",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Real Idf Sand Grey 73",
+    "hex": "#84794B",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Warm Sand-yellow",
+    "hex": "#D7B657",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki Green Nº3 (british 1939-42)",
+    "hex": "#685F38",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Oil Ochre",
+    "hex": "#CEAD50",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 8020 Gelbbraun",
+    "hex": "#E7CA7A",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb Dark Base",
+    "hex": "#7B6B37",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL1039 F9 German Sand Beige",
+    "hex": "#C6B074",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Spanish Green-khaki",
+    "hex": "#504728",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "New  Wood",
+    "hex": "#C1AB72",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7008 Graugrün",
+    "hex": "#62593C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "One Shot Primer - Sand Flesh",
+    "hex": "#B7A371",
+    "manufacturer": "Mig",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "Light Wood",
+    "hex": "#BBAA7F",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "New Iraqui Army Sand",
+    "hex": "#C8AF76",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Brass",
+    "hex": "#B7881C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dust",
+    "hex": "#968C71",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 79 Sandgelb",
+    "hex": "#C59942",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL7050 F7 German Grey Beige",
+    "hex": "#807863",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Old Brass",
+    "hex": "#816116",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Faded Sinai Grey",
+    "hex": "#736C5A",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Grey",
+    "hex": "#C9B68E",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Light Sand Grey",
+    "hex": "#B8A680",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "3b Au Basic Protector Alkidno-uretanovaya",
+    "hex": "#3D331A",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": " Sand Yellow",
+    "hex": "#D8A64F",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "7k Russian Tan",
+    "hex": "#70603E",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Washable Sand (RAL 8020)",
+    "hex": "#C09853",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Scc 2 (british 1941-44 Service Drab)",
+    "hex": "#544933",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Washable Dust (RAL 8000)",
+    "hex": "#9D8152",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre Brown",
+    "hex": "#9E8356",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Old Wood",
+    "hex": "#BFAB8A",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7027 Sandgrau",
+    "hex": "#C0AF93",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Light Rust",
+    "hex": "#E5910B",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Desert Yellow",
+    "hex": "#B8996D",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Afrika Korps Wash",
+    "hex": "#322A1D",
+    "manufacturer": "Mig",
+    "set": "Washes",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki Brown",
+    "hex": "#B39267",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Zimmerit Ochre Color",
+    "hex": "#9A8B76",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 33446 US Modern Vehicles",
+    "hex": "#C7A780",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 8000 Gelbbraun",
+    "hex": "#AE9576",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 33531 Middlestone",
+    "hex": "#D6C7B4",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Crystal Orange",
+    "hex": "#FE8F00",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Khaki",
+    "hex": "#735533",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 30219 Tan",
+    "hex": "#81603D",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre Earth",
+    "hex": "#C28E5C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Brown Red",
+    "hex": "#352005",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Light Skin Tone",
+    "hex": "#EECAA8",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Earth",
+    "hex": "#745739",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7017 Dunkelbraun",
+    "hex": "#524232",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Wash For German Dark Yellow",
+    "hex": "#423222",
+    "manufacturer": "Mig",
+    "set": "Washes",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Orange",
+    "hex": "#CD6702",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Sand",
+    "hex": "#7E5A3A",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Orange",
+    "hex": "#E7731E",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Red Primer  Shine",
+    "hex": "#9E5922",
+    "manufacturer": "Mig",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "US Modern Vehicles Wash",
+    "hex": "#5A4A3D",
+    "manufacturer": "Mig",
+    "set": "Washes",
+    "type": "standard"
+  },
+  {
+    "name": "Red Primer Dark Base",
+    "hex": "#593B23",
+    "manufacturer": "Mig",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "Light Rust Wash",
+    "hex": "#552E11",
+    "manufacturer": "Mig",
+    "set": "Washes",
+    "type": "standard"
+  },
+  {
+    "name": "Clay Brown",
+    "hex": "#683F23",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Washable Earth",
+    "hex": "#714D35",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Cinnamon ",
+    "hex": "#937D6F",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 8031 F9 Sand Brown",
+    "hex": "#CDA38B",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Warm Skin Tone",
+    "hex": "#B5876F",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Red Primer  High Lights",
+    "hex": "#7F3D1A",
+    "manufacturer": "Mig",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "Earth Brown",
+    "hex": "#814428",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 8012 Rotbraun",
+    "hex": "#85320A",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Rust",
+    "hex": "#B85430",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Rust Tracks",
+    "hex": "#38261C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Reddish Earth",
+    "hex": "#705446",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Brown Dark Earth (bs 450)",
+    "hex": "#523628",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Jet Exhaust Burnt Iron",
+    "hex": "#3E2417",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Red Leather",
+    "hex": "#643B29",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Soil",
+    "hex": "#6E4939",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Red Primer Light Base",
+    "hex": "#63250C",
+    "manufacturer": "Mig",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "Red",
+    "hex": "#BD2615",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Scc 1a  (british Brown 1941-42)",
+    "hex": "#352118",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Red Brown Base",
+    "hex": "#6B321E",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Rust",
+    "hex": "#893B24",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Red",
+    "hex": "#C13828",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Washable Rust",
+    "hex": "#A0402A",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Basic Skin Tone",
+    "hex": "#E3B4A4",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Red Brown Light",
+    "hex": "#9E5340",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Red Primer Base",
+    "hex": "#491404",
+    "manufacturer": "Mig",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "Blood Red",
+    "hex": "#AC2B25",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "One Shot Primer - Brown Oxide",
+    "hex": "#412017",
+    "manufacturer": "Mig",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "Washable Mud",
+    "hex": "#533229",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Red Brown Shadow",
+    "hex": "#421D14",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Crystal Red",
+    "hex": "#591610",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Nato Brown",
+    "hex": "#412C27",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 81 Braunviolett",
+    "hex": "#553C37",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Old Rust",
+    "hex": "#452621",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 8017 Schokobraun",
+    "hex": "#50312C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Brown Wash For Green Vehicles",
+    "hex": "#1D0E0B",
+    "manufacturer": "Mig",
+    "set": "Washes",
+    "type": "standard"
+  },
+  {
+    "name": "Copper",
+    "hex": "#C94A5D",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Shadow Rust",
+    "hex": "#331716",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Chipping",
+    "hex": "#260E0E",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Red Primer Shadow",
+    "hex": "#321819",
+    "manufacturer": "Mig",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgelb Shadow",
+    "hex": "#381B20",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Rubber & Tires",
+    "hex": "#3D383C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 36270 Medium Gray",
+    "hex": "#99999B",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 26231 (bs 638)",
+    "hex": "#71737F",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgrau Dark Base",
+    "hex": "#474956",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgrau Base",
+    "hex": "#333542",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 36122 NeutRAL Gray",
+    "hex": "#67686C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Night Blue Grey",
+    "hex": "#525662",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 66 Schwartzgrau",
+    "hex": "#282B34",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Shine",
+    "hex": "#A2A5AC",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Grey High Light",
+    "hex": "#7D8087",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Grey",
+    "hex": "#81858E",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgrau Light Base",
+    "hex": "#696D76",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RAL 7021 Dunkelgrau",
+    "hex": "#272B34",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 36118 Medium Gunship Gray",
+    "hex": "#3F4551",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dunkelgrau Shadow",
+    "hex": "#323335",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs36152 Dark Grey AMT-12",
+    "hex": "#5D6268",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 25042 Sea Blue (ana 606)",
+    "hex": "#21262C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Wash For Panzer Grey",
+    "hex": "#1F242A",
+    "manufacturer": "Mig",
+    "set": "Washes",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 35164 Intermediate Blue (ana 608)",
+    "hex": "#707980",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Ocean Grey (bs 629)",
+    "hex": "#626B72",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 36293",
+    "hex": "#7F8487",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 65 Hellblau",
+    "hex": "#C7DBE2",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Medium Sea Grey (bs 637)",
+    "hex": "#858F91",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 26373 Silver Grey",
+    "hex": "#92A2A2",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 36495 Light Gray",
+    "hex": "#A6B7AD",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 74 Graugrün",
+    "hex": "#434E48",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Crystal Smoke",
+    "hex": "#131E18",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 36440 Light Gull Gray",
+    "hex": "#959A94",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Silver",
+    "hex": "#C6D1C1",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Matt White",
+    "hex": "#FCFEFB",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "RLM 75 Grauviolett",
+    "hex": "#7C7E7B",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Washable White Camo",
+    "hex": "#FAFBF6",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Bone",
+    "hex": "#EDEEDC",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Fs 36622 Gray",
+    "hex": "#D1D2C2",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Gun Metal",
+    "hex": "#525044",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Grey Brown Amt-1",
+    "hex": "#827B71",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Interiors Wash",
+    "hex": "#3C3229",
+    "manufacturer": "Mig",
+    "set": "Washes",
+    "type": "standard"
+  },
+  {
+    "name": "6k Russian Brown",
+    "hex": "#3B3128",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Wash",
+    "hex": "#171310",
+    "manufacturer": "Mig",
+    "set": "Washes",
+    "type": "standard"
+  },
+  {
+    "name": "Light Brown-gray",
+    "hex": "#D6D1CE",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Tracks Wash",
+    "hex": "#1A120F",
+    "manufacturer": "Mig",
+    "set": "Washes",
+    "type": "standard"
+  },
+  {
+    "name": "Starship Wash",
+    "hex": "#0F0B0A",
+    "manufacturer": "Mig",
+    "set": "Washes",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Tracks",
+    "hex": "#130707",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Matt Varnish",
+    "hex": "#FEFEFE",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Satin White",
+    "hex": "#E8E8E8",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "One Shot Primer - White ",
+    "hex": "#E4E4E4",
+    "manufacturer": "Mig",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "Cold Gray",
+    "hex": "#D3D3D3",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Stone Grey",
+    "hex": "#B2B2B2",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Crystal Glass",
+    "hex": "#A7A7A7",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "One Shot Primer - Grey",
+    "hex": "#6B6B6B",
+    "manufacturer": "Mig",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "Neutral Wash",
+    "hex": "#505050",
+    "manufacturer": "Mig",
+    "set": "Washes",
+    "type": "standard"
+  },
+  {
+    "name": "Satin Black",
+    "hex": "#1C1C1C",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "One Shot Primer - Black",
+    "hex": "#181818",
+    "manufacturer": "Mig",
+    "set": "Primers",
+    "type": "standard"
+  },
+  {
+    "name": "Matt Black",
+    "hex": "#131313",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  },
+  {
+    "name": "Black Wash",
+    "hex": "#0E0E0E",
+    "manufacturer": "Mig",
+    "set": "Washes",
+    "type": "standard"
+  },
+  {
+    "name": "Washable Black",
+    "hex": "#000000",
+    "manufacturer": "Mig",
+    "set": "Acrylics",
+    "type": "standard"
+  }
+]

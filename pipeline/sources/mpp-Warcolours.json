@@ -1,0 +1,1248 @@
+[
+  {
+    "name": "One-coat Magenta",
+    "hex": "#FF01A1",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Pink",
+    "hex": "#FE00A4",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Pink",
+    "hex": "#FE69BA",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Pink 2",
+    "hex": "#F287B5",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Purple",
+    "hex": "#BD2F85",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Purple 3",
+    "hex": "#BD2F85",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Purple",
+    "hex": "#D774A0",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Purple 2",
+    "hex": "#E65EB2",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Pink",
+    "hex": "#FF62D7",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Pink 1",
+    "hex": "#FFC1DE",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Purple 4",
+    "hex": "#6A2C51",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Purple 1",
+    "hex": "#FFC9E9",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Purple 5",
+    "hex": "#26121D",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Violet 3",
+    "hex": "#840092",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Violet",
+    "hex": "#BD26FF",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Violet",
+    "hex": "#7906AB",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Violet 4",
+    "hex": "#560182",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Violet 5",
+    "hex": "#250038",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Violet 2",
+    "hex": "#9B66FF",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Ultramarine",
+    "hex": "#7E35FF",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Violet",
+    "hex": "#987ABA",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Violet 1",
+    "hex": "#CAB2FE",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Blue",
+    "hex": "#4C00FF",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Ultramarine",
+    "hex": "#420CFF",
+    "manufacturer": "Warcolours",
+    "set": "Inks for Shading and Glazing",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Blue",
+    "hex": "#292FFF",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Baby-blue",
+    "hex": "#4C84FF",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Blue 4",
+    "hex": "#0043AC",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Sky",
+    "hex": "#4491FD",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Marine",
+    "hex": "#708BC2",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Blue 5",
+    "hex": "#002053",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Grey 3",
+    "hex": "#708BB6",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Marine 3",
+    "hex": "#007DDA",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Blue 3",
+    "hex": "#0464B1",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Grey 1",
+    "hex": "#D1E1FA",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Marine 4",
+    "hex": "#005AA3",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Grey 2",
+    "hex": "#99B3D8",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Grey 4",
+    "hex": "#526989",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Marine 2",
+    "hex": "#4AA8EE",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Glaze",
+    "hex": "#4E91C8",
+    "manufacturer": "Warcolours",
+    "set": "Glazing paints",
+    "type": "standard"
+  },
+  {
+    "name": "Blue Grey 5",
+    "hex": "#293543",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Blue",
+    "hex": "#579DD0",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Marine 1",
+    "hex": "#8BC5ED",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Marine 5",
+    "hex": "#003A52",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Blue 2",
+    "hex": "#008DB5",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Blue 1",
+    "hex": "#9EDBEE",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise 3",
+    "hex": "#0093A5",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Turquoise",
+    "hex": "#599BA7",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise 4",
+    "hex": "#00535B",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise 5",
+    "hex": "#002327",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise 1",
+    "hex": "#33E0DA",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Turquoise 2",
+    "hex": "#01B1AE",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Turquoise",
+    "hex": "#01B78F",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Emerald",
+    "hex": "#489A83",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Emerald 1",
+    "hex": "#00E592",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Emerald 2",
+    "hex": "#00C57D",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Emerald 3",
+    "hex": "#009960",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Emerald 4",
+    "hex": "#007247",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Turquoise",
+    "hex": "#38DB5A",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Emerald 5",
+    "hex": "#005532",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Green 3",
+    "hex": "#00B738",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Emerald",
+    "hex": "#298B52",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Green",
+    "hex": "#01B62B",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Green 2",
+    "hex": "#6EFF00",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Green 4",
+    "hex": "#009A2D",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Green",
+    "hex": "#8EFF00",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Green 5",
+    "hex": "#026721",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Dark Green",
+    "hex": "#74DE3E",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Green",
+    "hex": "#6E9276",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Dark Green",
+    "hex": "#006215",
+    "manufacturer": "Warcolours",
+    "set": "Inks for Shading and Glazing",
+    "type": "standard"
+  },
+  {
+    "name": "Green Glaze",
+    "hex": "#9AFF4F",
+    "manufacturer": "Warcolours",
+    "set": "Glazing paints",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Yellow-green",
+    "hex": "#98EA24",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Green 1",
+    "hex": "#E2FF11",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Olive 2",
+    "hex": "#CAE500",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Yellow",
+    "hex": "#E9FF00",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Green",
+    "hex": "#E4FF56",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Olive 3",
+    "hex": "#93A80B",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Olive 4",
+    "hex": "#596801",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Sand",
+    "hex": "#FEFF5F",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Olive 5",
+    "hex": "#3F4900",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Olive",
+    "hex": "#828C58",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Yellow",
+    "hex": "#FFF000",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow 2",
+    "hex": "#FFF000",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Yellow",
+    "hex": "#FEF552",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow Glaze",
+    "hex": "#FEF65D",
+    "manufacturer": "Warcolours",
+    "set": "Glazing paints",
+    "type": "standard"
+  },
+  {
+    "name": "Olive 1",
+    "hex": "#FFF764",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Yellow",
+    "hex": "#89811F",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Antique Gold",
+    "hex": "#C5AB18",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh 1",
+    "hex": "#FEF8BC",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow 3",
+    "hex": "#FFD416",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre 1",
+    "hex": "#E5E1BB",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow 1",
+    "hex": "#FFFCDF",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Bright Gold",
+    "hex": "#DFB308",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Brown",
+    "hex": "#D0A91E",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Pale Gold",
+    "hex": "#FEE185",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow 4",
+    "hex": "#FCC218",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow",
+    "hex": "#FFC208",
+    "manufacturer": "Warcolours",
+    "set": "Inks for Shading and Glazing",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre 2",
+    "hex": "#FFD66A",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Fluorescent Orange",
+    "hex": "#FFBE00",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Beige",
+    "hex": "#FFD775",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Ochre",
+    "hex": "#9E844B",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh 2",
+    "hex": "#FFE9BA",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Orange 2",
+    "hex": "#FDB843",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre 3",
+    "hex": "#DB9D2C",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Ochre",
+    "hex": "#DB9D2C",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre 4",
+    "hex": "#CD8F16",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Orange 1",
+    "hex": "#FACF8B",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Ochre 5",
+    "hex": "#B87F18",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Yellow 5",
+    "hex": "#F9A626",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Choco",
+    "hex": "#C67F23",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Raw Sienna",
+    "hex": "#D88100",
+    "manufacturer": "Warcolours",
+    "set": "Inks for Shading and Glazing",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Lemon",
+    "hex": "#C58641",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Orange 3",
+    "hex": "#F48124",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Flesh",
+    "hex": "#988879",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh 3",
+    "hex": "#FFC69B",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Orange",
+    "hex": "#FF7701",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Orange",
+    "hex": "#FF6801",
+    "manufacturer": "Warcolours",
+    "set": "Inks for Shading and Glazing",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh 5",
+    "hex": "#A07C62",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Sepia",
+    "hex": "#8B4201",
+    "manufacturer": "Warcolours",
+    "set": "Inks for Shading and Glazing",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Red-orange",
+    "hex": "#FF4400",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Orange 4",
+    "hex": "#E55926",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Copper",
+    "hex": "#AA441E",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Burnt Sienna",
+    "hex": "#CE2B00",
+    "manufacturer": "Warcolours",
+    "set": "Inks for Shading and Glazing",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Orange",
+    "hex": "#FF8E6E",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Red",
+    "hex": "#F11718",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Red",
+    "hex": "#E00809",
+    "manufacturer": "Warcolours",
+    "set": "Inks for Shading and Glazing",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Red",
+    "hex": "#DD000C",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  },
+  {
+    "name": "Red 1",
+    "hex": "#DA2127",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Crimson",
+    "hex": "#FE4A49",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Vermilion",
+    "hex": "#A70003",
+    "manufacturer": "Warcolours",
+    "set": "Inks for Shading and Glazing",
+    "type": "standard"
+  },
+  {
+    "name": "Brown 2",
+    "hex": "#9E3724",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Dark Copper",
+    "hex": "#793C2A",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Orange 5",
+    "hex": "#E33F3E",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Red 2",
+    "hex": "#C01F27",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Brown 1",
+    "hex": "#E17767",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Brown 4",
+    "hex": "#5D4239",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Brown 3",
+    "hex": "#702619",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Red 3",
+    "hex": "#A71A22",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Brown Glaze",
+    "hex": "#C07E71",
+    "manufacturer": "Warcolours",
+    "set": "Glazing paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Brown",
+    "hex": "#B86E61",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Black Copper",
+    "hex": "#4B1C14",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Red 4",
+    "hex": "#83141A",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Red",
+    "hex": "#E86A6E",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Red 5",
+    "hex": "#430B0C",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Flesh 4",
+    "hex": "#D77779",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Red Glaze",
+    "hex": "#EC8A8E",
+    "manufacturer": "Warcolours",
+    "set": "Glazing paints",
+    "type": "standard"
+  },
+  {
+    "name": "Pink 3",
+    "hex": "#BF2559",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Pink 4",
+    "hex": "#911D42",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Pink",
+    "hex": "#E87C9E",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Pink Glaze",
+    "hex": "#EB89A8",
+    "manufacturer": "Warcolours",
+    "set": "Glazing paints",
+    "type": "standard"
+  },
+  {
+    "name": "Pink 5",
+    "hex": "#400B1D",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Brown 5",
+    "hex": "#423B43",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Blue Grey",
+    "hex": "#5F6772",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Black",
+    "hex": "#262624",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Warm Grey 1",
+    "hex": "#C0BDB6",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Warm Grey 3",
+    "hex": "#767269",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Warm Grey 5",
+    "hex": "#1E1D1B",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Warm Grey 2",
+    "hex": "#AAA295",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Warm Grey",
+    "hex": "#908D88",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Warm Grey 4",
+    "hex": "#494641",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Warcolours",
+    "set": "Paints for undercoating",
+    "type": "standard"
+  },
+  {
+    "name": "White",
+    "hex": "#FFFFFF",
+    "manufacturer": "Warcolours",
+    "set": "Inks for Shading and Glazing",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent White",
+    "hex": "#EDEDED",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic White",
+    "hex": "#C9C9C9",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Cool Grey 1",
+    "hex": "#C6C6C6",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Cool Grey 2",
+    "hex": "#A5A5A5",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Silver",
+    "hex": "#979797",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Cool Grey 3",
+    "hex": "#828282",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Grey",
+    "hex": "#828282",
+    "manufacturer": "Warcolours",
+    "set": "Paints for undercoating",
+    "type": "standard"
+  },
+  {
+    "name": "Transparent Cool Grey",
+    "hex": "#797979",
+    "manufacturer": "Warcolours",
+    "set": "Transparent paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Pewter",
+    "hex": "#747474",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Cool Grey 4",
+    "hex": "#4C4C4C",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Metallic Black",
+    "hex": "#373737",
+    "manufacturer": "Warcolours",
+    "set": "Metallic paints",
+    "type": "standard"
+  },
+  {
+    "name": "Cool Grey 5",
+    "hex": "#191919",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#000000",
+    "manufacturer": "Warcolours",
+    "set": "Layer paints",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#000000",
+    "manufacturer": "Warcolours",
+    "set": "Inks for Shading and Glazing",
+    "type": "standard"
+  },
+  {
+    "name": "Black",
+    "hex": "#000000",
+    "manufacturer": "Warcolours",
+    "set": "Paints for undercoating",
+    "type": "standard"
+  },
+  {
+    "name": "One-coat Black",
+    "hex": "#000000",
+    "manufacturer": "Warcolours",
+    "set": "One-coat paints",
+    "type": "standard"
+  }
+]
