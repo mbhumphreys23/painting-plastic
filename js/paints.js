@@ -1,12 +1,12 @@
 // Home, your paints, the catalog and a single paint's page.
-import { S, mine, usedIn, guidesWith, guides, models, palettes, palettePaints, paletteSteps, today, bottles } from "./store.js";
+import { S, STAGES, mine, usedIn, guidesWith, guides, models, palettes, palettePaints, paletteSteps, recipe, stageOf, today, bottles } from "./store.js";
 import { COVERS, FINISHES, coverOf, finishOf } from "./match.js";
-import { FAMILIES, ink, deltaE } from "./color.js";
+import { FAMILIES, ink, deltaE, lab } from "./color.js";
 import * as C from "./catalog.js";
 import { guideCard, plan } from "./guides.js";
-import { stageBar, tally, modelRow } from "./models.js";
+import { tally, said } from "./models.js";
 import { around } from "./swipe.js";
-import { esc, icon, pot, chip, strip, finish, row, rows, head, searchBox, empty, plural, sub } from "./ui.js";
+import { esc, icon, pot, chip, dab, table, strip, finish, row, rows, head, searchBox, empty, plural, sub } from "./ui.js";
 
 const link = (p) => `#/paint/${encodeURIComponent(p.id)}`;
 const card = (p, note) => `<a class="pc" href="${link(p)}">${pot(p)}<strong>${esc(p.n)}</strong><small>${note ?? esc(p.b)}</small></a>`;
@@ -18,33 +18,48 @@ export let schemeTurn = 0;
 export const nextScheme = () => { schemeTurn++; };
 export const tonight = () => C.scheme(today() + schemeTurn);
 
-export function home() {
-  const own = C.owned(), pals = palettes(), star = pals.find((p) => p.photos.length && p.status === "done") || pals.find((p) => p.photos.length);
-  const bench = pals.filter((p) => p.status !== "done" && p !== star), low = own.filter((p) => mine(p.id).low), sch = tonight();
-  const recent = [...own].sort((a, b) => (mine(b.id).added || 0) - (mine(a.id).added || 0)).slice(0, 12);
-  let h = `<header class="top"><h1 class="word">Painting Plastic</h1><div class="tr"><a class="ib" href="#/settings" aria-label="Settings">${icon("gear")}</a></div></header>`;
-  if (star) {
-    const ps = palettePaints(star).map(C.paint);
-    h += `<a class="hero wide" href="#/palette/${star.id}">${shot(star.photos[0])}<div class="cap"><h2>${esc(star.name || "Untitled palette")}</h2><p>${esc([star.kit, plural(ps.length, "paint")].filter(Boolean).join(", "))}</p></div>${ps.length ? strip(ps) : ""}</a><div class="btns"><button class="btn pri" data-act="new-palette">${icon("plus")}New palette</button></div>`;
-  } else {
-    const demo = ["#8F1D1F", "#C8A24A", "#2B4C8C", "#E2D3AE", "#3F6B3B", "#5B3A26"];
-    h += `<div class="intro"><div class="band tallband" aria-hidden="true">${(own.length > 5 ? recent.slice(0, 7).map(finish) : demo).map((c) => `<span class="bc"><i style="background:${c}"></i></span>`).join("")}</div><h2>Every paint, every model, every recipe</h2><p>Keep track of what you own, follow guides with the paints you have, and remember exactly how you painted it.</p><div class="btns">${own.length ? `<button class="btn pri" data-act="new-palette">Make a palette</button><a class="btn" href="#/new-guide">Add a guide</a>` : `<a class="btn pri" href="#/catalog">Add my paints</a><a class="btn" href="#/import">Import from another app</a>`}</div></div>`;
+// What you're working on: a model or palette under way, one with a photo first, the furthest along before the rest.
+export function onBench() {
+  const far = { painting: 4, primed: 3, built: 2, boxed: 1, planned: 1, done: 0 };
+  const all = [...models().map((x) => ({ x, model: true, at: x.n.painting ? "painting" : stageOf(x), ids: [...new Set(x.links.map(recipe).filter(Boolean).flatMap(palettePaints))] })), ...palettes().map((x) => ({ x, at: x.status, ids: palettePaints(x) }))];
+  const run = S().run && all.find((a) => a.x.id === S().run.id);
+  return run || all.sort((a, b) => !!b.x.photos.length - !!a.x.photos.length || far[b.at] - far[a.at] || (b.x.updated || b.x.created) - (a.x.updated || a.x.created))[0];
+}
+const DOING = { planned: "Planned", painting: "On the bench, being painted", primed: "On the bench, primed", built: "On the bench, built", boxed: "Still in the box", done: "Finished" };
+function job(own) {
+  const b = onBench();
+  if (!b) {
+    const some = own.length > 3 ? [...own].sort(C.byColor).filter((_, i, a) => i % Math.ceil(a.length / 7) === 0) : ["#8F1D1F", "#C8A24A", "#2B4C8C", "#E2D3AE", "#3F6B3B"].map((h) => ({ h }));
+    return `<div class="job bare">${strip(some)}<h2>Every paint, every model, every recipe</h2><p>Keep track of what you own, follow guides with the paints you have, and remember exactly how you painted it.</p><div class="btns">${own.length ? `<a class="btn pri" href="#/new-model">Add a model</a><button class="btn" data-act="new-palette">Make a palette</button>` : `<a class="btn pri" href="#/catalog">Add my paints</a><a class="btn" href="#/import">Import a list</a>`}</div></div>`;
   }
-  const t = tally(), ready = guides().map((g) => [g, plan(g, own)]).filter(([, p]) => p.all.length).sort((a, b) => a[1].none.length - b[1].none.length).slice(0, 3), going = models().filter((m) => m.n.painting || m.n.primed || m.n.built).slice(0, 4);
-  h += `<section><div class="searchrow">${searchBox("Search every paint")}<a class="ib big2" href="#/scan" aria-label="Scan a barcode">${icon("scan")}</a></div><div id="results"></div></section><div id="rest">`;
-  h += `<section class="inv"><div class="sh"><h2>My inventory</h2></div><div class="invs"><a href="#/paints"><b>${own.length}</b><span>${own.length === 1 ? "paint" : "paints"}${low.length ? `, ${low.length} running low` : ""}</span>${own.length ? strip([...own].sort(C.byColor).filter((_, i, a) => i % Math.ceil(a.length / 40) === 0)) : ""}</a><a href="#/models"><b>${t.all}</b><span>${t.all === 1 ? "model" : "models"}${t.n.done ? `, ${t.n.done} finished` : ""}</span>${t.all ? stageBar(t.n, t.all) : `<em>Add your models</em>`}</a></div></section>`;
-  h += `<section><div class="sh"><h2>${ready.length ? "Guides to paint next" : "Paint guides"}</h2>${ready.length ? `<a href="#/guides">All guides</a>` : ""}</div>${ready.length ? `<div class="gcards">${ready.map(([g]) => guideCard(g)).join("")}</div>` : `<p class="lead">Save a guide you found online and see which of its paints you already have.</p><div class="btns"><a class="btn" href="#/new-guide">Add a guide</a></div>`}</section>`;
-  if (going.length) h += `<section><div class="sh"><h2>Models in progress</h2><a href="#/models">All models</a></div><ul class="rows">${going.map((m) => modelRow(m)).join("")}</ul></section>`;
+  const { x } = b, ps = b.ids.map(C.paint), at = `#/${b.model ? "model" : "palette"}/${x.id}`, on = S().run?.id === x.id, ph = x.photos[0], what = b.model && x.n[b.at] !== Object.values(x.n).reduce((n, v) => n + v, 0) ? said(x) : DOING[b.at];
+  return `${ph ? `<a class="benchp" href="${at}" tabindex="-1" aria-hidden="true"><img data-ph="${esc(ph)}" alt=""></a>` : ""}<div class="job ${ph ? "" : "bare"}">${!ph && ps.length ? strip(ps.slice(0, 8)) : ""}<h2><a href="${at}">${esc(x.name || "Untitled")}</a></h2><p>${what}. ${ps.length ? `${plural(ps.length, "paint")} picked` : "No paints picked yet"}</p>${ph && ps.length ? strip(ps.slice(0, 8)) : ""}<div class="btns">${b.at === "done" ? `<button class="btn pri" data-act="new-palette">${icon("plus")}New palette</button>` : on ? `<button class="btn pri" data-act="t-stop">${icon("stop")}Stop painting</button>` : `<button class="btn pri" data-act="t-start" data-id="${x.id}">${icon("tools")}Start painting</button>`}${ph ? "" : `<button class="btn" data-act="${b.model ? "m" : "p"}-photo" data-id="${x.id}">${icon("camera")}Add a photo</button>`}</div></div>`;
+}
+const PILE = 240; // more squares than this and each one stands for several models
+function shame(t) {
+  const left = t.all - (t.n.done || 0), per = Math.ceil(t.all / PILE), order = STAGES.map((s, i) => [...s, i]).reverse();
+  return `<section><div class="sh"><h2>${left ? `Pile of shame: ${left}` : "No pile of shame"}</h2><a href="#/models">All models</a></div><a class="shame" href="#/models" aria-label="${order.filter(([k]) => t.n[k]).map(([k, l]) => `${t.n[k]} ${l.toLowerCase()}`).join(", ")}">${order.map(([k, , i]) => `<i class="p${i}"></i>`.repeat(Math.ceil((t.n[k] || 0) / per))).join("")}</a><div class="lg">${order.filter(([k]) => t.n[k]).map(([k, l, i]) => `<span><i class="p${i}"></i>${t.n[k]} ${l.toLowerCase()}</span>`).join("")}${per > 1 ? `<span>Each square is ${per} models</span>` : ""}</div></section>`;
+}
+export function home() {
+  const own = C.owned(), low = own.filter((p) => mine(p.id).low), wish = Object.values(S().paints).filter((p) => p.wish).length, sch = tonight(), t = tally(), b = onBench();
+  const recent = [...own].sort((a, b) => (mine(b.id).added || 0) - (mine(a.id).added || 0)).slice(0, 12), bench = palettes().filter((p) => p.status !== "done" && p !== b?.x);
+  const ready = guides().map((g) => [g, plan(g, own)]).filter(([, p]) => p.all.length).sort((a, b) => a[1].none.length - b[1].none.length || b[1].have.length / b[1].all.length - a[1].have.length / a[1].all.length).slice(0, 4);
+  let h = `<header class="top"><h1 class="word">Painting Plastic</h1><div class="tr"><a class="ib" href="#/settings" aria-label="Settings">${icon("gear")}</a></div></header>${job(own)}`;
+  h += `<nav class="statl" aria-label="My inventory">${[["Paints", own.length, "paints"], ["Low", low.length, "paints/low", 1], ["Wishlist", wish, "paints/wish"], ["Models", t.all, "models"], ["Painted", t.n.done || 0, "models"]].map(([l, n, to, hot]) => `<a href="#/${to}" class="${hot && n ? "hot" : ""}"><b>${n}</b>${l}</a>`).join("")}</nav>`;
+  h += `<div class="searchrow" style="margin-top:18px">${searchBox("Search every paint")}<a class="ib big2" href="#/scan" aria-label="Scan a barcode">${icon("scan")}</a></div><div id="results"></div><div id="rest"><div class="homeg">`;
+  h += t.all ? shame(t) : own.length ? `<section><div class="sh"><h2>Pile of shame</h2></div><p class="lead">Add the models you've bought and watch the pile shrink as you finish them.</p><div class="btns"><a class="btn" href="#/new-model">Add a model</a></div></section>` : "";
+  h += `<section><div class="sh"><h2>${ready[0]?.[1].none.length === 0 ? "Ready to paint" : ready.length ? "Closest to ready" : "Paint guides"}</h2>${ready.length ? `<a href="#/guides">All guides</a>` : ""}</div>${ready.length ? table(["Guide", "Paints", "You have"], ready.map(([g, pl]) => [`<a href="#/guide/${g.id}"><strong>${esc(g.name || "Untitled guide")}</strong></a><small>${pl.none.length ? `${pl.none.length} missing` : pl.subs.length ? `${plural(pl.subs.length, "stand-in")}` : esc(g.kit || "All of them")}</small>`, `<div class="strip">${pl.all.slice(0, 6).map((r) => `<i class="${r.state === "none" ? "miss" : ""}" style="background:${finish(r.p)}"></i>`).join("")}</div>`, `${pl.have.length}/${pl.all.length}`])) : `<p class="lead">Save a guide you found online and see which of its paints you already have.</p><div class="btns"><a class="btn" href="#/new-guide">Add a guide</a></div>`}</section>`;
+  if (low.length) h += `<section><div class="sh"><h2>Running low</h2>${low.length > 5 ? `<a href="#/paints/low">All ${low.length}</a>` : ""}</div>${rows(low.slice(0, 5))}</section>`;
+  if (sch) h += `<section><div class="sh"><h2>Try this scheme</h2><button data-act="shuffle">Show another</button></div><p class="lead">${sch.label}, all from paints you own.</p>${table(["Color", "Paint", "Goes on"], sch.parts.map(([part, p], i) => [dab(p, i), `<a href="${link(p)}"><strong>${esc(p.n)}</strong></a><small>${esc(p.b)}</small>`, part]))}<div class="btns"><button class="btn" data-act="use-scheme">Start a palette with these</button></div></section>`;
+  h += `</div>`;
   if (bench.length) h += `<section><div class="sh"><h2>Palettes in progress</h2><a href="#/palettes">All palettes</a></div><div class="scrollx bench">${bench.map(palCard).join("")}</div></section>`;
-  if (sch) h += `<section><div class="sh"><h2>Try this scheme</h2><button data-act="shuffle">Show another</button></div><p class="lead">${sch.label}, all from paints you own.</p><div class="lad">${sch.parts.map(([part, p]) => `<a href="${link(p)}" style="background:${finish(p)};color:${ink(p.h)}"><span>${part}</span><span>${esc(p.n)}</span></a>`).join("")}</div><div class="btns"><button class="btn" data-act="use-scheme">Start a palette with these</button></div></section>`;
-  if (low.length) h += `<section><div class="sh"><h2>Running low</h2><a href="#/paints/low">See all</a></div><div class="scrollx">${low.slice(0, 12).map((p) => card(p)).join("")}</div></section>`;
   if (recent.length) h += `<section><div class="sh"><h2>Newest paints</h2><a href="#/paints">All ${own.length}</a></div><div class="scrollx">${recent.map((p) => card(p)).join("")}</div></section>`;
   return h + `</div>`;
 }
 
 // ---------- my inventory: paints ----------
-export const view = { q: "", by: "name", lay: "list", brand: "", type: "" };
-const BY = [["name", "A to Z"], ["brand", "Brand"], ["type", "Type"], ["color", "Color"], ["new", "Recently added"], ["unused", "Not in a palette"]];
+export const view = { q: "", by: "color", lay: "list", brand: "", type: "", fam: "" };
+const BY = [["color", "Color"], ["name", "A to Z"], ["brand", "Brand"], ["type", "Type"], ["new", "Recently added"], ["unused", "Not in a palette"]];
 
 function groupsOf(ps, by) {
   if (by === "new") return [["", [...ps].sort((a, b) => (mine(b.id).added || 0) - (mine(a.id).added || 0))]];
@@ -63,27 +78,30 @@ const rackHTML = (ps) => `<div class="rack">${ps.map((p) => `<a href="${link(p)}
 export function paintsList(which) {
   let ps = C.all().filter((p) => (which === "wish" ? mine(p.id).wish : which === "low" ? mine(p.id).low : mine(p.id).own));
   if (view.brand) ps = ps.filter((p) => p.b === view.brand);
+  if (view.type) ps = ps.filter((p) => p.t === view.type);
+  if (view.fam) ps = ps.filter((p) => C.fam(p) === view.fam);
   if (view.q) return ((r) => (r.length ? (view.lay === "dense" ? denseHTML(r) : view.lay === "rack" ? rackHTML(r) : rows(r)) : `<p class="lead">Nothing here matches “${esc(view.q)}”.</p>`))(C.search(view.q, ps));
   const gs = groupsOf(ps, view.by).filter((g) => g[1].length), rail = view.by === "name" && view.lay === "list" && ps.length > 24;
   if (!gs.length) return `<p class="lead">${view.by === "unused" ? "Every paint here is in a palette." : "Nothing here yet."}</p>`;
-  const body = gs.map(([k, g], i) => `<div class="grp">${k ? `<h2 class="gh" id="g-${i}" data-k="${esc(k)}"><span>${esc(k)}</span><small>${g.length}</small></h2>` : ""}${view.lay === "rack" ? rackHTML(g) : view.lay === "dense" ? denseHTML(g) : rows(g)}</div>`).join("");
+  const body = gs.map(([k, g], i) => `<div class="grp">${k ? `<h2 class="gh" id="g-${i}" data-k="${esc(k)}"><span>${esc(k)}</span><small>${plural(g.length, "paint")}</small></h2>` : ""}${view.lay === "rack" ? rackHTML(g) : view.lay === "dense" ? denseHTML(g) : rows(g)}</div>`).join("");
   if (!rail) return body;
   const have = new Set(gs.map((g) => g[0]));
   return `<div class="railed"><div>${body}</div><div class="rail" id="rail" aria-label="Jump to a letter">${[..."#ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((c) => `<button data-k="${c}" ${have.has(c) ? "" : "disabled"} aria-label="Jump to ${c === "#" ? "numbers" : c}">${c}</button>`).join("")}</div></div>`;
 }
 export function invHead(on) {
   const n = Object.values(S().paints).filter((p) => p.own).length, m = tally().all;
-  return head("My inventory", { right: on === "paints" ? `<a class="ib" href="#/scan" aria-label="Scan bottles">${icon("scan")}</a><a class="btn" href="#/catalog">${icon("plus")}Add</a>` : "" }) + `<nav class="seg" aria-label="My inventory">${[["paints", "Paints", n], ["models", "Models", m]].map(([k, l, c]) => `<a href="#/${k}" data-replace ${on === k ? "aria-current=page" : ""}>${icon(k)}${l} <small>${c}</small></a>`).join("")}</nav>`;
+  return head("My inventory", { right: on === "paints" ? `<a class="ib" href="#/scan" aria-label="Scan bottles">${icon("scan")}</a><a class="btn" href="#/catalog">${icon("plus")}Add</a>` : "" }) + `<nav class="kind" aria-label="My inventory">${[["paints", "Paints", n], ["models", "Models", m]].map(([k, l, c]) => `<a href="#/${k}" data-replace ${on === k ? "aria-current=page" : ""}>${l} <small>${c}</small></a>`).join("")}</nav>`;
 }
 export function paints(which = "own") {
   const count = (k) => Object.values(S().paints).filter((p) => p[k]).length;
   const seg = [["own", "", "Owned"], ["low", "/low", "Low"], ["wish", "/wish", "Wishlist"]].map(([k, u, l]) => `<a href="#/paints${u}" data-replace ${which === k ? "aria-current=page" : ""}>${l} <small>${count(k)}</small></a>`).join("");
-  let h = invHead("paints") + `<nav class="pills" aria-label="Which paints">${seg}</nav>`;
+  let h = invHead("paints") + `<nav class="seg" aria-label="Which paints">${seg}</nav>`;
   if (!count(which)) {
     return h + { own: empty("No paints here yet", "Open a brand in the catalog and tick off the paints you have. It goes quickly.", `<div class="btns"><a class="btn pri" href="#/catalog">Open the catalog</a><a class="btn" href="#/import">Import from another app</a></div>`), low: empty("Nothing is running low", "When a paint is nearly gone, open it and tap Running low. It waits here until you restock."), wish: empty("Your wishlist is empty", "Tap Wishlist on any paint you want to buy. Guides and palettes can add their missing paints here too.") }[which];
   }
-  const bs = [...new Set(C.all().filter((p) => mine(p.id)[which]).map((p) => p.b))].sort();
+  const here = C.all().filter((p) => mine(p.id)[which]), bs = [...new Set(here.map((p) => p.b))].sort(), fams = new Set(here.map(C.fam));
   h += searchBox("Search my inventory", view.q);
+  h += `<div class="pills" role="group" aria-label="Color family">${view.type ? `<button data-act="v-type" aria-pressed="true">${C.TYPES[view.type]}${icon("x")}</button>` : ""}${FAMILIES.filter(([k]) => fams.has(k)).map(([k, l]) => `<button data-act="v-fam" data-v="${k}" aria-pressed="${view.fam === k}">${l}</button>`).join("")}</div>`;
   h += `<div class="bar"><label>Sort by<select data-ch="v-by">${BY.map(([k, l]) => `<option value="${k}" ${view.by === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>${bs.length > 1 ? `<select data-ch="v-brand" aria-label="Brand">${["", ...bs].map((b) => `<option value="${esc(b)}" ${view.brand === b ? "selected" : ""}>${esc(b || "All brands")}</option>`).join("")}</select>` : ""}<span class="sp"></span>${which !== "own" ? `<a class="btn" href="#/shop${which === "low" ? "/low" : ""}">${icon("cart")}Buy these</a>` : ""}<button class="ib" data-act="share-list" data-v="${which}" aria-label="Share or export this list">${icon("share")}</button>${layPick(view.lay, "v-lay")}</div>`;
   return h + `<div id="list">${paintsList(which)}</div>`;
 }
@@ -93,7 +111,7 @@ export const cat = { q: "", range: "", sort: "color", own: "all", lay: "list" };
 const FACE = { citadel: ["Mephiston Red"], armypainter: ["Dragon Red"], vallejo: ["Royal Purple"], proacryl: ["Bold Pyrrole Red"], twothincoats: ["Leviathan Blue"], ak: ["Emerald"], p3: ["Arcane Blue"], scale75: ["Blood Red", "Deep Red"], turbodork: ["Emperor's Children"] };
 export function catalog() {
   const tiles = C.brands.map((b) => {
-    const n = b.items.filter((p) => mine(p.id).own).length, face = b.items.find((p) => FACE[b.key]?.includes(p.n) && p.i) || b.items.find((p) => p.i) || b.items.find((p) => FACE[b.key]?.includes(p.n)) || b.items[0];
+    const n = b.items.filter((p) => mine(p.id).own).length, face = b.items.find((p) => FACE[b.key]?.includes(p.n) && p.x && p.t !== "spray") || b.items.find((p) => p.x) || b.items.find((p) => p.i) || b.items.find((p) => FACE[b.key]?.includes(p.n)) || b.items[0];
     return `<a class="br" href="#/brand/${b.key}">${pot(face)}<span><strong>${esc(b.brand)}</strong><small>${n ? `You have ${n} of ${b.items.length}` : plural(b.items.length, "paint")}</small><span class="meter"><i style="display:block;width:${(100 * n / b.items.length).toFixed(1)}%"></i></span></span></a>`;
   }).join("");
   return head("Catalog") + `<div class="searchrow">${searchBox("Search every brand")}<a class="ib big2" href="#/scan" aria-label="Scan a barcode">${icon("scan")}</a></div>` + `<div id="results"></div><div id="rest"><div class="btns" style="margin:0 0 18px"><a class="btn" href="#/sets">${icon("box")}Add a boxed set</a><a class="btn" href="#/brands">More brands</a></div><div class="brs">${tiles}</div><div class="btns"><a class="btn" href="#/new">${icon("plus")}Add a paint that isn't listed</a></div></div>`;
@@ -133,21 +151,21 @@ export function paintPage(id) {
   if (p.gone) return head("Paint not found", { back: "#/paints" }) + empty("This paint isn't in the catalog", "It may have been one you added and later deleted.");
   const others = C.owned().filter((q) => q.id !== id), nearMine = C.nearest(p.h, others, { kindOf: C.kind(p), n: 3, like: p }).filter((x) => x.d < 14), eq = C.equivalents(p), used = usedIn(id);
   const brandSet = C.all().filter((q) => q.b === p.b), lad = C.kind(p) === "solid" ? C.ladder(p, brandSet) : null;
-  const dn = (x) => `<b class="flag ${mine(x.p.id).own ? "ok" : ""}">${[C.closeness(x.d), C.unalike(p, x.p), mine(x.p.id).own ? "you own it" : ""].filter(Boolean).join(", ")}</b>`;
-  let left = `<div class="phero">${pot(p)}</div><div class="pname"><h1>${esc(p.n)}</h1>${C.pageColor(p) ? "" : chip(p)}</div><p class="meta">${sub(p)}${p.c ? `, ${esc(p.c)}` : ""}</p>
-<div class="acts"><button data-act="own" data-id="${esc(id)}" aria-pressed="${!!m.own}">${icon("check")}${m.own ? "Owned" : "I own it"}</button><button data-act="low" data-id="${esc(id)}" aria-pressed="${!!m.low}">${icon("drop")}Running low</button><button data-act="wish" data-id="${esc(id)}" aria-pressed="${!!m.wish}">${icon("heart")}Wishlist</button><button data-act="to-palette" data-id="${esc(id)}">${icon("palettes")}Add to palette</button></div>
-<div class="btns"><button class="btn" data-act="paint-photo" data-id="${esc(id)}">${icon("camera")}${m.photo || p.photo ? "Change my photo" : "Use my photo"}</button>${m.photo ? `<button class="btn" data-act="paint-photo-x" data-id="${esc(id)}">Remove my photo</button>` : ""}${p.u ? `<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener">See it in a shop</a>` : ""}${S().custom[id] ? `<a class="btn" href="#/new/${id}">Edit</a><button class="btn bad" data-act="custom-x" data-id="${esc(id)}">Delete</button>` : ""}</div>
-${bottle(p, m)}<section><label class="f"><span>Notes</span><textarea class="in" data-in="paint-note" data-id="${esc(id)}" placeholder="Thin 2:1, great over Wraithbone…">${esc(m.note || "")}</textarea></label></section>`;
+  const near = [...nearMine].length, ladder = [["Shade", lad?.shadow?.p, "Recesses"], ["This paint", p, "Base coat"], ["Highlight", lad?.highlight?.p, "Raised areas"], ["Edge", lad?.edge?.p, "Sharp edges"]].filter((x) => x[1]);
+  const diff = (xs, from) => table(["Color", "Paint", "Difference"], xs.map((x, i) => [dab(x.p, i + from), `<a href="${link(x.p)}"><strong>${esc(x.p.n)}</strong></a><small>${[C.closeness(x.d), esc(x.p.b), C.unalike(p, x.p), from && mine(x.p.id).own ? "you own it" : ""].filter(Boolean).join(", ")}</small>`, x.d.toFixed(1)]));
+  let left = `<div class="phero">${dab(p, p.n.length, C.pageColor(p) && p.t !== "metallic" ? C.pageColor(p) : finish(p))}${pot(p)}</div><div class="pname"><h1>${esc(p.n)}</h1></div><p class="meta">${sub(p)}${p.c ? `, ${esc(p.c)}` : ""}</p>
+<div class="statl">${[["Cover", `${coverOf(p, m.rate)}/4`], ["Value", Math.round(lab(p.h)[0])], ["Bottles", bottles(id)], ["Similar", near], ["Guides", guidesWith(id).length]].map(([l, n]) => `<div><b>${n}</b>${l}</div>`).join("")}</div>
+<div class="kw">Keywords: ${[["brand", p.b, p.b], ["type", p.t, C.TYPES[p.t]], ["fam", C.fam(p), FAMILIES[C.FAM_ORDER[C.fam(p)]][1]]].filter((x) => x[2]).map(([k, v, l]) => `<button data-act="kw" data-k="${k}" data-v="${esc(v)}" aria-label="My ${esc(l)} paints">${esc(l)}</button>`).join("")}</div>
+<div class="acts"><button data-act="own" data-id="${esc(id)}" aria-pressed="${!!m.own}">${icon("check")}${m.own ? "Owned" : "I own it"}</button><button data-act="low" data-id="${esc(id)}" aria-pressed="${!!m.low}">${icon("drop")}Running low</button><button data-act="wish" data-id="${esc(id)}" aria-pressed="${!!m.wish}">${icon("heart")}Wishlist</button><button data-act="to-palette" data-id="${esc(id)}">${icon("palettes")}Add to palette</button></div>`;
+  const about = `${bottle(p, m)}<section><label class="f"><span>Notes</span><textarea class="in" data-in="paint-note" data-id="${esc(id)}" placeholder="Thin 2:1, great over Wraithbone…">${esc(m.note || "")}</textarea></label><div class="btns"><button class="btn" data-act="paint-photo" data-id="${esc(id)}">${icon("camera")}${m.photo || p.photo ? "Change my photo" : "Use my photo"}</button>${m.photo ? `<button class="btn" data-act="paint-photo-x" data-id="${esc(id)}">Remove my photo</button>` : ""}${p.u ? `<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener">See it in a shop</a>` : ""}${S().custom[id] ? `<a class="btn" href="#/new/${id}">Edit</a><button class="btn bad" data-act="custom-x" data-id="${esc(id)}">Delete</button>` : ""}</div></section>`;
   let right = "";
+  if (ladder.length > 1) right += `<section><h2 class="sh">Shade and highlight</h2>${table(["Color", "Paint", "Goes on"], ladder.map(([l, q, on], i) => [dab(q, i), q === p ? `<strong>${esc(q.n)}</strong><small>${l}</small>` : `<a href="${link(q)}"><strong>${esc(q.n)}</strong></a><small>${l}${mine(q.id).own ? ", you own it" : ""}</small>`, on]))}</section>`;
+  if (nearMine.length) right += `<section><h2 class="sh">Closest in your inventory</h2>${diff(nearMine, 0)}</section>`;
+  if (eq.length) right += `<section><h2 class="sh">Matches in other brands</h2>${diff(eq, 2)}<p class="lead" style="margin-top:10px">Compared by color first, then by how each range usually dries and covers. Your own coverage rating counts over ours.</p></section>`;
+  right += about;
   if (used.length) right += `<section><h2 class="sh">Used on</h2><div class="scrollx bench">${used.map(palCard).join("")}</div></section>`;
   const inG = guidesWith(id);
   if (inG.length) right += `<section><h2 class="sh">In your guides</h2><div class="gcards">${inG.map(guideCard).join("")}</div></section>`;
-  if (nearMine.length) right += `<section><h2 class="sh">Closest in your inventory</h2>${rows(nearMine.map((x) => x.p), (q) => ({ extra: dn(nearMine.find((x) => x.p === q)) }))}</section>`;
-  if (eq.length) right += `<section><h2 class="sh">Matches in other brands</h2>${rows(eq.map((x) => x.p), (q) => ({ extra: dn(eq.find((x) => x.p === q)) }))}<p class="lead" style="margin-top:10px">Compared by color first, then by how each range usually dries and covers. Your own coverage rating counts over ours.</p></section>`;
-  if (lad && (lad.shadow || lad.highlight)) {
-    const st = [["Shadow", lad.shadow?.p], ["This paint", p], ["Highlight", lad.highlight?.p], ["Edge", lad.edge?.p]].filter((x) => x[1]);
-    right += `<section><h2 class="sh">Shade and highlight with ${esc(p.b)}</h2><div class="lad" style="grid-template-columns:repeat(${st.length},1fr)">${st.map(([l, q]) => `<a href="${link(q)}" style="background:${q.h};color:${ink(q.h)}"><span>${l}</span><span>${esc(q.n)}</span></a>`).join("")}</div></section>`;
-  }
   const at = around(id), arrow = (dir, to, say) => `<button class="ib" data-act="turn" data-dir="${dir}" aria-label="${to ? `${say} paint, ${esc(C.paint(to).n)}` : `No ${say.toLowerCase()} paint`}" ${to ? "" : "disabled"}>${icon(dir < 0 ? "back" : "next")}</button>`;
   const turns = at.n > 1 ? `${arrow(-1, at.prev, "Previous")}<span class="count">${at.i + 1} of ${at.n}</span>${arrow(1, at.next, "Next")}` : "";
   return head("", { back: "#/paints", right: turns }) + `<div class="split"><div class="stick">${left}</div><div>${right}</div></div>`;

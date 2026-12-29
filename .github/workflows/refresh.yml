@@ -17,8 +17,9 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - run: pip install "pillow>=11,<13"
+      - run: pip install "pillow>=11,<13" numpy scipy
       - run: python3 pipeline/refresh.py
+      - run: python3 pipeline/cutouts.py # new photos, cut out of their backgrounds
       - run: python3 pipeline/shops.py # barcodes, boxed sets and shop carts
       - run: node --test tests/*.test.mjs
       - name: Save anything new

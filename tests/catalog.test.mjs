@@ -20,7 +20,7 @@ test("every paint has what the app needs, with unique ids", () => {
   }
 });
 test("the offline list names files that exist", () => {
-  const sw = read("sw.js"), named = [...sw.matchAll(/"([\w./-]+\.(?:js|css|html|png|svg|woff2|webmanifest))"/g)].map((m) => m[1]);
+  const sw = read("sw.js"), named = [...sw.matchAll(/"([\w./-]+\.(?:js|css|html|png|svg|webp|woff2|webmanifest))"/g)].map((m) => m[1]);
   assert.ok(named.length > 10);
   for (const f of named) assert.ok(existsSync(new URL(f, root)), f);
   for (const f of readdirSync(new URL("js/", root))) assert.ok(named.includes(`js/${f}`), `sw.js is missing js/${f}`);
@@ -42,4 +42,18 @@ test("barcodes, boxed sets, carts and recipes only name paints that exist", asyn
   const carts = JSON.parse(read("catalog/carts.json"));
   for (const [id, v] of Object.entries(carts.items)) { assert.ok(all.has(id), id); assert.ok(v.every(([s, n, ok]) => carts.shops[s] && Number.isInteger(n) && (ok === 0 || ok === 1)), id); }
   for (const r of [...JSON.parse(read("catalog/recipes.json")), ...JSON.parse(read("catalog/community.json"))]) for (const [, steps] of r.s) for (const [id] of steps) assert.ok(all.has(id), `${r.n} ${id}`);
+});
+
+test("the look's fonts and pictures exist and work offline", () => {
+  const sw = read("sw.js"), css = read("css/app.css");
+  const used = new Set([...css.matchAll(/url\(["']?\.\.\/([\w./-]+)["']?\)/g)].map((m) => m[1])); assert.ok(used.size > 5);
+  for (const f of used) { assert.ok(existsSync(new URL(f, root)), `${f} is missing`); assert.ok(sw.includes(`"${f}"`), `sw.js is missing ${f}`); }
+});
+
+test("paints marked as cut out have a see-through photo", () => {
+  const cut = [...all.values()].filter((p) => p.x); assert.ok(cut.length > 3000);
+  for (const p of cut) {
+    const b = readFileSync(new URL(`catalog/img/${p.id}.webp`, root)), kind = b.toString("latin1", 12, 16);
+    assert.ok(kind === "VP8X" ? b[20] & 0x10 : kind === "VP8L", `${p.id} still has a background`);
+  }
 });

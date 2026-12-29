@@ -1,6 +1,7 @@
 // Small building blocks shared by every screen.
-import { shade, ink } from "./color.js";
+import { shade, ink, seen } from "./color.js";
 import { TYPES, paint } from "./catalog.js";
+import { coverOf } from "./match.js";
 import { bottles, mine, photoURL } from "./store.js";
 
 export const $ = (s, el = document) => el.querySelector(s);
@@ -28,11 +29,13 @@ export const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="tru
 
 // How a paint looks on its chip: metallics get a sheen, washes and contrast pool from thin to thick.
 export function finish(p) {
-  const h = p.h;
+  const h = p.t === "metallic" ? p.h : seen(p.h);
   if (p.t === "metallic") return `linear-gradient(115deg,${shade(h, -0.32)} 0%,${h} 28%,${shade(h, 0.62)} 46%,${h} 60%,${shade(h, -0.25)} 100%)`;
   if (["wash", "contrast", "ink"].includes(p.t)) return `linear-gradient(160deg,${shade(h, 0.6)} 0%,${h} 55%,${shade(h, -0.3)} 100%)`;
   return h;
 }
+// One dry-brushed stroke of a paint. `n` picks which of the three strokes, so neighbors differ.
+export const dab = (p, n = 0, bg = finish(p)) => `<i class="dab d${n % 3}" style="--c:${bg}"></i>`;
 export const chip = (p, cls = "") => `<i class="chip ${cls}" style="background:${finish(p)}"></i>`;
 export const strip = (ps) => `<div class="strip" aria-hidden="true">${ps.map((p) => `<i style="background:${finish(p)}"></i>`).join("")}</div>`;
 
@@ -52,7 +55,7 @@ function drawn(p) {
 export function pot(p, cls = "") {
   const own = mine(p.id).photo || p.photo;
   if (own) return `<span class="pot photo own ${cls}"><img data-ph="${esc(own)}" alt=""></span>`;
-  if (p.i) return `<span class="pot photo ${cls}"><img src="catalog/img/${p.id}.webp" alt="" loading="lazy" decoding="async"></span>`;
+  if (p.i) return `<span class="pot photo ${p.x ? "cut" : ""} ${cls}"><img src="catalog/img/${p.id}.webp" alt="" loading="lazy" decoding="async"></span>`;
   return `<span class="pot ${cls}">${drawn(p)}</span>`;
 }
 export function fillPhotos(el = document) {
@@ -67,16 +70,21 @@ const typeOf = (p) => ((SAID[p.t] || new RegExp(TYPES[p.t] || "$", "i")).test(p.
 export const sub = (p) => [p.b, p.r === p.b ? "" : p.r, typeOf(p)].filter(Boolean).map(esc).join(", ");
 export const flag = (p) => { const m = mine(p.id); const n = bottles(p.id); return m.low ? `<b class="flag low">Running low${n > 1 ? `, ${n} bottles` : ""}</b>` : n > 1 ? `<b class="flag">${n} bottles</b>` : m.own ? "" : m.wish ? `<b class="flag">On wishlist</b>` : ""; };
 
-export function row(p, { tick = false, extra = "", act = "" } = {}) {
+/** The bottle standing in front of its own color. */
+export const pic = (p, n = 0) => `<span class="pic">${dab(p, n)}${pot(p)}</span>`;
+export const cover = (p) => { const m = mine(p.id); return `<span class="cv"><b>${coverOf(p, m.rate)}/4</b>cover</span>`; };
+export function row(p, { tick = false, extra = "", act = "", end = "" } = {}, i = 0) {
   const m = mine(p.id);
-  const inner = `${pot(p)}<span class="rt"><strong>${esc(p.n)}</strong><small>${sub(p)}</small>${extra || flag(p)}</span>`;
-  return `<li class="row">${act ? `<button class="rmain" data-act="${act}" data-id="${esc(p.id)}">${inner}${chip(p)}</button>` : `<a class="rmain" href="#/paint/${encodeURIComponent(p.id)}">${inner}${chip(p)}</a>`}${tick ? `<button class="tick" data-act="own" data-id="${esc(p.id)}" aria-pressed="${!!m.own}" aria-label="I own ${esc(p.n)}">${icon(m.own ? "check" : "plus")}</button>` : ""}</li>`;
+  const inner = `${pic(p, i)}<span class="rt"><strong>${esc(p.n)}</strong><small>${sub(p)}</small>${extra || flag(p)}</span>${end || (tick || extra || act ? "" : cover(p))}`;
+  return `<li class="row">${act ? `<button class="rmain unit" data-act="${act}" data-id="${esc(p.id)}">${inner}</button>` : `<a class="rmain unit" href="#/paint/${encodeURIComponent(p.id)}">${inner}</a>`}${tick ? `<button class="tick" data-act="own" data-id="${esc(p.id)}" aria-pressed="${!!m.own}" aria-label="I own ${esc(p.n)}">${icon(m.own ? "check" : "plus")}</button>` : ""}</li>`;
 }
-export const rows = (ps, o) => `<ul class="rows">${ps.map((p) => row(p, typeof o === "function" ? o(p) : o)).join("")}</ul>`;
+export const rows = (ps, o) => `<ul class="rows">${ps.map((p, i) => row(p, typeof o === "function" ? o(p) : o, i)).join("")}</ul>`;
 
 export function head(title, { back, right = "", lead = "" } = {}) {
   return `<header class="top">${back ? `<a class="ib" href="${back}" data-act="back" aria-label="Back">${icon("back")}</a>` : ""}${title ? `<h1>${esc(title)}</h1>` : `<span class="grow"></span>`}<div class="tr">${right}</div></header>${lead ? `<p class="lead">${lead}</p>` : ""}`;
 }
+/** A table: `cols` are its headings, each row a list of cells. A cell that is a bare number is set large. */
+export const table = (cols, rs) => `<table><thead><tr>${cols.map((c) => `<th scope="col"${c === "Guide" ? ' class="w"' : ""}>${c}</th>`).join("")}</tr></thead><tbody>${rs.map((r) => `<tr>${r.map((c, i) => `<td${/^[\d./]+$/.test(c) ? ' class="num"' : cols[i] === "Guide" ? ' class="w"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 export const listThumb = (ph, ic) => `<span class="pot photo own ${ph ? "" : "blank"}">${ph ? `<img data-ph="${esc(ph)}" alt="">` : icon(ic)}</span>`;
 export const searchBox = (ph, q = "") => `<label class="search">${icon("search")}<input id="q" type="search" placeholder="${esc(ph)}" aria-label="${esc(ph)}" value="${esc(q)}" autocomplete="off" enterkeyhint="search"></label>`;
 export const empty = (t, body, btn = "") => `<div class="empty"><h2>${t}</h2><p>${body}</p>${btn}</div>`;

@@ -1,7 +1,7 @@
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { contrast, deltaE, family, hsl, mainColors, mixPaint, onPaint, rgb } from "../js/color.js";
+import { contrast, deltaE, family, hsl, mainColors, mixPaint, rgb, tint } from "../js/color.js";
 
 test("deltaE is zero for the same color, symmetric, and ranks closeness", () => {
   assert.equal(deltaE("#8F1D1F", "#8F1D1F"), 0);
@@ -30,20 +30,16 @@ test("main colors of a photo ignore a plain backdrop", () => {
   assert.ok(m.every((c) => deltaE(c, "#F0F0F0") > 20));
 });
 
-test("text is readable on every paint page the chart colors", () => {
-  const charted = JSON.parse(readFileSync(new URL("../catalog/citadel.json", import.meta.url), "utf8")).items.filter((p) => p.g);
-  assert.ok(charted.length >= 321, `${charted.length} paints have a chart color`);
-  for (const p of charted) {
-    assert.match(p.g, /^#[0-9A-F]{6}$/, p.id);
-    if (p.gs) { assert.match(p.gs[0], /^(linear|radial)$/, p.id); for (const c of p.gs.slice(1)) assert.match(c, /^#[0-9A-F]{6}$/, p.id); }
-    const v = onPaint(p.g), ok = (a, b) => assert.ok(contrast(v[a], v[b]) >= 4.4, `${p.id}: ${a} ${v[a]} on ${b} ${v[b]}`);
-    ok("--ink", "--ground"); ok("--ink", "--raise"); ok("--dim", "--ground"); ok("--dim", "--raise"); ok("--good", "--raise"); ok("--warn", "--raise"); ok("--act-ink", "--act");
-  }
+// The three settings, read from the stylesheet itself.
+const css = readFileSync(new URL("../css/app.css", import.meta.url), "utf8");
+const LOOKS = ["scifi", "fantasy", "historical"].map((k) => { const b = css.match(new RegExp(`\\[data-look=${k}\\]\\{([^}]*)`))[1]; return [k, Object.fromEntries([...b.matchAll(/(--[\w-]+):(#[0-9a-f]{6})/g)].map((m) => [m[1], m[2].toUpperCase()]))]; });
+const readable = (v, say) => { for (const [a, b] of [["--ink", "--ground"], ["--ink", "--raise"], ["--ink", "--bar"], ["--dim", "--ground"], ["--dim", "--raise"], ["--dim", "--bar"]]) assert.ok(contrast(v[a], v[b]) >= 4.5, `${say}: ${a} ${v[a]} on ${b} ${v[b]}`); };
+test("text is readable in all three settings", () => {
+  for (const [k, v] of LOOKS) { readable(v, k); assert.ok(contrast(v["--act-ink"], v["--act"]) >= 4.5, `${k}: button text`); assert.ok(contrast(v["--warn"] || v["--act"], v["--raise"]) >= 4.5, `${k}: warnings`); }
 });
-
-test("text is readable on every Army Painter page", () => {
-  for (const p of JSON.parse(readFileSync(new URL("../catalog/armypainter.json", import.meta.url), "utf8")).items) {
-    const v = onPaint(p.h);
-    for (const [a, b] of [["--ink", "--ground"], ["--ink", "--raise"], ["--dim", "--ground"], ["--dim", "--raise"], ["--good", "--raise"], ["--warn", "--raise"], ["--act-ink", "--act"]]) assert.ok(contrast(v[a], v[b]) >= 4.4, `${p.id}: ${a} ${v[a]} on ${b} ${v[b]}`);
-  }
+test("text is readable on every paint page, tinted with that paint", () => {
+  const items = (b) => JSON.parse(readFileSync(new URL(`../catalog/${b}.json`, import.meta.url), "utf8")).items, charted = items("citadel").filter((p) => p.g);
+  assert.ok(charted.length >= 321, `${charted.length} paints have a chart color`);
+  for (const p of charted) { assert.match(p.g, /^#[0-9A-F]{6}$/, p.id); if (p.gs) { assert.match(p.gs[0], /^(linear|radial)$/, p.id); for (const c of p.gs.slice(1)) assert.match(c, /^#[0-9A-F]{6}$/, p.id); } }
+  for (const [k, v] of LOOKS) for (const g of new Set([...charted.map((p) => p.g), ...items("armypainter").map((p) => p.h)])) readable({ ...v, ...Object.fromEntries(["--ground", "--raise", "--bar"].map((x) => [x, tint(g, v[x], v["--dim"])])) }, `${k} ${g}`);
 });
