@@ -73,7 +73,7 @@ export const LAYS = [["list", "List", "list"], ["rack", "Rack", "rack"], ["dense
 export const layPick = (on, act) => `<div class="lays" role="group" aria-label="Layout">${LAYS.map(([k, l, i]) => `<button class="ib" data-act="${act}" data-v="${k}" aria-pressed="${on === k}" aria-label="${l}" title="${l}">${icon(i)}</button>`).join("")}</div>`;
 // The most paints a screen can hold: just the color, a tick on the ones you own when it's the whole catalog.
 const denseHTML = (ps, ticks) => `<div class="dense">${ps.map((p) => `<a href="${link(p)}" style="background:${finish(p)};color:${ink(p.h)}" title="${esc(p.n)}"><span>${esc(p.n)}</span>${ticks && mine(p.id).own ? icon("check") : ""}</a>`).join("")}</div>`;
-const rackHTML = (ps) => `<div class="rack">${ps.map((p) => `<a href="${link(p)}">${pot(p)}<i class="lip" style="background:${finish(p)}"></i><span class="nm">${esc(p.n)}</span></a>`).join("")}</div>`;
+const rackHTML = (ps) => `<div class="rack">${ps.map((p) => `<a href="${link(p)}">${pot(p)}<span class="nm">${esc(p.n)}</span></a>`).join("")}</div>`;
 
 export function paintsList(which) {
   let ps = C.all().filter((p) => (which === "wish" ? mine(p.id).wish : which === "low" ? mine(p.id).low : mine(p.id).own));
@@ -111,7 +111,7 @@ export const cat = { q: "", range: "", sort: "color", own: "all", lay: "list" };
 const FACE = { citadel: ["Mephiston Red"], armypainter: ["Dragon Red"], vallejo: ["Royal Purple"], proacryl: ["Bold Pyrrole Red"], twothincoats: ["Leviathan Blue"], ak: ["Emerald"], p3: ["Arcane Blue"], scale75: ["Blood Red", "Deep Red"], turbodork: ["Emperor's Children"] };
 export function catalog() {
   const tiles = C.brands.map((b) => {
-    const n = b.items.filter((p) => mine(p.id).own).length, face = b.items.find((p) => FACE[b.key]?.includes(p.n) && p.x && p.t !== "spray") || b.items.find((p) => p.x) || b.items.find((p) => p.i) || b.items.find((p) => FACE[b.key]?.includes(p.n)) || b.items[0];
+    const n = b.items.filter((p) => mine(p.id).own).length, face = b.items.find((p) => FACE[b.key]?.includes(p.n) && p.i && !p.e && p.t !== "spray") || b.items.find((p) => p.i && !p.e) || b.items.find((p) => p.i) || b.items.find((p) => FACE[b.key]?.includes(p.n)) || b.items[0];
     return `<a class="br" href="#/brand/${b.key}">${pot(face)}<span><strong>${esc(b.brand)}</strong><small>${n ? `You have ${n} of ${b.items.length}` : plural(b.items.length, "paint")}</small><span class="meter"><i style="display:block;width:${(100 * n / b.items.length).toFixed(1)}%"></i></span></span></a>`;
   }).join("");
   return head("Catalog") + `<div class="searchrow">${searchBox("Search every brand")}<a class="ib big2" href="#/scan" aria-label="Scan a barcode">${icon("scan")}</a></div>` + `<div id="results"></div><div id="rest"><div class="btns" style="margin:0 0 18px"><a class="btn" href="#/sets">${icon("box")}Add a boxed set</a><a class="btn" href="#/brands">More brands</a></div><div class="brs">${tiles}</div><div class="btns"><a class="btn" href="#/new">${icon("plus")}Add a paint that isn't listed</a></div></div>`;
@@ -153,7 +153,7 @@ export function paintPage(id) {
   const brandSet = C.all().filter((q) => q.b === p.b), lad = C.kind(p) === "solid" ? C.ladder(p, brandSet) : null;
   const near = [...nearMine].length, ladder = [["Shade", lad?.shadow?.p, "Recesses"], ["This paint", p, "Base coat"], ["Highlight", lad?.highlight?.p, "Raised areas"], ["Edge", lad?.edge?.p, "Sharp edges"]].filter((x) => x[1]);
   const diff = (xs, from) => table(["Color", "Paint", "Difference"], xs.map((x, i) => [dab(x.p, i + from), `<a href="${link(x.p)}"><strong>${esc(x.p.n)}</strong></a><small>${[C.closeness(x.d), esc(x.p.b), C.unalike(p, x.p), from && mine(x.p.id).own ? "you own it" : ""].filter(Boolean).join(", ")}</small>`, x.d.toFixed(1)]));
-  let left = `<div class="phero">${dab(p, p.n.length, C.pageColor(p) && p.t !== "metallic" ? C.pageColor(p) : finish(p))}${pot(p)}</div><div class="pname"><h1>${esc(p.n)}</h1></div><p class="meta">${sub(p)}${p.c ? `, ${esc(p.c)}` : ""}</p>
+  let left = `<div class="phero">${pot(p)}</div><div class="pname"><h1>${esc(p.n)}</h1></div><p class="meta">${sub(p)}${p.c ? `, ${esc(p.c)}` : ""}</p>
 <div class="statl">${[["Cover", `${coverOf(p, m.rate)}/4`], ["Value", Math.round(lab(p.h)[0])], ["Bottles", bottles(id)], ["Similar", near], ["Guides", guidesWith(id).length]].map(([l, n]) => `<div><b>${n}</b>${l}</div>`).join("")}</div>
 <div class="kw">Keywords: ${[["brand", p.b, p.b], ["type", p.t, C.TYPES[p.t]], ["fam", C.fam(p), FAMILIES[C.FAM_ORDER[C.fam(p)]][1]]].filter((x) => x[2]).map(([k, v, l]) => `<button data-act="kw" data-k="${k}" data-v="${esc(v)}" aria-label="My ${esc(l)} paints">${esc(l)}</button>`).join("")}</div>
 <div class="acts"><button data-act="own" data-id="${esc(id)}" aria-pressed="${!!m.own}">${icon("check")}${m.own ? "Owned" : "I own it"}</button><button data-act="low" data-id="${esc(id)}" aria-pressed="${!!m.low}">${icon("drop")}Running low</button><button data-act="wish" data-id="${esc(id)}" aria-pressed="${!!m.wish}">${icon("heart")}Wishlist</button><button data-act="to-palette" data-id="${esc(id)}">${icon("palettes")}Add to palette</button></div>`;

@@ -71,7 +71,14 @@ input[type=color].in{padding:5px;height:50px}input[type=range]{width:100%;accent
 .dab{background:var(--c)}.d1,.strip i:nth-child(3n+2),.row:nth-child(3n+2) .chip{--m:url(../look/stroke1.webp)}.d2,.strip i:nth-child(3n),.row:nth-child(3n) .chip{--m:url(../look/stroke2.webp)}
 .chip{width:58px;height:28px;flex:none}
 .pot{display:block;width:56px;height:56px;flex:none}.pot svg{width:100%;height:100%}
-.pot.photo{background:#fff;overflow:hidden}.pot.cut{background:none;overflow:visible}.pot.cut img{filter:drop-shadow(0 2px 3px rgb(0 0 0/.55))}.pot img{width:100%;height:100%;object-fit:contain}.pot.own img{object-fit:cover}.pot.lost,.pot.blank{background:var(--panel)}
+.pot img{width:100%;height:100%;object-fit:contain}.pot.photo{background:var(--bar);overflow:hidden}.pot.own img{object-fit:cover}.pot.lost,.pot.blank{background:var(--panel)}
+/* A bottle in front of its paint. <i> is the light behind it, shaped to the bottle; the photo is multiplied over it, so its white backdrop becomes that light. */
+.pot.glow{position:relative;overflow:hidden;isolation:isolate;container-type:size;background:var(--c);--u:.88cqh;--b:5}
+.glow i{position:absolute;left:50%;top:var(--y,50%);width:calc((var(--w)*2 + var(--b)*2)*var(--u));height:calc((90 + var(--b)*1.6)*var(--u));transform:translate(-50%,-50%);background:#fff;border-radius:calc(14*var(--u));filter:blur(calc(var(--b)*var(--u)))}
+.glow img,.glow svg{position:absolute;left:50%;top:var(--y,50%);width:calc(100*var(--u));height:calc(100*var(--u));transform:translate(-50%,-50%)}.glow img{mix-blend-mode:multiply}
+.glow.edge img{mix-blend-mode:normal;-webkit-mask:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent) intersect,linear-gradient(transparent,#000 9%,#000 91%,transparent)}.glow.edge{--u:1cqh}.phero .glow.edge{--u:calc((100cqh - 128px)/100)}
+.glow.soft img,.glow.e2 img{-webkit-mask:radial-gradient(50% 78%,#000 40%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:radial-gradient(50% 78%,#000 40%,transparent) intersect,linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.pot.wide{width:104px;height:74px;--b:8}
 .pot.blank{display:grid;place-items:center;color:var(--dim)}.pot.blank .ic{width:26px;height:26px}
 .rows{border-top:2px solid var(--ink)}
 .row{display:flex;align-items:center;gap:6px}.row{border-bottom:1px solid var(--line)}
@@ -94,7 +101,7 @@ input[type=color].in{padding:5px;height:50px}input[type=range]{width:100%;accent
 /* rack */
 .rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:18px 4px;border-top:2px solid var(--ink);padding-top:14px}
 .rack a{display:flex;flex-direction:column;align-items:center;text-decoration:none;font-size:.76rem;font-weight:550;line-height:1.2;text-align:center}
-.rack .pot{width:66px;height:70px;z-index:1}.rack .pot{position:relative}.rack .lip{align-self:stretch;height:26px;margin:-22px 0 6px}
+.rack .pot{width:100%;height:92px;margin-bottom:6px;--b:6}
 .rack span.nm{padding:0 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* The seam: what a guide calls for butted against what you own. No visible join means no difference. */
@@ -162,8 +169,7 @@ input[type=color].in{padding:5px;height:50px}input[type=range]{width:100%;accent
 .notes{white-space:pre-wrap;max-width:65ch;overflow-wrap:anywhere;margin-top:16px}
 
 /* paint page */
-.phero{position:relative;height:min(62vw,300px);margin:-8px 0 0}
-.phero .dab{position:absolute;inset:40px -4px 26px -30px}.phero .pot{position:absolute;inset:0 0 4px;width:auto;height:auto}.phero .pot.photo:not(.cut){inset:14px 0 14px;margin:auto;height:calc(100% - 28px);aspect-ratio:1;padding:8px}.phero .own.photo:not(.cut){padding:0}.phero .cut img{filter:drop-shadow(0 10px 10px rgb(0 0 0/.6))}
+.phero{height:calc(min(68vw,320px) + 110px);margin:-84px -18px -14px}.phero .pot{width:100%;height:100%;--b:10;--u:calc((100cqh - 128px)/100);--y:calc(50% + 14px);-webkit-mask:linear-gradient(#000 calc(100% - 60px),transparent calc(100% - 8px));mask:linear-gradient(#000 calc(100% - 60px),transparent calc(100% - 8px))}.pname{position:relative}.turns .top{color:var(--on)}.turns .top .count{color:inherit}
 .pname h1{font-size:calc(3.3rem*var(--k))}
 .count{align-self:center;color:var(--dim);font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* swiping between paints: up and down stays the phone's, sideways is ours */
@@ -210,7 +216,7 @@ h1{font-size:calc(3rem*var(--k))}h2{font-size:calc(1.9rem*var(--k))}.word{font-s
 .pals{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.brs{grid-template-columns:1fr 1fr}.scrollx{margin:0;padding-inline:0}.pills{margin-inline:0;padding-inline:3px;flex-wrap:wrap}.railed .grp{margin-right:0}
 .band.live{height:190px}.tallband{height:200px}.intro h2{font-size:2.8rem}
 .split-top{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}.split-top .btns{margin:0}
-.phero{height:340px}#sheet{inset:0;margin:auto;height:fit-content;padding:28px}#sheet.tall{height:88dvh}#toast{bottom:28px}
+#sheet{inset:0;margin:auto;height:fit-content;padding:28px}#sheet.tall{height:88dvh}#toast{bottom:28px}
 .rack{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}#main .addbar{background:linear-gradient(transparent,var(--ground) 14px);position:static}
 }
 @media (max-width:420px){.stagerow .btn.sm{padding:8px 11px}.stagerow .ib{width:36px}}
@@ -296,7 +302,7 @@ ol.steps{padding-left:1.3em;margin:14px 0 18px;list-style:decimal}ol.steps li{ma
 #tabs{inset:0 auto 0 0;flex-direction:column;justify-content:center;gap:2px;width:calc(66px + env(safe-area-inset-left));border-top:0;border-right:1px solid var(--line);padding:0 0 0 env(safe-area-inset-left)}#tabs a{flex:none;max-width:none;padding:8px 0;font-size:.68rem}
 #main{max-width:none;padding:max(8px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 28px calc(84px + env(safe-area-inset-left))}.top{min-height:48px;margin-bottom:8px}h1{font-size:calc(1.9rem*var(--k))}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start}.split>.stick{position:sticky;top:8px;max-height:calc(100dvh - 16px);overflow-y:auto;scrollbar-width:none}section.first,.split>div>.sech:first-child{margin-top:0}
-.big,.pstrip{margin-inline:0}.big .shot{max-height:62vh}.phero{height:52vh}.gcards,.brs{grid-template-columns:1fr 1fr}
+.big,.pstrip{margin-inline:0}.big .shot{max-height:62vh}.gcards,.brs{grid-template-columns:1fr 1fr}
 #run{left:auto;right:18px;transform:none;bottom:12px}.running #main{padding-bottom:80px}#toast,.running #toast{bottom:14px}#main .addbar{background:linear-gradient(transparent,var(--ground) 14px);bottom:0}#sheet{max-height:96dvh}#sheet.tall{height:96dvh}.cam{max-height:74vh}#scanList{margin-top:0}
 .bench2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.stage{max-height:84dvh}.stagebox{margin:0;padding:0;top:8px}
 }
@@ -317,7 +323,7 @@ table{border-collapse:collapse;width:100%;table-layout:fixed;line-height:1.2}th{
 tr{position:relative}td a{text-decoration:none}td a::after{content:"";position:absolute;inset:0}tbody tr:hover strong{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 td .strip{height:30px;max-width:150px}.strip .miss{opacity:.26}
 /* roster rows */
-.rmain.unit{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;min-height:78px;padding:3px 0}.pic{position:relative;height:72px;display:block}.pic .dab{position:absolute;inset:15px -4px 9px 0}.pic .pot{position:absolute;left:0;bottom:1px;width:70px;height:70px}.pic .pot.photo:not(.cut){width:54px;height:54px;left:8px;bottom:9px}.unit .rt strong{font:var(--dw) calc(1.32rem*var(--k))/1 var(--disp)}.unit .rt small{margin-top:4px;line-height:1.2}.unit .rt .flag{margin-top:2px}
+.rmain.unit{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;min-height:78px;padding:3px 0}.unit .rt strong{font:var(--dw) calc(1.32rem*var(--k))/1 var(--disp)}.unit .rt small{margin-top:4px;line-height:1.2}.unit .rt .flag{margin-top:2px}
 .cv{text-align:center;color:var(--dim);font-size:.84rem;line-height:1}.cv b{display:block;font:var(--dw) calc(1.32rem*var(--k))/1 var(--disp);color:var(--ink);margin-bottom:4px}
 .kw{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:12px;align-items:center;color:var(--dim)}.kw button,.kw a{min-height:40px;display:inline-flex;align-items:center;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px}
 .sw{position:relative}.sw i:not(.gap){-webkit-mask:url(../look/stroke1.webp) 0 0/100% 100% no-repeat;mask:url(../look/stroke1.webp) 0 0/100% 100% no-repeat}
@@ -328,3 +334,5 @@ td .strip{height:30px;max-width:150px}.strip .miss{opacity:.26}
 .kind{display:flex;gap:22px;margin-bottom:14px}.kind a{display:flex;align-items:baseline;gap:7px;min-height:44px;padding:8px 0;font:var(--dw) calc(1.5rem*var(--k))/1.1 var(--disp);text-decoration:none;color:var(--dim)}.kind small{font:450 .95rem/1 "Sofia Semi",sans-serif}.kind [aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--act)}
 .top h1:not(.word){font-size:calc(2.15rem*var(--k))}.lays .ib,.big2,#tabs .ib{border-radius:0}
 .stagerow:not(.none) .count{color:var(--ink)}
+@media (min-width:960px),(orientation:landscape) and (max-height:520px){.phero{height:400px;margin:0 0 -6px}.phero .pot{--u:calc((100cqh - 78px)/100);--y:calc(50% - 22px)}.turns .top{color:inherit}}
+@media (orientation:landscape) and (max-height:520px) and (max-width:959px){.phero{height:66vh}}

@@ -50,10 +50,9 @@ test("the look's fonts and pictures exist and work offline", () => {
   for (const f of used) { assert.ok(existsSync(new URL(f, root)), `${f} is missing`); assert.ok(sw.includes(`"${f}"`), `sw.js is missing ${f}`); }
 });
 
-test("paints marked as cut out have a see-through photo", () => {
-  const cut = [...all.values()].filter((p) => p.x); assert.ok(cut.length > 3000);
-  for (const p of cut) {
-    const b = readFileSync(new URL(`catalog/img/${p.id}.webp`, root)), kind = b.toString("latin1", 12, 16);
-    assert.ok(kind === "VP8X" ? b[20] & 0x10 : kind === "VP8L", `${p.id} still has a background`);
+test("every photo has the notes that blend it into its paint", () => {
+  for (const p of all.values()) {
+    assert.ok(!p.x, `${p.id} is still marked as cut out`);
+    if (p.i) assert.ok(p.w >= 10 && p.w <= 50, `${p.id}: run pipeline/backdrops.py`);
   }
 });
