@@ -3,6 +3,7 @@ import { S, STAGES, mine, usedIn, guidesWith, guides, models, palettes, paletteP
 import { COVERS, FINISHES, coverOf, finishOf } from "./match.js";
 import { FAMILIES, ink, deltaE, lab } from "./color.js";
 import * as C from "./catalog.js";
+import * as Sy from "./sync.js";
 import { guideCard, plan } from "./guides.js";
 import { tally, said } from "./models.js";
 import { around } from "./swipe.js";
@@ -30,7 +31,7 @@ function job(own) {
   const b = onBench();
   if (!b) {
     const some = own.length > 3 ? [...own].sort(C.byColor).filter((_, i, a) => i % Math.ceil(a.length / 7) === 0) : ["#8F1D1F", "#C8A24A", "#2B4C8C", "#E2D3AE", "#3F6B3B"].map((h) => ({ h }));
-    return `<div class="job bare">${strip(some)}<h2>Every paint, every model, every recipe</h2><p>Keep track of what you own, follow guides with the paints you have, and remember exactly how you painted it.</p><div class="btns">${own.length ? `<a class="btn pri" href="#/new-model">Add a model</a><button class="btn" data-act="new-palette">Make a palette</button>` : `<a class="btn pri" href="#/catalog">Add my paints</a><a class="btn" href="#/import">Import a list</a>`}</div></div>`;
+    return `<div class="job bare">${strip(some)}<h2>Every paint, every model, every recipe</h2><p>Keep track of what you own, follow guides with the paints you have, and remember exactly how you painted it.</p><div class="btns">${own.length ? `<a class="btn pri" href="#/new-model">Add a model</a><button class="btn" data-act="new-palette">Make a palette</button>` : `<a class="btn pri" href="#/catalog">Add my paints</a><a class="btn" href="#/import">Import a list</a>${Sy.account() ? "" : `<a class="btn" href="#/settings">Sync from another device</a>`}`}</div></div>`;
   }
   const { x } = b, ps = b.ids.map(C.paint), at = `#/${b.model ? "model" : "palette"}/${x.id}`, on = S().run?.id === x.id, ph = x.photos[0], what = b.model && x.n[b.at] !== Object.values(x.n).reduce((n, v) => n + v, 0) ? said(x) : DOING[b.at];
   return `${ph ? `<a class="benchp" href="${at}" tabindex="-1" aria-hidden="true"><img data-ph="${esc(ph)}" alt=""></a>` : ""}<div class="job ${ph ? "" : "bare"}">${!ph && ps.length ? strip(ps.slice(0, 8)) : ""}<h2><a href="${at}">${esc(x.name || "Untitled")}</a></h2><p>${what}. ${ps.length ? `${plural(ps.length, "paint")} picked` : "No paints picked yet"}</p>${ph && ps.length ? strip(ps.slice(0, 8)) : ""}<div class="btns">${b.at === "done" ? `<button class="btn pri" data-act="new-palette">${icon("plus")}New palette</button>` : on ? `<button class="btn pri" data-act="t-stop">${icon("stop")}Stop painting</button>` : `<button class="btn pri" data-act="t-start" data-id="${x.id}">${icon("tools")}Start painting</button>`}${ph ? "" : `<button class="btn" data-act="${b.model ? "m" : "p"}-photo" data-id="${x.id}">${icon("camera")}Add a photo</button>`}</div></div>`;
@@ -97,7 +98,7 @@ export function paints(which = "own") {
   const seg = [["own", "", "Owned"], ["low", "/low", "Low"], ["wish", "/wish", "Wishlist"]].map(([k, u, l]) => `<a href="#/paints${u}" data-replace ${which === k ? "aria-current=page" : ""}>${l} <small>${count(k)}</small></a>`).join("");
   let h = invHead("paints") + `<nav class="seg" aria-label="Which paints">${seg}</nav>`;
   if (!count(which)) {
-    return h + { own: empty("No paints here yet", "Open a brand in the catalog and tick off the paints you have. It goes quickly.", `<div class="btns"><a class="btn pri" href="#/catalog">Open the catalog</a><a class="btn" href="#/import">Import from another app</a></div>`), low: empty("Nothing is running low", "When a paint is nearly gone, open it and tap Running low. It waits here until you restock."), wish: empty("Your wishlist is empty", "Tap Wishlist on any paint you want to buy. Guides and palettes can add their missing paints here too.") }[which];
+    return h + { own: empty("No paints here yet", Sy.account() ? "Open a brand in the catalog and tick off the paints you have. It goes quickly." : "Already have a collection on another device? Connect this one in Settings and it fills in. Otherwise, open a brand in the catalog and tick off the paints you have.", `<div class="btns"><a class="btn pri" href="#/catalog">Open the catalog</a>${Sy.account() ? "" : `<a class="btn" href="#/settings">Sync from another device</a>`}<a class="btn" href="#/import">Import from another app</a></div>`), low: empty("Nothing is running low", "When a paint is nearly gone, open it and tap Running low. It waits here until you restock."), wish: empty("Your wishlist is empty", "Tap Wishlist on any paint you want to buy. Guides and palettes can add their missing paints here too.") }[which];
   }
   const here = C.all().filter((p) => mine(p.id)[which]), bs = [...new Set(here.map((p) => p.b))].sort(), fams = new Set(here.map(C.fam));
   h += searchBox("Search my inventory", view.q);

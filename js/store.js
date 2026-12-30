@@ -7,7 +7,9 @@ const KEY = "painting-plastic-paints-v1";
 export const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, schemes: {}, codes: {}, run: null, set: { look: "scifi" }, seen: null });
 
 let state = EMPTY(), last = null; // `last` is what this tab last read or wrote
-try { const raw = last = localStorage.getItem(KEY); if (raw) state = { ...EMPTY(), ...JSON.parse(raw) }; } catch (e) { console.warn("saved data could not be read", e); }
+/** True when the app opened with no readable collection: a new device, or one whose browser cleared or damaged it. */
+export let blank = true;
+try { const raw = last = localStorage.getItem(KEY); if (raw) { state = { ...EMPTY(), ...JSON.parse(raw) }; blank = false; } } catch (e) { console.warn("saved data could not be read", e); }
 const subs = new Set();
 let failed = null, saved = null;
 
