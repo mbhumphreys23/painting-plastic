@@ -42,4 +42,5 @@ Plain HTML, CSS and JavaScript modules, no build step. Serve the folder with `py
 - The look: one layout in three settings (Sci-fi, Fantasy, Historical), picked in Settings and set as `data-look` on the page. Their colors and headline fonts are at the top of `css/app.css`; `look/` holds the brush strokes and map lines, `fonts/` the typefaces
 - `catalog/charts/` the Warhammer Colour chart. `pipeline/warhammer_chart.py` reads each paint's color from it into `catalog/citadel.json` (`g` the paint page's background, `gs` the chart's fade, kept for later)
 - `pipeline/seed.py` builds the starting lists from the open data in `pipeline/sources`; `pipeline/refresh.py` adds shop photos and new paints; `pipeline/extra_photos.py` adds photos from other shops for the paints it can't find, listed in `pipeline/extra_photos.json`. A GitHub Action (`.github/workflows/refresh.yml`) runs it every Monday
+- Opening the app goes to the project you were last on (`lastProject` in `js/store.js`); Home is one step back
 - `node --test tests/*.test.mjs` runs the tests

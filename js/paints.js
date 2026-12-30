@@ -1,5 +1,5 @@
 // Home, your paints, the catalog and a single paint's page.
-import { S, STAGES, mine, usedIn, guidesWith, guides, models, palettes, palettePaints, paletteSteps, recipe, stageOf, today, bottles } from "./store.js";
+import { S, STAGES, lastProject, mine, usedIn, guidesWith, guides, models, palettes, palettePaints, paletteSteps, recipe, stageOf, today, bottles } from "./store.js";
 import { COVERS, FINISHES, coverOf, finishOf } from "./match.js";
 import { FAMILIES, ink, deltaE, lab } from "./color.js";
 import * as C from "./catalog.js";
@@ -19,12 +19,12 @@ export let schemeTurn = 0;
 export const nextScheme = () => { schemeTurn++; };
 export const tonight = () => C.scheme(today() + schemeTurn);
 
-// What you're working on: a model or palette under way, one with a photo first, the furthest along before the rest.
+// What you're working on: the project you were last on. With none under way, one with a photo first, the furthest along before the rest.
 export function onBench() {
   const far = { painting: 4, primed: 3, built: 2, boxed: 1, planned: 1, done: 0 };
   const all = [...models().map((x) => ({ x, model: true, at: x.n.painting ? "painting" : stageOf(x), ids: [...new Set(x.links.map(recipe).filter(Boolean).flatMap(palettePaints))] })), ...palettes().map((x) => ({ x, at: x.status, ids: palettePaints(x) }))];
-  const run = S().run && all.find((a) => a.x.id === S().run.id);
-  return run || all.sort((a, b) => !!b.x.photos.length - !!a.x.photos.length || far[b.at] - far[a.at] || (b.x.updated || b.x.created) - (a.x.updated || a.x.created))[0];
+  const last = lastProject();
+  return (last && all.find((a) => a.x === last)) || all.sort((a, b) => !!b.x.photos.length - !!a.x.photos.length || far[b.at] - far[a.at] || (b.x.updated || b.x.created) - (a.x.updated || a.x.created))[0];
 }
 const DOING = { planned: "Planned", painting: "On the bench, being painted", primed: "On the bench, primed", built: "On the bench, built", boxed: "Still in the box", done: "Finished" };
 function job(own) {

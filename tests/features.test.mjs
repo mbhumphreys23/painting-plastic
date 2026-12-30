@@ -71,3 +71,15 @@ test("old pots are the ones not opened, bought or checked lately", () => {
   assert.deepEqual(Tt.byMonth([["2026-01-31", 2], [new Date(2026, 0, 1).getTime(), 3]], Tt.months(2, new Date(2026, 0, 31))), [0, 5]);
 });
 test("neon paints aren't called close to grey", () => { assert.ok(Col.apart("#F81DFE", "#798486") > 30); assert.ok(Math.abs(Col.apart("#8F1D1F", "#921F20") - Col.deltaE("#8F1D1F", "#921F20")) < 1e-9); });
+test("the last project is the one opened or changed last, not a finished or merely logged one", () => {
+  reset(); mem.delete("painting-plastic-last"); assert.equal(St.lastProject(), null);
+  const s = St.S(), pal = (id, updated, status = "painting") => { s.palettes[id] = { id, status, created: 1, updated, photos: [], sections: [] }; };
+  const mod = (id, updated, n, more) => { s.models[id] = { id, n, created: 50, updated, photos: [], links: [], ...more }; };
+  mod("box", 50, { boxed: 5 }); assert.equal(St.lastProject(), null, "only logged");
+  pal("a", 10); pal("b", 20); pal("fin", 90, "done"); mod("allDone", 95, { done: 3 }); assert.equal(St.lastProject().id, "b");
+  mod("m", 60, { painting: 1 }); assert.equal(St.lastProject().id, "m");
+  mod("box", 70, { boxed: 5 }); assert.equal(St.lastProject().id, "box", "worked on since it was logged");
+  St.opened("a"); assert.equal(St.lastProject().id, "a"); St.opened("ct-nothing"); St.opened("fin"); assert.equal(St.lastProject().id, "box");
+  St.opened("a"); s.run = { id: "b", t: Date.now() }; assert.equal(St.lastProject().id, "b", "the running clock wins");
+  s.run = null; delete s.palettes.a; assert.equal(St.lastProject().id, "box");
+});

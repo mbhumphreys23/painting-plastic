@@ -162,6 +162,19 @@ export function stopClock(minutes) {
 }
 export function logTime(id, m, t = Date.now()) { const x = timed(id); if (!x || !(m > 0)) return; (x.log ||= []).push({ id: uid(), t, m: Math.round(m) }); save(); }
 
+// ---- the project you were last on ----
+// Which one was open is kept on this device only, so looking at a page never counts as a change to sync.
+const LAST = "painting-plastic-last";
+export function opened(id) { if (timed(id)) try { localStorage.setItem(LAST, JSON.stringify({ id, t: Date.now() })); } catch { /* out of space: the last change decides instead */ } }
+/** The model or palette opened or changed last. Finished ones don't count, nor do models only logged in the inventory. */
+export function lastProject() {
+  if (state.run && timed(state.run.id)) return timed(state.run.id);
+  let o = null; try { o = JSON.parse(localStorage.getItem(LAST)); } catch { /* none kept */ }
+  const at = (x) => Math.max(x.updated || x.created || 0, o?.id === x.id ? o.t : 0, ...(x.log || []).map((l) => Math.min(l.t, Date.now())));
+  const begun = (m) => stageOf(m) !== "boxed" || Object.values(m.n).filter(Boolean).length > 1 || m.updated > m.created || m.photos.length || m.links.length || m.log?.length;
+  return [...models().filter((m) => stageOf(m) !== "done" && begun(m)), ...palettes().filter((p) => p.status !== "done")].sort((a, b) => at(b) - at(a))[0] || null;
+}
+
 // ---- schemes ----
 export const schemes = () => Object.values(state.schemes).sort((a, b) => b.updated - a.updated);
 
