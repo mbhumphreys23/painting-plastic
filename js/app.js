@@ -65,6 +65,7 @@ function render() {
   const r = route(), key = r.join("/"), moved = key !== shown, q = $("#q");
   const typing = !moved && q && document.activeElement === q ? q.value : null;
   const y = scrollY, bigX = moved ? 0 : $(".big")?.scrollLeft || 0;
+  if (moved && (r[0] === "model" || r[0] === "palette")) St.opened(r[1]);
   C.dress();
   main.innerHTML = screen(r);
   $("#tabs").innerHTML = TABS.map(([k, l, i]) => `<a href="#/${k}" ${OWNER[r[0]] === k ? "aria-current=page" : ""}>${icon(i)}<span>${l}</span></a>`).join("");
@@ -514,6 +515,11 @@ if (["url", "text", "title"].some((k) => sent.get(k))) {
   const url = cleanLink(sent.get("url") || (sent.get("text") || "").match(/https?:\/\/\S+/)?.[0] || "");
   Gd.resetNew({ url, name: (sent.get("title") || titleFrom(url)).slice(0, 120), touched: !!sent.get("title") });
   history.replaceState(null, "", location.pathname + "#/new-guide");
+}
+// Opening the app goes to the project you were last on, with Home one step back. Reloading stays where you are.
+if (!route()[0] && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+  const x = St.lastProject();
+  if (x) { history.replaceState(null, "", "#/"); history.pushState(null, "", `#/${S().models[x.id] ? "model" : "palette"}/${x.id}`); }
 }
 C.loadCatalog().then((ok) => { render(); if (!ok) toast("Some paint lists didn't load. Reopen the app when you're online."); St.sweepPhotos().catch(() => {});
   let told = false;
