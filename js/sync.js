@@ -169,6 +169,9 @@ export function disconnect() { clearTimeout(timer); localStorage.removeItem(CFG)
 /** `onStatus` hears how it's going, `onArrive` hears when another device's changes are in. */
 export function start({ onStatus, onArrive }) {
   tell = onStatus; arrived = onArrive;
+  // A collection that vanished from this browser was lost, not deleted. Forgetting the last agreed copy brings it all back
+  // from the other devices; keeping it would make everything look deleted and empty them too.
+  if (St.blank) localStorage.removeItem(BASE);
   St.onSaved(() => soon());
   addEventListener("online", () => soon(200));
   document.addEventListener("visibilitychange", () => sync());
