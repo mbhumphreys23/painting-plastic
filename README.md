@@ -15,10 +15,12 @@ A miniature paint collection app you can install on your phone from GitHub Pages
 - **Buy my wishlist** fills a hobby shop's cart. **Export** saves a spreadsheet that can be imported again.
 - **Paint guides**: save a guide from any website, paste its text to pick out the paints, and see which you own and the closest stand-in from your inventory for the rest.
 - **Color schemes**: put paints on a photo of an unpainted model, area by area, before opening a pot.
-- **Test models**: five 3D figures you turn, tap and paint with your own paints, shade and highlight included. Roll a random scheme, see a squad of them, or turn one into a palette or an army's look.
+- **Test models**: six 3D figures you turn, tap and paint with your own paints, shade and highlight included. Add a base (grass, snow, lava…), chips, mud or rust, move the light, and send one as a link. Roll a random scheme, see a squad of them, or turn one into a palette or an army's look.
 - **Painting mode**: a palette or guide one step at a time, full screen, with a drying timer, read aloud, and voice commands for full hands.
 - **Armies**: a badge maker, points, a roster, and a date to be ready by set against your real pace.
 - **Service record and journal**: ribbons, rank, goals, a calendar of painting days, a diary that mostly writes itself, and a review of the year.
+- **Battle log**: games won, drawn and lost by army. **Supplies**: brushes, primer and glue, and what's wearing out. A new **challenge** every week.
+- **Palette from a picture**: the main colors of any image, matched to paints you own. **Printing**: lid labels for your pots, and recipe cards.
 - **Rack map**: which pot is in which slot, and a palette lights up the ones to grab.
 - **Roll for it**, a loaded d20 for what to paint next. **Display cabinet**, **before and after**, and a **contrast check** for photos.
 - **Search everything** from any screen (`/` or Ctrl K on a computer). Settings has an accent color, text size and what Home shows.

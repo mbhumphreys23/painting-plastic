@@ -8,6 +8,7 @@ import { choosePaint } from "./pickpaint.js";
 import { long, local } from "./timer.js";
 import * as F from "./forge.js";
 import * as K from "./card.js";
+import { forArmy, games } from "./games.js";
 import { $, app, esc, icon, head, empty, plural, listThumb, openSheet, closeSheet, toast, finish } from "./ui.js";
 
 const key = (n) => String(n || "").trim().toLowerCase();
@@ -53,6 +54,7 @@ export function army(n) {
     const said = a?.by ? (pl.late ? `<strong>${day(a.by)} has passed.</strong> ${plural(s.left, "model")} still to finish. Set a new date and carry on.` : `<strong>Ready by ${day(a.by)}</strong> means ${num(pl.need)} ${num(pl.need) === 1 ? "model" : "models"} a week. ${pl.pace ? (pl.pace >= pl.need ? `You've been finishing ${num(pl.pace)}, so you're on course.` : `You've been finishing ${num(pl.pace)}. At that rate it's ${day(pl.on)}.`) : "Finish one and the app starts tracking your pace."}`) : pl.pace ? `At the rate you've been finishing models lately, ${num(pl.pace)} a week, this army is done around <strong>${day(pl.on)}</strong>.` : "Pick a date, a game night or a tournament, and see what it takes each week.";
     left += `<section class="first"><div class="sh"><h2>${a?.by ? "The deadline" : "When will it be done?"}</h2></div><p class="plan ${a?.by && !pl.late && pl.pace >= pl.need && pl.pace ? "ok" : ""}">${said}</p><label class="f inline"><span>Ready by</span><input class="in" type="date" data-ch="ar-by" data-v="${esc(n)}" value="${esc(a?.by || "")}"></label></section>`;
   }
+  left += forArmy(n);
   if (ps.length) left += `<section><h2 class="sh">Its colors</h2><div class="strip tall">${ps.slice(0, 10).map((p) => `<i style="background:${finish(p)}"></i>`).join("")}</div><p class="lead" style="margin-top:10px">${esc(ps.slice(0, 6).map((p) => p.n).join(", "))}${ps.length > 6 ? ` and ${ps.length - 6} more` : ""}.</p></section>`;
   if (!t) left += `<section><h2 class="sh">Its test model</h2><p class="lead">Paint a 3D model in this army's colors and it stands at the top of this page.</p><div class="btns"><a class="btn" href="#/tests">${icon("forge")}Paint a test model</a></div></section>`;
   right += `<section class="first"><div class="sh"><h2>Roster</h2>${s.ms.length ? `<button data-act="ar-pts" data-v="${esc(n)}">${s.pts ? "Change points" : "Add points"}</button>` : ""}</div>${s.ms.length ? `<ul class="rows roster">${[...s.ms].sort((x, y) => (+y.pts || 0) - (+x.pts || 0) || x.name.localeCompare(y.name)).map((m) => `<li class="row"><a class="rmain" href="#/model/${m.id}">${listThumb(m.photos[0], "models")}<span class="rt"><strong>${esc(m.name || "Unnamed model")}</strong><small>${esc(said(m))}</small>${stageBar(m.n, St.total(m))}</span>${+m.pts ? `<span class="cv"><b>${(+m.pts).toLocaleString()}</b>points</span>` : ""}</a></li>`).join("")}</ul>` : `<p class="lead">Add models and set their army to ${esc(n)}.</p>`}<div class="btns"><button class="btn ${s.ms.length ? "" : "pri"}" data-act="ar-add" data-v="${esc(n)}">${icon("plus")}Add a model to it</button></div></section>`;
@@ -97,7 +99,7 @@ export const changed = { "ar-by": (t) => St.edit("armies", ensure(t.dataset.v).i
 export const submit = {
   armyForm: (f, form) => {
     const name = f.get("name").trim(), motto = f.get("motto").trim(), was = form.dataset.was; if (!name) return; closeSheet();
-    if (was && was !== name) { const old = ensure(was), { id, ...rest } = structuredClone(old), look = badgeOf(was); unitsOf(was).forEach((m) => { m.army = name; m.updated = Date.now(); }); delete St.S().armies[old.id]; if (saved(name)) St.edit("armies", idOf(name), (a) => { a.motto = motto || a.motto; }, true); else St.make("armies", { badge: look, ...rest, id: idOf(name), name, motto }); St.save(true); location.replace(link(name)); return; }
+    if (was && was !== name) { const old = ensure(was), { id, ...rest } = structuredClone(old), look = badgeOf(was); unitsOf(was).forEach((m) => { m.army = name; m.updated = Date.now(); }); games(was).forEach((g) => { g.army = name; g.updated = Date.now(); }); delete St.S().armies[old.id]; if (saved(name)) St.edit("armies", idOf(name), (a) => { a.motto = motto || a.motto; }, true); else St.make("armies", { badge: look, ...rest, id: idOf(name), name, motto }); St.save(true); location.replace(link(name)); return; }
     St.edit("armies", ensure(name).id, (a) => { if (motto) a.motto = motto; else delete a.motto; }); if (!was) { app.go(link(name)); toast(`${name} raised`); }
   },
   ptsForm: (f) => { closeSheet(); app.undoable("Points saved", () => { for (const [id, v] of f) { const m = St.S().models[id]; if (!m) continue; if (+v > 0) m.pts = Math.round(+v); else delete m.pts; m.updated = Date.now(); } St.save(); }); },

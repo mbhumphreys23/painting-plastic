@@ -80,3 +80,32 @@ test("every file the app loads is saved for offline use", () => {
   const sw = fs.readFileSync(new URL("../sw.js", import.meta.url), "utf8");
   for (const f of fs.readdirSync(new URL("../js", import.meta.url))) assert.ok(sw.includes(`js/${f}`), f);
 });
+test("the battle log counts wins and the current run, newest first", async () => {
+  const Gm = await import("../js/games.js");
+  for (const [d, out, army] of [["2026-12-01", "w", "Orks"], ["2026-12-08", "l", "orks"], ["2026-12-15", "l", "Orks"], ["2026-12-16", "d", "Khador"]]) St.make("games", { d, out, army, foe: "Tau" }, "b");
+  const l = Gm.games("Orks"); assert.equal(l.length, 3);
+  assert.deepEqual(Gm.tally(l), { w: 1, d: 0, l: 2, all: 3, run: { out: "l", n: 2 } });
+  assert.equal(Gm.tally([]).run, null);
+});
+test("a test model survives the trip through a link, and junk in one doesn't", async () => {
+  const Sr = await import("../js/share.js"), { FIGURES } = await import("../js/forge-gl.js");
+  const t = { fig: "dragon", name: "Smog", primer: "black", varnish: "gloss", parts: { skin: { b: "ct-base-macragge-blue", h: "my-abcd1" } }, ground: 4, wear: { mud: true } };
+  const { t: r, own } = await Sr.unpackTest(await Sr.packTest(t, () => ({ n: "Mine", b: "Me", h: "#112233", t: "standard" })), FIGURES);
+  assert.deepEqual(r, t); assert.equal(own["my-abcd1"].h, "#112233");
+  const evil = await Sr.unpackTest(await Sr.packTest({ ...t, parts: { skin: { b: "<img onerror=x>" }, nose: { b: "ct-base-macragge-blue" } }, ground: 99, wear: { fire: true } }, () => ({})), FIGURES);
+  assert.deepEqual([evil.t.parts, evil.t.ground, evil.t.wear], [{}, undefined, {}]);
+  await assert.rejects(Sr.unpackTest("1zz", FIGURES)); await assert.rejects(Sr.unpackTest(await Sr.packTest({ ...t, fig: "toString" }, () => ({})), FIGURES));
+});
+test("each week has one challenge, the same all week", () => {
+  const a = R.challenge(undefined, noon("2026-12-14")), b = R.challenge(undefined, noon("2026-12-20"));
+  assert.equal(a.name, b.name); assert.ok(a.to.startsWith("#/"));
+  const seen = new Set(Array.from({ length: 10 }, (_, i) => R.challenge(undefined, now + i * 7 * DAY).name)); assert.ok(seen.size > 3);
+});
+test("every figure has its ten parts, ending with the base", async () => { const { FIGURES } = await import("../js/forge-gl.js"); for (const f of Object.values(FIGURES)) { assert.equal(f.parts.length, 10); assert.equal(f.parts[9][0], "base"); } });
+test("a picture's colors find different paints, and a figure wears them all", async () => {
+  const Mo = await import("../js/mood.js"), { FIGURES } = await import("../js/forge-gl.js"), C = await import("../js/catalog.js");
+  const mk = (id, h, t = "standard") => ({ id, n: id, b: "X", r: "", h, t }), ps = [mk("red", "#B01010"), mk("red2", "#B41414"), mk("blue", "#1030A0"), mk("wash", "#B01011", "wash")];
+  assert.deepEqual(Mo.matchAll(["#B01010", "#B11111", "#1030A0"], ps).map((x) => x.p.id), ["red", "red2", "blue"]);
+  for (const f of Object.keys(FIGURES)) assert.equal(Object.keys(Mo.dress(f, ps.slice(0, 3))).length, 9, f);
+  assert.ok(C);
+});
