@@ -52,7 +52,7 @@ export function tools() {
       ...(fresh().length ? [["tools/new", flat("#6A3A93", "#D2558F"), "New in the shops", "Paints the brands added recently."]] : []),
     ]],
   ];
-  return head("Tools") + groups.map(([g, l]) => `<section class="tgroup"><h2 class="sh">${g}</h2><nav class="tl" aria-label="${g}">${l.map(([k, a, n, d]) => `<a href="#/${k}">${a}<span><strong>${n}</strong><small>${d}</small></span></a>`).join("")}</nav></section>`).join("");
+  return head("Tools") + `<a class="trynow" href="#/try">Things to try${icon("next")}</a>` + groups.map(([g, l]) => `<section class="tgroup"><h2 class="sh">${g}</h2><nav class="tl" aria-label="${g}">${l.map(([k, a, n, d]) => `<a href="#/${k}">${a}<span><strong>${n}</strong><small>${d}</small></span></a>`).join("")}</nav></section>`).join("");
 }
 export const fresh = () => { const cut = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10); return C.all().filter((p) => p.d && p.d >= cut).sort((a, b) => b.d.localeCompare(a.d)); };
 

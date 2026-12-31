@@ -1,4 +1,5 @@
 // Home, your paints, the catalog and a single paint's page.
+import { card as newsCard } from "./news.js";
 import { S, STAGES, boxCount, lastProject, mine, usedIn, guidesWith, guides, models, palettes, palettePaints, paletteSteps, recipe, stageOf, today, bottles } from "./store.js";
 import { COVERS, FINISHES, coverOf, finishOf } from "./match.js";
 import { FAMILIES, ink, deltaE, lab } from "./color.js";
@@ -73,6 +74,7 @@ export function home() {
   let h = `<header class="top"><h1 class="word">Painting Plastic</h1><div class="tr"><a class="ib" href="#/scan" aria-label="Scan a barcode">${icon("scan")}</a><a class="ib" href="#/settings" aria-label="Settings">${icon("gear")}</a></div></header>${job(own)}`;
   h += `<nav class="statl" aria-label="My inventory">${[["Paints", own.length, "paints"], ["Low", low.length, "paints/low", 1], ["Wishlist", wish, "paints/wish"], ["Models", t.all, "models"], ["Painted", t.n.done || 0, "models"]].map(([l, n, to, hot]) => `<a href="#/${to}" class="${hot && n ? "hot" : ""}"><b>${n}</b>${l}</a>`).join("")}</nav>`;
   h += `<button class="search fake" data-act="find">${icon("search")}<span>Search paints, models, anything</span></button><nav class="quick" aria-label="Shortcuts">${QUICK.map(([to, i, l]) => `<a href="${to}">${icon(i)}<span>${l}</span></a>`).join("")}</nav>`;
+  h += newsCard();
   if (y && (own.length || t.all)) h += `<a class="yearb" href="#/year/${y}"><span><strong>Your ${y} in paint</strong><small>Hours, models, and the color you couldn't put down.</small></span>${icon("play")}</a>`;
   return h + `<div class="homeg">${on.map((k) => make[k]()).join("")}</div><p class="lead homeset"><a class="link" href="#/settings">Change what's on this page</a></p>`;
 }

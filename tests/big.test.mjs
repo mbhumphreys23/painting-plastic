@@ -122,3 +122,10 @@ test("the eye trainer always has one right answer on offer, and the darker paint
   }
   assert.equal(E.ask("name", ps.slice(0, 2)), null);
 });
+test("things to try: opening a screen ticks it off once, every icon exists, and every link goes somewhere", async () => {
+  const N = await import("../js/news.js"), S = await import("../js/store.js"), U = await import("../js/ui.js");
+  S.S().set = {}; assert.equal(N.visit("test/abc"), true); assert.equal(N.visit("tests"), false); assert.equal(N.visit("paints"), false); assert.deepEqual(S.S().set.tried, ["test"]);
+  const l = N.TOUR.flatMap((g) => g[1]); assert.equal(new Set(l.map((x) => x[0])).size, l.length);
+  for (const [k, i, , , to, re] of l) { assert.ok(!/undefined/.test(U.icon(i)) && /d="M/.test(U.icon(i)), `${k} icon ${i}`); if (to && k !== "bench") assert.match(to.slice(2), re); }
+  assert.match(N.screen(new Date("2027-01-03T12:00")), /year\/2026/);
+});
