@@ -77,6 +77,12 @@ export function join(empty, mine, theirs) {
   for (const [c, id] of Object.entries(mine.codes || {})) if (to.has(id)) mine.codes[c] = to.get(id);
   if (to.size) for (const x of Object.values(mine.schemes || {})) for (const c of x.coats) c.p = to.get(c.p) || c.p;
   if (to.size) for (const r of [...Object.values(mine.palettes), ...Object.values(mine.guides)]) for (const st of r.sections.flatMap((s) => s.steps)) { st.p = to.get(st.p) || st.p; if (st.sub) st.sub = to.get(st.sub) || st.sub; }
+  if (to.size) { // the newer places a paint can be: test models, rack slots, badges
+    const swap = (o, ks) => { for (const k of ks) if (to.has(o?.[k])) o[k] = to.get(o[k]); };
+    for (const t of Object.values(mine.tests || {})) { swap(t, ["rim"]); for (const s of Object.values(t.parts || {})) swap(s, ["b", "s", "h"]); }
+    for (const r of Object.values(mine.racks || {})) swap(r.slots, Object.keys(r.slots));
+    for (const x of Object.values(mine.armies || {})) if (x.badge) swap(x.badge, ["a", "b", "c", "rim"]);
+  }
   const paints = { ...theirs.paints };
   for (const [id, p] of Object.entries(mine.paints)) {
     const q = paints[id]; if (!q?.note || !p.note || p.note.includes(q.note)) continue;

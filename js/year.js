@@ -5,6 +5,7 @@ import { FAMILIES, ink } from "./color.js";
 import { facts, earned, rank, renown } from "./record.js";
 import { long, local } from "./timer.js";
 import * as K from "./card.js";
+import { games, tally } from "./games.js";
 import { $, app, esc, icon, pot, finish, plural, toast } from "./ui.js";
 
 export const yr = { i: 0, y: "" };
@@ -30,6 +31,7 @@ function slides(r) {
   if (r.fam) s.push([c, `<p>Above everything else, your year was</p><h1 class="huge">${r.fam[1].replace(/s$/, "").replace("Bone and flesh", "Bone").toLowerCase()}</h1><div class="ywall" aria-hidden="true">${r.fav.slice(0, 24).map((p) => `<i style="background:${finish(p)}"></i>`).join("")}</div>`]);
   if (r.used[0]) { const [p, n] = r.used[0]; s.push([p.h, `<p>Your paint of the year</p><div class="ypot">${pot(p)}</div><h1>${esc(p.n)}</h1><p>${esc(p.b)}. ${n > 1 ? `It turned up in ${n} palettes.` : "It earned its place."}</p>`]); }
   if (r.got.length) s.push(["#1B5C60", `<p>New on the shelf</p><h1 class="huge">${r.got.length}<small> ${r.got.length === 1 ? "paint" : "paints"}</small></h1><div class="ywall" aria-hidden="true">${r.got.slice(0, 120).map((p) => `<i style="background:${finish(p)}"></i>`).join("")}</div><p>${r.got.length > 60 ? "You might need another rack." : ""}</p>`]);
+  const gs = games().filter((g) => g.d.startsWith(r.y)), t = tally(gs); if (gs.length) { const foe = [...gs.reduce((m, g) => (g.foe ? m.set(g.foe, (m.get(g.foe) || 0) + 1) : m), new Map())].sort((a, b) => b[1] - a[1])[0]; s.push(["#7D1A1C", `<p>You took them to the table ${gs.length === 1 ? "once" : `${gs.length} times`} and won</p><h1 class="huge">${t.w}<small> ${t.w === 1 ? "game" : "games"}</small></h1><p>${foe?.[1] > 1 ? `You met ${esc(foe[0])} more than anyone.` : t.w ? "Painted models fight better. Everyone knows it." : "The dice were wrong. The paint was not."}</p>`]); }
   s.push(["#2A3134", `<p>You end ${r.y} as</p><h1>${r.rank.name}${St.S().set.name ? ` ${esc(St.S().set.name)}` : ""}</h1><p>${r.ribbons.length ? `${plural(r.ribbons.length, "ribbon")} on your chest. ` : ""}${r.f.all - r.f.done ? `${plural(r.f.all - r.f.done, "model")} still waiting for next year.` : "Nothing left on the pile."}</p><div class="btns"><button class="btn pri" data-act="yr-share">${icon("share")}Share the picture</button><button class="btn" data-act="yr-first">Watch it again</button></div>`]);
   return s;
 }

@@ -34,13 +34,14 @@ import * as Gm from "./games.js";
 import * as Kt from "./kit.js";
 import * as Mo from "./mood.js";
 import * as Pr from "./print.js";
+import * as Ey from "./eye.js";
 import * as Fi from "./find.js";
 import { deltaE, ink, mixPaint, shade, tint } from "./color.js";
 import { app, $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } from "./ui.js";
 
 const S = St.S, main = $("#main");
 const TABS = [["", "Home", "home"], ["paints", "Inventory", "shelf"], ["tools", "Tools", "tools"], ["palettes", "Palettes", "palettes"], ["catalog", "Catalog", "catalog"]];
-const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", boxes: "paints", box: "paints", "new-box": "paints", guides: "tools", guide: "tools", "new-guide": "tools", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools", schemes: "tools", scheme: "tools", scan: "paints", sets: "catalog", brands: "catalog", shop: "paints", book: "tools", r: "tools", tests: "tools", test: "tools", t: "tools", games: "tools", kit: "tools", mood: "tools", lids: "tools", card: "palettes", bench: "palettes", armies: "paints", army: "paints", record: "tools", journal: "tools", year: "tools", racks: "tools", roll: "tools", cabinet: "tools", compare: "paints", values: "tools" };
+const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", boxes: "paints", box: "paints", "new-box": "paints", guides: "tools", guide: "tools", "new-guide": "tools", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools", schemes: "tools", scheme: "tools", scan: "paints", sets: "catalog", brands: "catalog", shop: "paints", book: "tools", r: "tools", tests: "tools", test: "tools", t: "tools", games: "tools", kit: "tools", eye: "tools", mood: "tools", lids: "tools", card: "palettes", bench: "palettes", armies: "paints", army: "paints", record: "tools", journal: "tools", year: "tools", racks: "tools", roll: "tools", cabinet: "tools", compare: "paints", values: "tools" };
 const route = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
 
 function screen([a, b]) {
@@ -60,6 +61,7 @@ function screen([a, b]) {
     case "t": return Fg.shared();
     case "games": return Gm.screen();
     case "kit": return Kt.screen();
+    case "eye": return Ey.screen();
     case "mood": return Mo.screen();
     case "lids": return Pr.lids();
     case "card": return Pr.card(b);
@@ -166,12 +168,25 @@ addEventListener("hashchange", () => {
   if (r[0] !== "new-guide") Gd.resetNew();
   if (r[0] === "brand" && r[1] !== lastBrand) { Object.assign(Pn.cat, { q: "", range: "" }); lastBrand = r[1]; }
   if (r[0] === "paints" && !shown?.startsWith("paint")) Object.assign(Pn.view, { q: "", brand: "", type: "", fam: "" });
-  render();
+  glide(render);
 });
 let lastBrand = "", editing = "";
 const startEdit = (path) => { editing = path; Pl.pv.edit = true; go("#/" + path); };
 history.scrollRestoration = "manual";
 addEventListener("scroll", () => { if (shown === route().join("/")) spots.set(shown, scrollY); }, { passive: true });
+// Moving between screens: a quick fade, and the picture you tapped grows into the one on the next page. Going back shrinks it again.
+let tapped = null;
+const HERO = ".phero .pot, .big .shot, .nophoto, .abadge, .fgstage", MEDIA = ".pot, .shot, .badge, .fic";
+const inView = (e) => { const r = e?.getBoundingClientRect(); return r && r.width > 8 && r.bottom > 40 && r.top < innerHeight - 60 ? e : null; };
+function glide(draw) {
+  const to = route().join("/"), was = shown; if (!document.startViewTransition || document.hidden || was === null || to === was || matchMedia("(prefers-reduced-motion:reduce)").matches) { tapped = null; return draw(); }
+  const a = inView(tapped) || inView($(HERO, main)); tapped = null; if (a) a.style.viewTransitionName = "hero";
+  let b = null; const t = document.startViewTransition(() => {
+    if (a) a.style.viewTransitionName = ""; if (shown !== to) draw(); if (!a) return;
+    b = inView($(HERO, main)) || inView([...main.querySelectorAll("a[href]")].find((x) => { try { return decodeURIComponent(x.getAttribute("href")) === "#/" + was; } catch { return false; } })?.querySelector(MEDIA)); if (b) b.style.viewTransitionName = "hero";
+  });
+  t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {}); t.finished.catch(() => {}).then(() => { if (b) b.style.viewTransitionName = ""; });
+}
 const go = (h) => { spots.delete(h.replace(/^#\/?/, "")); depth++; location.hash = h; };
 St.onChange(render);
 let cheering = 0;
@@ -428,7 +443,7 @@ const act = {
   "sync-stop": () => { closeSheet(); Sy.disconnect(); render(); },
   "restore-go": async () => { closeSheet(); try { await St.restore(pending); prime(); refit(); toast("Backup restored"); } catch { toast("The backup couldn't be restored. Your current paints are unchanged."); } pending = null; },
 };
-Object.assign(act, Cp.act, Fg.act, Bn.act, Ar.act, Rc.act, Yr.act, Rk.act, Ro.act, Ga.act, Gm.act, Kt.act, Mo.act, Pr.act, {
+Object.assign(act, Cp.act, Fg.act, Bn.act, Ar.act, Rc.act, Yr.act, Rk.act, Ro.act, Ga.act, Gm.act, Kt.act, Mo.act, Pr.act, Ey.act, {
   find: () => Fi.open(),
   "fi-do": ({ v }) => { closeSheet(); act[v]({}); },
   accent: () => Cp.choosePaint("Accent color", (p) => { if (p) S().set.accent = { id: p.id, h: p.h }; else delete S().set.accent; prime(); St.save(); }, { none: "Back to the setting's own color" }),
@@ -472,6 +487,7 @@ document.addEventListener("click", (e) => {
   if (b) { act[b.dataset.act]?.(b.dataset, e, b); return; }
   const a = e.target.closest("a[href^='#']");
   if (a && !e.ctrlKey && !e.metaKey) {
+    tapped = main.contains(a) ? a.querySelector(MEDIA) : null;
     if (a.getAttribute("href") === "#main") { e.preventDefault(); main.focus(); return; }
     if (a.hasAttribute("data-replace")) { e.preventDefault(); location.replace(a.href); } else { if (a.closest("#tabs")) spots.delete(a.getAttribute("href").replace(/^#\/?/, "")); if (a.getAttribute("href").startsWith("#/paint/")) Sw.opened(a); depth++; }
   }
