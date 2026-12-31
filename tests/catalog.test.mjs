@@ -20,7 +20,7 @@ test("every paint has what the app needs, with unique ids", () => {
   }
 });
 test("the offline list names files that exist", () => {
-  const sw = read("sw.js"), named = [...sw.matchAll(/"([\w./-]+\.(?:js|css|html|png|svg|webp|woff2|webmanifest))"/g)].map((m) => m[1]);
+  const sw = read("sw.js"), named = [...sw.matchAll(/"([\w./-]+\.(?:js|bin|css|html|png|svg|webp|woff2|webmanifest))"/g)].map((m) => m[1]);
   assert.ok(named.length > 10);
   for (const f of named) assert.ok(existsSync(new URL(f, root)), f);
   for (const f of readdirSync(new URL("js/", root))) assert.ok(named.includes(`js/${f}`), `sw.js is missing js/${f}`);

@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { film, glaze, linearOf } from "../js/pigment.js";
 import { findParts, maskOf, partAt } from "../js/regions.js";
+import { trace, wake } from "../js/partfinder.js";
+import { readFileSync } from "node:fs";
 import { blur, bounds, paintAll, readShape, setLight, soften } from "../js/shade.js";
 import { BRUSHES, stroke } from "../js/brush.js";
 import { photoRefs } from "../js/store.js";
@@ -93,4 +95,23 @@ test("every brush leaves paint near its path, keeps to its limit, and can be era
     let n = 0; m.forEach((v, i) => { if (!v) return; n++; assert.ok(i % w < 80, `${brush} keeps to the limit`); assert.ok(Math.abs(((i / w) | 0) - 40) < 20, `${brush} stays near`); }); assert.ok(n > 60, `${brush} paints, got ${n}`);
     const e = stroke({ m, w, h, brush: "round", r: 40, erase: true }); e.to(0, 40); e.to(100, 40); assert.ok(m.reduce((a, v) => a + v, 0) < n * 4, `${brush} comes off`);
   }
+});
+
+// Three lit balls, two of them overlapping, with rows of holes drilled in the third.
+test("the networks run, trace where parts meet, and a tap picks one ball to its edge", async () => {
+  const find = await wake(readFileSync(new URL("../js/partfinder.bin", import.meta.url))), w = 420, h = 300, p = new Uint8ClampedArray(w * h * 4), balls = [[120, 100, 62], [205, 130, 58], [325, 190, 70]], who = new Int8Array(w * h).fill(-1), L = [-0.45, -0.6, 0.66];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let v = 236, top = -1e9; const i = y * w + x;
+    balls.forEach(([cx, cy, r], k) => { const a = (x - cx) / r, b = (y - cy) / r, d = a * a + b * b; if (d >= 1) return; const c = Math.sqrt(1 - d), z = c * r + (k === 1 ? 25 : 0); if (z < top) return; top = z; who[i] = k; v = 40 + 120 * Math.max(0, a * L[0] + b * L[1] + c * L[2]); });
+    if (who[i] === 2 && Math.hypot((x - 325 + 210) % 24 - 12, (y - 190 + 240) % 24 - 12) < 4 && Math.hypot(x - 325, y - 190) < 45) v *= 0.35;
+    p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = v; p[i * 4 + 3] = 255;
+  }
+  const view = trace(find, p, w, h), t = findParts(p, w, h, view); let on = 0, off = 0, m = 0, n = 0;
+  for (let y = 2; y < h - 2; y++) for (let x = 2; x < w - 2; x++) { const i = y * w + x; if (who[i] !== who[i + 1]) { on += Math.max(view.edge[i], view.edge[i + 1]); m++; } else if (Math.hypot(x - 90, y - 90) < 20) { off += view.edge[i]; n++; } }
+  assert.ok(on / m > 150 && off / n < 25, `borders ${on / m | 0}, open surface ${off / n | 0}`);
+  for (const [x, y, k] of [[100, 90, 0], [215, 140, 1], [337, 202, 2]]) {
+    const { levels, at: a } = partAt(t, x, y, 1, find), mask = maskOf(t, levels[a]); let both = 0, any = 0; for (let i = 0; i < mask.length; i++) { const r = who[i] === k; if (r && mask[i]) both++; if (r || mask[i]) any++; }
+    assert.ok(both / any > (k === 2 ? 0.75 : 0.88), `ball ${k}: ${(both / any).toFixed(2)}`);
+  }
+  assert.ok(partAt(t, 100, 90).levels.length, "still works on a device that can't run them");
 });

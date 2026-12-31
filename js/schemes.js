@@ -4,6 +4,7 @@ import * as C from "./catalog.js";
 import { $, esc, icon, chip, finish, strip, head, empty, plural, row, openSheet, closeSheet, toast, fillPhotos } from "./ui.js";
 import { shot } from "./paints.js";
 import { findParts, maskOf, partAt, pieceAt, snug } from "./regions.js";
+import { finder, trace } from "./partfinder.js";
 import { bounds, paintAll, readShape, setLight, soften, START } from "./shade.js";
 import { BRUSHES, brushOf, stroke as newStroke } from "./brush.js";
 
@@ -54,7 +55,7 @@ export const screen = (id) => { const s = S().schemes[id]; if (!s) return head("
   return head("", { back: "#/schemes", right: `<button class="btn sm" id="scBefore">Before</button><button class="ib" data-act="sc-share" aria-label="Share as a picture">${icon("share")}</button>` }) + `<h1 class="skip">${esc(s.name || "Color scheme")}</h1><div class="bench2"><div class="stagebox"><div class="stage" id="stage"><p class="loading" id="stageSay" role="status">Reading the photo…</p></div></div><div id="panel"></div></div>`; };
 
 function readPhoto(px, w, h) {
-  const here = () => { const parts = findParts(px, w, h); return { parts, shape: readShape(px, w, h, parts.subject) }; };
+  const here = async () => { const f = await finder(), parts = findParts(px, w, h, f && trace(f, px, w, h)); return { parts, shape: readShape(px, w, h, parts.subject) }; };
   return new Promise((ok) => {
     let k; try { k = new Worker(new URL("shape-worker.js", import.meta.url), { type: "module" }); } catch { return ok(here()); }
     const end = (v) => { k.terminate(); ok(v); };
@@ -78,8 +79,8 @@ export async function mount(id) {
     let im = null; if (blob) im = await pixels(blob).catch(() => null);
     if (ed !== me) return;
     if (!im) { ed = null; const s = $("#stageSay"); if (s) s.textContent = "This photo isn't on this device yet. If you sync, give it a moment and open the scheme again."; return; }
-    const { width: w, height: h } = im, got = await readPhoto(im.data, w, h); if (ed !== me) return;
-    Object.assign(me, { w, h, px: im.data, parts: got.parts, shape: got.shape, out: new ImageData(w, h) });
+    const { width: w, height: h } = im, [got, find] = await Promise.all([readPhoto(im.data, w, h), finder()]); if (ed !== me) return;
+    Object.assign(me, { w, h, find, px: im.data, parts: got.parts, shape: got.shape, out: new ImageData(w, h) });
     me.canvas = Object.assign(document.createElement("canvas"), { width: w, height: h }); me.over = Object.assign(document.createElement("canvas"), { width: w, height: h, className: "over" });
     me.wrap = document.createElement("div"); me.wrap.className = "sheetpic"; me.wrap.append(me.canvas, me.over);
     relight(); me.ready = true;
@@ -251,7 +252,7 @@ const remember = () => { const e = ed.edit; e.past.push(e.m.slice()); if (e.past
 function mark(over) { const e = ed.edit, v = e.minus ? 0 : 255; for (let i = 0; i < over.length; i++) if (over[i]) e.m[i] = v; }
 function pickPart(p) {
   if (ed.parts.subject && !ed.parts.subject[p.py * ed.w + p.px]) return toast("That looks like the background. If it's part of the model, use Brush or Outline.");
-  const e = ed.edit, { levels, at } = partAt(ed.parts, p.px, p.py, ed.view.k); if (!levels.length) return;
+  const e = ed.edit, { levels, at } = partAt(ed.parts, p.px, p.py, ed.view.k, ed.find); if (!levels.length) return;
   remember(); e.tap = { from: e.m.slice(), levels, at }; showLevel();
 }
 function showLevel() { const e = ed.edit, t = e.tap; e.m = t.from.slice(); mark(maskOf(ed.parts, t.levels[t.at])); changed(); }
@@ -304,7 +305,7 @@ function limitAt(p) {
   if (!inside(p)) return false; const i = p.py * ed.w + p.px, a = sch().areas.filter((x) => !x.free && ed.masks.get(x.id)?.m[i]).sort((x, y) => ed.masks.get(x.id).n - ed.masks.get(y.id).n)[0];
   if (a) return ed.masks.get(a.id).soft;
   if (ed.parts.subject && !ed.parts.subject[i]) return false;
-  const { levels, at } = partAt(ed.parts, p.px, p.py, ed.view.k); return levels.length ? soften(maskOf(ed.parts, levels[at]), ed.w, ed.h) : false;
+  const { levels, at } = partAt(ed.parts, p.px, p.py, ed.view.k, ed.find); return levels.length ? soften(maskOf(ed.parts, levels[at]), ed.w, ed.h) : false;
 }
 /** The layer this paint and brush go on: the one being worked on if it matches, or a new one on top. */
 function layerFor(cov) {
