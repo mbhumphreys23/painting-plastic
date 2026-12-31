@@ -20,7 +20,7 @@ A miniature paint collection app you can install on your phone from GitHub Pages
 - **Armies**: a badge maker, points, a roster, and a date to be ready by set against your real pace.
 - **Service record and journal**: ribbons, rank, goals, a calendar of painting days, a diary that mostly writes itself, and a review of the year.
 - **Battle log**: games won, drawn and lost by army. **Supplies**: brushes, primer and glue, and what's wearing out. A new **challenge** every week.
-- **Palette from a picture**: the main colors of any image, matched to paints you own. **Printing**: lid labels for your pots, and recipe cards.
+- **Palette from a picture**: the main colors of any image, matched to paints you own. **Train your eye**, a quiz on your own paints. **Printing**: lid labels for your pots, and recipe cards.
 - **Rack map**: which pot is in which slot, and a palette lights up the ones to grab.
 - **Roll for it**, a loaded d20 for what to paint next. **Display cabinet**, **before and after**, and a **contrast check** for photos.
 - **Search everything** from any screen (`/` or Ctrl K on a computer). Settings has an accent color, text size and what Home shows.

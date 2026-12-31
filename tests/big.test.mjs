@@ -109,3 +109,16 @@ test("a picture's colors find different paints, and a figure wears them all", as
   for (const f of Object.keys(FIGURES)) assert.equal(Object.keys(Mo.dress(f, ps.slice(0, 3))).length, 9, f);
   assert.ok(C);
 });
+test("a hand-added paint both devices have stays put on racks, test models and badges when they join", async () => {
+  const M = await import("../js/merge.js"), blank = St.EMPTY(), p = (id) => ({ id, n: "My mix", b: "", r: "", t: "standard", h: "#123456" });
+  const a = { ...St.EMPTY(), custom: { "my-aaaa": p("my-aaaa") }, tests: { t: { id: "t", parts: { skin: { b: "my-aaaa" } } } }, racks: { r: { id: "r", slots: { "0-0": "my-aaaa" } } }, armies: { x: { id: "x", badge: { a: "my-aaaa", b: "#fff" } } } }, b = { ...St.EMPTY(), custom: { "my-bbbb": p("my-bbbb") } };
+  const j = M.join(blank, a, b); assert.deepEqual([j.tests.t.parts.skin.b, j.racks.r.slots["0-0"], j.armies.x.badge.a, Object.keys(j.custom)], ["my-bbbb", "my-bbbb", "my-bbbb", ["my-bbbb"]]);
+});
+test("the eye trainer always has one right answer on offer, and the darker paint really is darker", async () => {
+  const E = await import("../js/eye.js"), { lab } = await import("../js/color.js"), ps = Array.from({ length: 40 }, (_, i) => ({ id: `p${i}`, n: `P${i}`, b: "X", h: "#" + [i * 6, (i * 53) % 256, (i * 97) % 256].map((v) => v.toString(16).padStart(2, "0")).join(""), t: "standard" }));
+  for (let run = 0; run < 25; run++) {
+    const q = E.ask("name", ps, run); assert.equal(new Set(q.a.map((p) => p.n)).size, 4); assert.equal(q.a.filter((p) => p.id === q.right).length, 1);
+    const d = E.ask("dark", ps, run), o = d.a.find((p) => p.id !== d.right), r = d.a.find((p) => p.id === d.right); assert.ok(lab(r.h)[0] < lab(o.h)[0]);
+  }
+  assert.equal(E.ask("name", ps.slice(0, 2)), null);
+});

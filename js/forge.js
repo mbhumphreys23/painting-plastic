@@ -97,7 +97,8 @@ const kept = new Map(); let line = Promise.resolve();
 export function picture(t, { yaw = 0.5, pitch = 0.1, w = 300, h = 360, zoom = 1 } = {}) {
   const key = `${t.id}|${t.updated}|${yaw}|${pitch}|${w}`; if (kept.has(key)) return kept.get(key);
   const job = line.then(async () => { small ||= new Stand(document.createElement("canvas")); await small.ready(t.fig); small.draw(view(t, { yaw, pitch, zoom, sel: -1, flash: 0, light: -0.7 }), w, h); return await new Promise((ok) => small.c.toBlob((b) => ok(b ? URL.createObjectURL(b) : ""), "image/png")); }).catch(() => "");
-  line = job.catch(() => {}); kept.set(key, job); return job;
+  line = job.catch(() => {}); for (const [k, j] of kept) if (k.startsWith(`${t.id}|`) && !k.startsWith(`${t.id}|${t.updated}|`)) { kept.delete(k); j.then((u) => setTimeout(() => u && URL.revokeObjectURL(u), 20000)); } // older looks of the same model
+  kept.set(key, job); return job;
 }
 export const holder = (t, cls = "") => `<img class="fgp ${cls}" data-fg="${t.id}" alt="">`;
 export function fill(el = document) { el.querySelectorAll("img[data-fg]").forEach(async (i) => { const t = test(i.dataset.fg), y = +(i.dataset.yaw || 0.5); delete i.dataset.fg; const u = t && await picture(t, { yaw: y }); if (u) i.src = u; }); }

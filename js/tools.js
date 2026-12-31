@@ -42,6 +42,7 @@ export function tools() {
     ["Color", [
       ["tools/match", flat("#7E1F22", "#A83A2E", "#D26B46"), "Match a color", "Pick or tap any color and see the closest paints."],
       ["tools/mix", flat("#2459B0", "#3B7A4F", "#EDBE2B"), "Try a mix", "See roughly what two or three paints make."],
+      ["eye", art("sight"), "Train your eye", "Name your paints on sight. Harder than it sounds."],
       ["tools/wheel", `<span class="art" style="background:${wheel};border-radius:50%"></span>`, "Color wheel", "See which of your paints go together."],
       ["tools/twins", flat("#3F6B3B", "#426E3D"), "Near twins", "Paints you own that are almost the same."],
     ]],
