@@ -164,7 +164,7 @@ const MAPS = {
   d=cyl((q-vec3(.3,.62,-.98)).xzy,.045,.1,.008);d=min(d,cap(p,vec3(-.5,.735,.05),vec3(-.5,.735,.5),.013,.013));d=min(d,box(p-vec3(-.5,.735,.54),vec3(.035,.012,.05),.006));d=min(d,cap(p,vec3(.28,1.0,-.42),vec3(.3,1.72,-.5),.008,.004));d=min(d,min(sph(q-vec3(.33,.7,.62),.045),1.));U(r,d,8.);
   ground(r,p*vec3(1.,1.,.82),1.08);`,
 };
-const FRAME = { trooper: [0.9, 2.62], knight: [1.06, 2.95], brute: [0.95, 2.9], machine: [0.98, 3.35], tank: [0.66, 3.3], dragon: [1.06, 3.85] }; // [middle height, how far back]
+const FRAME = { trooper: [0.9, 2.62], knight: [1.06, 2.95], brute: [0.95, 2.9], machine: [0.98, 3.35], tank: [0.66, 3.3], dragon: [1.06, 4.3] }; // [middle height, how far back]
 
 const frag = (fig) => `#version 300 es
 precision highp float;

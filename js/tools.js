@@ -24,6 +24,7 @@ export function tools() {
       ["book", flat("#0E3F6B", "#1C6FA8", "#9CC3DD"), "Recipe book", "Ready recipes, matched to your paints."],
     ]],
     ["At the desk", [
+      ["session", art("clock"), "How long have you got?", "20 minutes or all evening, planned from your own pile."],
       ["roll", art("dice"), "Roll for it", "Can't choose what to paint? Let the die decide."],
       ["racks", art("rack"), "Rack map", "Find any pot without reading the lids."],
       ["kit", art("brush"), "Supplies", "Brushes, primer and glue: what's wearing out."],
