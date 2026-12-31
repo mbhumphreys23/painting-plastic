@@ -2,7 +2,9 @@
 // and so is a sharp jump in tone, where one part stands in front of another.
 // They split it into small pieces, then pieces with the faintest line between them are joined, over and over, until one is left.
 // The order they joined in is what makes "Bigger" and "Smaller" work.
+// Where the device can run them, two small networks (partfinder.js) trace the borders and say which part a tap means; the pieces give that answer its sharp outline.
 import { blur, logLight } from "./shade.js";
+import { look, PANE } from "./partfinder.js";
 
 const CUT = 0.75; // a line this dark between two pieces keeps them apart
 const LINE = 0.6; // from here a mark counts as part of a line
@@ -152,12 +154,13 @@ export function snug(px, subject, w, h) {
   let from = 0; for (let step = Math.round(Math.max(w, h) / 45); step > 0; step--) for (const end = q.length; from < end; from++) { const i = q[from]; for (const d of sides) { const j = i + d; if (j < 0 || j >= n || !out[j] || tone(j) > 78 || Math.abs(tone(ref[i]) - tone(j)) > 34) continue; out[j] = 0; ref[j] = ref[i]; q.push(j); } }
   return out;
 }
-/** Splits the photo into a tree of parts. */
-export function findParts(px, w, h) {
+/** Splits the photo into a tree of parts. `view` is what the networks saw in it, if they could run. */
+export function findParts(px, w, h, view = null) {
   const n = w * h, l = logLight(px), step = lines(l, w, h), back = backdrop(px, step, w, h), g = darkLines(l, w, h, back && back.map((v) => 1 - v));
   const jump = sharpEdges(l, w, h, back && back.map((v) => 1 - v)); for (let i = 0; i < n; i++) g[i] = Math.max(g[i], jump[i]);
   const holes = findHoles(l, shortMarks(g, w, h), w, h);
-  if (!back) for (let i = 0; i < n; i++) g[i] = Math.max(g[i], Math.min(1, Math.max(0, (step[i] - 0.1) / 0.25))); // no plain backdrop to trace, so a sharp jump in tone has to stand in for the model's outline
+  if (view) for (let i = 0; i < n; i++) g[i] = back?.[i] ? 0 : view.edge[i] / 255; // the traced borders replace the ones worked out from light and dark
+  else if (!back) for (let i = 0; i < n; i++) g[i] = Math.max(g[i], Math.min(1, Math.max(0, (step[i] - 0.1) / 0.25))); // no plain backdrop to trace, so a sharp jump in tone has to stand in for the model's outline
   // Flood from the open middle of each part outward. Floods meet along dark lines, and straight across any small gap in one.
   const far = Math.max(w, h) / 25, d = away(g, w, h, far), hill = new Float32Array(n);
   for (let i = 0; i < n; i++) hill[i] = back?.[i] ? 0 : 0.2 * (1 - d[i] / far) + 0.6 * g[i] + 0.05 * Math.min(1, step[i]);
@@ -208,7 +211,7 @@ export function findParts(px, w, h) {
   for (let i = 0; i < n; i++) lab[i] = from[lab[i]];
   const leaf = new Int32Array(c); for (let v = 0; v < k; v++) leaf[from[v]] = v;
   const subject = back && back.map((v) => 1 - v);
-  return { w, h, l, lab, g, holes, kids, leaf, up, size, rim, clear, seam, bg, cost, from, to, subject, whole: subject ? subject.reduce((a, b) => a + b, 0) : n * 0.35 };
+  return { w, h, l, view, lab, g, holes, kids, leaf, up, size, rim, clear, seam, bg, cost, from, to, subject, whole: subject ? subject.reduce((a, b) => a + b, 0) : n * 0.35 };
 }
 
 /** The small piece under a point, for filling by dragging: as far as it goes without crossing a clear line. */
@@ -217,8 +220,32 @@ export function pieceAt(t, x, y) {
   while (t.up[v] >= 0 && t.size[t.up[v]] < most && (t.size[v] < most * 0.04 || t.cost[t.up[v]] < 0.35)) v = t.up[v];
   return v;
 }
-/** The part under a point, as sizes from small to large, and which one to start with. */
-export function partAt(t, x, y, zoom = 1) {
+const GLANCES = [0.032, 0.045, 0.064, 0.09, 0.128, 0.18, 0.256, 0.36, 0.48, 0.68]; // how much of the photo to look at around a tap, from a small part to most of the model
+/** How good an answer looks: sure of itself, with a crisp outline, and not running out of the square it was given. */
+function rate(r) {
+  const p = r.p, S = PANE; let on = 0, hi = 0, lo = 0, rim = 0; for (let i = 0; i < p.length; i++) { if (p[i] > 0.4) lo++; if (p[i] > 0.5) on++; if (p[i] > 0.6) hi++; }
+  for (let i = 0; i < S; i++) rim += (p[i] > 0.5) + (p[(S - 1) * S + i] > 0.5) + (p[i * S] > 0.5) + (p[i * S + S - 1] > 0.5);
+  r.score = on < 250 ? 0 : Math.sqrt(r.sure) * ((hi + 1) / (lo + 1)) ** 1.5 * Math.max(0, 1 - rim / (2 * S)) * (on / (S * S)) ** -0.1; return r;
+}
+/** The pieces an answer covers more than half of, so its outline follows the borders in the photo to the pixel. */
+function snap(t, r) {
+  const { w, h, lab } = t, half = r.size / 2, S = PANE, k = S / r.size, p = r.p, sum = new Map(), spot = (a, c) => { const u = Math.min(S - 1, Math.max(0, (a - c + half) * k - 0.5)), i = u | 0; return [i, Math.min(S - 1, i + 1), u - i]; };
+  const x0 = Math.max(0, Math.ceil(r.x - half)), x1 = Math.min(w - 1, Math.floor(r.x + half)), y0 = Math.max(0, Math.ceil(r.y - half)), y1 = Math.min(h - 1, Math.floor(r.y + half)), cols = []; for (let a = x0; a <= x1; a++) cols.push(spot(a, r.x));
+  for (let b = y0; b <= y1; b++) { const [v0, v1, f] = spot(b, r.y); for (let a = x0; a <= x1; a++) { const [u0, u1, g] = cols[a - x0], q = (p[v0 * S + u0] * (1 - g) + p[v0 * S + u1] * g) * (1 - f) + (p[v1 * S + u0] * (1 - g) + p[v1 * S + u1] * g) * f; if (q > 0.02) { const l = lab[b * w + a]; sum.set(l, (sum.get(l) || 0) + q); } } }
+  const list = []; for (const [l, q] of sum) { const v = t.leaf[l]; if (q > t.size[v] * 0.5) list.push(v); }
+  const kept = list.length ? joined(t, list, t.leaf[lab[r.y * w + r.x]]) : list; kept.size = kept.reduce((n, v) => n + t.size[v], 0); kept.whole = true; return kept; // no stray bits elsewhere
+}
+/** The part under a point, as sizes from small to large, and which one to start with. `find` is the networks, if the device can run them. */
+export function partAt(t, x, y, zoom = 1, find = null) {
+  const plain = byLines(t, x, y, zoom); if (!find || !t.view || (t.subject && !t.subject[y * t.w + x])) return plain;
+  const seen = GLANCES.map((k) => rate(look(find, t.view, x, y, Math.max(24, k * Math.max(t.w, t.h))))).sort((a, b) => b.score - a.score), first = seen[0].score ? snap(t, seen[0]) : []; if (!first.length) return plain;
+  const levels = [first], sizeOf = (v) => (Array.isArray(v) ? v.reduce((n, u) => n + t.size[u], 0) : t.size[v]);
+  for (const r of seen.slice(1)) if (r.score > seen[0].score * 0.6) { const s = snap(t, r); if (s.length && levels.every((o) => s.size < o.size * 0.8 || s.size > o.size * 1.25)) levels.push(s); }
+  levels.sort((a, b) => a.size - b.size); for (const v of plain.levels) if (sizeOf(v) > sizeOf(levels.at(-1)) * 1.25) levels.push(v);
+  return { levels, at: levels.indexOf(first) };
+}
+/** The same, going by the borders alone. */
+function byLines(t, x, y, zoom) {
   const least = Math.max(0.001, 0.004 / zoom ** 3), lean = Math.min(0.1, Math.max(0, zoom - 1) * 0.1); // zoomed in, a tap leans toward smaller parts
   const all = [], own = t.whole, min = t.w * t.h * 0.00025, onBack = t.subject && !t.subject[y * t.w + x];
   for (let v = t.leaf[t.lab[y * t.w + x]]; v >= 0; v = t.up[v]) {
@@ -312,6 +339,7 @@ function tidy(t, m) {
 }
 /** The pixels of one part, or of several, as a mask of 0 and 255. */
 export function maskOf(t, v, out = new Uint8Array(t.w * t.h)) {
+  if (v.size) { const on = new Uint8Array(t.leaf.length); for (const u of v) on.fill(1, t.from[u], t.to[u]); for (let i = 0; i < out.length; i++) if (on[t.lab[i]] && (!t.subject || t.subject[i])) out[i] = 255; tidy(t, out); return out; }
   if (Array.isArray(v)) { v.forEach((u) => maskOf(t, u, out)); if (v.whole !== undefined) tidy(t, out); return out; }
   // A part of the model never spills onto the backdrop, however its pieces were cut.
   const a = t.from[v], b = t.to[v], keep = onModel(t, v) ? t.subject : null;
