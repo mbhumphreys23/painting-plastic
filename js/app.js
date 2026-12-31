@@ -34,6 +34,7 @@ import * as Gm from "./games.js";
 import * as Kt from "./kit.js";
 import * as Mo from "./mood.js";
 import * as Pr from "./print.js";
+import * as Fm from "./film.js";
 import * as Se from "./session.js";
 import * as Nw from "./news.js";
 import * as Ey from "./eye.js";
@@ -448,7 +449,7 @@ const act = {
   "sync-stop": () => { closeSheet(); Sy.disconnect(); render(); },
   "restore-go": async () => { closeSheet(); try { await St.restore(pending); prime(); refit(); toast("Backup restored"); } catch { toast("The backup couldn't be restored. Your current paints are unchanged."); } pending = null; },
 };
-Object.assign(act, Cp.act, Fg.act, Bn.act, Ar.act, Rc.act, Yr.act, Rk.act, Ro.act, Ga.act, Gm.act, Kt.act, Mo.act, Pr.act, Ey.act, Nw.act, Se.act, {
+Object.assign(act, Cp.act, Fg.act, Bn.act, Ar.act, Rc.act, Yr.act, Rk.act, Ro.act, Ga.act, Gm.act, Kt.act, Mo.act, Pr.act, Ey.act, Nw.act, Se.act, Fm.act, {
   find: () => Fi.open(),
   "fi-do": ({ v }) => { closeSheet(); act[v]({}); },
   accent: () => Cp.choosePaint("Accent color", (p) => { if (p) S().set.accent = { id: p.id, h: p.h }; else delete S().set.accent; prime(); St.save(); }, { none: "Back to the setting's own color" }),
