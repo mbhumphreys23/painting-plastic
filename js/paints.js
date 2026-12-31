@@ -7,6 +7,9 @@ import * as Sy from "./sync.js";
 import { guideCard, plan } from "./guides.js";
 import { tally, said } from "./models.js";
 import { around } from "./swipe.js";
+import * as Rc from "./record.js";
+import { armyCard, names, sum } from "./armies.js";
+import { where } from "./racks.js";
 import { esc, icon, pot, chip, dab, table, strip, finish, row, rows, head, searchBox, empty, plural, sub } from "./ui.js";
 
 const link = (p) => `#/paint/${encodeURIComponent(p.id)}`;
@@ -41,22 +44,36 @@ function shame(t) {
   const left = t.all - (t.n.done || 0), per = Math.ceil(t.all / PILE), order = STAGES.map((s, i) => [...s, i]).reverse();
   return `<section><div class="sh"><h2>${left ? `Pile of shame: ${left}` : "No pile of shame"}</h2><a href="#/models">All models</a></div><a class="shame" href="#/models" aria-label="${order.filter(([k]) => t.n[k]).map(([k, l]) => `${t.n[k]} ${l.toLowerCase()}`).join(", ")}">${order.map(([k, , i]) => `<i class="p${i}"></i>`.repeat(Math.ceil((t.n[k] || 0) / per))).join("")}</a><div class="lg">${order.filter(([k]) => t.n[k]).map(([k, l, i]) => `<span><i class="p${i}"></i>${t.n[k]} ${l.toLowerCase()}</span>`).join("")}${per > 1 ? `<span>Each square is ${per} models</span>` : ""}</div></section>`;
 }
+// What Home can show, in the order it starts in. Settings turns blocks on and off and moves them.
+export const BLOCKS = [["pile", "Pile of shame"], ["goals", "Goals and painting days"], ["armies", "Armies"], ["ready", "Ready to paint"], ["low", "Running low"], ["scheme", "Try this scheme"], ["bench", "Palettes in progress"], ["newest", "Newest paints"]];
+export const homeOrder = () => (S().set.home || BLOCKS.map((b) => b[0])).filter((k) => BLOCKS.some((b) => b[0] === k));
+const QUICK = [["#/tests", "forge", "Test model"], ["#/roll", "dice", "Roll for it"], ["#/armies", "army", "Armies"], ["#/record", "medal", "Record"], ["#/journal", "journal", "Journal"], ["#/racks", "rack", "Rack map"], ["#/cabinet", "cabinet", "Cabinet"]];
 export function home() {
-  const own = C.owned(), low = own.filter((p) => mine(p.id).low), wish = Object.values(S().paints).filter((p) => p.wish).length, sch = tonight(), t = tally(), b = onBench();
-  const recent = [...own].sort((a, b) => (mine(b.id).added || 0) - (mine(a.id).added || 0)).slice(0, 12), bench = palettes().filter((p) => p.status !== "done" && p !== b?.x);
-  const ready = guides().map((g) => [g, plan(g, own)]).filter(([, p]) => p.all.length).sort((a, b) => a[1].none.length - b[1].none.length || b[1].have.length / b[1].all.length - a[1].have.length / a[1].all.length).slice(0, 4);
-  let h = `<header class="top"><h1 class="word">Painting Plastic</h1><div class="tr"><a class="ib" href="#/settings" aria-label="Settings">${icon("gear")}</a></div></header>${job(own)}`;
+  const own = C.owned(), low = own.filter((p) => mine(p.id).low), wish = Object.values(S().paints).filter((p) => p.wish).length, t = tally(), b = onBench(), on = homeOrder(), now = new Date(), y = now.getMonth() === 0 && now.getDate() < 21 ? now.getFullYear() - 1 : now.getMonth() === 11 && now.getDate() > 14 ? now.getFullYear() : 0;
+  const make = {
+    pile() {
+      const h = t.all ? shame(t) : own.length ? `<section><div class="sh"><h2>Pile of shame</h2></div><p class="lead">Add the models you've bought and watch the pile shrink as you finish them.</p><div class="btns"><a class="btn" href="#/new-model">Add a model</a></div></section>` : "";
+      return h && boxCount() ? h.replace(/<\/section>$/, `<p class="lead" style="margin-top:14px"><a class="link" href="#/boxes">${plural(boxCount(), "unopened box", "unopened boxes")}</a> still on the shelf.</p></section>`) : h;
+    },
+    goals() {
+      const f = Rc.facts(), gs = Rc.goals(); if (!f.days.size && !gs.length) return "";
+      return `<section><div class="sh"><h2>${f.streak > 1 ? `${f.streak} weeks running` : gs.length ? "Goals" : "Painting days"}</h2><a href="#/record">Service record</a></div>${gs.length ? `<div class="goals">${gs.map((g) => Rc.goalRow(g, f)).join("")}</div>` : ""}${Rc.calendar(f, 26)}${gs.length ? "" : `<button class="link" data-act="gl-new">Set a goal</button>`}</section>`;
+    },
+    armies() { const ns = names(); return ns.length ? `<section><div class="sh"><h2>Armies</h2><a href="#/armies">${ns.length > 3 ? `All ${ns.length}` : "See them"}</a></div><div class="armies">${ns.map((n) => [n, sum(n)]).sort((a, c) => (c[1].left > 0) - (a[1].left > 0) || c[1].all - a[1].all).slice(0, 3).map(([n]) => armyCard(n)).join("")}</div></section>` : ""; },
+    ready() {
+      const ready = guides().map((g) => [g, plan(g, own)]).filter(([, p]) => p.all.length).sort((a, c) => a[1].none.length - c[1].none.length || c[1].have.length / c[1].all.length - a[1].have.length / a[1].all.length).slice(0, 4);
+      return `<section><div class="sh"><h2>${ready[0]?.[1].none.length === 0 ? "Ready to paint" : ready.length ? "Closest to ready" : "Paint guides"}</h2>${ready.length ? `<a href="#/guides">All guides</a>` : ""}</div>${ready.length ? table(["Guide", "Paints", "You have"], ready.map(([g, pl]) => [`<a href="#/guide/${g.id}"><strong>${esc(g.name || "Untitled guide")}</strong></a><small>${pl.none.length ? `${pl.none.length} missing` : pl.subs.length ? `${plural(pl.subs.length, "stand-in")}` : esc(g.kit || "All of them")}</small>`, `<div class="strip">${pl.all.slice(0, 6).map((r) => `<i class="${r.state === "none" ? "miss" : ""}" style="background:${finish(r.p)}"></i>`).join("")}</div>`, `${pl.have.length}/${pl.all.length}`])) : `<p class="lead">Save a guide you found online and see which of its paints you already have.</p><div class="btns"><a class="btn" href="#/new-guide">Add a guide</a></div>`}</section>`;
+    },
+    low: () => (low.length ? `<section><div class="sh"><h2>Running low</h2>${low.length > 5 ? `<a href="#/paints/low">All ${low.length}</a>` : ""}</div>${rows(low.slice(0, 5))}</section>` : ""),
+    scheme() { const sch = tonight(); return sch ? `<section><div class="sh"><h2>Try this scheme</h2><button data-act="shuffle">Show another</button></div><p class="lead">${sch.label}, all from paints you own.</p>${table(["Color", "Paint", "Goes on"], sch.parts.map(([part, p], i) => [dab(p, i), `<a href="${link(p)}"><strong>${esc(p.n)}</strong></a><small>${esc(p.b)}</small>`, part]))}<div class="btns"><button class="btn" data-act="use-scheme">Start a palette with these</button></div></section>` : ""; },
+    bench() { const l = palettes().filter((p) => p.status !== "done" && p !== b?.x); return l.length ? `<section class="wide"><div class="sh"><h2>Palettes in progress</h2><a href="#/palettes">All palettes</a></div><div class="scrollx bench">${l.map(palCard).join("")}</div></section>` : ""; },
+    newest() { const l = [...own].sort((a, c) => (mine(c.id).added || 0) - (mine(a.id).added || 0)).slice(0, 12); return l.length ? `<section class="wide"><div class="sh"><h2>Newest paints</h2><a href="#/paints">All ${own.length}</a></div><div class="scrollx">${l.map((p) => card(p)).join("")}</div></section>` : ""; },
+  };
+  let h = `<header class="top"><h1 class="word">Painting Plastic</h1><div class="tr"><a class="ib" href="#/scan" aria-label="Scan a barcode">${icon("scan")}</a><a class="ib" href="#/settings" aria-label="Settings">${icon("gear")}</a></div></header>${job(own)}`;
   h += `<nav class="statl" aria-label="My inventory">${[["Paints", own.length, "paints"], ["Low", low.length, "paints/low", 1], ["Wishlist", wish, "paints/wish"], ["Models", t.all, "models"], ["Painted", t.n.done || 0, "models"]].map(([l, n, to, hot]) => `<a href="#/${to}" class="${hot && n ? "hot" : ""}"><b>${n}</b>${l}</a>`).join("")}</nav>`;
-  h += `<div class="searchrow" style="margin-top:18px">${searchBox("Search every paint")}<a class="ib big2" href="#/scan" aria-label="Scan a barcode">${icon("scan")}</a></div><div id="results"></div><div id="rest"><div class="homeg">`;
-  h += t.all ? shame(t) : own.length ? `<section><div class="sh"><h2>Pile of shame</h2></div><p class="lead">Add the models you've bought and watch the pile shrink as you finish them.</p><div class="btns"><a class="btn" href="#/new-model">Add a model</a></div></section>` : "";
-  if (boxCount()) h = h.replace(/<\/section>$/, `<p class="lead" style="margin-top:14px"><a class="link" href="#/boxes">${plural(boxCount(), "unopened box", "unopened boxes")}</a> still on the shelf.</p></section>`);
-  h += `<section><div class="sh"><h2>${ready[0]?.[1].none.length === 0 ? "Ready to paint" : ready.length ? "Closest to ready" : "Paint guides"}</h2>${ready.length ? `<a href="#/guides">All guides</a>` : ""}</div>${ready.length ? table(["Guide", "Paints", "You have"], ready.map(([g, pl]) => [`<a href="#/guide/${g.id}"><strong>${esc(g.name || "Untitled guide")}</strong></a><small>${pl.none.length ? `${pl.none.length} missing` : pl.subs.length ? `${plural(pl.subs.length, "stand-in")}` : esc(g.kit || "All of them")}</small>`, `<div class="strip">${pl.all.slice(0, 6).map((r) => `<i class="${r.state === "none" ? "miss" : ""}" style="background:${finish(r.p)}"></i>`).join("")}</div>`, `${pl.have.length}/${pl.all.length}`])) : `<p class="lead">Save a guide you found online and see which of its paints you already have.</p><div class="btns"><a class="btn" href="#/new-guide">Add a guide</a></div>`}</section>`;
-  if (low.length) h += `<section><div class="sh"><h2>Running low</h2>${low.length > 5 ? `<a href="#/paints/low">All ${low.length}</a>` : ""}</div>${rows(low.slice(0, 5))}</section>`;
-  if (sch) h += `<section><div class="sh"><h2>Try this scheme</h2><button data-act="shuffle">Show another</button></div><p class="lead">${sch.label}, all from paints you own.</p>${table(["Color", "Paint", "Goes on"], sch.parts.map(([part, p], i) => [dab(p, i), `<a href="${link(p)}"><strong>${esc(p.n)}</strong></a><small>${esc(p.b)}</small>`, part]))}<div class="btns"><button class="btn" data-act="use-scheme">Start a palette with these</button></div></section>`;
-  h += `</div>`;
-  if (bench.length) h += `<section><div class="sh"><h2>Palettes in progress</h2><a href="#/palettes">All palettes</a></div><div class="scrollx bench">${bench.map(palCard).join("")}</div></section>`;
-  if (recent.length) h += `<section><div class="sh"><h2>Newest paints</h2><a href="#/paints">All ${own.length}</a></div><div class="scrollx">${recent.map((p) => card(p)).join("")}</div></section>`;
-  return h + `</div>`;
+  h += `<button class="search fake" data-act="find">${icon("search")}<span>Search paints, models, anything</span></button><nav class="quick" aria-label="Shortcuts">${QUICK.map(([to, i, l]) => `<a href="${to}">${icon(i)}<span>${l}</span></a>`).join("")}</nav>`;
+  if (y && (own.length || t.all)) h += `<a class="yearb" href="#/year/${y}"><span><strong>Your ${y} in paint</strong><small>Hours, models, and the color you couldn't put down.</small></span>${icon("play")}</a>`;
+  return h + `<div class="homeg">${on.map((k) => make[k]()).join("")}</div><p class="lead homeset"><a class="link" href="#/settings">Change what's on this page</a></p>`;
 }
 
 // ---------- my inventory: paints ----------
@@ -155,7 +172,7 @@ export function paintPage(id) {
   const brandSet = C.all().filter((q) => q.b === p.b), lad = C.kind(p) === "solid" ? C.ladder(p, brandSet) : null;
   const near = [...nearMine].length, ladder = [["Shade", lad?.shadow?.p, "Recesses"], ["This paint", p, "Base coat"], ["Highlight", lad?.highlight?.p, "Raised areas"], ["Edge", lad?.edge?.p, "Sharp edges"]].filter((x) => x[1]);
   const diff = (xs, from) => table(["Color", "Paint", "Difference"], xs.map((x, i) => [dab(x.p, i + from), `<a href="${link(x.p)}"><strong>${esc(x.p.n)}</strong></a><small>${[C.closeness(x.d), esc(x.p.b), C.unalike(p, x.p), from && mine(x.p.id).own ? "you own it" : ""].filter(Boolean).join(", ")}</small>`, x.d.toFixed(1)]));
-  let left = `<div class="phero">${pot(p)}</div><div class="pname"><h1>${esc(p.n)}</h1></div><p class="meta">${sub(p)}${p.c ? `, ${esc(p.c)}` : ""}</p>
+  let left = `<div class="phero">${pot(p)}</div><div class="pname"><h1>${esc(p.n)}</h1></div><p class="meta">${sub(p)}${p.c ? `, ${esc(p.c)}` : ""}</p>${where(id) ? `<p class="meta">On ${esc(where(id))}</p>` : ""}
 <div class="statl">${[["Cover", `${coverOf(p, m.rate)}/4`], ["Value", Math.round(lab(p.h)[0])], ["Bottles", bottles(id)], ["Similar", near], ["Guides", guidesWith(id).length]].map(([l, n]) => `<div><b>${n}</b>${l}</div>`).join("")}</div>
 <div class="kw">Keywords: ${[["brand", p.b, p.b], ["type", p.t, C.TYPES[p.t]], ["fam", C.fam(p), FAMILIES[C.FAM_ORDER[C.fam(p)]][1]]].filter((x) => x[2]).map(([k, v, l]) => `<button data-act="kw" data-k="${k}" data-v="${esc(v)}" aria-label="My ${esc(l)} paints">${esc(l)}</button>`).join("")}</div>
 <div class="acts"><button data-act="own" data-id="${esc(id)}" aria-pressed="${!!m.own}">${icon("check")}${m.own ? "Owned" : "I own it"}</button><button data-act="low" data-id="${esc(id)}" aria-pressed="${!!m.low}">${icon("drop")}Running low</button><button data-act="wish" data-id="${esc(id)}" aria-pressed="${!!m.wish}">${icon("heart")}Wishlist</button><button data-act="to-palette" data-id="${esc(id)}">${icon("palettes")}Add to palette</button></div>`;

@@ -15,6 +15,13 @@ A miniature paint collection app you can install on your phone from GitHub Pages
 - **Buy my wishlist** fills a hobby shop's cart. **Export** saves a spreadsheet that can be imported again.
 - **Paint guides**: save a guide from any website, paste its text to pick out the paints, and see which you own and the closest stand-in from your inventory for the rest.
 - **Color schemes**: put paints on a photo of an unpainted model, area by area, before opening a pot.
+- **Test models**: five 3D figures you turn, tap and paint with your own paints, shade and highlight included. Roll a random scheme, see a squad of them, or turn one into a palette or an army's look.
+- **Painting mode**: a palette or guide one step at a time, full screen, with a drying timer, read aloud, and voice commands for full hands.
+- **Armies**: a badge maker, points, a roster, and a date to be ready by set against your real pace.
+- **Service record and journal**: ribbons, rank, goals, a calendar of painting days, a diary that mostly writes itself, and a review of the year.
+- **Rack map**: which pot is in which slot, and a palette lights up the ones to grab.
+- **Roll for it**, a loaded d20 for what to paint next. **Display cabinet**, **before and after**, and a **contrast check** for photos.
+- **Search everything** from any screen (`/` or Ctrl K on a computer). Settings has an accent color, text size and what Home shows.
 - **Catalog**: Citadel, Army Painter, Vallejo, Pro Acryl, Two Thin Coats, AK Interactive and P3. Ten more brands can be turned on under More brands.
 - **Import**: bring in a collection from another app (paintRack and similar) as a CSV file.
 - **Tools** also has: match a color (or tap one in a photo), try a mix, color wheel with schemes, stats, a check on old pots, near twins, and what you're missing.
@@ -29,9 +36,12 @@ Everything you add is saved on the device, so it works with no signal. Settings 
 
 Plain HTML, CSS and JavaScript modules, no build step. Serve the folder with `python3 -m http.server` and open it.
 
-- `js/` screens and logic, `css/app.css` all styling, `sw.js` offline support (raise `VERSION` when app files are added or removed)
+- `js/` screens and logic, `css/app.css` and `css/more.css` styling, `sw.js` offline support (raise `VERSION` when app files are added or removed)
 - `js/photo.js` opens photos the browser can't: HEIC through `vendor/libheif` (loaded only when needed), camera RAW through its built-in preview
 - `js/schemes.js` the scheme tester's screens and selection tools. `js/brush.js` is the brushes for painting by hand. `js/regions.js` finds a model's parts in a photo, `js/shade.js` reads its light and relief and lays the paint, `js/pigment.js` mixes see-through paint (Kubelka-Munk, 12 bands of light). `js/shape-worker.js` runs the slow part off the screen. Areas are saved as PNG masks beside the photos
+- `js/forge-gl.js` the 3D test models: distance fields drawn in WebGL2, no 3D library or model files. The shader measures where the surface folds in (shade) and juts out (highlight). `js/forge.js` is their screens
+- `js/record.js` works out ribbons, rank, streaks and the journal from the logs each time, so there's nothing extra to keep in step. `js/year.js` does the same for the year
+- `js/badge.js` draws army badges as SVG, `js/card.js` the pictures to share, `js/pickpaint.js` is the one way to choose a paint. `css/more.css` styles these newer screens
 - `js/match.js` what each range is known for: finish and coverage, used to break near ties between colors
 - `js/scan.js` uses the browser's barcode reader, or `vendor/zxing` where there is none (iPhone, most computers)
 - `js/boxes.js` the unopened boxes. `js/boxfind.js` searches hobby shops for their pictures straight from the browser: Shopify shops answer without a key (Storefront API), and the picture picked is copied into the app. Add a shop to `SHOPS` there; it has to run on Shopify

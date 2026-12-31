@@ -4,7 +4,7 @@ import { $, esc, icon, openSheet, plural } from "./ui.js";
 
 export const long = (m) => (m < 60 ? `${Math.round(m)} min` : `${Math.floor(m / 60)} h${Math.round(m % 60) ? ` ${Math.round(m % 60)} min` : ""}`);
 const clock = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)), p = (n) => String(n).padStart(2, "0"); return `${Math.floor(s / 3600) ? Math.floor(s / 3600) + ":" : ""}${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };
-const since = () => clock(Date.now() - S().run.t);
+export const since = () => clock(Date.now() - S().run.t);
 
 export function box(x) {
   const on = S().run?.id === x.id, m = spent(x);

@@ -3,6 +3,7 @@ import { S, mine, photoURL, recipe, models, total, boxCount } from "./store.js";
 import * as Sy from "./sync.js";
 import { FAMILIES, HARMONIES, fromWheel, harmony, hex, hsl, ink, lab, mainColors, mixPaint, toWheel } from "./color.js";
 import { oldPots } from "./stats.js";
+import { BLOCKS, homeOrder } from "./paints.js";
 import * as C from "./catalog.js";
 import { $, esc, icon, pot, chip, strip, finish, head, empty, plural, rows, row, openSheet } from "./ui.js";
 
@@ -13,21 +14,40 @@ const art = (k) => `<span class="art icart">${icon(k)}</span>`;
 export function tools() {
   const old = oldPots().length;
   const wheel = `conic-gradient(#B3202A,#E4701E,#EDBE2B,#3B8A45,#178C8C,#2459B0,#6A3A93,#D2558F,#B3202A)`;
-  const t = [
-    ["../guides", flat("#8B1A17", "#C6A14A", "#2B4C8C"), "Paint guides", "Save guides you find online and see which of their paints you have."],
-    ["../schemes", flat("#4E1218", "#8B1F24", "#C9A050"), "Test a color scheme", "Put paints on a photo of your unpainted model and see how they look."],
-    ["../scan", art("scan"), "Scan bottles", "Read barcodes with your camera to add paints, or to check what you have at home."],
-    ["../book", flat("#0E3F6B", "#1C6FA8", "#9CC3DD"), "Recipe book", "Ready recipes, and ones other painters share, matched to your paints."],
-    ["match", flat("#7E1F22", "#A83A2E", "#D26B46"), "Match a color", "Pick any color, or tap it in a photo, and see the closest paints."],
-    ["mix", flat("#2459B0", "#3B7A4F", "#EDBE2B"), "Try a mix", "See roughly what two or three paints make together."],
-    ["wheel", `<span class="art" style="background:${wheel};border-radius:50%"></span>`, "Color wheel", "Tap a paint and see which of yours go with it."],
-    ["twins", flat("#3F6B3B", "#426E3D"), "Near twins", "Paints you own that are almost the same color."],
-    ["stats", art("stats"), "My stats", "Time painted, models finished, and what your collection is made of."],
-    ["pots", art("paints"), "Check old pots", old ? `${plural(old, "pot")} ${old === 1 ? "hasn't" : "haven't"} been checked in a long while.` : "Keeps an eye on paints that may have dried out."],
-    ["range", flat("#C8A24A", "#929C9F"), "What you're missing", "How much of each color and type your inventory covers."],
+  const groups = [
+    ["Create", [
+      ["tests", art("forge"), "Test model", "Paint a 3D miniature with your own paints."],
+      ["schemes", flat("#4E1218", "#8B1F24", "#C9A050"), "Scheme on a photo", "Try paints on a photo of your own model."],
+      ["armies", art("army"), "Armies", "Badges, points and a date to be ready by."],
+      ["guides", flat("#8B1A17", "#C6A14A", "#2B4C8C"), "Paint guides", "Follow guides you find online with the paints you have."],
+      ["book", flat("#0E3F6B", "#1C6FA8", "#9CC3DD"), "Recipe book", "Ready recipes, matched to your paints."],
+    ]],
+    ["At the desk", [
+      ["roll", art("dice"), "Roll for it", "Can't choose what to paint? Let the die decide."],
+      ["racks", art("rack"), "Rack map", "Find any pot without reading the lids."],
+      ["scan", art("scan"), "Scan bottles", "Add paints by barcode, or check what's at home."],
+      ["tools/values", art("value"), "Contrast check", "See your model the way the table sees it."],
+    ]],
+    ["Looking back", [
+      ["record", art("medal"), "Service record", "Rank, ribbons, goals and painting days."],
+      ["journal", art("journal"), "Journal", "Your hobby diary. It mostly writes itself."],
+      ["cabinet", art("cabinet"), "Display cabinet", "Everything you've finished, under the lights."],
+      ["tools/stats", art("stats"), "My stats", "Time, models, and what your collection is made of."],
+      [`year/${new Date().getFullYear()}`, art("year"), "My year in paint", "A look back you can share."],
+    ]],
+    ["Color", [
+      ["tools/match", flat("#7E1F22", "#A83A2E", "#D26B46"), "Match a color", "Pick or tap any color and see the closest paints."],
+      ["tools/mix", flat("#2459B0", "#3B7A4F", "#EDBE2B"), "Try a mix", "See roughly what two or three paints make."],
+      ["tools/wheel", `<span class="art" style="background:${wheel};border-radius:50%"></span>`, "Color wheel", "See which of your paints go together."],
+      ["tools/twins", flat("#3F6B3B", "#426E3D"), "Near twins", "Paints you own that are almost the same."],
+    ]],
+    ["The collection", [
+      ["tools/range", flat("#C8A24A", "#929C9F"), "What you're missing", "The colors and types you don't have yet."],
+      ["tools/pots", art("paints"), "Check old pots", old ? `${plural(old, "pot")} ${old === 1 ? "hasn't" : "haven't"} been checked in a long while.` : "Keeps an eye on paints that may have dried out."],
+      ...(fresh().length ? [["tools/new", flat("#6A3A93", "#D2558F"), "New in the shops", "Paints the brands added recently."]] : []),
+    ]],
   ];
-  if (fresh().length) t.push(["new", flat("#6A3A93", "#D2558F"), "New in the shops", "Paints the brands added recently."]);
-  return head("Tools") + `<nav class="tl" aria-label="Tools">${t.map(([k, a, n, d]) => `<a href="#/${k.startsWith("../") ? k.slice(3) : `tools/${k}`}">${a}<span><strong>${n}</strong><small>${d}</small></span></a>`).join("")}</nav>`;
+  return head("Tools") + groups.map(([g, l]) => `<section class="tgroup"><h2 class="sh">${g}</h2><nav class="tl" aria-label="${g}">${l.map(([k, a, n, d]) => `<a href="#/${k}">${a}<span><strong>${n}</strong><small>${d}</small></span></a>`).join("")}</nav></section>`).join("");
 }
 export const fresh = () => { const cut = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10); return C.all().filter((p) => p.d && p.d >= cut).sort((a, b) => b.d.localeCompare(a.d)); };
 
@@ -154,10 +174,20 @@ function syncing() {
 <ol class="lead steps"><li><a class="link" href="${esc(repo)}" target="_blank" rel="noopener">Make the private repo</a> on GitHub, if you haven't yet. The name is filled in, so check that it says Private and press Create repository.</li><li><a class="link" href="${esc(make)}" target="_blank" rel="noopener">Make a key on GitHub</a>. Under Repository access, choose Only select repositories, then ${Sy.REPO}. Then press Generate token and copy it.</li><li>Paste the key here.</li><li>Do step 3 on your other device with the same key.</li></ol>
 <form id="syncForm"><label class="f"><span>Key</span><input class="in" name="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" required></label><p id="syncErr" role="alert"></p><div class="btns"><button class="btn pri">Connect</button></div></form></section>`;
 }
+const size = () => { try { return localStorage.getItem("painting-plastic-text") || ""; } catch { return ""; } };
+function yours(st) {
+  const ac = st.set.accent, h = homeOrder(), all = [...h, ...BLOCKS.map((b) => b[0]).filter((k) => !h.includes(k))], name = Object.fromEntries(BLOCKS);
+  return `<section><h2 class="sh">Make it yours</h2><label class="f"><span>Your name</span><input class="in" id="myName" value="${esc(st.set.name || "")}" maxlength="40" placeholder="Goes on your service record"></label>
+<div class="setrow"><span class="rt"><strong>Accent color</strong><small>${ac ? esc(C.paint(ac.id).n) : "The setting's own. Swap it for any paint you like"}</small></span><button class="btn" data-act="accent"><i class="chip" style="background:var(--act)"></i>Change</button></div>
+<div class="setrow col"><span class="rt"><strong>Text size</strong><small>Just for this device</small></span><div class="seg" role="group" aria-label="Text size">${[["small", "Small"], ["", "Normal"], ["big", "Large"], ["huge", "Largest"]].map(([k, l]) => `<button data-act="text-size" data-v="${k}" aria-pressed="${size() === k}">${l}</button>`).join("")}</div></div>
+<div class="setrow col"><span class="rt"><strong>The app opens on</strong></span><div class="seg" role="group" aria-label="The app opens on">${[["last", "My last project"], ["home", "Home"]].map(([k, l]) => `<button data-act="start-on" data-v="${k}" aria-pressed="${(st.set.start || "last") === k}">${l}</button>`).join("")}</div></div></section>
+<section><h2 class="sh">What Home shows</h2><ul class="rows">${all.map((k) => { const on = h.includes(k), i = h.indexOf(k); return `<li class="row setrow ${on ? "" : "isoff"}"><span class="rt"><strong>${name[k]}</strong></span>${on ? `<button class="ib" data-act="home-up" data-v="${k}" aria-label="Move ${name[k].toLowerCase()} up" ${i ? "" : "disabled"}>${icon("up")}</button>` : ""}<button class="tick" data-act="home-on" data-v="${k}" aria-pressed="${on}" aria-label="Show ${name[k].toLowerCase()}">${icon(on ? "check" : "plus")}</button></li>`; }).join("")}</ul></section>`;
+}
 export function settings() {
   const on = S().set.look || "scifi", st = S();
   const looks = [["scifi", "Sci-fi", "Cold steel and rust orange", ["#e8703a", "#8c979a", "#3f6f7a"]], ["fantasy", "Fantasy", "Old ink and dried blood", ["#c5493a", "#b08d57", "#4a5a3a"]], ["historical", "Historical", "Olive drab over a map", ["#d8a93a", "#6b7048", "#8a6a4a"]]];
   return head("Settings", { back: "#/" }) + `<h2 class="sh">Setting</h2><div class="looks" role="group" aria-label="Setting">${looks.map(([k, l, d, cs]) => `<button data-look="${k}" data-act="look" data-v="${k}" aria-pressed="${on === k}"><strong>${l}</strong><small>${d}</small>${strip(cs.map((h) => ({ h })))}</button>`).join("")}</div><p class="lead" style="margin-top:12px">Changes the lettering and colors on every screen. It carries over to your synced devices.</p>
+${yours(st)}
 ${syncing()}
 <section><h2 class="sh">Import paints</h2><p class="lead">Coming from another paint app, such as paintRack? Bring your collection in from a CSV file.</p><div class="btns"><a class="btn" href="#/import">Import from another app</a></div></section>
 <section><h2 class="sh">Export to a spreadsheet</h2><p class="lead">Every paint you own or want, with counts, dates and notes. Opens in Excel, Google Sheets or Numbers, and this app can import it again.</p><div class="btns"><button class="btn" data-act="export-csv" data-v="all">Save as a spreadsheet</button></div></section>

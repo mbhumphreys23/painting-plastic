@@ -21,12 +21,22 @@ import * as Sp from "./spin.js";
 import * as Tt from "./stats.js";
 import * as Bk from "./book.js";
 import * as Sr from "./share.js";
-import { ink, mixPaint, tint } from "./color.js";
-import { $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } from "./ui.js";
+import * as Fg from "./forge.js";
+import * as Cp from "./pickpaint.js";
+import * as Bn from "./bench.js";
+import * as Ar from "./armies.js";
+import * as Rc from "./record.js";
+import * as Yr from "./year.js";
+import * as Rk from "./racks.js";
+import * as Ro from "./roll.js";
+import * as Ga from "./gallery.js";
+import * as Fi from "./find.js";
+import { deltaE, ink, mixPaint, shade, tint } from "./color.js";
+import { app, $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } from "./ui.js";
 
 const S = St.S, main = $("#main");
 const TABS = [["", "Home", "home"], ["paints", "Inventory", "shelf"], ["tools", "Tools", "tools"], ["palettes", "Palettes", "palettes"], ["catalog", "Catalog", "catalog"]];
-const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", boxes: "paints", box: "paints", "new-box": "paints", guides: "tools", guide: "tools", "new-guide": "tools", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools", schemes: "tools", scheme: "tools", scan: "paints", sets: "catalog", brands: "catalog", shop: "paints", book: "tools", r: "tools" };
+const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", boxes: "paints", box: "paints", "new-box": "paints", guides: "tools", guide: "tools", "new-guide": "tools", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools", schemes: "tools", scheme: "tools", scan: "paints", sets: "catalog", brands: "catalog", shop: "paints", book: "tools", r: "tools", tests: "tools", test: "tools", bench: "palettes", armies: "paints", army: "paints", record: "tools", journal: "tools", year: "tools", racks: "tools", roll: "tools", cabinet: "tools", compare: "paints", values: "tools" };
 const route = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
 
 function screen([a, b]) {
@@ -41,7 +51,20 @@ function screen([a, b]) {
     case "palette": return Pl.palette(b);
     case "schemes": return Sc.gallery();
     case "scheme": return Sc.screen(b);
-    case "tools": return ({ match: T.match, mix: T.mixer, wheel: T.wheel, twins: T.twins, range: T.coverage, new: T.news, stats: Tt.stats, pots: Tt.pots }[b] || T.tools)();
+    case "tests": return Fg.gallery();
+    case "test": return Fg.screen(b);
+    case "bench": return Bn.screen(b);
+    case "armies": return Ar.list();
+    case "army": return Ar.army(b || "");
+    case "record": return Rc.screen();
+    case "journal": return Rc.journal();
+    case "year": return Yr.screen(b);
+    case "racks": return Rk.screen(b);
+    case "roll": return Ro.screen();
+    case "cabinet": return Ga.cabinet();
+    case "compare": return Ga.compare(b);
+    case "values": return Ga.values(b);
+    case "tools": return ({ values: Ga.values, match: T.match, mix: T.mixer, wheel: T.wheel, twins: T.twins, range: T.coverage, new: T.news, stats: Tt.stats, pots: Tt.pots }[b] || T.tools)();
     case "models": return Md.list();
     case "model": return Md.model(b);
     case "new-model": return Md.form();
@@ -63,6 +86,7 @@ function screen([a, b]) {
   }
 }
 
+const SIZE = "painting-plastic-text"; // how big this device likes its text
 let shown = null, depth = 0;
 const spots = new Map();
 function render() {
@@ -72,7 +96,8 @@ function render() {
   if (moved && (r[0] === "model" || r[0] === "palette")) St.opened(r[1]);
   C.dress();
   main.innerHTML = screen(r);
-  $("#tabs").innerHTML = TABS.map(([k, l, i]) => `<a href="#/${k}" ${OWNER[r[0]] === k ? "aria-current=page" : ""}>${icon(i)}<span>${l}</span></a>`).join("");
+  document.body.classList.toggle("full", ["bench", "year"].includes(r[0]));
+  $("#tabs").innerHTML = `<button data-act="find" class="tfind">${icon("search")}<span>Search</span><kbd>/</kbd></button>` + TABS.map(([k, l, i]) => `<a href="#/${k}" ${OWNER[r[0]] === k ? "aria-current=page" : ""}>${icon(i)}<span>${l}</span></a>`).join("");
   document.title = (r[0] && $("h1", main)?.textContent ? $("h1", main).textContent + " | " : "") + "Painting Plastic";
   fillPhotos(main); Sp.mount(main); Tm.bar(); rail(); wear(r[0] === "paint" ? C.pageColor(C.paint(r[1])) || C.paint(r[1]).h || "" : ""); ready(r);
   if (typing) { const n = $("#q"); if (n) { n.value = typing; n.focus(); onSearch(typing); } }
@@ -93,6 +118,12 @@ const turnTo = Sw.swiping(main, {
   },
 });
 function ready(r) {
+  Fg.fill(main); Rc.scrollCal();
+  if (r[0] === "test") Fg.mount(r[1]);
+  if (r[0] === "tests") Fg.demos();
+  if (r[0] === "bench") Bn.mount();
+  if (r[0] === "year") Yr.mount();
+  if (r[0] === "values" || (r[0] === "tools" && r[1] === "values")) Ga.mountValues(r[1] === "values" ? "" : r[1]);
   if (r[0] === "scheme") Sc.mount(r[1]);
   if (r[0] === "scan") Sn.start(scanned);
   const again = (f) => f.then(() => { if (route()[0] === r[0]) render(); }).catch(() => toast("That list didn't load. Try again when you're online."));
@@ -104,6 +135,7 @@ function ready(r) {
   if (r[0] === "paint") for (const d of [1, -1]) { const p = C.paint(beside(d) || ""); if (p.i) new Image().src = `catalog/img/${p.id}.webp`; }
 }
 addEventListener("keydown", (e) => {
+  if (Fi.key(e) || ($("dialog[open]") ? false : Bn.key(e) || Yr.key(e))) return;
   const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
   if (dir && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && !$("dialog[open]") && !e.target.closest?.("input,textarea,select") && beside(dir)) { e.preventDefault(); turnTo(dir); }
 });
@@ -114,6 +146,8 @@ addEventListener("hashchange", () => {
   if (!["import", "paint"].includes(r[0])) Im.clear();
   if (r.join("/") !== editing) Pl.pv.edit = false;
   if (r[0] !== "scan") Sn.stop();
+  if (r[0] !== "bench") Bn.stop();
+  if (r[0] !== "racks") Rk.rk.hold = null;
   if (r[0] === "shop") Object.assign(Sh.sh, { low: r[1] === "low", off: new Set() });
   if (r[0] !== "model") Md.mv.edit = false;
   if (r[0] !== "box") Bo.bv.edit = false;
@@ -129,6 +163,8 @@ history.scrollRestoration = "manual";
 addEventListener("scroll", () => { if (shown === route().join("/")) spots.set(shown, scrollY); }, { passive: true });
 const go = (h) => { spots.delete(h.replace(/^#\/?/, "")); depth++; location.hash = h; };
 St.onChange(render);
+let cheering = 0;
+St.onChange(() => { clearTimeout(cheering); cheering = setTimeout(() => { const r = Rc.cheer(); if (r) Rc.award(r); }, 700); });
 St.onSaveError(() => toast("This device is out of space, so that change wasn't saved."));
 
 function undoable(msg, f) { const undo = St.undoable(f); toast(msg, undo); }
@@ -381,6 +417,17 @@ const act = {
   "sync-stop": () => { closeSheet(); Sy.disconnect(); render(); },
   "restore-go": async () => { closeSheet(); try { await St.restore(pending); prime(); refit(); toast("Backup restored"); } catch { toast("The backup couldn't be restored. Your current paints are unchanged."); } pending = null; },
 };
+Object.assign(act, Cp.act, Fg.act, Bn.act, Ar.act, Rc.act, Yr.act, Rk.act, Ro.act, Ga.act, {
+  find: () => Fi.open(),
+  "fi-do": ({ v }) => { closeSheet(); act[v]({}); },
+  accent: () => Cp.choosePaint("Accent color", (p) => { if (p) S().set.accent = { id: p.id, h: p.h }; else delete S().set.accent; prime(); St.save(); }, { none: "Back to the setting's own color" }),
+  "text-size": ({ v }) => { try { localStorage.setItem(SIZE, v); } catch { /* just for now, then */ } prime(); render(); },
+  "home-on": ({ v }) => { const h = Pn.homeOrder(); S().set.home = h.includes(v) ? h.filter((x) => x !== v) : [...h, v]; St.save(); },
+  "home-up": ({ v }) => { const h = [...Pn.homeOrder()], i = h.indexOf(v); if (i > 0) h.splice(i - 1, 0, ...h.splice(i, 1)); S().set.home = h; St.save(); $(`[data-act=home-up][data-v="${v}"]`)?.focus({ preventScroll: true }); },
+  "start-on": ({ v }) => { S().set.start = v; St.save(); },
+});
+const INPUT = { ...Cp.input, ...Fg.input, ...Ar.input, ...Ga.input, ...Fi.input }, CHANGE = { ...Fg.changed, ...Ar.changed }, SUBMIT = { ...Ar.submit, ...Rc.submit, ...Rk.submit };
+Object.assign(app, { go, render, undoable, pick, hand, startEdit, editModel(id) { go(`#/model/${id}`); setTimeout(() => { Md.mv.edit = true; render(); $('[data-in="m-name"]')?.focus(); }, 0); } });
 let pending = null;
 async function swatchPick(id) { const u = await St.photoURL(St.mine(id).sw); if (u) T.photoPicker(u, { sw: id }); }
 async function scanned(code) {
@@ -422,6 +469,8 @@ document.addEventListener("click", (e) => {
 document.addEventListener("input", (e) => {
   const t = e.target, d = t.dataset;
   if (t.id === "q") return onSearch(t.value);
+  if (INPUT[t.id]) return INPUT[t.id](t);
+  if (t.id === "myName") { S().set.name = t.value.trim(); return St.save(true); }
   if (t.id === "gText") { Gd.read(t.value); return redo("#gFound", Gd.foundList()); }
   if (t.id === "gUrl") { Gd.gn.url = t.value; if (!Gd.gn.touched) $("#gName").value = Gd.gn.name = titleFrom(cleanLink(t.value)); return; }
   if (t.id === "gName") { Gd.gn.name = t.value; Gd.gn.touched = !!t.value; return; }
@@ -447,6 +496,7 @@ document.addEventListener("input", (e) => {
 document.addEventListener("change", (e) => {
   const t = e.target, k = t.dataset.ch;
   if (t.dataset.in?.startsWith("sc-")) return scIn(t.dataset.in.slice(3), t, true);
+  if (CHANGE[k]) return CHANGE[k](t);
   if (k === "opened") St.setPaint(t.dataset.id, { opened: t.value || null, checked: null });
   if (k === "scan-auto") Sn.sc.auto = t.checked;
   if (k === "pot-age") { S().set.old = +t.value; St.save(); }
@@ -472,6 +522,7 @@ document.addEventListener("change", (e) => {
 });
 document.addEventListener("submit", (e) => {
   e.preventDefault(); const f = new FormData(e.target);
+  if (SUBMIT[e.target.id]) { SUBMIT[e.target.id](f, e.target, e); return; }
   if (e.target.id === "scanForm") { const c = Sn.ean(f.get("code")); if (!c) return toast("That number doesn't check out. It has 12 or 13 digits."); e.target.reset(); scanned(c); return; }
   if (e.target.id === "stopForm") { closeSheet(); const m = St.stopClock((+f.get("h") || 0) * 60 + (+f.get("m") || 0)); return toast(m ? `${Tm.long(m)} added` : "Nothing added"); }
   if (e.target.id === "timeForm") { const m = (+f.get("h") || 0) * 60 + (+f.get("m") || 0); if (!m) return toast("Set how long you painted."); closeSheet(); St.logTime(e.target.dataset.id, m, new Date(f.get("d") + "T12:00").getTime()); return toast(`${Tm.long(m)} added`); }
@@ -485,7 +536,7 @@ document.addEventListener("submit", (e) => {
   if (e.target.id === "pasteForm") { const found = Gd.picked(); if (!found.length) return toast("Paste some text with paint names in it first."); closeSheet(); St.editPalette(e.target.dataset.id, (g) => fold(g, found)); return toast(`${plural(found.length, "paint")} added`); }
   if (e.target.id === "modelForm") {
     const v = (k) => String(f.get(k) || "").trim(); if (!v("name")) return;
-    const m = St.newModel({ name: v("name"), army: v("army"), game: v("game"), spot: v("spot"), n: { [v("stage")]: Math.min(500, Math.max(1, Math.round(+v("count")) || 1)) } }); location.replace(`#/model/${m.id}`); toast(`${m.name} added`); return;
+    const m = St.newModel({ name: v("name"), army: v("army"), game: v("game"), spot: v("spot"), ...(+v("pts") > 0 ? { pts: Math.round(+v("pts")) } : {}), n: { [v("stage")]: Math.min(500, Math.max(1, Math.round(+v("count")) || 1)) } }); location.replace(`#/model/${m.id}`); toast(`${m.name} added`); return;
   }
   if (e.target.id === "boxForm") { Bo.submit().then((b) => { if (b) location.replace("#/boxes"); }); return; }
   if (e.target.id === "openForm") {
@@ -526,7 +577,10 @@ let worn = null;
 function prime() { document.documentElement.dataset.look = S().set.look || "scifi"; wear(worn || "", true); }
 function wear(g = "", again) {
   if (g === worn && !again) return;
-  const st = document.documentElement.style; st.cssText = "";
+  const st = document.documentElement.style, ac = S().set.accent?.h; st.cssText = "";
+  try { const z = { small: "98%", big: "118%", huge: "132%" }[localStorage.getItem(SIZE)]; st.fontSize = z || ""; document.documentElement.classList.toggle("roomy", localStorage.getItem(SIZE) === "huge" || (localStorage.getItem(SIZE) === "big" && innerWidth < 520)); } catch { /* the usual size */ }
+  // Your own accent, lightened if it would sink into the dark.
+  if (ac) { let h = ac, i = 0; while (deltaE(h, getComputedStyle(document.documentElement).getPropertyValue("--ground").trim()) < 38 && i++ < 12) h = shade(h, 0.1); st.setProperty("--act", h); st.setProperty("--act-ink", ink(h)); st.setProperty("--warn", h); }
   const now = getComputedStyle(document.documentElement);
   if (g) for (const [k, v] of ["--ground", "--raise", "--bar"].map((k) => [k, tint(g, now.getPropertyValue(k).trim(), now.getPropertyValue("--dim").trim())])) st.setProperty(k, v);
   if (g) st.setProperty("--on", ink(g));
@@ -547,11 +601,11 @@ if (["url", "text", "title"].some((k) => sent.get(k))) {
   history.replaceState(null, "", location.pathname + "#/new-guide");
 }
 // Opening the app goes to the project you were last on, with Home one step back. Reloading stays where you are.
-if (!route()[0] && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+if (!route()[0] && S().set.start !== "home" && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
   const x = St.lastProject();
   if (x) { history.replaceState(null, "", "#/"); history.pushState(null, "", `#/${S().models[x.id] ? "model" : "palette"}/${x.id}`); }
 }
-C.loadCatalog().then((ok) => { render(); if (!ok) toast("Some paint lists didn't load. Reopen the app when you're online."); St.sweepPhotos().catch(() => {});
+C.loadCatalog().then((ok) => { render(); Rc.cheer(); if (!ok) toast("Some paint lists didn't load. Reopen the app when you're online."); St.sweepPhotos().catch(() => {});
   let told = false;
   Sy.start({ onArrive: arrived, onStatus: (s) => { const el = $("#syncNow"); if (el) el.innerHTML = T.syncLine(); if (s.state === "bad" && !told) { told = true; if (!el) toast("Syncing has stopped. Open Settings to see why."); } if (s.state === "ok") told = false; } });
 });
