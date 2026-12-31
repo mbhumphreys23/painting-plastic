@@ -6,6 +6,7 @@ import * as Pn from "./paints.js";
 import * as Pl from "./palettes.js";
 import * as Gd from "./guides.js";
 import * as Md from "./models.js";
+import * as Bo from "./boxes.js";
 import { cleanLink, readModels, siteOf, titleFrom } from "./guidetext.js";
 import * as T from "./tools.js";
 import * as Im from "./importer.js";
@@ -25,7 +26,7 @@ import { $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } from "
 
 const S = St.S, main = $("#main");
 const TABS = [["", "Home", "home"], ["paints", "Inventory", "shelf"], ["tools", "Tools", "tools"], ["palettes", "Palettes", "palettes"], ["catalog", "Catalog", "catalog"]];
-const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", guides: "tools", guide: "tools", "new-guide": "tools", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools", schemes: "tools", scheme: "tools", scan: "paints", sets: "catalog", brands: "catalog", shop: "paints", book: "tools", r: "tools" };
+const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", boxes: "paints", box: "paints", "new-box": "paints", guides: "tools", guide: "tools", "new-guide": "tools", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools", schemes: "tools", scheme: "tools", scan: "paints", sets: "catalog", brands: "catalog", shop: "paints", book: "tools", r: "tools" };
 const route = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
 
 function screen([a, b]) {
@@ -44,6 +45,9 @@ function screen([a, b]) {
     case "models": return Md.list();
     case "model": return Md.model(b);
     case "new-model": return Md.form();
+    case "boxes": return Bo.list();
+    case "box": return Bo.box(b);
+    case "new-box": return Bo.form();
     case "guides": return Gd.gallery();
     case "guide": return Gd.guide(b);
     case "new-guide": return Gd.form();
@@ -112,6 +116,8 @@ addEventListener("hashchange", () => {
   if (r[0] !== "scan") Sn.stop();
   if (r[0] === "shop") Object.assign(Sh.sh, { low: r[1] === "low", off: new Set() });
   if (r[0] !== "model") Md.mv.edit = false;
+  if (r[0] !== "box") Bo.bv.edit = false;
+  if (r[0] !== "new-box") Bo.reset();
   if (r[0] !== "new-guide") Gd.resetNew();
   if (r[0] === "brand" && r[1] !== lastBrand) { Object.assign(Pn.cat, { q: "", range: "" }); lastBrand = r[1]; }
   if (r[0] === "paints" && !shown?.startsWith("paint")) Object.assign(Pn.view, { q: "", brand: "", type: "", fam: "" });
@@ -143,6 +149,7 @@ function onSearch(q) {
   else if (r[0] === "sets") { Bx.st.q = q; $("#list").innerHTML = Bx.list(); }
   else if (r[0] === "book") { Bk.bk.q = q; $("#list").innerHTML = Bk.list(); }
   else if (r[0] === "guides") { Gd.gv.q = q; $("#list").innerHTML = Gd.galleryList(); }
+  else if (r[0] === "boxes") { Bo.bv.q = q; $("#list").innerHTML = Bo.shelf(); }
   else if (r[0] === "models") { Md.mv.q = q; $("#list").innerHTML = Md.modelsList(); }
   else { const t = q.trim(); $("#results").innerHTML = t.length > 1 ? Pn.results(t) : ""; $("#rest").hidden = t.length > 1; }
   fillPhotos(main);
@@ -336,6 +343,18 @@ const act = {
   "m-links": () => Md.linkSheet(curModel()),
   "m-link": ({ id }, e, b) => { const on = !curModel().links.includes(id); b.setAttribute("aria-pressed", on); St.editModel(curModel().id, (m) => { m.links = on ? [...m.links, id] : m.links.filter((x) => x !== id); }); },
   "m-palette": ({ id }) => { const m = S().models[id], p = St.newPalette({ name: m.name, kit: m.army, photos: m.photos.slice(0, 1) }); m.links.push(p.id); St.save(true); startEdit(`palette/${p.id}`); },
+  // unopened boxes
+  "b-edit": () => { Bo.bv.edit = !Bo.bv.edit; render(); scrollTo(0, 0); },
+  "b-qty": ({ id, by }) => { St.editBox(id, (b) => { b.qty = Math.min(99, Math.max(1, b.qty + +by)); }); $(`[data-act=b-qty][data-by="${by}"]:not([disabled])`)?.focus({ preventScroll: true }); },
+  "b-del": ({ id }) => { const n = S().boxes[id].name || "Box"; undoable(`${n} removed`, () => { delete S().boxes[id]; St.save(true); }); go("#/boxes"); },
+  "b-pic": ({ id }) => Bo.pictureSheet(id),
+  "b-pick": ({ u }) => Bo.choose({ u }),
+  "b-none": () => Bo.choose(null),
+  "b-all": () => Bo.showAll(),
+  "b-again": () => Bo.unown(),
+  "b-file": async () => { const [f] = await pick("#file"); if (f) await Bo.take(f); },
+  "b-paste": () => Bo.paste(),
+  "b-open": ({ id }) => Bo.openSheetFor(id),
   // schemes
   "sc-new": async () => { const [f] = await pick("#file"); if (!f) return; toast("Adding photo…"); try { go(`#/scheme/${await Sc.create(await St.addPhoto(f))}`); $("#toast").classList.remove("on"); } catch (e) { toast(e.message || "That photo couldn't be saved."); } },
   "sc-from": async ({ id }) => { const m = S().models[id]; go(`#/scheme/${await Sc.create(m.photos[curShot()] || m.photos[0], m.name)}`); },
@@ -409,6 +428,9 @@ document.addEventListener("input", (e) => {
   if (t.id === "gKit") { Gd.gn.kit = t.value; return; }
   const mdl = curModel();
   if (mdl && d.in?.startsWith("m-")) { mdl[d.in.slice(2)] = t.value; mdl.updated = Date.now(); return St.save(true); }
+  const bx = route()[0] === "box" && S().boxes[route()[1]];
+  if (bx && d.in?.startsWith("b-")) { const k = d.in.slice(2); bx[k] = k === "size" ? Math.min(500, Math.max(0, Math.round(+t.value) || 0)) : t.value; bx.updated = Date.now(); return St.save(true); }
+  if (d.nb) return Bo.typed(d.nb, t.value);
   if (t.id === "pkq") { Pl.pk.q = t.value; return redo("#pkl", Pl.pkList()); }
   if (t.id === "tqq") { Sn.tq.q = t.value; return redo("#tql", Sn.teachList()); }
   if (t.id === "mxq") return redo("#mxl", T.mixList(t.value));
@@ -436,6 +458,7 @@ document.addEventListener("change", (e) => {
   if (k === "im-pick") Im.im.found[t.dataset.i].pick = t.value;
   if (k === "im-keep") Im.im.keep = t.checked;
   if (k === "im-pick" || k === "im-keep") { $("#imGo").textContent = Im.label(); $("#imGo").disabled = !Im.anyNew(); }
+  if (k === "b-by") { Bo.bv.by = t.value; render(); }
   if (k === "m-by") { Md.mv.by = t.value; render(); }
   if (k === "g-opt") { const f = Gd.gn.found[t.dataset.i]; f.p = f.opts.find((p) => p.id === t.value); redo("#gFound", Gd.foundList()); }
   if (k === "v-brand") { Pn.view.brand = t.value; render(); }
@@ -464,6 +487,12 @@ document.addEventListener("submit", (e) => {
     const v = (k) => String(f.get(k) || "").trim(); if (!v("name")) return;
     const m = St.newModel({ name: v("name"), army: v("army"), game: v("game"), spot: v("spot"), n: { [v("stage")]: Math.min(500, Math.max(1, Math.round(+v("count")) || 1)) } }); location.replace(`#/model/${m.id}`); toast(`${m.name} added`); return;
   }
+  if (e.target.id === "boxForm") { Bo.submit().then((b) => { if (b) location.replace("#/boxes"); }); return; }
+  if (e.target.id === "openForm") {
+    const id = e.target.dataset.id, k = Math.min(500, Math.max(1, Math.round(+f.get("count")) || 1)); let m;
+    closeSheet(); const undo = St.undoable(() => { m = St.openBox(id, k); }); if (!m) return;
+    go(`#/model/${m.id}`); return toast(`Opened. ${plural(k, "model")} added, not built yet`, () => { undo(); go(`#/box/${id}`); });
+  }
   if (e.target.id === "bulkForm") {
     const ls = readModels(f.get("list")); if (!ls.length) return toast("Write one model or unit per line.");
     const n = ls.reduce((a, x) => a + x.n, 0);
@@ -487,6 +516,7 @@ document.addEventListener("submit", async (e) => {
 let waiting = false;
 const typing = () => ["new", "new-model", "new-guide", "import"].includes(route()[0]) || (document.activeElement?.matches("input:not(#q),textarea,select") && main.contains(document.activeElement));
 function arrived() { prime(); refit(); if (typing()) { waiting = true; return; } waiting = false; render(); }
+document.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => x.type.startsWith("image/")); if (f && Bo.wanting()) { e.preventDefault(); Bo.take(f); } });
 document.addEventListener("focusout", () => setTimeout(() => { if (waiting && !typing()) arrived(); }, 400));
 addEventListener("hashchange", () => { waiting = false; });
 addEventListener("storage", () => { if (St.catchUp()) arrived(); });
