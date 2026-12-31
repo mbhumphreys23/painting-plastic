@@ -34,6 +34,7 @@ import * as Gm from "./games.js";
 import * as Kt from "./kit.js";
 import * as Mo from "./mood.js";
 import * as Pr from "./print.js";
+import * as Nw from "./news.js";
 import * as Ey from "./eye.js";
 import * as Fi from "./find.js";
 import { deltaE, ink, mixPaint, shade, tint } from "./color.js";
@@ -41,7 +42,7 @@ import { app, $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } f
 
 const S = St.S, main = $("#main");
 const TABS = [["", "Home", "home"], ["paints", "Inventory", "shelf"], ["tools", "Tools", "tools"], ["palettes", "Palettes", "palettes"], ["catalog", "Catalog", "catalog"]];
-const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", boxes: "paints", box: "paints", "new-box": "paints", guides: "tools", guide: "tools", "new-guide": "tools", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools", schemes: "tools", scheme: "tools", scan: "paints", sets: "catalog", brands: "catalog", shop: "paints", book: "tools", r: "tools", tests: "tools", test: "tools", t: "tools", games: "tools", kit: "tools", eye: "tools", mood: "tools", lids: "tools", card: "palettes", bench: "palettes", armies: "paints", army: "paints", record: "tools", journal: "tools", year: "tools", racks: "tools", roll: "tools", cabinet: "tools", compare: "paints", values: "tools" };
+const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", boxes: "paints", box: "paints", "new-box": "paints", guides: "tools", guide: "tools", "new-guide": "tools", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools", schemes: "tools", scheme: "tools", scan: "paints", sets: "catalog", brands: "catalog", shop: "paints", book: "tools", r: "tools", tests: "tools", test: "tools", t: "tools", games: "tools", kit: "tools", eye: "tools", try: "tools", mood: "tools", lids: "tools", card: "palettes", bench: "palettes", armies: "paints", army: "paints", record: "tools", journal: "tools", year: "tools", racks: "tools", roll: "tools", cabinet: "tools", compare: "paints", values: "tools" };
 const route = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
 
 function screen([a, b]) {
@@ -61,6 +62,7 @@ function screen([a, b]) {
     case "t": return Fg.shared();
     case "games": return Gm.screen();
     case "kit": return Kt.screen();
+    case "try": Nw.seen(); return Nw.screen();
     case "eye": return Ey.screen();
     case "mood": return Mo.screen();
     case "lids": return Pr.lids();
@@ -106,6 +108,7 @@ function render() {
   const typing = !moved && q && document.activeElement === q ? q.value : null;
   const y = scrollY, bigX = moved ? 0 : $(".big")?.scrollLeft || 0;
   if (moved && (r[0] === "model" || r[0] === "palette")) St.opened(r[1]);
+  if (moved) Nw.visit(r.join("/"));
   C.dress();
   main.innerHTML = screen(r);
   document.body.classList.toggle("full", ["bench", "year"].includes(r[0]));
@@ -370,7 +373,7 @@ const act = {
     const [f] = await pick("#backupFile"); if (!f) return;
     const text = await f.text(); let j; try { j = St.readBackup(text); } catch (e) { return toast(e.message); }
     pending = text;
-    openSheet(`<h2 id="sheetT">Restore this backup?</h2><p>It has ${plural(Object.values(j.state.paints).filter((p) => p.own).length, "paint")}, ${plural(Object.keys(j.state.models || {}).length, "model entry", "model entries")}, ${plural(Object.keys(j.state.guides || {}).length, "guide")} and ${plural(Object.keys(j.state.palettes).length, "palette")}, saved ${esc(new Date(j.saved).toLocaleDateString())}. It replaces everything in the app on this device${Sy.account() ? ", and on the devices it syncs with" : ""}.</p><div class="btns"><button class="btn pri" data-act="restore-go">Restore backup</button><button class="btn" data-act="close-sheet">Cancel</button></div>`);
+    openSheet(`<h2 id="sheetT">Restore this backup?</h2><p>It has ${plural(Object.values(j.state.paints).filter((p) => p.own).length, "paint")}, ${plural(Object.keys(j.state.models || {}).length, "model entry", "model entries")}, ${plural(Object.keys(j.state.guides || {}).length, "guide")}, ${plural(Object.keys(j.state.palettes).length, "palette")} and ${plural(Object.keys(j.state.tests || {}).length, "test model")}, saved ${esc(new Date(j.saved).toLocaleDateString())}. It replaces everything in the app on this device${Sy.account() ? ", and on the devices it syncs with" : ""}.</p><div class="btns"><button class="btn pri" data-act="restore-go">Restore backup</button><button class="btn" data-act="close-sheet">Cancel</button></div>`);
   },
   // guides
   "g-only": ({ v }) => { Gd.gv.only = v; render(); },
@@ -443,7 +446,7 @@ const act = {
   "sync-stop": () => { closeSheet(); Sy.disconnect(); render(); },
   "restore-go": async () => { closeSheet(); try { await St.restore(pending); prime(); refit(); toast("Backup restored"); } catch { toast("The backup couldn't be restored. Your current paints are unchanged."); } pending = null; },
 };
-Object.assign(act, Cp.act, Fg.act, Bn.act, Ar.act, Rc.act, Yr.act, Rk.act, Ro.act, Ga.act, Gm.act, Kt.act, Mo.act, Pr.act, Ey.act, {
+Object.assign(act, Cp.act, Fg.act, Bn.act, Ar.act, Rc.act, Yr.act, Rk.act, Ro.act, Ga.act, Gm.act, Kt.act, Mo.act, Pr.act, Ey.act, Nw.act, {
   find: () => Fi.open(),
   "fi-do": ({ v }) => { closeSheet(); act[v]({}); },
   accent: () => Cp.choosePaint("Accent color", (p) => { if (p) S().set.accent = { id: p.id, h: p.h }; else delete S().set.accent; prime(); St.save(); }, { none: "Back to the setting's own color" }),
