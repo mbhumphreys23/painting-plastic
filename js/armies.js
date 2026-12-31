@@ -4,6 +4,7 @@ import * as C from "./catalog.js";
 import { STAGES } from "./store.js";
 import { stageBar, said } from "./models.js";
 import { badge, guess, random, color, SHAPES, PATTERNS, EMBLEMS } from "./badge.js";
+import * as Em from "./emblem.js";
 import { choosePaint } from "./pickpaint.js";
 import { long, local } from "./timer.js";
 import * as F from "./forge.js";
@@ -65,7 +66,12 @@ export function army(n) {
 const bg = { name: "", b: null };
 const swatch = (k, l) => `<button data-act="bd-col" data-k="${k}"><i style="background:${color(bg.b[k])}"></i><small>${l}</small><strong>${/^#/.test(bg.b[k]) ? "Any color" : esc(C.paint(bg.b[k]).n)}</strong></button>`;
 const row = (k, all, title) => `<h3>${title}</h3><div class="bdrow" role="group" aria-label="${title}">${Object.entries(all).map(([v, [n]]) => `<button data-act="bd-set" data-k="${k}" data-v="${v}" aria-pressed="${bg.b[k] === v && !(k === "icon" && bg.b.text)}" aria-label="${n}" title="${n}">${badge({ ...bg.b, text: "", ...(k === "icon" ? { shape: "round", pat: "plain" } : {}), [k]: v })}</button>`).join("")}</div>`;
-const maker = () => `<div class="bdtop"><div class="bdbig">${badge(bg.b, `${bg.name} badge`)}</div><div class="bdcols">${swatch("a", "Field")}${swatch("b", "Pattern")}${swatch("c", "Emblem")}${swatch("rim", "Rim")}</div></div>${row("shape", SHAPES, "Shape")}${row("pat", PATTERNS, "Pattern")}${row("icon", EMBLEMS, "Emblem")}<label class="f" style="margin-top:16px"><span>Or a number or initials</span><input class="in" id="bdText" maxlength="3" value="${esc(bg.b.text)}" placeholder="VII"></label>`;
+/** Emblems of your own: this badge's, then ones your other armies wear. */
+const owns = () => { const l = [bg.b, ...St.listOf("armies").map((a) => a.badge)].filter((b) => b && Em.safe(b.img)), seen = new Set(); return l.filter((b) => !seen.has(b.src || b.img) && seen.add(b.src || b.img)); };
+const HOWS = [["one", "One color"], ["full", "Its own colors"], ["fill", "Fill the badge"]];
+const ownRow = () => { const l = owns(), on = bg.b.icon === "own" && !bg.b.text; return `<h3>Your own emblem</h3><div class="bdrow" role="group" aria-label="Your own emblem"><button class="bdadd" data-act="bd-pick">${icon("camera")}<span>${l.length ? "Another" : "Add a picture"}</span></button>${l.map((b, i) => `<button data-act="bd-own" data-v="${i}" aria-pressed="${on && b.img === bg.b.img}" aria-label="Your emblem ${i + 1}">${badge({ ...bg.b, shape: "round", pat: "plain", text: "", icon: "own", img: b.img, how: b.how })}</button>`).join("")}</div>${on ? `<div class="seg bdhow" role="group" aria-label="How it looks">${HOWS.map(([k, n]) => `<button data-act="bd-how" data-v="${k}" aria-pressed="${bg.b.how === k}">${n}</button>`).join("")}</div>` : l.length ? "" : `<p class="lead bdtip">A logo, a drawing or a photo. A plain background is cut away for you.</p>`}`; };
+const reshape = async (src, how) => { const r = await Em.shape(src, how); Object.assign(bg.b, { icon: "own", text: "", src, img: r.img, how: r.how }); if ($("#bdBox")) redo(); };
+const maker = () => `<div class="bdtop"><div class="bdbig">${badge(bg.b, `${bg.name} badge`)}</div><div class="bdcols">${swatch("a", "Field")}${swatch("b", "Pattern")}${swatch("c", "Emblem")}${swatch("rim", "Rim")}</div></div>${row("icon", EMBLEMS, "Emblem")}${ownRow()}${row("shape", SHAPES, "Shape")}${row("pat", PATTERNS, "Pattern")}<label class="f" style="margin-top:16px"><span>Or a number or initials</span><input class="in" id="bdText" maxlength="3" value="${esc(bg.b.text)}" placeholder="VII"></label>`;
 function openMaker(n) { if (n) Object.assign(bg, { name: n, b: { ...badgeOf(n) } }); openSheet(`<h2 id="sheetT">Badge for ${esc(bg.name)}</h2><div id="bdBox">${maker()}</div><div class="addbar"><button class="btn" data-act="bd-roll">${icon("dice")}Surprise me</button><button class="btn pri" data-act="bd-save">Save the badge</button></div>`, "tall"); }
 const redo = () => { const s = [...document.querySelectorAll(".bdrow")].map((e) => e.scrollLeft); $("#bdBox").innerHTML = maker(); document.querySelectorAll(".bdrow").forEach((e, i) => { e.scrollLeft = s[i]; }); };
 
@@ -91,7 +97,10 @@ export const act = {
   "ar-share": async ({ v }) => { toast("Making the picture…"); await app.hand(await K.png(await picture(v)), K.file(v), v); },
   "bd-set": ({ k, v }) => { bg.b[k] = v; if (k === "icon") bg.b.text = ""; redo(); },
   "bd-col": ({ k }) => { const say = { a: "Field", b: "Pattern", c: "Emblem", rim: "Rim" }[k]; choosePaint(`${say} color`, (p) => { if (p) bg.b[k] = p.id; openMaker(); }, { none: "Keep what it has" }); },
-  "bd-roll": () => { bg.b = random(C.owned().filter((p) => ["solid", "metal"].includes(C.kind(p)))); redo(); },
+  "bd-pick": async () => { const [f] = await app.pick("#file"); if (!f) return; try { await reshape(await Em.read(f)); } catch (e) { toast(e.message || "That picture couldn't be opened."); } },
+  "bd-own": ({ v }) => { const { img, src, how } = owns()[v]; Object.assign(bg.b, { icon: "own", text: "", img, src, how }); redo(); },
+  "bd-how": async ({ v }) => { try { await reshape(bg.b.src || bg.b.img, v); } catch (e) { toast(e.message); } },
+  "bd-roll": () => { const { icon: was, img, src, how } = bg.b; bg.b = random(C.owned().filter((p) => ["solid", "metal"].includes(C.kind(p)))); if (img) Object.assign(bg.b, { img, src, how }); if (was === "own") bg.b.icon = "own"; redo(); }, // an emblem of your own stays on
   "bd-save": () => { closeSheet(); St.edit("armies", ensure(bg.name).id, (a) => { a.badge = bg.b; }); toast("Badge saved"); },
 };
 export const input = { bdText: (t) => { bg.b.text = t.value.trim().slice(0, 3); $(".bdbig").innerHTML = badge(bg.b); } };

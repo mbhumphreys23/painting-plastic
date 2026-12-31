@@ -143,3 +143,11 @@ test("a progress film shows every photo in order, ends on the last, and keeps th
   const { reel, thin } = await import("../js/film.js"); const seen = []; for (let t = 0; t < 8; t += 0.1) { const r = reel(4, t); assert.ok(r.mix >= 0 && r.mix <= 1); if (seen.at(-1) !== r.i) seen.push(r.i); }
   assert.deepEqual(seen, [0, 1, 2, 3]); assert.deepEqual(reel(4, 99).mix, 0); const l = thin(Array.from({ length: 50 }, (_, i) => i)); assert.equal(l.length, 14); assert.equal(l[0], 0); assert.equal(l.at(-1), 49); assert.equal(new Set(l).size, 14);
 });
+test("your own emblem: a plain background goes, details inside stay or go as asked, and only real pictures reach the badge", async () => {
+  const E = await import("../js/emblem.js"), w = 40, h = 40, px = new Uint8ClampedArray(w * h * 4).fill(255), dot = (x, y, c) => px.set([...c, 255], (y * w + x) * 4);
+  for (let y = 8; y < 32; y++) for (let x = 8; x < 32; x++) if (!(x > 16 && x < 23 && y > 16 && y < 23)) dot(x, y, [10, 10, 10]);
+  const bg = E.backdrop(px, w, h), at = (x, y) => y * w + x; assert.equal(bg.kind, "plain"); const a = E.cut(px, w, h, bg, false), b = E.cut(px, w, h, bg, true);
+  assert.deepEqual([a[at(1, 1)], a[at(10, 10)], a[at(20, 20)]], [0, 255, 255]); assert.deepEqual([b[at(1, 1)], b[at(10, 10)], b[at(20, 20)]], [0, 255, 0]); assert.ok(E.single(px, a));
+  for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) dot(x, y, [x * 6, y * 6, (x * y) % 255]); assert.equal(E.backdrop(px, w, h).kind, "picture");
+  const img = "data:image/png;base64,AAAA"; assert.ok(Bd.badge({ icon: "own", img, how: "one" }).includes(img)); assert.ok(!Bd.badge({ icon: "own", img: `${img}"><script>` }).includes("script")); assert.ok(!Bd.badge({ icon: "sword", img }).includes(img));
+});
