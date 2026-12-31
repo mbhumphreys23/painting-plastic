@@ -7,6 +7,7 @@ A miniature paint collection app you can install on your phone from GitHub Pages
 - **Palettes**: photos, parts (armour, cloth, skin…), numbered steps with technique and notes, a photo per step, share as a picture or a link.
 - **My inventory, paints**: owned, running low and wishlist, with bottle counts, the date opened, a coverage rating and your own painted swatch. As a list, a paint rack or a dense grid of colors.
 - **My inventory, models**: single models or whole units, with how many are not built, built, primed, painting and finished.
+- **My inventory, boxes**: miniatures still in the shrink-wrap, by game. Type what's on the box and the app finds its picture; open one and its models move to your inventory.
 - **Painting time and 360° views** on palettes and models. The turntable is made on the device from a short video or a set of photos.
 - **Scan bottles**: barcodes from the camera, a photo or typed in. The app remembers any it had to ask about.
 - **Boxed sets**: add a whole box at once.
@@ -33,6 +34,7 @@ Plain HTML, CSS and JavaScript modules, no build step. Serve the folder with `py
 - `js/schemes.js` the scheme tester's screens and selection tools. `js/brush.js` is the brushes for painting by hand. `js/regions.js` finds a model's parts in a photo, `js/shade.js` reads its light and relief and lays the paint, `js/pigment.js` mixes see-through paint (Kubelka-Munk, 12 bands of light). `js/shape-worker.js` runs the slow part off the screen. Areas are saved as PNG masks beside the photos
 - `js/match.js` what each range is known for: finish and coverage, used to break near ties between colors
 - `js/scan.js` uses the browser's barcode reader, or `vendor/zxing` where there is none (iPhone, most computers)
+- `js/boxes.js` the unopened boxes. `js/boxfind.js` searches hobby shops for their pictures straight from the browser: Shopify shops answer without a key (Storefront API), and the picture picked is copied into the app. Add a shop to `SHOPS` there; it has to run on Shopify
 - `js/share.js` packs a recipe into its link. `js/spin.js` keeps a turntable as one sheet of frames
 - `catalog/barcodes.json`, `sets.json` and `carts.json` come from hobby shops' public pages through `pipeline/shops.py`, weekly. `catalog/recipes.json` is written by `pipeline/recipes.py`, the extra brands by `pipeline/more_brands.py`
 - `pipeline/inbox.mjs` checks recipes from the form's answer sheet and adds the good ones to `catalog/community.json`. `pipeline/inbox.json` remembers which row comes next

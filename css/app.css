@@ -336,3 +336,14 @@ td .strip{height:30px;max-width:150px}.strip .miss{opacity:.26}
 .stagerow:not(.none) .count{color:var(--ink)}
 @media (min-width:960px),(orientation:landscape) and (max-height:520px){.phero{height:400px;margin:0 0 -6px}.phero .pot{--u:calc((100cqh - 78px)/100);--y:calc(50% - 22px)}.turns .top{color:inherit}}
 @media (orientation:landscape) and (max-height:520px) and (max-width:959px){.phero{height:66vh}}
+
+/* unopened boxes: box art keeps its shape on a white card, the way shops photograph it */
+.boxes .shot,.boxpic .shot,.finds img{background:#fff}.boxes .shot img,.finds img{object-fit:contain}.boxes .shot{padding:6px}.boxes .shot:has(.nophoto){background:var(--panel)}
+.boxes .shot .nophoto .ic{width:34px;height:34px}.boxes{margin-bottom:12px}.pal{position:relative}.times{position:absolute;top:0;right:0;z-index:1;background:var(--act);color:var(--act-ink);font:var(--dw) calc(1.3rem*var(--k))/1 var(--disp);padding:7px 10px 6px}
+.finds{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px 10px;margin:4px 0 14px}
+.finds button{display:grid;align-content:start;gap:5px;font-size:.84rem;line-height:1.25;position:relative;min-width:0}.finds img{width:100%;aspect-ratio:1;padding:4px}
+.finds span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.finds small{color:var(--dim)}
+.finds [aria-pressed=true] img{outline:3px solid var(--act);outline-offset:0}.finds .on{position:absolute;top:0;right:0;width:30px;height:30px;display:grid;place-items:center;background:var(--act);color:var(--act-ink)}.finds .on .ic{width:18px;height:18px;stroke-width:2.8}
+.finds .none{aspect-ratio:1;display:grid;place-items:center;background:var(--panel);color:var(--dim)}.finds [aria-pressed=true] .none{outline:3px solid var(--act)}
+.findhead{margin:26px 0 12px}.findhead p{color:var(--dim)}.finds+.btns,.findhead+.btns{margin:0 0 26px}
+.boxform{max-width:760px}

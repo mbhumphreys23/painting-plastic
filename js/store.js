@@ -4,7 +4,7 @@ import { openPhoto } from "./photo.js";
 import { merge3, same } from "./merge.js";
 
 const KEY = "painting-plastic-paints-v1";
-export const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, schemes: {}, codes: {}, run: null, set: { look: "scifi" }, seen: null });
+export const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, boxes: {}, schemes: {}, codes: {}, run: null, set: { look: "scifi" }, seen: null });
 
 let state = EMPTY(), last = null; // `last` is what this tab last read or wrote
 /** True when the app opened with no readable collection: a new device, or one whose browser cleared or damaged it. */
@@ -149,6 +149,26 @@ export function resize(m, by) {
   else if (total(m) > 1) { const k = stageOf(m); if (!--m.n[k]) delete m.n[k]; }
 }
 
+// ---- unopened boxes ----
+// Still in the shrink-wrap: { qty, size } is how many of the same box, and how many models are in each.
+export function newBox(init = {}) {
+  const id = "b" + uid(), now = Date.now();
+  state.boxes[id] = { id, name: "", game: "", army: "", spot: "", notes: "", photos: [], qty: 1, size: 0, created: now, updated: now, ...init };
+  save(true);
+  return state.boxes[id];
+}
+export function editBox(id, f) { const b = state.boxes[id]; if (!b) return; f(b); b.updated = Date.now(); save(); }
+export const boxes = () => Object.values(state.boxes).sort((a, b) => b.created - a.created);
+export const boxCount = () => boxes().reduce((n, b) => n + b.qty, 0);
+/** Opens one: its models join the inventory, not built, and the last box leaves the shelf. */
+export function openBox(id, count) {
+  const b = state.boxes[id]; if (!b) return null;
+  const m = newModel({ name: b.name, army: b.army, game: b.game, spot: b.spot, notes: b.notes, photos: [...b.photos], n: { boxed: count } });
+  if (b.qty > 1) { b.qty--; b.size = count; b.updated = Date.now(); } else delete state.boxes[id];
+  save(true);
+  return m;
+}
+
 // ---- time spent ----
 // The running clock is a start time, not a counter, so it keeps going with the app closed.
 export const timed = (id) => state.palettes[id] || state.models[id];
@@ -209,7 +229,7 @@ export async function addBlob(b) {
   return id;
 }
 // Photos nothing points at any more are cleared when the app next opens, so Undo always has them.
-export const photoRefs = (s) => new Set([...[s.palettes, s.guides, s.models].flatMap((o) => Object.values(o)).flatMap((p) => [...p.photos, p.spin?.ph, ...(p.sections || []).flatMap((x) => x.steps.map((y) => y.ph))]), ...Object.values(s.schemes || {}).flatMap((x) => [x.photo, x.shot, ...x.areas.map((a) => a.mask)]), ...Object.values(s.paints).flatMap((p) => [p.photo, p.sw]), ...Object.values(s.custom).map((p) => p.photo)].filter(Boolean));
+export const photoRefs = (s) => new Set([...[s.palettes, s.guides, s.models, s.boxes || {}].flatMap((o) => Object.values(o)).flatMap((p) => [...p.photos, p.spin?.ph, ...(p.sections || []).flatMap((x) => x.steps.map((y) => y.ph))]), ...Object.values(s.schemes || {}).flatMap((x) => [x.photo, x.shot, ...x.areas.map((a) => a.mask)]), ...Object.values(s.paints).flatMap((p) => [p.photo, p.sw]), ...Object.values(s.custom).map((p) => p.photo)].filter(Boolean));
 export const photoKeys = () => tx("readonly", (s) => s.getAllKeys());
 export const getPhoto = (id) => tx("readonly", (s) => s.get(id));
 export const putPhoto = (id, blob) => tx("readwrite", (s) => s.put(blob, id));

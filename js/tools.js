@@ -1,5 +1,5 @@
 // Bench tools: match a color, pick from a photo, mix, color wheel, near-twins, coverage, new paints, settings.
-import { S, mine, photoURL, recipe, models, total } from "./store.js";
+import { S, mine, photoURL, recipe, models, total, boxCount } from "./store.js";
 import * as Sy from "./sync.js";
 import { FAMILIES, HARMONIES, fromWheel, harmony, hex, hsl, ink, lab, mainColors, mixPaint, toWheel } from "./color.js";
 import { oldPots } from "./stats.js";
@@ -162,7 +162,7 @@ ${syncing()}
 <section><h2 class="sh">Import paints</h2><p class="lead">Coming from another paint app, such as paintRack? Bring your collection in from a CSV file.</p><div class="btns"><a class="btn" href="#/import">Import from another app</a></div></section>
 <section><h2 class="sh">Export to a spreadsheet</h2><p class="lead">Every paint you own or want, with counts, dates and notes. Opens in Excel, Google Sheets or Numbers, and this app can import it again.</p><div class="btns"><button class="btn" data-act="export-csv" data-v="all">Save as a spreadsheet</button></div></section>
 <section><h2 class="sh">Backup</h2><p class="lead">${Sy.account() ? "Your collection is synced, but a file of your own is a good extra copy." : "Your paints, models, guides, palettes and photos are saved only on this device. Save a backup file now and then, and use it to move to a new phone."}</p><div class="btns"><button class="btn pri" data-act="backup">Save a backup</button><button class="btn" data-act="restore">Restore from a backup</button></div></section>
-<section><h2 class="sh">What's saved here</h2><p>${plural(Object.values(st.paints).filter((p) => p.own).length, "paint")}, ${plural(models().reduce((n, m) => n + total(m), 0), "model")}, ${plural(Object.keys(st.guides).length, "guide")} and ${plural(Object.keys(st.palettes).length, "palette")}. ${plural([st.palettes, st.guides, st.models].flatMap((o) => Object.values(o)).reduce((n, p) => n + p.photos.length, 0), "photo")}.</p></section>
-<section><h2 class="sh">About the colors</h2><p class="lead">The catalog has ${C.all().length.toLocaleString()} paints. On-screen colors are approximate. Barcodes and stock come from hobby shops' public pages. This is a personal hobby app and isn't connected to any of the paint brands or guide authors. <a class="link" href="pipeline/sources/README.md">Color data credits</a></p></section>`;
+<section><h2 class="sh">What's saved here</h2><p>${plural(Object.values(st.paints).filter((p) => p.own).length, "paint")}, ${plural(models().reduce((n, m) => n + total(m), 0), "model")}, ${plural(boxCount(), "unopened box", "unopened boxes")}, ${plural(Object.keys(st.guides).length, "guide")} and ${plural(Object.keys(st.palettes).length, "palette")}. ${plural([st.palettes, st.guides, st.models, st.boxes].flatMap((o) => Object.values(o)).reduce((n, p) => n + p.photos.length, 0), "photo")}.</p></section>
+<section><h2 class="sh">About the colors</h2><p class="lead">The catalog has ${C.all().length.toLocaleString()} paints. On-screen colors are approximate. Barcodes, stock and box pictures come from hobby shops' public pages. This is a personal hobby app and isn't connected to any of the paint brands or guide authors. <a class="link" href="pipeline/sources/README.md">Color data credits</a></p></section>`;
 }
 export { finish };
