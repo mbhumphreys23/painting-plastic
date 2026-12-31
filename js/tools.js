@@ -17,6 +17,7 @@ export function tools() {
   const groups = [
     ["Create", [
       ["tests", art("forge"), "Test model", "Paint a 3D miniature with your own paints."],
+      ["mood", art("picture"), "Palette from a picture", "Pull paints out of a film still, box art or a sunset."],
       ["schemes", flat("#4E1218", "#8B1F24", "#C9A050"), "Scheme on a photo", "Try paints on a photo of your own model."],
       ["armies", art("army"), "Armies", "Badges, points and a date to be ready by."],
       ["guides", flat("#8B1A17", "#C6A14A", "#2B4C8C"), "Paint guides", "Follow guides you find online with the paints you have."],
@@ -26,6 +27,7 @@ export function tools() {
       ["roll", art("dice"), "Roll for it", "Can't choose what to paint? Let the die decide."],
       ["racks", art("rack"), "Rack map", "Find any pot without reading the lids."],
       ["kit", art("brush"), "Supplies", "Brushes, primer and glue: what's wearing out."],
+      ["lids", art("print"), "Lid labels", "Print a color sticker for every pot."],
       ["scan", art("scan"), "Scan bottles", "Add paints by barcode, or check what's at home."],
       ["tools/values", art("value"), "Contrast check", "See your model the way the table sees it."],
     ]],

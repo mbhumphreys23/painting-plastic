@@ -32,13 +32,15 @@ import * as Ro from "./roll.js";
 import * as Ga from "./gallery.js";
 import * as Gm from "./games.js";
 import * as Kt from "./kit.js";
+import * as Mo from "./mood.js";
+import * as Pr from "./print.js";
 import * as Fi from "./find.js";
 import { deltaE, ink, mixPaint, shade, tint } from "./color.js";
 import { app, $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } from "./ui.js";
 
 const S = St.S, main = $("#main");
 const TABS = [["", "Home", "home"], ["paints", "Inventory", "shelf"], ["tools", "Tools", "tools"], ["palettes", "Palettes", "palettes"], ["catalog", "Catalog", "catalog"]];
-const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", boxes: "paints", box: "paints", "new-box": "paints", guides: "tools", guide: "tools", "new-guide": "tools", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools", schemes: "tools", scheme: "tools", scan: "paints", sets: "catalog", brands: "catalog", shop: "paints", book: "tools", r: "tools", tests: "tools", test: "tools", t: "tools", games: "tools", kit: "tools", bench: "palettes", armies: "paints", army: "paints", record: "tools", journal: "tools", year: "tools", racks: "tools", roll: "tools", cabinet: "tools", compare: "paints", values: "tools" };
+const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", boxes: "paints", box: "paints", "new-box": "paints", guides: "tools", guide: "tools", "new-guide": "tools", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools", schemes: "tools", scheme: "tools", scan: "paints", sets: "catalog", brands: "catalog", shop: "paints", book: "tools", r: "tools", tests: "tools", test: "tools", t: "tools", games: "tools", kit: "tools", mood: "tools", lids: "tools", card: "palettes", bench: "palettes", armies: "paints", army: "paints", record: "tools", journal: "tools", year: "tools", racks: "tools", roll: "tools", cabinet: "tools", compare: "paints", values: "tools" };
 const route = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
 
 function screen([a, b]) {
@@ -58,6 +60,9 @@ function screen([a, b]) {
     case "t": return Fg.shared();
     case "games": return Gm.screen();
     case "kit": return Kt.screen();
+    case "mood": return Mo.screen();
+    case "lids": return Pr.lids();
+    case "card": return Pr.card(b);
     case "bench": return Bn.screen(b);
     case "armies": return Ar.list();
     case "army": return Ar.army(b || "");
@@ -423,7 +428,7 @@ const act = {
   "sync-stop": () => { closeSheet(); Sy.disconnect(); render(); },
   "restore-go": async () => { closeSheet(); try { await St.restore(pending); prime(); refit(); toast("Backup restored"); } catch { toast("The backup couldn't be restored. Your current paints are unchanged."); } pending = null; },
 };
-Object.assign(act, Cp.act, Fg.act, Bn.act, Ar.act, Rc.act, Yr.act, Rk.act, Ro.act, Ga.act, Gm.act, Kt.act, {
+Object.assign(act, Cp.act, Fg.act, Bn.act, Ar.act, Rc.act, Yr.act, Rk.act, Ro.act, Ga.act, Gm.act, Kt.act, Mo.act, Pr.act, {
   find: () => Fi.open(),
   "fi-do": ({ v }) => { closeSheet(); act[v]({}); },
   accent: () => Cp.choosePaint("Accent color", (p) => { if (p) S().set.accent = { id: p.id, h: p.h }; else delete S().set.accent; prime(); St.save(); }, { none: "Back to the setting's own color" }),
@@ -432,7 +437,7 @@ Object.assign(act, Cp.act, Fg.act, Bn.act, Ar.act, Rc.act, Yr.act, Rk.act, Ro.ac
   "home-up": ({ v }) => { const h = [...Pn.homeOrder()], i = h.indexOf(v); if (i > 0) h.splice(i - 1, 0, ...h.splice(i, 1)); S().set.home = h; St.save(); $(`[data-act=home-up][data-v="${v}"]`)?.focus({ preventScroll: true }); },
   "start-on": ({ v }) => { S().set.start = v; St.save(); },
 });
-const INPUT = { ...Cp.input, ...Fg.input, ...Ar.input, ...Ga.input, ...Fi.input }, CHANGE = { ...Fg.changed, ...Ar.changed }, SUBMIT = { ...Ar.submit, ...Rc.submit, ...Rk.submit, ...Gm.submit, ...Kt.submit };
+const INPUT = { ...Cp.input, ...Fg.input, ...Ar.input, ...Ga.input, ...Mo.input, ...Fi.input }, CHANGE = { ...Fg.changed, ...Ar.changed }, SUBMIT = { ...Ar.submit, ...Rc.submit, ...Rk.submit, ...Gm.submit, ...Kt.submit };
 Object.assign(app, { go, render, undoable, pick, hand, startEdit, editModel(id) { go(`#/model/${id}`); setTimeout(() => { Md.mv.edit = true; render(); $('[data-in="m-name"]')?.focus(); }, 0); } });
 let pending = null;
 async function swatchPick(id) { const u = await St.photoURL(St.mine(id).sw); if (u) T.photoPicker(u, { sw: id }); }

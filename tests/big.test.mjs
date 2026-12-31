@@ -102,3 +102,10 @@ test("each week has one challenge, the same all week", () => {
   const seen = new Set(Array.from({ length: 10 }, (_, i) => R.challenge(undefined, now + i * 7 * DAY).name)); assert.ok(seen.size > 3);
 });
 test("every figure has its ten parts, ending with the base", async () => { const { FIGURES } = await import("../js/forge-gl.js"); for (const f of Object.values(FIGURES)) { assert.equal(f.parts.length, 10); assert.equal(f.parts[9][0], "base"); } });
+test("a picture's colors find different paints, and a figure wears them all", async () => {
+  const Mo = await import("../js/mood.js"), { FIGURES } = await import("../js/forge-gl.js"), C = await import("../js/catalog.js");
+  const mk = (id, h, t = "standard") => ({ id, n: id, b: "X", r: "", h, t }), ps = [mk("red", "#B01010"), mk("red2", "#B41414"), mk("blue", "#1030A0"), mk("wash", "#B01011", "wash")];
+  assert.deepEqual(Mo.matchAll(["#B01010", "#B11111", "#1030A0"], ps).map((x) => x.p.id), ["red", "red2", "blue"]);
+  for (const f of Object.keys(FIGURES)) assert.equal(Object.keys(Mo.dress(f, ps.slice(0, 3))).length, 9, f);
+  assert.ok(C);
+});
