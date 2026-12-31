@@ -148,8 +148,8 @@ export function ladder(p, from) {
 }
 
 // Colors that work together, from the paints you own. The same seed gives the same scheme.
-export function scheme(seed) {
-  const pool = owned().filter((p) => ["solid", "metal"].includes(kind(p)));
+export function scheme(seed, from = owned()) {
+  const pool = from.filter((p) => ["solid", "metal"].includes(kind(p)));
   if (pool.length < 4) return null;
   let s = [...String(seed)].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
   const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) | 0; return (s >>> 0) / 2 ** 32; };

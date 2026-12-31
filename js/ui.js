@@ -25,7 +25,15 @@ const P = {
   up: "M6 14.5 12 8.5l6 6", down: "M6 9.5 12 15.5l6-6", trash: "M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13", edit: "M5 19l1-4L16 5l3 3L9 18z", drop: "M12 3.5c3.5 4.5 5.5 7.3 5.5 10a5.5 5.5 0 0 1-11 0c0-2.7 2-5.5 5.5-10z",
   heart: "M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20z", next: "M9.5 5l7 7-7 7", shuffle: "M4 7h3.5l9 10H20M4 17h3.5l2.5-2.8M13.5 9.8 16.5 7H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5", list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01", rack: "M4 9h16M4 19h16M6 9V4h3v5M11 9V4h3v5M16 9V4h2.5v5M6 19v-5h3v5M11 19v-5h3v5M16 19v-5h2.5v5", copy: "M8 8h11v12H8zM5 16V4h11",
 };
+Object.assign(P, {
+  forge: "M12 3l7.5 4.2v9.6L12 21l-7.5-4.2V7.2zM12 12l7.5-4.8M12 12v9M12 12 4.5 7.2", dice: "M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9zM12 8l4.6 8H7.4zM12 3v5M4.2 7.5 12 8l7.8-.5M4.2 16.5l3.2-.5 4.6 5 4.6-5 3.2.5",
+  army: "M5 21V4M5 4.5c4-2 7 2 14 0v9c-7 2-10-2-14 0", medal: "M8 3l2.5 6M16 3l-2.5 6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 12.5v5", journal: "M6 3.5h12v17H6zM9 3.5v17M11.5 8h4M11.5 11.5h4", cabinet: "M4 3.5h16v17H4zM4 12h16M12 3.5v17M9.5 7v2M9.5 15v2M14.5 7v2M14.5 15v2", value: "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 3.5v17M12 7h7M12 11h8.4M12 15h7.8",
+  compare: "M12 3v18M4 6h5v12H4zM15 6h5v12h-5M9 12H6.5M15 12h2.5", steps: "M4 19h5v-5h5V9h5V4", mic: "M12 3.5a2.5 2.5 0 0 0-2.5 2.5v5a2.5 2.5 0 0 0 5 0V6A2.5 2.5 0 0 0 12 3.5zM6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V20", speak: "M4 9.5v5h3.5L12 18.500V5.5L7.5 9.500zM15 9c1.500 1.500 1.500 4.500 0 6M17.500 6.500c3 3 3 8 0 11", clock: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4.500l3 2", lock: "M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3", flag: "M6 21V4h11l-2.500 4L17 12H6", target: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z", year: "M4 6h16v14H4zM4 10h16M8 3.500v4M16 3.500v4", squad: "M8 6a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM16 6a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM3.500 19c0-3 2-5 4.500-5s4.500 2 4.500 5M13 14.700c.8-.5 1.900-.7 3-.7 2.500 0 4.500 2 4.500 5",
+});
 export const icon = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]}"/></svg>`;
+
+/** What app.js lends the screens: go, render, undoable, pick (files), hand (a finished file), startEdit. */
+export const app = {};
 
 // How a paint looks on its chip: metallics get a sheen, washes and contrast pool from thin to thick.
 export function finish(p) {
@@ -83,7 +91,7 @@ export function row(p, { tick = false, extra = "", act = "", end = "" } = {}, i 
 export const rows = (ps, o) => `<ul class="rows">${ps.map((p, i) => row(p, typeof o === "function" ? o(p) : o, i)).join("")}</ul>`;
 
 export function head(title, { back, right = "", lead = "" } = {}) {
-  return `<header class="top">${back ? `<a class="ib" href="${back}" data-act="back" aria-label="Back">${icon("back")}</a>` : ""}${title ? `<h1>${esc(title)}</h1>` : `<span class="grow"></span>`}<div class="tr">${right}</div></header>${lead ? `<p class="lead">${lead}</p>` : ""}`;
+  return `<header class="top">${back ? `<a class="ib" href="${back}" data-act="back" aria-label="Back">${icon("back")}</a>` : ""}${title ? `<h1>${esc(title)}</h1>` : `<span class="grow"></span>`}<div class="tr"><button class="ib hfind" data-act="find" aria-label="Search everything">${icon("search")}</button>${right}</div></header>${lead ? `<p class="lead">${lead}</p>` : ""}`;
 }
 /** A table: `cols` are its headings, each row a list of cells. A cell that is a bare number is set large. */
 export const table = (cols, rs) => `<table><thead><tr>${cols.map((c) => `<th scope="col"${c === "Guide" ? ' class="w"' : ""}>${c}</th>`).join("")}</tr></thead><tbody>${rs.map((r) => `<tr>${r.map((c, i) => `<td${/^[\d./]+$/.test(c) ? ' class="num"' : cols[i] === "Guide" ? ' class="w"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;

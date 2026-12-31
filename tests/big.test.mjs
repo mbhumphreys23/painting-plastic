@@ -1,0 +1,82 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+
+const put = {};
+globalThis.localStorage = { getItem: (k) => put[k] ?? null, setItem: (k, v) => { put[k] = v; }, removeItem: (k) => { delete put[k]; } };
+globalThis.indexedDB ??= { open: () => ({}) };
+globalThis.window ??= globalThis;
+globalThis.addEventListener ??= () => {};
+globalThis.document ??= { addEventListener() {}, querySelector: () => null, querySelectorAll: () => [] };
+const [St, Ar, R, Ro, Ra, G, B, Bd] = await Promise.all(["store", "armies", "record", "roll", "racks", "gallery", "bench", "badge"].map((f) => import(`../js/${f}.js`)));
+const DAY = 864e5, noon = (d) => new Date(`${d}T12:00`).getTime(), now = noon("2026-12-16"); // a Wednesday
+
+test("an army's date turns into models a week, set against the real pace", () => {
+  const fins = [{ d: "2026-12-10", k: 6 }, { d: "2026-11-20", k: 2 }, { d: "2026-01-01", k: 50 }]; // the last is too long ago to say anything
+  const p = Ar.plan(10, "2026-12-30", fins, now);
+  assert.equal(p.pace, 1);
+  assert.ok(p.need > 4.5 && p.need < 5);
+  assert.equal(Ar.plan(8, "", fins, now).on, "2027-02-10");
+  assert.equal(Ar.plan(8, "2026-12-01", fins, now).late, true);
+  assert.equal(Ar.plan(8, "", [], now).on, "");
+});
+test("armies keep apart in any alphabet, and spelling differences don't split one", () => {
+  assert.equal(Ar.idOf(" Blood Angels "), Ar.idOf("blood angels"));
+  assert.notEqual(Ar.idOf("Орки"), Ar.idOf("Эльдары"));
+  assert.ok(Ar.idOf("!!!"));
+});
+test("weeks in a row count from logs, and a week that has only just begun doesn't break the run", () => {
+  const m = St.newModel({ name: "Captain" }); m.n = { done: 5 }; m.fin = [{ d: "2026-12-02", k: 5 }];
+  m.log = ["2026-11-25", "2026-12-02", "2026-12-09"].map((d) => ({ t: noon(d), m: 60 }));
+  const f = R.facts(now);
+  assert.deepEqual([f.streak, f.best, f.mins, f.done], [3, 3, 180, 5]);
+  assert.equal(R.facts(now + 21 * DAY).streak, 0);
+});
+test("goals run Monday to Sunday, or the whole month or year", () => {
+  assert.deepEqual(R.span("week", now), ["2026-12-14", "2026-12-20"]);
+  assert.deepEqual(R.span("month", noon("2028-02-10")), ["2028-02-01", "2028-02-29"]);
+  assert.deepEqual(R.span("year", now), ["2026-01-01", "2026-12-31"]);
+});
+test("ribbons read properly for one of something", () => {
+  assert.equal(R.what(1, "test models painted"), "test model painted");
+  assert.equal(R.what(1, "journal entries written"), "journal entry written");
+  assert.equal(R.what(1, "armies of five or more, all painted"), "army of five or more, all painted");
+  assert.equal(R.what(5, "models finished"), "models finished");
+});
+test("ranks climb and stop at the top", () => { assert.equal(R.rank(0).name, "Recruit"); assert.equal(R.rank(99999).next, undefined); });
+test("the die only offers what's unfinished, and favors what's on the desk", () => {
+  const ms = [{ id: "a", n: { painting: 1 }, army: "", updated: now }, { id: "b", n: { boxed: 3, done: 2 }, army: "", updated: now }, { id: "c", n: { done: 4 }, army: "", updated: now }];
+  const t = Ro.table(ms, 180, now);
+  assert.deepEqual(t.map((x) => x.m.id + x.k), ["apainting", "bboxed"]);
+  assert.ok(t[0].w > t[1].w);
+  assert.equal(Ro.pick(t, 0).m.id, "a"); assert.equal(Ro.pick(t, 0.9999).m.id, "b");
+});
+test("filling a rack leaves placed pots alone and stops when it's full", () => {
+  const r = { rows: 2, cols: 2, slots: { "0-1": "kept" } }, ps = ["C", "A", "D", "B"].map((n) => ({ id: n, n, b: "X", h: "#808080" }));
+  assert.equal(Ra.fill(r, "name", ps), 3);
+  assert.deepEqual(r.slots, { "0-0": "A", "0-1": "kept", "1-0": "B", "1-1": "C" });
+});
+test("contrast gets an honest answer", () => {
+  const ramp = (a, b) => Array.from({ length: 100 }, (_, i) => a + (b - a) * i / 99);
+  assert.equal(G.verdict(ramp(40, 60))[0], "Flat");
+  assert.equal(G.verdict(ramp(5, 55))[0], "Dark overall");
+  assert.equal(G.verdict(ramp(50, 95))[0], "Light overall");
+  assert.equal(G.verdict(ramp(5, 95))[0], "Strong contrast");
+});
+test("voice commands take the last word said", () => {
+  assert.equal(B.heard("okay that's done"), "next"); assert.equal(B.heard("next no wait go back"), "prev");
+  assert.equal(B.heard("say that again"), "read"); assert.equal(B.heard("nextdoor neighbours"), "");
+});
+test("an army nobody designed a badge for always gets the same one", () => { assert.deepEqual(Bd.guess("Rust Hounds"), Bd.guess("Rust Hounds")); assert.ok(Bd.badge(Bd.random([])).startsWith("<svg")); });
+test("journal photos are kept, and the new lists sync like the old ones", async () => {
+  St.make("journal", { text: "", d: "2026-12-16", photos: ["ph-j"] }, "j");
+  assert.ok(St.photoRefs(St.S()).has("ph-j"));
+  const base = { ...structuredClone(St.S()), armies: { x: { id: "x", name: "X", updated: 1 } } }, a = structuredClone(base), b = structuredClone(base);
+  a.armies.x.motto = "Never late"; a.armies.x.updated = 2; b.racks.r = { id: "r", name: "Desk", rows: 1, cols: 1, slots: {}, updated: 2 }; b.goals.g = { id: "g", kind: "days", per: "week", n: 3, updated: 2 };
+  const M = await import("../js/merge.js"), m = M.merge3(base, a, b);
+  assert.equal(m.armies.x.motto, "Never late"); assert.equal(m.racks.r.name, "Desk"); assert.equal(m.goals.g.n, 3);
+});
+test("every file the app loads is saved for offline use", () => {
+  const sw = fs.readFileSync(new URL("../sw.js", import.meta.url), "utf8");
+  for (const f of fs.readdirSync(new URL("../js", import.meta.url))) assert.ok(sw.includes(`js/${f}`), f);
+});

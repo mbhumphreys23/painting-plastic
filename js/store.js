@@ -4,7 +4,7 @@ import { openPhoto } from "./photo.js";
 import { merge3, same } from "./merge.js";
 
 const KEY = "painting-plastic-paints-v1";
-export const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, boxes: {}, schemes: {}, codes: {}, run: null, set: { look: "scifi" }, seen: null });
+export const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, boxes: {}, schemes: {}, codes: {}, tests: {}, armies: {}, racks: {}, journal: {}, goals: {}, run: null, set: { look: "scifi" }, seen: null });
 
 let state = EMPTY(), last = null; // `last` is what this tab last read or wrote
 /** True when the app opened with no readable collection: a new device, or one whose browser cleared or damaged it. */
@@ -195,6 +195,12 @@ export function lastProject() {
   return [...models().filter((m) => stageOf(m) !== "done" && begun(m)), ...palettes().filter((p) => p.status !== "done")].sort((a, b) => at(b) - at(a))[0] || null;
 }
 
+// ---- 3D test models, armies, racks, journal, goals ----
+// All kept the same way: a list keyed by id, each with when it was made and last changed, which is what syncing goes by.
+export function make(list, init = {}, pre = "x") { const id = init.id || pre + uid(), now = Date.now(); state[list][id] = { created: now, updated: now, ...init, id }; save(true); return state[list][id]; }
+export function edit(list, id, f, quiet) { const x = state[list][id]; if (!x) return; f(x); x.updated = Date.now(); save(quiet); }
+export const listOf = (list) => Object.values(state[list] || {}).sort((a, b) => b.updated - a.updated);
+
 // ---- schemes ----
 export const schemes = () => Object.values(state.schemes).sort((a, b) => b.updated - a.updated);
 
@@ -229,7 +235,7 @@ export async function addBlob(b) {
   return id;
 }
 // Photos nothing points at any more are cleared when the app next opens, so Undo always has them.
-export const photoRefs = (s) => new Set([...[s.palettes, s.guides, s.models, s.boxes || {}].flatMap((o) => Object.values(o)).flatMap((p) => [...p.photos, p.spin?.ph, ...(p.sections || []).flatMap((x) => x.steps.map((y) => y.ph))]), ...Object.values(s.schemes || {}).flatMap((x) => [x.photo, x.shot, ...x.areas.map((a) => a.mask)]), ...Object.values(s.paints).flatMap((p) => [p.photo, p.sw]), ...Object.values(s.custom).map((p) => p.photo)].filter(Boolean));
+export const photoRefs = (s) => new Set([...[s.palettes, s.guides, s.models, s.boxes || {}, s.journal || {}].flatMap((o) => Object.values(o)).flatMap((p) => [...p.photos, p.spin?.ph, ...(p.sections || []).flatMap((x) => x.steps.map((y) => y.ph))]), ...Object.values(s.schemes || {}).flatMap((x) => [x.photo, x.shot, ...x.areas.map((a) => a.mask)]), ...Object.values(s.paints).flatMap((p) => [p.photo, p.sw]), ...Object.values(s.custom).map((p) => p.photo)].filter(Boolean));
 export const photoKeys = () => tx("readonly", (s) => s.getAllKeys());
 export const getPhoto = (id) => tx("readonly", (s) => s.get(id));
 export const putPhoto = (id, blob) => tx("readwrite", (s) => s.put(blob, id));
