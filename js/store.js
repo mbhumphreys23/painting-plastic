@@ -4,7 +4,7 @@ import { openPhoto } from "./photo.js";
 import { merge3, same } from "./merge.js";
 
 const KEY = "painting-plastic-paints-v1";
-export const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, boxes: {}, schemes: {}, codes: {}, tests: {}, armies: {}, racks: {}, journal: {}, goals: {}, run: null, set: { look: "scifi" }, seen: null });
+export const EMPTY = () => ({ v: 1, paints: {}, custom: {}, palettes: {}, guides: {}, models: {}, boxes: {}, schemes: {}, codes: {}, tests: {}, armies: {}, racks: {}, journal: {}, goals: {}, games: {}, kit: {}, run: null, set: { look: "scifi" }, seen: null });
 
 let state = EMPTY(), last = null; // `last` is what this tab last read or wrote
 /** True when the app opened with no readable collection: a new device, or one whose browser cleared or damaged it. */

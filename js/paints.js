@@ -45,9 +45,9 @@ function shame(t) {
   return `<section><div class="sh"><h2>${left ? `Pile of shame: ${left}` : "No pile of shame"}</h2><a href="#/models">All models</a></div><a class="shame" href="#/models" aria-label="${order.filter(([k]) => t.n[k]).map(([k, l]) => `${t.n[k]} ${l.toLowerCase()}`).join(", ")}">${order.map(([k, , i]) => `<i class="p${i}"></i>`.repeat(Math.ceil((t.n[k] || 0) / per))).join("")}</a><div class="lg">${order.filter(([k]) => t.n[k]).map(([k, l, i]) => `<span><i class="p${i}"></i>${t.n[k]} ${l.toLowerCase()}</span>`).join("")}${per > 1 ? `<span>Each square is ${per} models</span>` : ""}</div></section>`;
 }
 // What Home can show, in the order it starts in. Settings turns blocks on and off and moves them.
-export const BLOCKS = [["pile", "Pile of shame"], ["goals", "Goals and painting days"], ["armies", "Armies"], ["ready", "Ready to paint"], ["low", "Running low"], ["scheme", "Try this scheme"], ["bench", "Palettes in progress"], ["newest", "Newest paints"]];
+export const BLOCKS = [["pile", "Pile of shame"], ["goals", "Goals and painting days"], ["challenge", "This week's challenge"], ["armies", "Armies"], ["ready", "Ready to paint"], ["low", "Running low"], ["scheme", "Try this scheme"], ["bench", "Palettes in progress"], ["newest", "Newest paints"]];
 export const homeOrder = () => (S().set.home || BLOCKS.map((b) => b[0])).filter((k) => BLOCKS.some((b) => b[0] === k));
-const QUICK = [["#/tests", "forge", "Test model"], ["#/roll", "dice", "Roll for it"], ["#/armies", "army", "Armies"], ["#/record", "medal", "Record"], ["#/journal", "journal", "Journal"], ["#/racks", "rack", "Rack map"], ["#/cabinet", "cabinet", "Cabinet"]];
+const QUICK = [["#/tests", "forge", "Test model"], ["#/roll", "dice", "Roll for it"], ["#/armies", "army", "Armies"], ["#/record", "medal", "Record"], ["#/games", "swords", "Battles"], ["#/journal", "journal", "Journal"], ["#/racks", "rack", "Rack map"], ["#/cabinet", "cabinet", "Cabinet"]];
 export function home() {
   const own = C.owned(), low = own.filter((p) => mine(p.id).low), wish = Object.values(S().paints).filter((p) => p.wish).length, t = tally(), b = onBench(), on = homeOrder(), now = new Date(), y = now.getMonth() === 0 && now.getDate() < 21 ? now.getFullYear() - 1 : now.getMonth() === 11 && now.getDate() > 14 ? now.getFullYear() : 0;
   const make = {
@@ -59,6 +59,7 @@ export function home() {
       const f = Rc.facts(), gs = Rc.goals(); if (!f.days.size && !gs.length) return "";
       return `<section><div class="sh"><h2>${f.streak > 1 ? `${f.streak} weeks running` : gs.length ? "Goals" : "Painting days"}</h2><a href="#/record">Service record</a></div>${gs.length ? `<div class="goals">${gs.map((g) => Rc.goalRow(g, f)).join("")}</div>` : ""}${Rc.calendar(f, 26)}${gs.length ? "" : `<button class="link" data-act="gl-new">Set a goal</button>`}</section>`;
     },
+    challenge: () => (own.length || t.all ? `<section>${Rc.challengeCard(Rc.facts())}</section>` : ""),
     armies() { const ns = names(); return ns.length ? `<section><div class="sh"><h2>Armies</h2><a href="#/armies">${ns.length > 3 ? `All ${ns.length}` : "See them"}</a></div><div class="armies">${ns.map((n) => [n, sum(n)]).sort((a, c) => (c[1].left > 0) - (a[1].left > 0) || c[1].all - a[1].all).slice(0, 3).map(([n]) => armyCard(n)).join("")}</div></section>` : ""; },
     ready() {
       const ready = guides().map((g) => [g, plan(g, own)]).filter(([, p]) => p.all.length).sort((a, c) => a[1].none.length - c[1].none.length || c[1].have.length / c[1].all.length - a[1].have.length / a[1].all.length).slice(0, 4);

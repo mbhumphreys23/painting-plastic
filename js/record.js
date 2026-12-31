@@ -19,7 +19,7 @@ export function facts(now = Date.now()) {
   const this_ = weekOf(dayOf(now)), prev = weekOf(local(at(this_) - 7 * DAY)), streak = run(weeks.has(this_) ? this_ : prev); let best = 0; for (const w of weeks) if (!weeks.has(weekOf(local(at(w) + 7 * DAY)))) best = Math.max(best, run(w));
   const own = C.owned(), used = new Set(ps.flatMap(St.palettePaints)), all = ms.reduce((n, m) => n + St.total(m), 0), done = ms.reduce((n, m) => n + (m.n.done || 0), 0);
   const armies = new Map(); for (const m of ms) { const k = m.army.trim().toLowerCase(); if (!k) continue; const a = armies.get(k) || [0, 0]; a[0] += St.total(m); a[1] += m.n.done || 0; armies.set(k, a); }
-  return { days, logs, fins, streak, best, all, done, mins: logs.reduce((n, l) => n + l.m, 0), own: own.length, brands: new Set(own.map((p) => p.b)).size, pals: ps.length, palDone: ps.filter((p) => p.status === "done").length, armies: [...armies.values()].filter(([t, d]) => t >= 5 && t === d).length, unit: Math.max(0, ...ms.map((m) => m.n.done || 0)), night: logs.filter((l) => new Date(l.t).getHours() < 4).length, longest: Math.max(0, ...logs.map((l) => l.m)), photos: [...ps, ...ms, ...Object.values(s.journal)].reduce((n, x) => n + x.photos.length, 0), fams: new Set(own.map(C.fam)).size, usedPct: own.length >= 20 ? Math.floor(100 * own.filter((p) => used.has(p.id)).length / own.length) : 0, tests: Object.keys(s.tests).length, notes: Object.keys(s.journal).length, pile: all >= 10 ? Math.floor(100 * done / all) : 0 };
+  return { days, logs, fins, streak, best, all, done, mins: logs.reduce((n, l) => n + l.m, 0), own: own.length, brands: new Set(own.map((p) => p.b)).size, pals: ps.length, palDone: ps.filter((p) => p.status === "done").length, armies: [...armies.values()].filter(([t, d]) => t >= 5 && t === d).length, unit: Math.max(0, ...ms.map((m) => m.n.done || 0)), night: logs.filter((l) => new Date(l.t).getHours() < 4).length, longest: Math.max(0, ...logs.map((l) => l.m)), photos: [...ps, ...ms, ...Object.values(s.journal)].reduce((n, x) => n + x.photos.length, 0), fams: new Set(own.map(C.fam)).size, usedPct: own.length >= 20 ? Math.floor(100 * own.filter((p) => used.has(p.id)).length / own.length) : 0, games: Object.keys(s.games).length, wins: Object.values(s.games).filter((g) => g.out === "w").length, tests: Object.values(s.tests).filter((t) => Object.values(t.parts).some((x) => x.b)).length, notes: Object.keys(s.journal).length, pile: all >= 10 ? Math.floor(100 * done / all) : 0 };
 }
 
 // ---------- ribbons ----------
@@ -33,11 +33,11 @@ export const RIBBONS = [
   ["palDone", "Master Hand", "palettes finished", (f) => f.palDone, [1, 5, 20, 50], ["#E2D3AE", "#1B5C60", "#E2D3AE"]], ["own", "Quartermaster", "paints owned", (f) => f.own, [10, 50, 100, 250, 500], ["#33383C", "#A9B1B4", "#7D1A1C"]],
   ["brands", "Ambassador", "brands on the shelf", (f) => f.brands, [2, 4, 6, 8], ["#1B5C60", "#D8A93A", "#7D1A1C"]], ["fams", "Full Spectrum", "color families owned", (f) => f.fams, [6, 10, 13], ["#B3202A", "#EDBE2B", "#3B8A45", "#2459B0"]],
   ["usedPct", "No Pot Left Behind", "percent of your paints used in a palette", (f) => f.usedPct, [25, 50, 75, 100], ["#8A5A1E", "#E2D3AE", "#33383C"]], ["pile", "Pile Driver", "percent of your pile painted", (f) => f.pile, [25, 50, 75, 100], ["#1E2226", "#D8703A", "#1E2226", "#D8703A"]],
-  ["photos", "War Artist", "photos taken", (f) => f.photos, [1, 10, 50, 150], ["#D9D2BC", "#1F3F73", "#7D1A1C"]], ["tests", "Visionary", "test models painted", (f) => f.tests, [1, 5, 15, 40], ["#178C8C", "#1E2226", "#58D3C4"]], ["notes", "Chronicler", "journal entries written", (f) => f.notes, [1, 10, 50, 150], ["#6E4428", "#E2D3AE", "#6E4428", "#1E2226"]],
+  ["photos", "War Artist", "photos taken", (f) => f.photos, [1, 10, 50, 150], ["#D9D2BC", "#1F3F73", "#7D1A1C"]], ["tests", "Visionary", "test models painted", (f) => f.tests, [1, 5, 15, 40], ["#178C8C", "#1E2226", "#58D3C4"]], ["games", "Campaigner", "games played", (f) => f.games, [1, 10, 25, 50, 100], ["#33383C", "#7D1A1C", "#D9D2BC"]], ["wins", "Victor", "games won", (f) => f.wins, [1, 5, 15, 40], ["#C8A24A", "#1E2226", "#C8A24A", "#7D1A1C"]], ["notes", "Chronicler", "journal entries written", (f) => f.notes, [1, 10, 50, 150], ["#6E4428", "#E2D3AE", "#6E4428", "#1E2226"]],
 ];
 export const earned = (f = facts()) => RIBBONS.map(([key, name, what, val, steps, cs]) => { const v = val(f), tier = steps.filter((s) => v >= s).length; return { key, name, what, v, tier, steps, cs, next: steps[tier] }; });
 /** "1 model finished", not "1 models finished". */
-export const what = (n, w) => (n === 1 ? w.replace("armies", "army").replace("entries", "entry").replace(/\b(model|hour|week|session|palette|paint|brand|photo)s\b/, "$1") : w);
+export const what = (n, w) => (n === 1 ? w.replace("armies", "army").replace("entries", "entry").replace(/\b(model|game|hour|week|session|palette|paint|brand|photo)s\b/, "$1") : w);
 const ribbon = (r) => { const cs = [...r.cs, ...r.cs.slice(0, -1).reverse()]; let i = 0; const w = 100 / cs.length, g = cs.map((c) => `${c} ${(i++ * w).toFixed(2)}% ${(i * w).toFixed(2)}%`).join(","); return `<span class="ribbon ${r.tier ? "" : "un"}" style="background:repeating-linear-gradient(0deg,rgb(0 0 0/.16) 0 1px,transparent 1px 3px),linear-gradient(90deg,${g})">${r.tier > 1 ? `<i>${"★".repeat(Math.min(5, r.tier - 1))}</i>` : ""}</span>`; };
 
 // ---------- rank ----------
@@ -56,6 +56,27 @@ export function goalRow(g, f, edit) {
   return `<div class="goal ${ok ? "ok" : ""}"><div class="sh"><strong>${verb} ${plural(g.n, unit)} ${PER[g.per]}</strong>${edit ? `<button class="ib" data-act="gl-x" data-id="${g.id}" aria-label="Remove this goal">${icon("x")}</button>` : `<span>${shown} of ${g.n}</span>`}</div><span class="gbar"><i style="width:${Math.min(100, 100 * v / g.n)}%"></i></span><small>${ok ? "Done. Anything more is a bonus." : `${edit ? `${shown} so far, ` : ""}${left ? `${plural(left, "day")} left` : "last day"}`}</small></div>`;
 }
 
+// ---------- this week's challenge ----------
+/** One small dare a week, picked from what you own, checked against what you log. */
+export function challenge(f = facts(), now = Date.now()) {
+  const [a, b] = span("week", now), s = St.S(), wk = (t) => { const d = dayOf(t); return d >= a && d <= b; }, logs = f.logs.filter((l) => wk(l.t)), min = (l) => l.reduce((n, x) => n + x.m, 0), pals = St.palettes(), fresh = pals.filter((p) => wk(p.created));
+  const ms = St.models(), units = [...new Set(ms.map((m) => m.army.trim()).filter(Boolean))], late = (n) => Math.max(0, ...ms.filter((m) => m.army.trim() === n).flatMap((m) => (m.log || []).map((l) => l.t)).filter((t) => dayOf(t) < a)), lonely = units.filter((n) => ms.some((m) => m.army.trim() === n && St.total(m) > (m.n.done || 0))).sort((x, y) => late(x) - late(y) || x.localeCompare(y))[0];
+  const old = new Set(pals.filter((p) => !fresh.includes(p)).flatMap(St.palettePaints));
+  const all = [
+    ["Paint on three different days", "Fifteen minutes counts.", new Set(logs.map((l) => dayOf(l.t))).size, 3, "#/roll"],
+    f.own > 20 && ["Use a paint you've never used", "Put one in a new palette. That pot has waited long enough.", fresh.flatMap(St.palettePaints).filter((p) => !old.has(p) && St.mine(p).own).length, 1, "#/palettes"],
+    ms.length && ["Finish something already on the desk", "One model. Any model.", f.fins.filter((x) => x.d >= a && x.d <= b).reduce((n, x) => n + x.k, 0), 1, "#/models"],
+    lonely && [`Give ${lonely} an hour`, "They've been waiting the longest.", Math.floor(min(logs.filter((l) => s.models[l.id]?.army.trim() === lonely))), 60, `#/army/${encodeURIComponent(lonely)}`],
+    ["Sit down for ninety minutes straight", "Phone face down, playlist on.", Math.max(0, ...logs.map((l) => l.m)), 90, "#/roll"],
+    ["Write down how you painted something", "You will forget the recipe. Everyone does.", fresh.filter((p) => St.palettePaints(p).length > 1).length, 1, "#/palettes"],
+    ["Write in the journal", "What went right, or what went very wrong.", Object.values(s.journal).filter((j) => j.d >= a && j.d <= b).length, 1, "#/journal"],
+    ["Dress up a test model", "Try a scheme you'd never dare on plastic.", Object.values(s.tests).filter((t) => wk(t.created) && Object.values(t.parts).some((x) => x.b)).length, 1, "#/tests"],
+  ];
+  let i = Math.round(at(a) / (7 * DAY)) % all.length; while (!all[i]) i = (i + 1) % all.length;
+  const [name, say, v, n, to] = all[i]; return { name, say, v, n, to, ok: v >= n };
+}
+export const challengeCard = (f) => { const c = challenge(f); return `<a class="chal ${c.ok ? "ok" : ""}" href="${c.to}">${icon(c.ok ? "check" : "flag")}<span class="rt"><small>This week's challenge</small><strong>${esc(c.name)}</strong><small>${c.ok ? "Done. A new one comes on Monday." : esc(c.say)}</small>${c.n > 1 ? `<span class="gbar"><i style="width:${Math.min(100, 100 * c.v / c.n)}%"></i></span>` : ""}</span></a>`; };
+
 // ---------- calendar ----------
 export function calendar(f, weeks = 53, now = Date.now()) {
   const start = weekOf(local(now - (weeks - 1) * 7 * DAY)), today = dayOf(now), out = []; let mon = "", labels = "";
@@ -73,7 +94,7 @@ export function screen() {
   o += `<div class="rankc"><span class="rankp">${chevrons(k.i)}</span><div><h2>${k.name}${name ? ` ${esc(name)}` : ""}</h2><p>${k.next ? `${(k.next[0] - x).toLocaleString()} renown to ${k.next[1]}` : "There's no higher rank"}</p><span class="gbar"><i style="width:${k.next ? 100 * (x - k.from) / (k.next[0] - k.from) : 100}%"></i></span></div></div>`;
   o += `<div class="rack-r" aria-hidden="true">${got.length ? got.map(ribbon).join("") : ""}</div>`;
   o += `<div class="statl">${[["Weeks running", f.streak], ["Best run", f.best], ["Hours", h(f.mins)], ["Finished", f.done]].map(([l, n]) => `<div><b>${n}</b>${l}</div>`).join("")}</div>`;
-  o += `<section><div class="sh"><h2>Goals</h2><button data-act="gl-new">Set a goal</button></div>${goals().length ? `<div class="goals">${goals().map((g) => goalRow(g, f, true)).join("")}</div>` : `<p class="lead">Pick something small enough to actually hit. Two models a month beats an army by Friday.</p>`}</section>`;
+  o += `<section><div class="sh"><h2>Goals</h2><button data-act="gl-new">Set a goal</button></div>${goals().length ? `<div class="goals">${goals().map((g) => goalRow(g, f, true)).join("")}</div>` : `<p class="lead">Pick something small enough to actually hit. Two models a month beats an army by Friday.</p>`}${challengeCard(f)}</section>`;
   o += `<section><h2 class="sh">Painting days</h2>${calendar(f)}<p id="statSay" class="lead" role="status">Tap a day to see what you did.</p></section>`;
   if (next.length) o += `<section><h2 class="sh">Within reach</h2><div class="ribs">${next.map((r) => rib(r)).join("")}</div></section>`;
   return o + `<section><h2 class="sh">Ribbons, ${got.length} of ${rs.length}</h2><div class="ribs">${rs.map((r) => rib(r)).join("")}</div><p class="lead" style="margin-top:16px">Renown is 10 for each finished model, 4 for each hour, 15 for each finished palette, and 10 for each ribbon or star.</p></section><div class="btns"><a class="btn" href="#/year/${new Date().getFullYear()}">${icon("year")}My year in paint</a><a class="btn" href="#/tools/stats">${icon("stats")}All my stats</a></div>`;
@@ -89,7 +110,7 @@ export function cheer() {
   if (!was || up || Object.keys(now).some((k) => now[k] !== was[k])) try { localStorage.setItem(SEEN, JSON.stringify(now)); } catch { /* no room */ }
   return up || null;
 }
-export function award(r) { const el = document.createElement("a"); el.className = "award"; el.href = "#/record"; el.innerHTML = `${ribbon(r)}<span><strong>${r.name}</strong><small>${r.tier > 1 ? "A new star" : "New ribbon"}: ${r.steps[r.tier - 1]} ${what(r.steps[r.tier - 1], r.what)}</small></span>`; el.onclick = () => el.remove(); document.body.append(el); setTimeout(() => el.classList.add("go"), 5200); setTimeout(() => el.remove(), 5700); navigator.vibrate?.([30, 40, 60]); }
+export function award(r) { const el = document.createElement("a"); el.className = "award"; el.href = "#/record"; el.innerHTML = `${ribbon(r)}<span><strong>${r.name}</strong><small>${r.tier > 1 ? "A new star" : "New ribbon"}: ${r.steps[r.tier - 1]} ${what(r.steps[r.tier - 1], r.what)}</small></span>`; el.onclick = () => el.remove(); document.body.append(el); setTimeout(() => el.classList.add("go"), 4200); setTimeout(() => el.remove(), 4700); navigator.vibrate?.([30, 40, 60]); }
 
 // ---------- journal ----------
 export const jr = { more: 40 };
@@ -99,6 +120,7 @@ export function events() {
   for (const m of St.models()) { for (const f of m.fin || []) put(f.d, "check", `Finished ${f.k > 1 ? `${f.k} of ` : ""}${a(`#/model/${m.id}`, m.name)}`, { big: true, ph: m.photos[0] }); put(dayOf(m.created), "models", `Added ${a(`#/model/${m.id}`, m.name)} to the pile`); }
   for (const p of St.palettes()) put(dayOf(p.created), "palettes", `Started the palette ${a(`#/palette/${p.id}`, p.name)}`);
   const got = new Map(); for (const [id, p] of Object.entries(s.paints)) if (p.own && p.added) { const d = dayOf(p.added); got.set(d, [...(got.get(d) || []), id]); } for (const [d, ids] of got) { const ps = ids.map(C.paint).filter((p) => !p.gone); if (ps.length) put(d, "paints", ps.length > 3 ? `Added ${ps.length} paints` : `Added ${ps.map((p) => a(`#/paint/${encodeURIComponent(p.id)}`, p.n)).join(", ")}`, { chips: ps.slice(0, 14) }); }
+  for (const g of Object.values(s.games)) put(g.d, "swords", `${{ w: "Beat", d: "Drew against", l: "Lost to" }[g.out]} ${esc(g.foe || "someone")}${g.army ? ` as ${a(`#/army/${encodeURIComponent(g.army)}`, g.army)}` : ""}${g.us || g.them ? `, ${+g.us || 0} to ${+g.them || 0}` : ""}`, { big: g.out === "w" });
   for (const j of Object.values(s.journal)) put(j.d, "journal", "", { j });
   return out.sort((x, y) => y.d.localeCompare(x.d) || !!y.j - !!x.j || !!y.big - !!x.big);
 }

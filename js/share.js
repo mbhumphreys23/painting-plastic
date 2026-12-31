@@ -68,3 +68,24 @@ export function problems(r, known) {
 /** Two recipes with the same paints used the same way, in the same order, are the same recipe. */
 export const sameAs = (r) => r.sections.flatMap((s) => s.steps.map((x) => `${x.p}/${x.role.toLowerCase()}`)).join(" ");
 export const submitURL = (text) => `https://docs.google.com/forms/d/e/${FORM.id}/viewform?${new URLSearchParams({ usp: "pp_url", [FORM.recipe]: text })}`;
+
+// ---------- test models as links ----------
+/** `t` is a test model. Paints of your own go as plain colors, since nobody else has them. */
+export async function packTest(t, paint) {
+  const own = {}, j = { f: t.fig, n: t.name || undefined, m: t.primer, v: t.varnish || undefined, r: t.rim, g: t.ground, w: t.wear && Object.keys(t.wear), p: {} };
+  for (const [k, s] of Object.entries(t.parts)) { j.p[k] = [s.b || 0, s.s || 0, s.h || 0]; for (const id of j.p[k]) if (String(id).startsWith("my-")) { const p = paint(id); own[id] = [p.n, p.b, p.h, p.t]; } }
+  if (String(t.rim || "").startsWith("my-")) { const p = paint(t.rim); own[t.rim] = [p.n, p.b, p.h, p.t]; }
+  if (Object.keys(own).length) j.o = own;
+  return "1" + b64(await through(new TextEncoder().encode(JSON.stringify(j)), new CompressionStream("deflate-raw")));
+}
+/** Reads one back. `figures` says which figures and parts exist; anything else is dropped. */
+export async function unpackTest(code, figures) {
+  let j; const bad = () => new Error("This test model link is incomplete. Ask for it again, and copy the whole link.");
+  try { if (code[0] !== "1") throw 0; j = JSON.parse(new TextDecoder().decode(await through(un64(code.slice(1)), new DecompressionStream("deflate-raw"), LIMIT))); } catch { throw bad(); }
+  if (!j || !Object.hasOwn(figures, j.f)) throw bad();
+  const ok = (id) => typeof id === "string" && /^[a-z0-9]{2}-[\w-]{1,80}$/i.test(id), own = {}, parts = {};
+  for (const [id, o] of Object.entries(j.o || {}).slice(0, 40)) if (/^my-\w{4,40}$/.test(id) && Array.isArray(o)) own[id] = { id, n: str(o[0], 80) || "Paint", b: str(o[1], 60), r: "", h: /^#[0-9a-f]{6}$/i.test(o[2]) ? o[2] : "#808080", t: TYPES[o[3]] ? o[3] : "standard", pot: "dropper" };
+  for (const [k] of figures[j.f].parts) { const s = j.p?.[k]; if (!Array.isArray(s)) continue; const x = {}; ["b", "s", "h"].forEach((r, i) => { if (ok(s[i])) x[r] = s[i]; }); if (Object.keys(x).length) parts[k] = x; }
+  return { t: { fig: j.f, name: str(j.n, 80), primer: str(j.m, 12) || "grey", varnish: ["matte", "satin", "gloss"].includes(j.v) ? j.v : "", parts, ...(ok(j.r) ? { rim: j.r } : {}), ...(j.g >= 1 && j.g <= 6 ? { ground: Math.round(j.g) } : {}), ...(Array.isArray(j.w) ? { wear: Object.fromEntries(j.w.filter((x) => ["chips", "mud", "rust"].includes(x)).map((x) => [x, true])) } : {}) }, own };
+}
+export const testLink = (code) => `${location.origin}${location.pathname}#/t/${code}`;

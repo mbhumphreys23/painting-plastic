@@ -7,6 +7,7 @@ export const FIGURES = {
   knight: { name: "Knight", parts: [["armour", "Plate armour"], ["helmet", "Helm"], ["trim", "Trim"], ["cloth", "Surcoat"], ["cloak", "Cloak"], ["leather", "Leather"], ["shield", "Shield"], ["crest", "Shield cross and plume"], ["metal", "Sword"], ["base", "Base"]] },
   brute: { name: "Brute", parts: [["skin", "Skin"], ["armour", "Armour plates"], ["cloth", "Loincloth"], ["leather", "Straps and boots"], ["trim", "Spikes"], ["teeth", "Tusks and nails"], ["visor", "Eyes"], ["weapon", "Handle"], ["metal", "Blade"], ["base", "Base"]] },
   machine: { name: "War machine", parts: [["armour", "Hull"], ["shoulder", "Shoulder plates"], ["trim", "Trim"], ["suit", "Frame"], ["pipes", "Pipes and boiler"], ["visor", "Eyes and furnace"], ["fist", "Fist"], ["weapon", "Axe haft"], ["metal", "Axe head"], ["base", "Base"]] },
+  dragon: { name: "Dragon", parts: [["skin", "Scales"], ["belly", "Belly"], ["wings", "Wing skin"], ["arms", "Wing bones"], ["horns", "Horns"], ["claws", "Claws"], ["spines", "Spines"], ["teeth", "Teeth"], ["visor", "Eyes"], ["base", "Base"]] },
   tank: { name: "Tank", parts: [["armour", "Hull"], ["turret", "Turret"], ["skirt", "Side skirts"], ["tracks", "Tracks"], ["wheels", "Wheels"], ["weapon", "Gun"], ["trim", "Hatches"], ["leather", "Stowage"], ["metal", "Exhausts and tools"], ["base", "Base"]] },
 };
 
@@ -23,6 +24,7 @@ vec2 rot(vec2 p,float a){float c=cos(a),s=sin(a);return vec2(c*p.x-s*p.y,s*p.x+c
 void U(inout vec2 r,float d,float id){if(d<r.x)r=vec2(d,id);}
 float hash(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float n3(vec3 p){return (noise(p.xy)+noise(p.yz+7.3)+noise(p.zx+13.7))/3.;}
 void ground(inout vec2 r,vec3 p,float R){
   float d=cyl(p-vec3(0,-.07,0),R,.07,.02);
   if(p.y<.2&&d<.2){d=min(d,smax(cyl(p-vec3(0,-.01,0),R-.05,.03,.02),p.y-.012-.03*noise(p.xz*9.)-.015*noise(p.xz*23.),.02)*.8);
@@ -125,6 +127,29 @@ const MAPS = {
   vec3 a=p-vec3(-.74,.8,.5);a.yz=rot(a.yz,-.3);U(r,cyl(a-vec3(0,.2,0),.036,.72,.01),7.);U(r,min(tor(a-vec3(0,.42,0),.036,.018),tor(a-vec3(0,-.4,0),.036,.022)),2.);
   vec3 k=a-vec3(0,.72,.0);d=box(k,vec3(.045,.09,.12),.015);float bl=length(vec2(k.y,k.z-.02))-.33;float bd=smax(bl,-(k.z-.1),.01);bd=smax(bd,-(length(vec2(abs(k.y)-.34,k.z-.09))-.17),.01);bd=max(bd,abs(k.x)-.012-.1*clamp(-bl*.35,0.,.03)*3.);d=min(d,bd*.85);d=min(d,cap(k,vec3(0,0,-.1),vec3(0,.03,-.3),.05,.006));U(r,d,8.);
   ground(r,p,.92);`,
+  dragon: `
+  vec3 q=vec3(abs(p.x),p.yz);
+  float b=ell(p-vec3(0,.93,-.04),vec3(.28,.32,.42));b=smin(b,ell(p-vec3(0,1.03,.14),vec3(.27,.29,.27)),.12);
+  b=smin(b,cap(p,vec3(0,1.12,.22),vec3(0,1.36,.4),.19,.145),.12);b=smin(b,cap(p,vec3(0,1.36,.4),vec3(0,1.6,.36),.14,.115),.08);b=smin(b,cap(p,vec3(0,1.6,.36),vec3(0,1.76,.44),.115,.11),.06);
+  float d=b;
+  float tl=cap(p,vec3(0,.86,-.36),vec3(-.04,.45,-.62),.19,.125);tl=smin(tl,cap(p,vec3(-.04,.45,-.62),vec3(.26,.17,-.68),.125,.1),.08);tl=smin(tl,cap(p,vec3(.26,.17,-.68),vec3(.6,.1,-.42),.1,.078),.06);tl=smin(tl,cap(p,vec3(.6,.1,-.42),vec3(.7,.075,-.02),.078,.055),.05);tl=smin(tl,cap(p,vec3(.7,.075,-.02),vec3(.56,.06,.34),.055,.02),.04);d=smin(d,tl,.1);
+  d=smin(d,cap(q,vec3(.22,.84,-.14),vec3(.33,.52,.08),.19,.125),.07);d=smin(d,cap(q,vec3(.33,.52,.08),vec3(.3,.24,-.1),.105,.065),.04);d=smin(d,cap(q,vec3(.3,.2,-.1),vec3(.31,.07,.08),.07,.075),.04);d=smin(d,cap(q,vec3(.31,.06,.08),vec3(.32,.05,.2),.075,.05),.03);
+  d=smin(d,cap(q,vec3(.2,1.06,.2),vec3(.36,.86,.34),.105,.075),.05);d=smin(d,cap(q,vec3(.36,.86,.34),vec3(.27,.8,.55),.065,.05),.03);
+  float h=ell(p-vec3(0,1.8,.5),vec3(.125,.11,.16));h=smin(h,box(p-vec3(0,1.775,.68),vec3(.07-.1*(p.z-.68),.045,.13),.04),.06);h=smin(h,ell(q-vec3(.04,1.815,.78),vec3(.025,.025,.03)),.03);h=smin(h,cap(q,vec3(.07,1.87,.5),vec3(.055,1.84,.64),.03,.02),.03);
+  vec3 j=p-vec3(0,1.7,.5);j.yz=rot(j.yz,.32);h=smin(h,box(j-vec3(0,-.02,.13),vec3(.058-.1*(j.z-.13),.024,.13),.022),.025);d=smin(d,h,.05);
+  d+=.0018*sin(p.x*62.+p.z*18.)*sin(p.y*58.)*step(.3,p.y);U(r,d*.9,0.);
+  float by=dot(p.yz,vec2(.96,-.28));float bl=smax(b-.014+.006*abs(sin(by*34.)),q.x-.13+.05*clamp(p.y-1.1,0.,1.),.02);bl=smax(bl,-(p.z-.02-.42*clamp(p.y-1.05,0.,.5)+.25*clamp(p.y-1.5,0.,1.)),.02);bl=smax(bl,p.y-1.66,.02);U(r,bl*.85,1.);
+  vec3 w=q-vec3(.66,2.02,0);float a=atan(w.x,-w.y),R=.86-.11*abs(sin((a-.02)*5.7)),pl=q.z+.34+.32*(q.x-.2)-.05*sin(a*11.4)*clamp(length(w.xy),0.,1.);
+  d=max(length(w.xy)-R,abs(pl)-.009);d=smax(d,dot(w.xy,vec2(-.825,.565)),.01);d=smax(d,dot(w.xy,vec2(.4,.92))-.02,.01);d=smax(d,-(q.x-.14),.01);if(w.y>.05)d=max(d,w.y);U(r,d*.62,2.);
+  #define ZP(x) (-.34-.32*((x)-.2))
+  d=cap(q,vec3(.16,1.12,-.16),vec3(.52,1.52,ZP(.52)),.075,.05);d=smin(d,cap(q,vec3(.52,1.52,ZP(.52)),vec3(.66,2.02,ZP(.66)),.05,.036),.03);
+  for(int i=0;i<3;i++){float t=.02+.551*float(i);vec2 e=vec2(.66,2.02)+.85*vec2(sin(t),-cos(t));d=min(d,cap(q,vec3(.66,2.02,ZP(.66)),vec3(e,ZP(e.x)),.026,.009));}U(r,d,3.);
+  d=cap(q,vec3(.085,1.87,.44),vec3(.15,1.98,.26),.034,.022);d=smin(d,cap(q,vec3(.15,1.98,.26),vec3(.14,2.1,.1),.022,.004),.02);d=min(d,cap(q,vec3(.11,1.76,.42),vec3(.19,1.78,.28),.022,.004));U(r,d,4.);
+  d=cap(vec3(abs(q.x-.32)-.045,q.yz),vec3(0,.055,.23),vec3(.006,.016,.32),.022,.004);d=min(d,cap(q,vec3(.32,.06,.24),vec3(.322,.016,.34),.024,.004));d=min(d,cap(vec3(abs(q.x-.27)-.03,q.yz),vec3(0,.79,.58),vec3(.008,.72,.65),.018,.003));d=min(d,cap(q,vec3(.68,2.04,ZP(.68)),vec3(.7,2.14,ZP(.7)+.07),.022,.003));U(r,d,5.);
+  d=1.;for(int i=0;i<9;i++){float f=float(i);vec3 c=i<3?vec3(0,1.72-.17*f,.27+.0*f+.02*f*f):i<6?vec3(0,1.34-.09*(f-3.),.14-.17*(f-3.)):vec3(-.012*(f-6.),1.0-.2*(f-6.),-.44-.11*(f-6.));vec3 dr=i<3?vec3(0,.09,-.12):i<6?vec3(0,.13,-.09):vec3(0,.08,-.12);d=min(d,cap(p*vec3(1.5,1,1),c*vec3(1.5,1,1),c*vec3(1.5,1,1)+dr,.045,.004));}U(r,d*.65,6.);
+  d=cap(vec3(q.x-.045,p.y,abs(p.z-.72)-.055),vec3(0,1.735,0),vec3(0,1.69,.004),.012,.002);d=min(d,cap(vec3(q.x-.034,p.y,p.z-.74),vec3(0,1.625,0),vec3(0,1.675,0),.011,.002));U(r,d,7.);
+  U(r,ell(q-vec3(.098,1.825,.57),vec3(.02,.022,.032)),8.);
+  ground(r,p,.86);`,
   tank: `
   vec3 q=vec3(abs(p.x),p.yz);
   vec3 h=p-vec3(0,.5,0);float d=box(h,vec3(.44,.17,.92),.02);d=smax(d,dot(h-vec3(0,.02,.92),normalize(vec3(0,.8,.62))),.01);d=smax(d,dot(h-vec3(0,-.02,.9),normalize(vec3(0,-.75,.66))),.01);d=smax(d,dot(h-vec3(0,.12,-.92),normalize(vec3(0,.5,-.86))),.01);
@@ -139,11 +164,11 @@ const MAPS = {
   d=cyl((q-vec3(.3,.62,-.98)).xzy,.045,.1,.008);d=min(d,cap(p,vec3(-.5,.735,.05),vec3(-.5,.735,.5),.013,.013));d=min(d,box(p-vec3(-.5,.735,.54),vec3(.035,.012,.05),.006));d=min(d,cap(p,vec3(.28,1.0,-.42),vec3(.3,1.72,-.5),.008,.004));d=min(d,min(sph(q-vec3(.33,.7,.62),.045),1.));U(r,d,8.);
   ground(r,p*vec3(1.,1.,.82),1.08);`,
 };
-const FRAME = { trooper: [0.9, 2.62], knight: [1.06, 2.95], brute: [0.95, 2.9], machine: [0.98, 3.35], tank: [0.66, 3.3] }; // [middle height, how far back]
+const FRAME = { trooper: [0.9, 2.62], knight: [1.06, 2.95], brute: [0.95, 2.9], machine: [0.98, 3.35], tank: [0.66, 3.3], dragon: [1.06, 3.85] }; // [middle height, how far back]
 
 const frag = (fig) => `#version 300 es
 precision highp float;
-uniform vec2 uRes;uniform vec3 uCam;uniform float uPick,uSel,uFlash,uMid;uniform vec3 uB[10];uniform vec3 uS[10];uniform vec3 uH[10];uniform vec3 uK[10];uniform vec3 uRim;uniform vec2 uOff;uniform vec2 uLit;
+uniform vec2 uRes;uniform vec3 uCam;uniform float uPick,uSel,uFlash,uMid;uniform vec3 uB[10];uniform vec3 uS[10];uniform vec3 uH[10];uniform vec3 uK[10];uniform vec3 uRim;uniform vec2 uOff;uniform vec2 uLit;uniform float uGround;uniform vec3 uWear;
 out vec4 o;
 ${LIB}
 vec2 map(vec3 p){vec2 r=vec2(9.,-1.);${MAPS[fig]}return r;}
@@ -168,19 +193,35 @@ void main(){
   vec3 L=normalize(rt*uLit.x+vec3(0,1.05,0)-f*.75),V=-rd,H=normalize(L+V);
   float dif=clamp(dot(n,L),0.,1.),sh=soft(p+n*.006,L),sky=.5+.5*n.y;
   bool rim=id==9&&p.y<-.012&&abs(n.y)<.7;
-  vec3 B=uB[id],S=uS[id],Hi=uH[id];float met=uK[id].x,glow=uK[id].y,gls=uK[id].z;if(rim){B=S=Hi=uRim;met=0.;}
+  vec3 B=uB[id],S=uS[id],Hi=uH[id];vec3 emi=vec3(0);float met=uK[id].x,glow=uK[id].y,gls=uK[id].z;if(rim){B=S=Hi=uRim;met=0.;}
   // painted like a painter would: base, shade in the recesses and undersides, highlight where light from above lands and along edges
   float lit=dif*(.35+.65*sh)*.75+sky*.35;
   float dn=smoothstep(.62,.12,ao*(.45+.7*sky))+rec*.75;vec3 col=mix(B,S,clamp(dn,0.,1.)*.92);
   float upw=smoothstep(.62,1.02,lit)*smoothstep(.45,.9,ao);float line=smoothstep(.1,.42,ed)*smoothstep(.85,.55,ed)*smoothstep(-.35,.35,n.y+.35*dif)*smoothstep(.3,.7,ao);
   col=mix(col,Hi,clamp(upw*.42+line*.85,0.,1.)*(rim?0.:1.));
-  if(id==9&&!rim){float g=noise(p.xz*17.)*.6+noise(p.xz*41.)*.4;col=mix(mix(S,B,smoothstep(.2,.55,g)),Hi,smoothstep(.62,.85,g)*.6);col*=.5+.5*ao;}
+  if(id==9&&!rim){float g=noise(p.xz*17.)*.6+noise(p.xz*41.)*.4;col=mix(mix(S,B,smoothstep(.2,.55,g)),Hi,smoothstep(.62,.85,g)*.6);
+    // what's been stuck on the base: grass, snow, cracked earth, lava, paving or swamp
+    float up=smoothstep(.45,.9,n.y),k=noise(p.xz*5.+3.)*.65+noise(p.xz*17.)*.35,fz=noise(p.xz*95.);
+    if(uGround>.5&&uGround<1.5){float m=smoothstep(.38,.5,k+.12*fz)*up;col=mix(col,mix(vec3(.035,.075,.012),vec3(.26,.36,.07),fz*fz+.15*g),m);}
+    else if(uGround<2.5&&uGround>1.5){float m=smoothstep(.34,.44,k)*up;col=mix(col,vec3(.8,.87,.95)*(.86+.2*fz),m);gls=max(gls,.3*m);}
+    else if(uGround<3.5&&uGround>2.5){float c1=abs(noise(p.xz*7.)-.5),c2=abs(noise(p.xz*11.+9.)-.5);col*=1.-.85*max(smoothstep(.035,.0,c1),smoothstep(.03,.0,c2))*up;}
+    else if(uGround<4.5&&uGround>3.5){float c1=abs(noise(p.xz*5.5)-.5),m=smoothstep(.1,.0,c1)*up;col=mix(col*.3,vec3(.02),m);emi=(mix(vec3(1.,.09,.0),vec3(1.,.6,.1),smoothstep(.4,1.,m))*smoothstep(.15,.9,m)*1.5+vec3(.5,.05,0.)*smoothstep(.26,.0,c1)*.35)*up;}
+    else if(uGround<5.5&&uGround>4.5){vec2 s=rot(p.xz,.45)*4.2;s.x+=.5*floor(mod(s.y,2.));vec2 f2=abs(fract(s)-.5);float m=smoothstep(.43,.48,max(f2.x,f2.y));col=mix(col*(.75+.5*hash(floor(s))),S*.35,m*up);}
+    else if(uGround>5.5){float m=smoothstep(.56,.5,k)*up;col=mix(col,vec3(.018,.04,.02),m);n=normalize(mix(n,vec3(0,1,0)+.06*vec3(noise(p.xz*20.)-.5,0,noise(p.zx*20.)-.5),m));gls=max(gls,2.*m);}
+    col*=.5+.5*ao;}
+  if(id!=9&&glow<.5){ // wear and tear
+    float hard=glow<-.5?0.:1.,sp=n3(p*31.),big=n3(p*9.);
+    float rs=uWear.z*hard*smoothstep(.5,.63,n3(vec3(p.x*26.,p.y*4.,p.z*26.))*.6+.4*big+.16*(1.-ao)+.1*rec);col=mix(col,mix(vec3(.2,.055,.012),vec3(.42,.15,.03),sp),rs*.85);if(rs>.5)met=0.;
+    float ch=uWear.x*hard*smoothstep(.02,.07,sp-.655+.24*smoothstep(.15,.5,ed)*smoothstep(.95,.7,ed)+.1*(big-.5));col=mix(col,vec3(.035,.028,.025),ch);float ci=uWear.x*hard*smoothstep(.1,.14,sp-.655+.24*smoothstep(.15,.5,ed)*smoothstep(.95,.7,ed)+.1*(big-.5));col=mix(col,vec3(.42,.43,.45),ci);
+    float mu=uWear.y*smoothstep(.62,.08,p.y+.5*(big-.5)+.22*(sp-.5));col=mix(col,mix(vec3(.07,.042,.02),vec3(.17,.11,.06),sp),mu*.88);if(mu>.5)met=0.;
+  }
   vec3 lig=vec3(1.,.97,.92)*dif*(.22+.78*sh)*1.12+vec3(.55,.62,.72)*sky*.42*ao+.1;
   vec3 c0=col*lig;
   float sp1=pow(clamp(dot(n,H),0.,1.),met>.5?26.:mix(18.,90.,gls))*sh;c0+=vec3(1.,.97,.92)*sp1*mix(.05,.5,gls);
   if(met>.5){vec3 R=reflect(rd,n);float e=smoothstep(-.15,.75,R.y)*.75+.6*smoothstep(.25,.95,dot(R,L))-.35*smoothstep(.1,-.5,R.y);c0=col*(.22+1.25*e*ao+.2*dif*sh)+mix(Hi,vec3(1),.4)*(sp1*.9+line*.35);}
   if(glow>.5){float q2=.5+.5*dot(n,V);c0=mix(B,Hi,pow(q2,3.))*1.25+.35*Hi*pow(clamp(dot(n,H),0.,1.),40.);}
   c0+=vec3(.5,.6,.72)*pow(1.-clamp(dot(n,V),0.,1.),3.5)*.12*ao;
+  c0+=emi;
   if(uSel>-.5&&int(uSel+.5)==id)c0=mix(c0,vec3(1),uFlash*.45);
   o=vec4(gam(c0),1);
 }`;
@@ -209,7 +250,7 @@ export class Stand {
     if (this.progs[fig]) return this.progs[fig];
     const gl = this.gl, { p, b } = this.start(fig);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { const why = gl.getShaderInfoLog(b) || gl.getProgramInfoLog(p); if (!gl.isContextLost()) console.error(why); throw new Error("The 3D model couldn't be drawn on this device."); }
-    const at = {}; for (const u of ["uRes", "uCam", "uPick", "uSel", "uFlash", "uMid", "uB", "uS", "uH", "uK", "uRim", "uOff", "uLit"]) at[u] = gl.getUniformLocation(p, u);
+    const at = {}; for (const u of ["uRes", "uCam", "uPick", "uSel", "uFlash", "uMid", "uB", "uS", "uH", "uK", "uRim", "uOff", "uLit", "uGround", "uWear"]) at[u] = gl.getUniformLocation(p, u);
     return (this.progs[fig] = { p, at });
   }
   /** Gets a figure ready without freezing the page, where the browser can build it off to the side. */
@@ -225,8 +266,8 @@ export class Stand {
   use(v, W, H) {
     const gl = this.gl, { p, at } = this.program(v.fig), f = FRAME[v.fig], all = (k) => v.colors.flatMap((c) => lin(c[k]));
     gl.useProgram(p); gl.uniform2f(at.uRes, W, H); gl.uniform1f(at.uMid, f[0]); gl.uniform3f(at.uCam, v.yaw, v.pitch, f[1] / (v.zoom || 1));
-    gl.uniform3fv(at.uB, all("b")); gl.uniform3fv(at.uS, all("s")); gl.uniform3fv(at.uH, all("h")); gl.uniform3fv(at.uK, v.colors.flatMap((c) => [c.metal ? 1 : 0, c.glow ? 1 : 0, c.gloss || 0]));
-    gl.uniform3fv(at.uRim, lin(v.rim || "#0B0B0C")); gl.uniform1f(at.uSel, v.sel ?? -1); gl.uniform1f(at.uFlash, v.flash || 0); gl.uniform2f(at.uLit, v.light ?? -0.7, 0);
+    gl.uniform3fv(at.uB, all("b")); gl.uniform3fv(at.uS, all("s")); gl.uniform3fv(at.uH, all("h")); gl.uniform3fv(at.uK, v.colors.flatMap((c) => [c.metal ? 1 : 0, c.glow ? 1 : c.soft ? -1 : 0, c.gloss || 0]));
+    gl.uniform3fv(at.uRim, lin(v.rim || "#0B0B0C")); gl.uniform1f(at.uSel, v.sel ?? -1); gl.uniform1f(at.uFlash, v.flash || 0); gl.uniform2f(at.uLit, v.light ?? -0.7, 0); gl.uniform1f(at.uGround, v.ground || 0); gl.uniform3fv(at.uWear, v.wear || [0, 0, 0]);
     return at;
   }
   /** Draws at `w` by `h` pixels. `smooth` takes four samples a pixel, for when nothing is moving. */

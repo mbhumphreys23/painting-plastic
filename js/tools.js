@@ -25,11 +25,13 @@ export function tools() {
     ["At the desk", [
       ["roll", art("dice"), "Roll for it", "Can't choose what to paint? Let the die decide."],
       ["racks", art("rack"), "Rack map", "Find any pot without reading the lids."],
+      ["kit", art("brush"), "Supplies", "Brushes, primer and glue: what's wearing out."],
       ["scan", art("scan"), "Scan bottles", "Add paints by barcode, or check what's at home."],
       ["tools/values", art("value"), "Contrast check", "See your model the way the table sees it."],
     ]],
     ["Looking back", [
       ["record", art("medal"), "Service record", "Rank, ribbons, goals and painting days."],
+      ["games", art("swords"), "Battle log", "Games played, and how each army is doing."],
       ["journal", art("journal"), "Journal", "Your hobby diary. It mostly writes itself."],
       ["cabinet", art("cabinet"), "Display cabinet", "Everything you've finished, under the lights."],
       ["tools/stats", art("stats"), "My stats", "Time, models, and what your collection is made of."],
