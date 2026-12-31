@@ -1,7 +1,7 @@
 // Test models: paint a 3D miniature with your own paints before opening a pot.
 import * as St from "./store.js";
 import * as C from "./catalog.js";
-import { FIGURES, Stand } from "./forge-gl.js";
+import { FIGURES, PASSES, Stand } from "./forge-gl.js";
 import { rgb, hex, shade, ink } from "./color.js";
 import { finishOf } from "./match.js";
 import { choosePaint } from "./pickpaint.js";
@@ -37,15 +37,17 @@ export const testPaints = (t) => [...new Set(partsOf(t).flatMap(([k]) => ROLES.m
 
 // ---------- the stand ----------
 let live = null, small = null, no3d = "", raf = 0, spin = 0, flash = 0, still = 0, scale = 0.6, slow = 0, last = 0;
+const smooth = (v, w, h, n = PASSES) => { for (let i = 0; i < n; i++) small.draw(v, w, h, i); };
 const boot = () => { try { live ||= new Stand(Object.assign(document.createElement("canvas"), { className: "fgc" })); if (live.lost) { live = null; return boot(); } } catch (e) { no3d = e.message; } return live; };
-function paintNow(sharp) {
+function paintNow(sharp, pass = 0) {
   const t = test(), host = $("#fgStage"); if (!t || !host || !live || live.c.parentNode !== host) return;
   const r = host.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2) * (sharp ? 1 : scale); if (!r.width) return;
-  live.draw(view(t, { sel: partsOf(t).findIndex(([k]) => k === fg.part), flash }), Math.round(r.width * d), Math.round(r.height * d));
+  live.draw(view(t, { sel: partsOf(t).findIndex(([k]) => k === fg.part), flash }), Math.round(r.width * d), Math.round(r.height * d), pass);
+  if (sharp && pass < PASSES - 1) still = setTimeout(() => { if (!raf) paintNow(true, pass + 1); }, 30); // standing still, so take the time to smooth the edges
 }
 function frame(now) {
   raf = 0; if (!$("#fgStage") || !live) return;
-  if (last && now - last > 34) { if (++slow > 4 && scale > 0.35) { scale *= 0.8; slow = 0; } } last = now;
+  if (last && now - last > 34) { if (++slow > 4 && scale > 0.28) { scale *= 0.8; slow = 0; } } last = now;
   if (spin) { fg.yaw += spin; spin *= 0.94; if (Math.abs(spin) < 0.002) spin = 0; }
   if (flash) flash = Math.max(0, flash - 0.06);
   paintNow(false);
@@ -96,14 +98,14 @@ const kept = new Map(); let line = Promise.resolve();
 /** A small picture of a test model, made one at a time so the page stays quick. */
 export function picture(t, { yaw = 0.5, pitch = 0.1, w = 300, h = 360, zoom = 1 } = {}) {
   const key = `${t.id}|${t.updated}|${yaw}|${pitch}|${w}`; if (kept.has(key)) return kept.get(key);
-  const job = line.then(async () => { small ||= new Stand(document.createElement("canvas")); await small.ready(t.fig); small.draw(view(t, { yaw, pitch, zoom, sel: -1, flash: 0, light: -0.7 }), w, h); return await new Promise((ok) => small.c.toBlob((b) => ok(b ? URL.createObjectURL(b) : ""), "image/png")); }).catch(() => "");
+  const job = line.then(async () => { small ||= new Stand(document.createElement("canvas")); await small.ready(t.fig); smooth(view(t, { yaw, pitch, zoom, sel: -1, flash: 0, light: -0.7 }), w, h); return await new Promise((ok) => small.c.toBlob((b) => ok(b ? URL.createObjectURL(b) : ""), "image/png")); }).catch(() => "");
   line = job.catch(() => {}); for (const [k, j] of kept) if (k.startsWith(`${t.id}|`) && !k.startsWith(`${t.id}|${t.updated}|`)) { kept.delete(k); j.then((u) => setTimeout(() => u && URL.revokeObjectURL(u), 20000)); } // older looks of the same model
   kept.set(key, job); return job;
 }
 /** Every side of a test model, `n` pictures all the way round. */
 export async function turn(t, n, w, h, step) {
   small ||= new Stand(document.createElement("canvas")); await small.ready(t.fig); const out = [];
-  for (let i = 0; i < n; i++) { await line; small.draw(view(t, { yaw: 0.5 + i / n * 2 * Math.PI, pitch: 0.1, zoom: 1, sel: -1, flash: 0, light: -0.7 }), w, h); const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(small.c, 0, 0); out.push(c); step?.(i + 1); await new Promise((ok) => setTimeout(ok)); }
+  for (let i = 0; i < n; i++) { await line; smooth(view(t, { yaw: 0.5 + i / n * 2 * Math.PI, pitch: 0.1, zoom: 1, sel: -1, flash: 0, light: -0.7 }), w, h, 2); const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(small.c, 0, 0); out.push(c); step?.(i + 1); await new Promise((ok) => setTimeout(ok)); }
   return out;
 }
 export const holder = (t, cls = "") => `<img class="fgp ${cls}" data-fg="${t.id}" alt="">`;
@@ -123,7 +125,7 @@ export function demos() {
     const cols = { armour: a, helmet: a, skin: a, turret: a, skirt: b, wheels: b, shoulder: b, cloth: b, shield: b, cloak: b, trim: c, metal: "#9AA3A8", pipes: c, leather: "#6B4326", suit: "#2B2D30", weapon: "#33363A", tracks: c, fist: "#4A4E53", belly: b, wings: c, arms: a, horns: "#D8CBA6", claws: "#2B2D30", spines: "#2B2D30", crest: "#E9E2CF", teeth: "#E9DDB8", visor: "#58D3C4", base: "#6B5A44" };
     if (k === "brute") cols.armour = "#7A3B22";
     const metal = ["metal", "pipes", ...(k === "knight" ? ["armour", "helmet", "trim"] : k === "tank" ? [] : ["trim"])];
-    const key = "demo|" + k; if (!kept.has(key)) { const job = line.then(async () => { small ||= new Stand(document.createElement("canvas")); await small.ready(k); small.draw({ fig: k, yaw: 0.5, pitch: 0.1, colors: FIGURES[k].parts.map(([p]) => ({ b: cols[p], s: shade(cols[p], -0.5), h: shade(cols[p], 0.25), metal: metal.includes(p), glow: p === "visor", gloss: 0.2, soft: SOFT.has(p) })) }, 260, 312); return await new Promise((ok) => small.c.toBlob((x) => ok(x ? URL.createObjectURL(x) : ""), "image/png")); }).catch(() => ""); line = job; kept.set(key, job); }
+    const key = "demo|" + k; if (!kept.has(key)) { const job = line.then(async () => { small ||= new Stand(document.createElement("canvas")); await small.ready(k); smooth({ fig: k, yaw: 0.5, pitch: 0.1, colors: FIGURES[k].parts.map(([p]) => ({ b: cols[p], s: shade(cols[p], -0.5), h: shade(cols[p], 0.25), metal: metal.includes(p), glow: p === "visor", gloss: 0.2, soft: SOFT.has(p) })) }, 260, 312); return await new Promise((ok) => small.c.toBlob((x) => ok(x ? URL.createObjectURL(x) : ""), "image/png")); }).catch(() => ""); line = job; kept.set(key, job); }
     kept.get(key).then((u) => { if (u) i.src = u; });
   });
 }
