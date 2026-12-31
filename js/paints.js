@@ -48,7 +48,7 @@ function shame(t) {
 // What Home can show, in the order it starts in. Settings turns blocks on and off and moves them.
 export const BLOCKS = [["pile", "Pile of shame"], ["goals", "Goals and painting days"], ["challenge", "This week's challenge"], ["armies", "Armies"], ["ready", "Ready to paint"], ["low", "Running low"], ["scheme", "Try this scheme"], ["bench", "Palettes in progress"], ["newest", "Newest paints"]];
 export const homeOrder = () => (S().set.home || BLOCKS.map((b) => b[0])).filter((k) => BLOCKS.some((b) => b[0] === k));
-const QUICK = [["#/tests", "forge", "Test model"], ["#/roll", "dice", "Roll for it"], ["#/armies", "army", "Armies"], ["#/record", "medal", "Record"], ["#/games", "swords", "Battles"], ["#/journal", "journal", "Journal"], ["#/racks", "rack", "Rack map"], ["#/cabinet", "cabinet", "Cabinet"]];
+const QUICK = [["#/tests", "forge", "Test model"], ["#/session", "clock", "Plan a sitting"], ["#/roll", "dice", "Roll for it"], ["#/armies", "army", "Armies"], ["#/record", "medal", "Record"], ["#/games", "swords", "Battles"], ["#/journal", "journal", "Journal"], ["#/racks", "rack", "Rack map"], ["#/cabinet", "cabinet", "Cabinet"]];
 export function home() {
   const own = C.owned(), low = own.filter((p) => mine(p.id).low), wish = Object.values(S().paints).filter((p) => p.wish).length, t = tally(), b = onBench(), on = homeOrder(), now = new Date(), y = now.getMonth() === 0 && now.getDate() < 21 ? now.getFullYear() - 1 : now.getMonth() === 11 && now.getDate() > 14 ? now.getFullYear() : 0;
   const make = {

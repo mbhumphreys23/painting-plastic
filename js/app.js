@@ -34,6 +34,7 @@ import * as Gm from "./games.js";
 import * as Kt from "./kit.js";
 import * as Mo from "./mood.js";
 import * as Pr from "./print.js";
+import * as Se from "./session.js";
 import * as Nw from "./news.js";
 import * as Ey from "./eye.js";
 import * as Fi from "./find.js";
@@ -42,7 +43,7 @@ import { app, $, icon, fillPhotos, toast, openSheet, closeSheet, esc, plural } f
 
 const S = St.S, main = $("#main");
 const TABS = [["", "Home", "home"], ["paints", "Inventory", "shelf"], ["tools", "Tools", "tools"], ["palettes", "Palettes", "palettes"], ["catalog", "Catalog", "catalog"]];
-const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", boxes: "paints", box: "paints", "new-box": "paints", guides: "tools", guide: "tools", "new-guide": "tools", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools", schemes: "tools", scheme: "tools", scan: "paints", sets: "catalog", brands: "catalog", shop: "paints", book: "tools", r: "tools", tests: "tools", test: "tools", t: "tools", games: "tools", kit: "tools", eye: "tools", try: "tools", mood: "tools", lids: "tools", card: "palettes", bench: "palettes", armies: "paints", army: "paints", record: "tools", journal: "tools", year: "tools", racks: "tools", roll: "tools", cabinet: "tools", compare: "paints", values: "tools" };
+const OWNER = { "": "", settings: "", import: "", paints: "paints", paint: "paints", new: "paints", models: "paints", model: "paints", "new-model": "paints", boxes: "paints", box: "paints", "new-box": "paints", guides: "tools", guide: "tools", "new-guide": "tools", palettes: "palettes", palette: "palettes", catalog: "catalog", brand: "catalog", tools: "tools", schemes: "tools", scheme: "tools", scan: "paints", sets: "catalog", brands: "catalog", shop: "paints", book: "tools", r: "tools", tests: "tools", test: "tools", t: "tools", games: "tools", kit: "tools", eye: "tools", session: "tools", try: "tools", mood: "tools", lids: "tools", card: "palettes", bench: "palettes", armies: "paints", army: "paints", record: "tools", journal: "tools", year: "tools", racks: "tools", roll: "tools", cabinet: "tools", compare: "paints", values: "tools" };
 const route = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
 
 function screen([a, b]) {
@@ -63,6 +64,7 @@ function screen([a, b]) {
     case "games": return Gm.screen();
     case "kit": return Kt.screen();
     case "try": Nw.seen(); return Nw.screen();
+    case "session": return Se.screen();
     case "eye": return Ey.screen();
     case "mood": return Mo.screen();
     case "lids": return Pr.lids();
@@ -446,7 +448,7 @@ const act = {
   "sync-stop": () => { closeSheet(); Sy.disconnect(); render(); },
   "restore-go": async () => { closeSheet(); try { await St.restore(pending); prime(); refit(); toast("Backup restored"); } catch { toast("The backup couldn't be restored. Your current paints are unchanged."); } pending = null; },
 };
-Object.assign(act, Cp.act, Fg.act, Bn.act, Ar.act, Rc.act, Yr.act, Rk.act, Ro.act, Ga.act, Gm.act, Kt.act, Mo.act, Pr.act, Ey.act, Nw.act, {
+Object.assign(act, Cp.act, Fg.act, Bn.act, Ar.act, Rc.act, Yr.act, Rk.act, Ro.act, Ga.act, Gm.act, Kt.act, Mo.act, Pr.act, Ey.act, Nw.act, Se.act, {
   find: () => Fi.open(),
   "fi-do": ({ v }) => { closeSheet(); act[v]({}); },
   accent: () => Cp.choosePaint("Accent color", (p) => { if (p) S().set.accent = { id: p.id, h: p.h }; else delete S().set.accent; prime(); St.save(); }, { none: "Back to the setting's own color" }),

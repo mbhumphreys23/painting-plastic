@@ -129,3 +129,13 @@ test("things to try: opening a screen ticks it off once, every icon exists, and 
   for (const [k, i, , , to, re] of l) { assert.ok(!/undefined/.test(U.icon(i)) && /d="M/.test(U.icon(i)), `${k} icon ${i}`); if (to && k !== "bench") assert.match(to.slice(2), re); }
   assert.match(N.screen(new Date("2027-01-03T12:00")), /year\/2026/);
 });
+test("a planned sitting never runs over, fills drying time, and leaves finished steps out", async () => {
+  const Q = await import("../js/session.js"), S = await import("../js/store.js"), s = S.S(); s.models = {}; s.palettes = {};
+  const step = (role, done) => ({ id: role + done, p: "x", role, ...(done ? { done: true } : {}) });
+  s.palettes.p = { id: "p", name: "Red", status: "painting", photos: [], updated: 5, sections: [{ id: "a", name: "Armour", steps: [step("Base", true), step("Base"), step("Wash"), step("Layer"), step("Edge highlight")] }] };
+  s.models.a = { id: "a", name: "Captain", links: ["p"], n: { painting: 1 }, photos: [], updated: 4 }; s.models.b = { id: "b", name: "Squad", links: [], n: { boxed: 5 }, photos: [], updated: 3 };
+  const [p] = Q.projects(); assert.equal(Q.projects().length, 1); assert.equal(p.name, "Captain");
+  for (let m = 10; m <= 300; m += 5) { const l = Q.lay(m, p), e = l.at(-1); if (l.length) assert.ok(e.at + e.min <= m, `${m}: ${e.at + e.min}`); l.reduce((t, r) => (assert.equal(r.at, t), t + r.min), 0); }
+  const l = Q.lay(120, p); assert.equal(l.filter((r) => r.kind === "step").length, 4); const i = l.findIndex((r) => r.name.startsWith("Wash,")); assert.ok(l[i + 1].gap && /^Build one of Squad/.test(l[i + 1].name), JSON.stringify(l[i + 1]));
+  assert.deepEqual(Q.lay(60, null, []), []); s.palettes = {}; s.models = {};
+});
