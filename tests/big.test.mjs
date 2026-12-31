@@ -139,3 +139,7 @@ test("a planned sitting never runs over, fills drying time, and leaves finished 
   const l = Q.lay(120, p); assert.equal(l.filter((r) => r.kind === "step").length, 4); const i = l.findIndex((r) => r.name.startsWith("Wash,")); assert.ok(l[i + 1].gap && /^Build one of Squad/.test(l[i + 1].name), JSON.stringify(l[i + 1]));
   assert.deepEqual(Q.lay(60, null, []), []); s.palettes = {}; s.models = {};
 });
+test("a progress film shows every photo in order, ends on the last, and keeps the first and last when there are too many", async () => {
+  const { reel, thin } = await import("../js/film.js"); const seen = []; for (let t = 0; t < 8; t += 0.1) { const r = reel(4, t); assert.ok(r.mix >= 0 && r.mix <= 1); if (seen.at(-1) !== r.i) seen.push(r.i); }
+  assert.deepEqual(seen, [0, 1, 2, 3]); assert.deepEqual(reel(4, 99).mix, 0); const l = thin(Array.from({ length: 50 }, (_, i) => i)); assert.equal(l.length, 14); assert.equal(l[0], 0); assert.equal(l.at(-1), 49); assert.equal(new Set(l).size, 14);
+});
