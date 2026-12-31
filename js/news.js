@@ -18,7 +18,7 @@ export const TOUR = [
     ["eye", "sight", "Train your eye", "Name your own paints on sight.", "#/eye", /^eye/],
   ]],
   ["Keep score", [
-    ["army", "army", "Armies", "A badge for each one, its points, and a date to have it ready.", "#/armies", /^army|^armies/],
+    ["army", "army", "Armies", "A badge with your own emblem, its points, and a date to have it ready.", "#/armies", /^army|^armies/],
     ["record", "medal", "Service record", "A rank, ribbons, and every day you painted.", "#/record", /^record/],
     ["journal", "journal", "Journal", "Your sessions write themselves in. Add notes and photos.", "#/journal", /^journal/],
     ["games", "flag", "Battle log", "Who you played, and how it went.", "#/games", /^games/],

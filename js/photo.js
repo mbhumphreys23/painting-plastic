@@ -60,7 +60,7 @@ function heic(buf) {
 const size = (im) => [im.naturalWidth || im.width, im.naturalHeight || im.height];
 
 /** Any photo file as a canvas no longer than `max` on its longest side, the right way up. */
-export async function openPhoto(file, max = 1600) {
+export async function openPhoto(file, max = 1600, clear = false) { // `clear` keeps see-through parts instead of putting white behind them
   let head;
   try { head = new Uint8Array(await file.slice(0, 256).arrayBuffer()); } catch { throw new Error("Your phone didn't hand that photo over. If it's only in the cloud, download it first, then try again."); }
   const kind = sniff(head);
@@ -77,7 +77,7 @@ export async function openPhoto(file, max = 1600) {
   if (im instanceof ImageData) { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; c.getContext("2d").putImageData(im, 0, 0); im = c; }
   const [w, h] = size(im), k = Math.min(1, max / Math.max(w, h)), dw = Math.max(1, Math.round(w * k)), dh = Math.max(1, Math.round(h * k)), side = turn > 4;
   const c = document.createElement("canvas"); c.width = side ? dh : dw; c.height = side ? dw : dh;
-  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+  const x = c.getContext("2d"); if (!clear) { x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); }
   x.setTransform(...[[1, 0, 0, 1, 0, 0], [-1, 0, 0, 1, dw, 0], [-1, 0, 0, -1, dw, dh], [1, 0, 0, -1, 0, dh], [0, 1, 1, 0, 0, 0], [0, 1, -1, 0, dh, 0], [0, -1, -1, 0, dh, dw], [0, -1, 1, 0, 0, dw]][turn - 1]);
   x.drawImage(im, 0, 0, dw, dh); im.close?.();
   return c;
