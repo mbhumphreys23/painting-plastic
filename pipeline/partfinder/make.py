@@ -8,7 +8,7 @@ from gen import make
 def batch(j):
     X, Y, C = [], [], []
     for seed in range(j * 100, j * 100 + 100):
-        try: rgb, y, ids = make(seed + 200000)
+        try: rgb, y, ids = make(seed)
         except Exception as e: print(seed, repr(e), flush=True); continue
         c = np.zeros(ids.shape, np.uint16); k = 0; names, inv = np.unique(ids, return_inverse=True); inv = inv.reshape(ids.shape)
         for q, box in enumerate(find_objects(inv + 1)): # one number per unbroken piece of a part that can be seen
