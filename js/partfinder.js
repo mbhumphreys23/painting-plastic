@@ -49,3 +49,19 @@ export function look(e, t, cx, cy, size) {
   const [o, q] = run(e, 1, (f) => { prep(g, S, S, f); for (let y = 0, i = 0; y < S; y++) for (let x = 0; x < S; x++, i++) { const r = Math.hypot(x - S / 2 + 0.5, y - S / 2 + 0.5); f[2 * n + i] = d[i] * 2 - 1; f[3 * n + i] = Math.exp(-(r * r) / 16); f[4 * n + i] = r / 64 - 0.7; } }, S, S);
   return { x: cx, y: cy, size, p: Float32Array.from(o, (v) => 1 / (1 + Math.exp(-v))), sure: 1 / (1 + Math.exp(-q)) };
 }
+/** A few background workers that share the looks at a tap, so it's quick and the screen never freezes. Null where there are no workers. */
+export function team(view) {
+  const hands = []; let broken = false, fail = null; const gone = (e) => { broken = true; fail?.(e); }; // one may fail long before the first tap
+  try {
+    const n = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
+    for (let i = 0; i < n; i++) { const k = new Worker(new URL("look-worker.js", import.meta.url), { type: "module" }); k.onerror = gone; k.postMessage({ view: { w: view.w, h: view.h, tone: view.tone, edge: view.edge } }); hands.push(k); }
+  } catch { hands.forEach((k) => k.terminate()); return null; }
+  return {
+    /** Takes what `glances` in regions.js asks for. Rejects if a worker fails or takes far too long, so the caller can do the work itself. */
+    look: (asks) => new Promise((ok, no) => {
+      if (broken) return no(new Error("workers")); const out = []; let next = asks.length, left = next; const late = setTimeout(() => gone(new Error("too slow")), 12000); fail = (e) => { clearTimeout(late); no(e); };
+      for (const k of hands) { const go = () => { if (!next) return; const i = --next; k.onmessage = ({ data }) => { if (data.error) return gone(new Error(data.error)); out[i] = data.r; if (!--left) { clearTimeout(late); ok(out); } else go(); }; k.postMessage(asks[i]); }; go(); }
+    }),
+    stop: () => hands.forEach((k) => k.terminate()),
+  };
+}

@@ -3,8 +3,8 @@ import { S, uid, save, undoable, getPhoto, putPhoto, addPhoto, newPalette, schem
 import * as C from "./catalog.js";
 import { $, esc, icon, chip, finish, strip, head, empty, plural, row, openSheet, closeSheet, toast, fillPhotos } from "./ui.js";
 import { shot } from "./paints.js";
-import { findParts, maskOf, partAt, pieceAt, snug } from "./regions.js";
-import { finder, trace } from "./partfinder.js";
+import { findParts, glances, maskOf, partAt, pieceAt, snug } from "./regions.js";
+import { finder, team, trace } from "./partfinder.js";
 import { bounds, paintAll, readShape, setLight, soften, START } from "./shade.js";
 import { BRUSHES, brushOf, stroke as newStroke } from "./brush.js";
 
@@ -74,7 +74,7 @@ const pixels = async (blob, w, h) => {
 export async function mount(id) {
   if (!S().schemes[id]) return;
   if (ed?.id !== id) {
-    const me = ed = { id, masks: new Map(), view: { k: 1, x: 0, y: 0 }, area: "", edit: null, ready: false };
+    ed?.team?.stop(); const me = ed = { id, masks: new Map(), view: { k: 1, x: 0, y: 0 }, area: "", edit: null, ready: false };
     const blob = await getPhoto(S().schemes[id].photo).catch(() => null);
     let im = null; if (blob) im = await pixels(blob).catch(() => null);
     if (ed !== me) return;
@@ -83,7 +83,7 @@ export async function mount(id) {
     Object.assign(me, { w, h, find, px: im.data, parts: got.parts, shape: got.shape, out: new ImageData(w, h) });
     me.canvas = Object.assign(document.createElement("canvas"), { width: w, height: h }); me.over = Object.assign(document.createElement("canvas"), { width: w, height: h, className: "over" });
     me.wrap = document.createElement("div"); me.wrap.className = "sheetpic"; me.wrap.append(me.canvas, me.over);
-    relight(); me.ready = true;
+    me.team = find && me.parts.view ? team(me.parts.view) : null; relight(); me.ready = true;
   }
   if (!ed.ready) return;
   const st = $("#stage"); if (!st) return;
@@ -120,7 +120,7 @@ export async function leave() {
   if (!ed?.ready) { ed = null; return; }
   if (ed.edit) await finishEdit();
   await keepHand();
-  const me = ed, s = sch(); ed = null;
+  const me = ed, s = sch(); ed = null; me.team?.stop();
   if (!me.dirty || !s) return;
   const c = document.createElement("canvas"), k = 520 / Math.max(me.w, me.h); c.width = Math.round(me.w * k); c.height = Math.round(me.h * k);
   c.getContext("2d").drawImage(me.canvas, 0, 0, c.width, c.height);
@@ -237,7 +237,8 @@ export function editArea() {
   hush(); ed.edit = { id: ed.area, m: k ? k.m.slice() : new Uint8Array(ed.w * ed.h), past: [], tool: "tap", minus: false, size: ed.brush || 28, tap: null }; panel(); outline();
 }
 export async function finishEdit() {
-  const e = ed?.edit; if (!e) return; const a = areaOf(e.id); ed.edit = null; if (!a) return;
+  const e = ed?.edit; if (!e) return; if (e.busy) { await e.wait; if (ed?.edit !== e) return; } // a tap is still being worked out
+  const a = areaOf(e.id); ed.edit = null; if (!a) return;
   if (!e.m.some(Boolean)) {
     if (e.fresh || !ed.masks.get(a.id)?.n) { const s = sch(); s.areas = s.areas.filter((x) => x.id !== a.id); s.coats = s.coats.filter((c) => c.area !== a.id); ed.masks.delete(a.id); ed.area = ""; touch(); }
     else toast("An area can't be empty, so it was left as it was. Delete it from its page instead.");
@@ -252,7 +253,14 @@ const remember = () => { const e = ed.edit; e.past.push(e.m.slice()); if (e.past
 function mark(over) { const e = ed.edit, v = e.minus ? 0 : 255; for (let i = 0; i < over.length; i++) if (over[i]) e.m[i] = v; }
 function pickPart(p) {
   if (ed.parts.subject && !ed.parts.subject[p.py * ed.w + p.px]) return toast("That looks like the background. If it's part of the model, use Brush or Outline.");
-  const e = ed.edit, { levels, at } = partAt(ed.parts, p.px, p.py, ed.view.k, ed.find); if (!levels.length) return;
+  const e = ed.edit, me = ed; e.busy = (e.busy || 0) + 1; e.wait = (e.wait || Promise.resolve()).then(() => take(me, e, p)).catch((x) => console.error(x)).finally(() => { e.busy--; }); // one tap at a time, in order
+}
+async function take(me, e, p) {
+  if (ed !== me || me.edit !== e) return;
+  const dot = document.createElement("i"); dot.className = "seek"; dot.style.left = `${(p.px + 0.5) / me.w * 100}%`; dot.style.top = `${(p.py + 0.5) / me.h * 100}%`; dot.style.setProperty("--k", 1 / me.view.k); me.wrap.append(dot);
+  let looks = null; if (me.team) looks = await me.team.look(glances(me.parts, p.px, p.py)).catch(() => { me.team?.stop(); me.team = null; return null; });
+  dot.remove(); if (ed !== me || me.edit !== e) return;
+  const { levels, at } = partAt(me.parts, p.px, p.py, me.view.k, me.find, looks); if (!levels.length) return;
   remember(); e.tap = { from: e.m.slice(), levels, at }; showLevel();
 }
 function showLevel() { const e = ed.edit, t = e.tap; e.m = t.from.slice(); mark(maskOf(ed.parts, t.levels[t.at])); changed(); }

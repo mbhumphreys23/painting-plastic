@@ -226,7 +226,7 @@ ol.steps{padding-left:1.3em;margin:14px 0 18px;list-style:decimal}ol.steps li{ma
 /* scheme tester: the photo stays put while the paints scroll beneath or beside it */
 .stage{position:relative;overflow:hidden;background:var(--panel);touch-action:none;user-select:none;-webkit-user-select:none;width:100%;aspect-ratio:var(--ar,1);max-height:46dvh;min-height:180px;cursor:crosshair}
 .stage .loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
-.sheetpic{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}.sheetpic canvas{position:absolute;inset:0;width:100%;height:100%}.sheetpic .over{pointer-events:none}
+.sheetpic{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}.sheetpic canvas{position:absolute;inset:0;width:100%;height:100%}.sheetpic .over{pointer-events:none}.seek{position:absolute;width:34px;height:34px;margin:-17px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px #000,inset 0 0 0 1.5px #000;scale:var(--k,1);pointer-events:none;animation:seek .7s ease-in-out infinite alternate}@keyframes seek{to{opacity:.35;transform:scale(.6)}}@media (prefers-reduced-motion:reduce){.seek{animation:none}}
 .zoom{position:absolute;right:8px;bottom:8px;display:grid;gap:6px}.zoom .ib{background:var(--raise);box-shadow:inset 0 0 0 1px var(--line)}
 .bench2{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}.stagebox{position:sticky;top:0;z-index:3;background:var(--ground);margin:0 -18px;padding:8px 18px}.tools4+.seg,.tools4+.tip{margin-top:12px}
 #scBefore{touch-action:none;user-select:none;-webkit-user-select:none}#scBefore[aria-pressed=true]{background:var(--ink);color:var(--ground)}

@@ -239,10 +239,12 @@ function snap(t, r) {
   const list = []; for (const [l, q] of sum) { const v = t.leaf[l]; if (q > t.size[v] * 0.5) list.push(v); }
   const kept = list.length ? joined(t, list, t.leaf[lab[r.y * w + r.x]]) : list; kept.size = kept.reduce((n, v) => n + t.size[v], 0); kept.whole = true; return kept; // no stray bits elsewhere
 }
-/** The part under a point, as sizes from small to large, and which one to start with. `find` is the networks, if the device can run them. */
-export function partAt(t, x, y, zoom = 1, find = null) {
+/** The squares to look at around a tap, from small to large. */
+export const glances = (t, x, y) => GLANCES.map((k) => ({ x, y, size: Math.max(24, k * Math.max(t.w, t.h)) }));
+/** The part under a point, as sizes from small to large, and which one to start with. `find` is the networks, if the device can run them. `looks` is what they saw, if that's been worked out already. */
+export function partAt(t, x, y, zoom = 1, find = null, looks = null) {
   const plain = byLines(t, x, y, zoom); if (!find || !t.view || (t.subject && !t.subject[y * t.w + x])) return plain;
-  const seen = rate(t, GLANCES.map((k) => look(find, t.view, x, y, Math.max(24, k * Math.max(t.w, t.h))))), first = seen[0].score ? seen[0].cut : []; if (!first.length) return plain;
+  const seen = rate(t, looks || glances(t, x, y).map((g) => look(find, t.view, x, y, g.size))), first = seen[0].score ? seen[0].cut : []; if (!first.length) return plain;
   const levels = [first], sizeOf = (v) => (Array.isArray(v) ? v.reduce((n, u) => n + t.size[u], 0) : t.size[v]);
   for (const r of seen.slice(1)) if (r.score > seen[0].score * 0.6) { const s = r.cut; if (s.length && levels.every((o) => s.size < o.size * 0.8 || s.size > o.size * 1.25)) levels.push(s); }
   levels.sort((a, b) => a.size - b.size); for (const v of plain.levels) if (sizeOf(v) > sizeOf(levels.at(-1)) * 1.25) levels.push(v);
