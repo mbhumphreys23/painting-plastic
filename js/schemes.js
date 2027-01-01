@@ -297,7 +297,7 @@ function sizes(me, seen, first, p) {
 /** One size as a mask of the whole photo. */
 function full(me, l) { const c = piece(l); if (!c) return maskOf(me.parts, l.v ?? l); const out = new Uint8Array(me.w * me.h); for (let y = 0; y < c.h; y++) out.set(c.m.subarray(y * c.w, (y + 1) * c.w), (y + c.y0) * me.w + c.x0); return out; }
 /** The bit of the photo a size covers. Null for sizes made of the photo's own pieces. */
-const piece = (l) => (l.m ? l : l.p ? (l.cut ||= cut(l)) : null);
+const piece = (l) => (l.m ? l : l.p ? (l.mask ||= cut(l)) : null);
 function showLevel() { const e = ed.edit, t = e.tap; e.m = t.from.slice(); mark(full(ed, t.levels[t.at])); changed(); }
 export function step(by) { const t = ed.edit?.tap; if (!t || t.at + by < 0 || t.at + by >= t.levels.length) return; t.at += by; showLevel(); }
 

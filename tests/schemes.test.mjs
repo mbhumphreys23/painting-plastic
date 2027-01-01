@@ -126,6 +126,7 @@ test("the selection network finds the thing under a tap or in a box, and two wor
   const slab = [[340, 80]], ball = [[55, 24], [165, 136]], tap = Seg.ask(net, at[0], slab), box = Seg.ranked(at.flatMap((v) => Seg.ask(net, v, ball, true)), ball);
   assert.ok(Math.max(...tap.map((a) => over(Seg.cut(a), 2))) > 0.9, "a tap offers the slab"); assert.ok(over(Seg.cut(box[0]), 1) > 0.9, "a box picks the ball"); assert.ok(box.every((a, i) => !i || a.score <= box[i - 1].score));
   const [x, y] = [box.find((a) => a.whole), box.find((a) => !a.whole)]; assert.ok(Seg.alike(x, y) > 0.8, "both views agree on it");
+  assert.ok([...tap, ...box].every((c) => !("mask" in c)), "the app keeps the cut-out mask of an answer under that name");
   const n = list[0].tw * list[0].th, half = n / 2, nets = [net, await Seg.open(buf)], wait = [], spans = [[0, half], [half, n]], swap = (me) => { let turn = 0; return async (rows) => { const r = turn++, desk = (wait[r] ||= {}); desk[me] = rows; while (!desk[1 - me]) await null; return [[spans[1 - me][0], desk[1 - me]]]; }; };
   const both = await Promise.all(nets.map((q, i) => Seg.read(q, list[0], ...spans[i], swap(i)))); for (const f of both) { let far = 0; for (let i = 0; i < f.length; i++) far = Math.max(far, Math.abs(f[i] - whole[i])); assert.ok(far < 1e-3, `off by ${far}`); }
 });
