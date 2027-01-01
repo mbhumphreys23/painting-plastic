@@ -46,5 +46,11 @@ __attribute__((export_name("run"))) float run(const float *wt, const float *in, 
   float q = 0; const float *deep = x[3]; const int dn = w * h; float mean[256]; if (head) for (int o = 0; o < c[3]; o++) { float s = 0; for (int i = 0; i < dn; i++) s += deep[(long)o * dn + i]; mean[o] = s / dn; }
   for (; k--;) { up(x[k + 1], x[k], w, h, c[k + 1], c[k]); w *= 2; h *= 2; tmp = get(c[k] * w * h); for (; *d; d++) sep(x[k], tmp, w, h, c[k], *d); d++; top = tmp; }
   t = get(co * 4 * w * h); full(x[0], t, w, h, c[0], co * 4, 0); for (int o = 0; o < co; o++) for (int y = 0; y < h; y++) for (int i = 0; i < w; i++) for (int j = 0; j < 4; j++) out[((long)o * h * 2 + y * 2 + (j >> 1)) * w * 2 + i * 2 + (j & 1)] = t[((long)(o * 4 + j) * h + y) * w + i];
-  if (head) { for (int o = 0; o < c[3]; o++) q += mean[o] * W[o]; q += W[c[3]]; } top = keep; return q;
+  if (head) { // how good is the mask just drawn: the widest view, what lies inside and outside the mask, and how crisp it is
+    const int n = w * h, a = c[0]; float *s = get(n), f[640], *g = f + c[3], in = 0, soft = 0, rim = 0; for (int o = 0; o < c[3]; o++) f[o] = mean[o];
+    for (int i = 0; i < n; i++) { float m = 0; for (int j = 0; j < 4; j++) { float v = t[(long)j * n + i] * .25f + .5f; v = v < 0 ? 0 : v > 1 ? 1 : v; m += v; soft += v * (1 - v); } s[i] = m * .25f; in += s[i]; const int x = i % w, y = i / w; if (!x || !y || x == w - 1 || y == h - 1) rim += s[i]; }
+    for (int o = 0; o < a; o++) { const float *p = x[0] + (long)o * n; float u = 0, v = 0; for (int i = 0; i < n; i++) { u += p[i] * s[i]; v += p[i]; } g[o] = u / (in + 1); g[a + o] = (v - u) / (n - in + 1); }
+    g[2 * a] = in / n; g[2 * a + 1] = soft / n; g[2 * a + 2] = rim / (2 * w + 2 * h - 4); const int nf = c[3] + 2 * a + 3, hid = c[0]; const float *b = W + hid * nf, *e = b + hid; q = e[hid];
+    for (int o = 0; o < hid; o++) { float u = b[o]; for (int i = 0; i < nf; i++) u += W[o * nf + i] * f[i]; if (u > 0) q += u * e[o]; } }
+  top = keep; return q;
 }

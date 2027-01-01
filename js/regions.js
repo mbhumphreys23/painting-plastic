@@ -220,12 +220,16 @@ export function pieceAt(t, x, y) {
   while (t.up[v] >= 0 && t.size[t.up[v]] < most && (t.size[v] < most * 0.04 || t.cost[t.up[v]] < 0.35)) v = t.up[v];
   return v;
 }
-const GLANCES = [0.032, 0.045, 0.064, 0.09, 0.128, 0.18, 0.256, 0.36, 0.48, 0.68]; // how much of the photo to look at around a tap, from a small part to most of the model
-/** How good an answer looks: sure of itself, with a crisp outline, and not running out of the square it was given. */
-function rate(r) {
-  const p = r.p, S = PANE; let on = 0, hi = 0, lo = 0, rim = 0; for (let i = 0; i < p.length; i++) { if (p[i] > 0.4) lo++; if (p[i] > 0.5) on++; if (p[i] > 0.6) hi++; }
-  for (let i = 0; i < S; i++) rim += (p[i] > 0.5) + (p[(S - 1) * S + i] > 0.5) + (p[i * S] > 0.5) + (p[i * S + S - 1] > 0.5);
-  r.score = on < 250 ? 0 : Math.sqrt(r.sure) * ((hi + 1) / (lo + 1)) ** 1.5 * Math.max(0, 1 - rim / (2 * S)) * (on / (S * S)) ** -0.1; return r;
+const GLANCES = [0.032, 0.05, 0.078, 0.12, 0.19, 0.29, 0.45, 0.68]; // how much of the photo to look at around a tap, from a small part to most of the model
+/** How good each look's answer seems: a crisp outline, not running out of the square it was given, and close to what the look one size up or down found. */
+function rate(t, seen) {
+  const S = PANE; for (const r of seen) r.cut = snap(t, r);
+  const same = (a, b) => { if (!b || !a.cut.length || !b.cut.length) return 0; const has = new Set(a.cut); let both = 0; for (const v of b.cut) if (has.has(v)) both += t.size[v]; return both / (a.cut.size + b.cut.size - both); };
+  seen.forEach((r, k) => {
+    const p = r.p; let on = 0, hi = 0, lo = 0, rim = 0; for (let i = 0; i < p.length; i++) { if (p[i] > 0.4) lo++; if (p[i] > 0.5) on++; if (p[i] > 0.6) hi++; }
+    for (let i = 0; i < S; i++) rim += (p[i] > 0.5) + (p[(S - 1) * S + i] > 0.5) + (p[i * S] > 0.5) + (p[i * S + S - 1] > 0.5);
+    r.score = on < 250 ? 0 : ((hi + 1) / (lo + 1)) * Math.max(0, 1 - rim / (2 * S)) * (0.05 + Math.max(same(r, seen[k - 1]), same(r, seen[k + 1]))) ** 0.25;
+  }); return [...seen].sort((a, b) => b.score - a.score);
 }
 /** The pieces an answer covers more than half of, so its outline follows the borders in the photo to the pixel. */
 function snap(t, r) {
@@ -238,9 +242,9 @@ function snap(t, r) {
 /** The part under a point, as sizes from small to large, and which one to start with. `find` is the networks, if the device can run them. */
 export function partAt(t, x, y, zoom = 1, find = null) {
   const plain = byLines(t, x, y, zoom); if (!find || !t.view || (t.subject && !t.subject[y * t.w + x])) return plain;
-  const seen = GLANCES.map((k) => rate(look(find, t.view, x, y, Math.max(24, k * Math.max(t.w, t.h))))).sort((a, b) => b.score - a.score), first = seen[0].score ? snap(t, seen[0]) : []; if (!first.length) return plain;
+  const seen = rate(t, GLANCES.map((k) => look(find, t.view, x, y, Math.max(24, k * Math.max(t.w, t.h))))), first = seen[0].score ? seen[0].cut : []; if (!first.length) return plain;
   const levels = [first], sizeOf = (v) => (Array.isArray(v) ? v.reduce((n, u) => n + t.size[u], 0) : t.size[v]);
-  for (const r of seen.slice(1)) if (r.score > seen[0].score * 0.6) { const s = snap(t, r); if (s.length && levels.every((o) => s.size < o.size * 0.8 || s.size > o.size * 1.25)) levels.push(s); }
+  for (const r of seen.slice(1)) if (r.score > seen[0].score * 0.6) { const s = r.cut; if (s.length && levels.every((o) => s.size < o.size * 0.8 || s.size > o.size * 1.25)) levels.push(s); }
   levels.sort((a, b) => a.size - b.size); for (const v of plain.levels) if (sizeOf(v) > sizeOf(levels.at(-1)) * 1.25) levels.push(v);
   return { levels, at: levels.indexOf(first) };
 }

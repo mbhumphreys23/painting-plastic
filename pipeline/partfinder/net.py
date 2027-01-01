@@ -12,5 +12,5 @@ class Net(nn.Module):
         a=s.e1(F.relu(s.stem(F.pixel_unshuffle(x,2))));b=s.e2(s.d1(a));c=s.e3(s.d2(b));d=s.e4(s.d3(c))
         c=s.f3(c+up(s.u3(d)));b=s.f2(b+up(s.u2(c)));a=s.f1(a+up(s.u1(b)));return F.pixel_shuffle(s.out(a),2)
 def prep(g): # g: B,1,H,W in 0..1 -> plain and evened-out brightness
-    k=33;m=F.avg_pool2d(F.pad(g,(16,)*4,mode='reflect'),k,1);v=F.avg_pool2d(F.pad((g*g),(16,)*4,mode='reflect'),k,1)-m*m
+    box=lambda a:F.avg_pool2d(F.avg_pool2d(F.pad(a,(16,)*4,mode='reflect'),(33,1),1),(1,33),1);m=box(g);v=box(g*g)-m*m
     return torch.cat([g*2-1,(g-m)/(v.clamp_min(0).sqrt()+.03)*.7],1)
