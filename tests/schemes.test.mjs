@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { film, glaze, linearOf } from "../js/pigment.js";
 import { findParts, maskOf, partAt } from "../js/regions.js";
 import { trace, wake } from "../js/partfinder.js";
+import * as Seg from "../js/segment.js";
 import { readFileSync } from "node:fs";
 import { blur, bounds, paintAll, readShape, setLight, soften } from "../js/shade.js";
 import { BRUSHES, stroke } from "../js/brush.js";
@@ -114,4 +115,17 @@ test("the networks run, trace where parts meet, and a tap picks one ball to its 
     assert.ok(both / any > (k === 2 ? 0.75 : 0.88), `ball ${k}: ${(both / any).toFixed(2)}`);
   }
   assert.ok(partAt(t, 100, 90).levels.length, "still works on a device that can't run them");
+});
+
+test("the selection network finds the thing under a tap or in a box, and two workers get the same answer as one", async () => {
+  const file = readFileSync(new URL("../vendor/efficientsam/segment-1.bin", import.meta.url)), buf = file.buffer.slice(file.byteOffset, file.byteOffset + file.length), w = 480, h = 160, px = new Uint8ClampedArray(w * h * 4), truth = new Uint8Array(w * h);
+  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) { const ball = Math.hypot(x - 110, y - 80) < 52, slab = x > 275 && x < 410 && y > 38 && y < 125, v = ball ? 200 - Math.hypot(x - 110, y - 80) * 1.6 : slab ? 120 + (y - 38) * 0.9 : 24; truth[i] = ball ? 1 : slab ? 2 : 0; px.set([v, v, v, 255], i * 4); }
+  const net = await Seg.open(buf), list = Seg.views(px, w, h), whole = await Seg.read(net, list[0]); assert.ok(list.length > 1 && list[0].whole);
+  const near = Seg.closest(list, [110, 80]); assert.ok(near > 0, "a closer view shows the ball"); const at = [Seg.hold(net, whole, list[0]), Seg.hold(net, await Seg.read(net, list[near]), list[near])];
+  const over = (c, k) => { let a = 0, b = 0; for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) { const on = x >= c.x0 && y >= c.y0 && x < c.x0 + c.w && y < c.y0 + c.h && c.m[(y - c.y0) * c.w + x - c.x0]; if (on && truth[i] === k) a++; if (on || truth[i] === k) b++; } return a / b; };
+  const slab = [[340, 80]], ball = [[55, 24], [165, 136]], tap = Seg.ask(net, at[0], slab), box = Seg.ranked(at.flatMap((v) => Seg.ask(net, v, ball, true)), ball);
+  assert.ok(Math.max(...tap.map((a) => over(Seg.cut(a), 2))) > 0.9, "a tap offers the slab"); assert.ok(over(Seg.cut(box[0]), 1) > 0.9, "a box picks the ball"); assert.ok(box.every((a, i) => !i || a.score <= box[i - 1].score));
+  const [x, y] = [box.find((a) => a.whole), box.find((a) => !a.whole)]; assert.ok(Seg.alike(x, y) > 0.8, "both views agree on it");
+  const n = list[0].tw * list[0].th, half = n / 2, nets = [net, await Seg.open(buf)], wait = [], spans = [[0, half], [half, n]], swap = (me) => { let turn = 0; return async (rows) => { const r = turn++, desk = (wait[r] ||= {}); desk[me] = rows; while (!desk[1 - me]) await null; return [[spans[1 - me][0], desk[1 - me]]]; }; };
+  const both = await Promise.all(nets.map((q, i) => Seg.read(q, list[0], ...spans[i], swap(i)))); for (const f of both) { let far = 0; for (let i = 0; i < f.length; i++) far = Math.max(far, Math.abs(f[i] - whole[i])); assert.ok(far < 1e-3, `off by ${far}`); }
 });

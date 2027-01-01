@@ -432,7 +432,7 @@ const act = {
   "sc-own": ({ v }, e, b) => { Sc.pick.own = !!v; b.parentNode.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); redo("#scl", Sc.paintList()); },
   "sc-load": ({ id }) => Sc.load(id), "sc-putdown": () => Sc.putDown(), "sc-hold": ({ v }) => { closeSheet(); Sc.holdCov(v); }, "sc-again": () => Sc.again(),
   "sc-area": ({ id }) => Sc.select(id), "sc-start": () => Sc.startArea(), "sc-whole": () => { Sc.startArea("Whole model"); Sc.whole(); }, "sc-edit": () => Sc.editArea(), "sc-drop": () => Sc.dropArea(),
-  "sc-tool": ({ v }) => Sc.tool(v), "sc-side": ({ v }) => Sc.side(v), "sc-step": ({ v }) => Sc.step(+v), "sc-back": () => Sc.undoEdit(), "sc-all": () => Sc.whole(), "sc-done": () => Sc.finishEdit(), "sc-zoom": ({ v }) => Sc.zoom(+v),
+  "sc-tool": ({ v }) => Sc.tool(v), "sc-side": ({ v }) => Sc.side(v), "sc-drag": ({ v }) => Sc.setDrag(v), "sc-every": () => Sc.showAll(), "sc-step": ({ v }) => Sc.step(+v), "sc-back": () => Sc.undoEdit(), "sc-all": () => Sc.whole(), "sc-done": () => Sc.finishEdit(), "sc-zoom": ({ v }) => Sc.zoom(+v),
   "sc-cov": ({ id, v }) => { closeSheet(); Sc.coatCov(id, v); }, "sc-hide": ({ id }) => Sc.coatHide(id), "sc-x": ({ id }) => Sc.coatDrop(id), "sc-up": ({ id }) => Sc.coatDown(id),
   "sc-share": async () => { const s = Sc.current(); if (s) await hand(await Sc.picture(), `${(s.name || "color-scheme").replace(/[^\w-]+/g, "-").toLowerCase()}.jpg`, s.name); },
   "sc-palette": async () => { const p = await Sc.toPalette(); go(`#/palette/${p.id}`); toast("Palette made from this scheme"); },

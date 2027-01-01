@@ -5,6 +5,7 @@ import { $, esc, icon, chip, finish, strip, head, empty, plural, row, openSheet,
 import { shot } from "./paints.js";
 import { findParts, glances, maskOf, partAt, pieceAt, snug } from "./regions.js";
 import { finder, team, trace } from "./partfinder.js";
+import { cut, opened } from "./segment.js";
 import { bounds, paintAll, readShape, setLight, soften, START } from "./shade.js";
 import { BRUSHES, brushOf, stroke as newStroke } from "./brush.js";
 
@@ -28,7 +29,7 @@ const DIRS = [["top", "Top"], ["bottom", "Bottom"], ["left", "Left"], ["right", 
 const COV = Object.fromEntries(COVS.map((c) => [c[0], c]));
 export const covFor = (p) => ({ wash: "wash", contrast: "contrast", ink: "contrast", layer: "layer", dry: "dry", technical: "edge" })[p.t] || "base";
 const ROLE = { base: "Base", layer: "Layer", edge: "Edge highlight", wash: "Wash", contrast: "Contrast", glaze: "Glaze", blend: "Layer", dry: "Drybrush", stipple: "Layer", chips: "Weathering", streaks: "Weathering", spatter: "Weathering" };
-const TOOLS = [["tap", "Tap", "drop", "Tap a part and the app finds its edges."], ["fill", "Fill", "paints", "Drag across a part. Each piece you touch fills to its own edges."], ["brush", "Brush", "edit", "Paint the area by hand."], ["line", "Outline", "lasso", "Draw around a part. It closes itself when you let go."]];
+const TOOLS = [["tap", "Object", "object", "Tap a part, or hold to see what you'll get and slide to another. Drag around a part to pick what's inside."], ["fill", "Fill", "paints", "Drag across a part. Each piece you touch fills to its own edges."], ["brush", "Brush", "edit", "Paint the area by hand."], ["line", "Outline", "lasso", "Draw around a part. It closes itself when you let go."]];
 
 // ---------- the list of schemes ----------
 export function gallery() {
@@ -74,7 +75,7 @@ const pixels = async (blob, w, h) => {
 export async function mount(id) {
   if (!S().schemes[id]) return;
   if (ed?.id !== id) {
-    ed?.team?.stop(); const me = ed = { id, masks: new Map(), view: { k: 1, x: 0, y: 0 }, area: "", edit: null, ready: false };
+    ed?.team?.stop(); ed?.eye?.stop(); const me = ed = { id, masks: new Map(), view: { k: 1, x: 0, y: 0 }, area: "", edit: null, ready: false };
     const blob = await getPhoto(S().schemes[id].photo).catch(() => null);
     let im = null; if (blob) im = await pixels(blob).catch(() => null);
     if (ed !== me) return;
@@ -83,7 +84,8 @@ export async function mount(id) {
     Object.assign(me, { w, h, find, px: im.data, parts: got.parts, shape: got.shape, out: new ImageData(w, h) });
     me.canvas = Object.assign(document.createElement("canvas"), { width: w, height: h }); me.over = Object.assign(document.createElement("canvas"), { width: w, height: h, className: "over" });
     me.wrap = document.createElement("div"); me.wrap.className = "sheetpic"; me.wrap.append(me.canvas, me.over);
-    me.team = find && me.parts.view ? team(me.parts.view) : null; relight(); me.ready = true;
+    me.glow = Object.assign(document.createElement("canvas"), { width: w, height: h, className: "over glow" }); me.wrap.insertBefore(me.glow, me.over);
+    me.team = find && me.parts.view ? team(me.parts.view) : null; me.eye = opened(im.data, w, h, me.parts.view?.edge); me.eye.up.then((ok) => { me.sees = ok; if (ok) { me.team?.stop(); me.team = null; } if (ed === me) panel(); }); relight(); me.ready = true;
   }
   if (!ed.ready) return;
   const st = $("#stage"); if (!st) return;
@@ -120,7 +122,7 @@ export async function leave() {
   if (!ed?.ready) { ed = null; return; }
   if (ed.edit) await finishEdit();
   await keepHand();
-  const me = ed, s = sch(); ed = null; me.team?.stop();
+  const me = ed, s = sch(); ed = null; me.team?.stop(); me.eye?.stop();
   if (!me.dirty || !s) return;
   const c = document.createElement("canvas"), k = 520 / Math.max(me.w, me.h); c.width = Math.round(me.w * k); c.height = Math.round(me.h * k);
   c.getContext("2d").drawImage(me.canvas, 0, 0, c.width, c.height);
@@ -177,47 +179,55 @@ function look() {
 }
 function zoomAt(f, cx, cy) { const v = ed.view, k = Math.min(10, Math.max(1, v.k * f)), r = k / v.k; v.x = cx - (cx - v.x) * r; v.y = cy - (cy - v.y) * r; v.k = k; look(); if (ed.edit) outline(); }
 function hands(st) {
-  const down = new Map(); let mode = "", start = null, last = null, pinch = null;
+  const down = new Map(); let mode = "", start = null, last = null, pinch = null, still = 0;
+  const calm = () => { clearTimeout(still); still = 0; };
   const spot = (e) => { const b = st.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, v = ed.view; return { x, y, px: Math.floor((x - v.x) / v.k / ed.fw * ed.w), py: Math.floor((y - v.y) / v.k / ed.fh * ed.h), press: e.pointerType === "pen" && e.pressure ? 0.35 + 0.9 * e.pressure : 1 }; };
   const two = () => { const [a, b] = [...down.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
   st.onpointerdown = (e) => {
     if (e.target.closest(".zoom") || !ed?.ready) return;
     e.preventDefault(); st.setPointerCapture(e.pointerId); const p = spot(e); down.set(e.pointerId, p);
-    if (down.size === 2) { if (mode === "draw") cancelStroke(); else if (mode === "paint") cancelPaint(); mode = "pinch"; pinch = two(); return; }
+    if (down.size === 2) { calm(); unpeek(); if (mode === "draw") cancelStroke(); else if (mode === "paint") cancelPaint(); else if (mode === "round") { ed.path = null; outline(); } mode = "pinch"; pinch = two(); return; }
     if (down.size > 2) return;
     start = last = p;
     if (ed.hand && !e.button) { mode = beginPaint(p) ? "paint" : "pan"; return; }
-    if (ed.edit && ed.edit.tool !== "tap" && !e.button) { mode = "draw"; beginStroke(p); } else mode = e.button ? "pan" : "tap";
+    if (ed.edit && ed.edit.tool !== "tap" && !e.button) { mode = "draw"; beginStroke(p); return; }
+    mode = e.button ? "pan" : "tap"; if (mode === "tap") { peek(p); still = setTimeout(() => { if (mode === "tap") { mode = "peek"; navigator.vibrate?.(8); } }, 280); } // held still: now it can slide from part to part
   };
   st.onpointermove = (e) => {
     if (ed?.hand && e.pointerType === "mouse") { const b = st.getBoundingClientRect(); ring(e.clientX - b.left, e.clientY - b.top); }
+    if (!down.size && e.pointerType === "mouse" && ed?.ready && !ed.hand && (!ed.edit || ed.edit.tool === "tap")) return e.target.closest(".zoom") ? unpeek() : peek(spot(e));
     if (!down.has(e.pointerId) || !ed?.ready) return; const p = spot(e); down.set(e.pointerId, p);
     if (mode === "pinch") { if (down.size < 2) return; const n = two(); ed.view.x += n.x - pinch.x; ed.view.y += n.y - pinch.y; zoomAt(n.d / pinch.d, n.x, n.y); pinch = n; return; }
     if (mode === "draw") { for (const c of e.getCoalescedEvents?.() || [e]) stroke(spot(c)); return; }
     if (mode === "paint") { for (const c of e.getCoalescedEvents?.() || [e]) movePaint(spot(c)); return; }
-    if (mode === "tap" && Math.hypot(p.x - start.x, p.y - start.y) > 9) mode = "pan";
+    if (mode === "tap" && Math.hypot(p.x - start.x, p.y - start.y) > 9) { calm(); unpeek(); mode = ed.edit ? "round" : "pan"; if (ed.edit) ed.path = [[start.px, start.py]]; }
+    if (mode === "peek") peek(p);
+    if (mode === "round") { const c = ed.path, [a, b] = c[0]; if (drag === "box") ed.path = [[a, b], [p.px, b], [p.px, p.py], [a, p.py], [a, b]]; else c.push([p.px, p.py]); if (!ed.drawing) ed.drawing = requestAnimationFrame(() => { if (ed) { ed.drawing = 0; outline(); } }); }
     if (mode === "pan") { ed.view.x += p.x - last.x; ed.view.y += p.y - last.y; look(); }
     last = p;
   };
   st.onpointerup = st.onpointercancel = (e) => {
     if (!down.delete(e.pointerId) || !ed?.ready) return;
-    const was = mode; if (down.size) return; mode = "";
+    const was = mode; calm(); if (down.size) return; mode = "";
+    if (was === "round") { const path = ed.path; ed.path = null; outline(); if (e.type === "pointerup") pickRound(path); return; }
+    if (was === "peek") { if (e.type === "pointerup") tapped(last); else unpeek(); return; }
     if (was === "paint") { e.type === "pointerup" ? endPaint() : cancelPaint(); return; }
     if (was === "draw") e.type === "pointerup" ? endStroke() : cancelStroke(); else if (was === "tap" && e.type === "pointerup") tapped(start); else if (was === "pinch") outline();
+    if (was === "tap" && e.type !== "pointerup") unpeek();
   };
-  st.onpointerleave = () => ed?.hand && ring();
+  st.onpointerleave = () => { if (ed?.hand) ring(); else if (ed && !down.size) unpeek(); };
   st.oncontextmenu = (e) => e.preventDefault();
   st.onwheel = (e) => { if (!ed?.ready) return; e.preventDefault(); const p = spot(e); zoomAt(Math.exp(-e.deltaY * 0.0016), p.x, p.y); };
 }
 const inside = (p) => p.px >= 0 && p.py >= 0 && p.px < ed.w && p.py < ed.h;
+/** The area under a spot. The smallest wins. One that covers most of the model is only reached from the list, so parts can still be added on top. */
+const areaAt = (p) => sch().areas.filter((a) => { const k = ed.masks.get(a.id); return !a.free && k?.m[p.py * ed.w + p.px] && k.n < ed.parts.whole * 0.6; }).sort((a, b) => ed.masks.get(a.id).n - ed.masks.get(b.id).n)[0];
 function tapped(p) {
   if (!inside(p)) return;
   if (ed.edit) return pickPart(p);
-  const i = p.py * ed.w + p.px;
-  // The smallest area under your finger wins. One that covers most of the model is only reached from the list, so parts can still be added on top.
-  const hit = sch().areas.filter((a) => { const k = ed.masks.get(a.id); return !a.free && k?.m[i] && k.n < ed.parts.whole * 0.6; }).sort((a, b) => ed.masks.get(a.id).n - ed.masks.get(b.id).n)[0];
+  const hit = areaAt(p); if (hit) unpeek();
   if (!hit) {
-    if (ed.parts.subject && !ed.parts.subject[i]) { ed.area = ""; panel(); return toast("That looks like the background. If it's part of the model, start a new area and use Brush or Outline."); }
+    if (offModel(p)) { unpeek(); ed.area = ""; panel(); return toast("That looks like the background. If it's part of the model, start a new area and use Brush or Outline."); }
     startArea(); return pickPart(p);
   }
   ed.area = hit.id; if (held.p) lay(hit.id); panel(); flash();
@@ -251,20 +261,99 @@ export async function finishEdit() {
 function changed() { const e = ed.edit; setMask(e.id, e.m, ""); outline(); repaint(); panel(); }
 const remember = () => { const e = ed.edit; e.past.push(e.m.slice()); if (e.past.length > 15) e.past.shift(); };
 function mark(over) { const e = ed.edit, v = e.minus ? 0 : 255; for (let i = 0; i < over.length; i++) if (over[i]) e.m[i] = v; }
+const offModel = (p) => ed.parts.subject && !ed.parts.subject[p.py * ed.w + p.px];
+/** Runs a pick after the ones before it, in order, with a ring on the photo while it's worked out. */
+function inTurn(p, find) {
+  const e = ed.edit, me = ed; e.busy = (e.busy || 0) + 1;
+  e.wait = (e.wait || Promise.resolve()).then(async () => {
+    if (ed !== me || me.edit !== e) return;
+    const dot = document.createElement("i"); dot.className = "seek"; dot.style.left = `${(p.px + 0.5) / me.w * 100}%`; dot.style.top = `${(p.py + 0.5) / me.h * 100}%`; dot.style.setProperty("--k", 1 / me.view.k); me.wrap.append(dot);
+    const got = await find(me).finally(() => dot.remove()); if (ed !== me || me.edit !== e || !got?.levels.length) return;
+    remember(); e.tap = { from: e.m.slice(), ...got }; showLevel();
+  }).catch((x) => console.error(x)).finally(() => { e.busy--; });
+}
 function pickPart(p) {
-  if (ed.parts.subject && !ed.parts.subject[p.py * ed.w + p.px]) return toast("That looks like the background. If it's part of the model, use Brush or Outline.");
-  const e = ed.edit, me = ed; e.busy = (e.busy || 0) + 1; e.wait = (e.wait || Promise.resolve()).then(() => take(me, e, p)).catch((x) => console.error(x)).finally(() => { e.busy--; }); // one tap at a time, in order
+  if (offModel(p)) { unpeek(); return toast("That looks like the background. If it's part of the model, use Brush or Outline."); }
+  const lit = ed.lit && Math.hypot(ed.lit.p.px - p.px, ed.lit.p.py - p.py) * ed.fw / ed.w * ed.view.k < 14 ? ed.lit : null; unpeek(); // what was lit up is what you get
+  inTurn(p, async (me) => lit || (await seenAt(me, p)) || byLooks(me, p));
 }
-async function take(me, e, p) {
-  if (ed !== me || me.edit !== e) return;
-  const dot = document.createElement("i"); dot.className = "seek"; dot.style.left = `${(p.px + 0.5) / me.w * 100}%`; dot.style.top = `${(p.py + 0.5) / me.h * 100}%`; dot.style.setProperty("--k", 1 / me.view.k); me.wrap.append(dot);
+/** The app's first way to find a part: slower and less sure, but there from the start, with nothing to download. */
+async function byLooks(me, p) {
   let looks = null; if (me.team) looks = await me.team.look(glances(me.parts, p.px, p.py)).catch(() => { me.team?.stop(); me.team = null; return null; });
-  dot.remove(); if (ed !== me || me.edit !== e) return;
-  const { levels, at } = partAt(me.parts, p.px, p.py, me.view.k, me.find, looks); if (!levels.length) return;
-  remember(); e.tap = { from: e.m.slice(), levels, at }; showLevel();
+  return partAt(me.parts, p.px, p.py, me.view.k, me.find, looks);
 }
-function showLevel() { const e = ed.edit, t = e.tap; e.m = t.from.slice(); mark(maskOf(ed.parts, t.levels[t.at])); changed(); }
+/** The part at a spot as the selection network sees it, as sizes from small to large. Null while it isn't ready. */
+async function seenAt(me, p) {
+  if (!me.sees) return null; const shown = me.showAll && shownAt(me, p), seen = await me.eye.ask([[p.px, p.py]]).catch(() => null);
+  return seen || shown ? sizes(me, seen || [], shown || seen[0], p) : null;
+}
+/** The smallest of the parts that are lit up at a spot. */
+const shownAt = (me, p) => me.every?.filter((c) => p.px >= c.x0 && p.py >= c.y0 && p.px < c.x0 + c.w && p.py < c.y0 + c.h && c.m[(p.py - c.y0) * c.w + p.px - c.x0]).sort((a, b) => a.n - b.n)[0];
+function sizes(me, seen, first, p) {
+  if (!first?.n) return null; const levels = [first], apart = (n) => levels.every((o) => n < o.n * 0.8 || n > o.n * 1.25); for (const c of seen) if (c !== first && c.n && apart(c.n)) levels.push(c);
+  const of = (v) => (Array.isArray(v) ? v.reduce((n, u) => n + me.parts.size[u], 0) : me.parts.size[v]); if (p) for (const v of partAt(me.parts, p.px, p.py, me.view.k).levels) if (of(v) > Math.max(...levels.map((l) => l.n)) * 1.25) levels.push({ n: of(v), v });
+  levels.sort((a, b) => a.n - b.n); return { levels, at: levels.indexOf(first) };
+}
+/** One size as a mask of the whole photo. */
+function full(me, l) { const c = piece(l); if (!c) return maskOf(me.parts, l.v ?? l); const out = new Uint8Array(me.w * me.h); for (let y = 0; y < c.h; y++) out.set(c.m.subarray(y * c.w, (y + 1) * c.w), (y + c.y0) * me.w + c.x0); return out; }
+/** The bit of the photo a size covers. Null for sizes made of the photo's own pieces. */
+const piece = (l) => (l.m ? l : l.p ? (l.cut ||= cut(l)) : null);
+function showLevel() { const e = ed.edit, t = e.tap; e.m = t.from.slice(); mark(full(ed, t.levels[t.at])); changed(); }
 export function step(by) { const t = ed.edit?.tap; if (!t || t.at + by < 0 || t.at + by >= t.levels.length) return; t.at += by; showLevel(); }
+
+// ---------- lighting parts up before they're picked ----------
+let drag = "box"; // what a drag with the object tool draws: a box or a loop
+export function setDrag(v) { drag = v; panel(); }
+/** Lights up the part under a finger that's held down, or under the mouse. Only the latest spot counts. */
+function peek(p) {
+  const me = ed; if (!inside(p) || offModel(p) || !me.sees) { me.want = null; me.peeks = false; me.lit = null; return shine(me); }
+  const old = !me.edit && areaAt(p); if (old) { me.want = null; me.peeks = true; me.lit = { p, at: 0, levels: [{ x0: 0, y0: 0, w: me.w, h: me.h, m: me.masks.get(old.id).m }] }; return shine(me); } // an area you made lights up as it is
+  me.peeks = true; me.want = p; if (me.asking) return; me.asking = true;
+  (async () => { while (me.want && ed === me) { const q = me.want; me.want = null; const r = await seenAt(me, q).catch(() => null); if (ed !== me || !me.peeks) break; me.lit = r && { ...r, p: q }; shine(me); } me.asking = false; if (me.want && me.peeks && ed === me) peek(me.want); })();
+}
+function unpeek() { if (!ed) return; ed.peeks = false; ed.want = null; ed.lit = null; shine(ed); }
+function shine(me) {
+  const x = me.glow.getContext("2d"), c = me.peeks && me.lit?.levels[me.lit.at]; x.clearRect(0, 0, me.w, me.h); if (me.every && me.showAll) for (const q of me.every) tint(x, q, q.hue, 0.34); if (!c) return;
+  tint(x, piece(c) || { x0: 0, y0: 0, w: me.w, h: me.h, m: full(me, c) }, 212, 0.5);
+}
+/** Colors one part, with a bright line around it that stays the same width when you zoom. */
+function tint(x, c, hue, a) {
+  const t = new OffscreenCanvas(c.w, c.h), y = t.getContext("2d"), im = y.createImageData(c.w, c.h), d = new Uint32Array(im.data.buffer), [r, g, b] = rgbOf(hue), fill = (Math.round(a * 255) << 24 | b << 16 | g << 8 | r) >>> 0, k = Math.max(1, Math.round(ed.w / (ed.fw || ed.w) / ed.view.k * 1.5)), { w, h, m } = c;
+  for (let v = 0, i = 0; v < h; v++) for (let u = 0; u < w; u++, i++) if (m[i]) d[i] = u < k || v < k || u >= w - k || v >= h - k || !m[i - k] || !m[i + k] || !m[i - k * w] || !m[i + k * w] ? 0xffffffff : fill; y.putImageData(im, 0, 0); x.drawImage(t, c.x0, c.y0);
+}
+const rgbOf = (hue) => [0, 8, 4].map((n) => { const k = (n + hue / 30) % 12; return Math.round(255 * (0.55 - 0.45 * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); });
+/** A box or a loop around something picks the thing inside it. */
+function pickRound(path) {
+  const xs = path.map((q) => q[0]), ys = path.map((q) => q[1]), x0 = Math.max(0, Math.min(...xs)), x1 = Math.min(ed.w - 1, Math.max(...xs)), y0 = Math.max(0, Math.min(...ys)), y1 = Math.min(ed.h - 1, Math.max(...ys)); if (x1 - x0 < 4 || y1 - y0 < 4) return;
+  const loop = inLoop(path);
+  inTurn({ px: (x0 + x1) / 2, py: (y0 + y1) / 2 }, async (me) => {
+    const seen = (await me.eye?.up) && (await me.eye.ask([[x0, y0], [x1, y1]], { box: true }).catch(() => null));
+    if (seen) { // a loop says more than its four corners do
+      const within = (l) => { const c = piece(l); let on = 0; for (let y = 0, i = 0; y < c.h; y++) for (let x = 0; x < c.w; x++, i++) if (c.m[i] && loop[(y + c.y0) * me.w + x + c.x0]) on++; return on / Math.max(1, c.n); }, best = seen.filter((c) => c.n).map((c) => [c, c.score + (drag === "loop" ? 3 * Math.log(within(c) + 0.01) : 0)]).sort((a, b) => b[1] - a[1])[0]; if (best) return sizes(me, seen, best[0]);
+    }
+    const s = bare(), m = loop.map((v, i) => (v && (!s || s[i]) ? 1 : 0)); return { levels: [{ x0: 0, y0: 0, w: me.w, h: me.h, n: 1, m }], at: 0 }; // no network here: everything on the model inside the line
+  });
+}
+/** What a closed line goes around, as a mask of the photo. */
+function inLoop(path) { const c = document.createElement("canvas"); c.width = ed.w; c.height = ed.h; const x = c.getContext("2d"); x.beginPath(); path.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.fill(); const d = x.getImageData(0, 0, ed.w, ed.h).data, m = new Uint8Array(ed.w * ed.h); for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3] > 127 ? 1 : 0; return m; }
+/** Finds every part it can and lights them all up, each in its own color. */
+export async function showAll() {
+  const me = ed; me.showAll = !me.showAll; panel(); shine(me); if (!me.showAll || me.every || me.hunting || !(await me.eye?.up) || ed !== me) return;
+  me.hunting = true; panel(); await me.eye.sharp; if (ed !== me) return; // the closer views are what tells a real part from a guess
+  const { w, h } = me, s = bare(), got = me.every = [], gap = Math.max(8, Math.sqrt(me.parts.whole / 150)), spots = []; let drawn = 0;
+  for (let y = gap / 2, r = 0; y < h; y += gap, r++) for (let x = gap / 2 + (r % 2) * gap / 2; x < w; x += gap) { const q = { px: x | 0, py: y | 0 }; if (!s || s[q.py * w + q.px]) spots.push(q); }
+  const share = (a, b) => { const x0 = Math.max(a.x0, b.x0), x1 = Math.min(a.x0 + a.w, b.x0 + b.w), y0 = Math.max(a.y0, b.y0), y1 = Math.min(a.y0 + a.h, b.y0 + b.h); let n = 0; for (let y = y0; y < y1; y += 2) for (let x = x0; x < x1; x += 2) if (a.m[(y - a.y0) * a.w + x - a.x0] && b.m[(y - b.y0) * b.w + x - b.x0]) n += 4; return n / (a.n + b.n - n); };
+  const onModel = (s, c) => { let n = 0; for (let y = 0, i = 0; y < c.h; y++) for (let x = 0; x < c.w; x++, i++) if (c.m[i] && s[(y + c.y0) * w + x + c.x0]) n++; return n / c.n; };
+  const one = async () => {
+    for (let q; (q = spots.pop()) && ed === me;) {
+      if (shownAt(me, q)?.n < gap * gap * 10) continue; // there's a small part here already
+      const a = (await me.eye.ask([[q.px, q.py]], { soon: false }).catch(() => []))[0]; if (ed !== me) return; if (!a?.n || a.score < SURE || a.n > me.parts.whole * 0.5) continue; const c = { ...cut(a), score: a.score }; if (!c.n || (s && onModel(s, c) < 0.6)) continue;
+      const twins = got.filter((o) => share(o, c) > 0.5); if (twins.some((o) => o.score >= c.score)) continue; for (const o of twins) got.splice(got.indexOf(o), 1); c.hue = twins[0]?.hue ?? (me.hues = (me.hues || 20) + 137.5) % 360; got.push(c); got.sort((x, y) => y.n - x.n);
+      if (me.showAll && performance.now() - drawn > 250) { drawn = performance.now(); shine(me); }
+    }
+  }; spots.reverse(); await Promise.all([one(), one(), one(), one()]); me.hunting = false; if (ed === me) { shine(me); panel(); }
+}
+const SURE = -1.2; // parts that score lower are left out when all of them are shown
 export function undoEdit() { const e = ed.edit; if (!e?.past.length) return; e.m = e.past.pop(); e.tap = null; changed(); }
 /** The model itself, without any of the dark backdrop around it. */
 const bare = () => (ed.snug ||= ed.parts.subject && snug(ed.px, ed.parts.subject, ed.w, ed.h));
@@ -292,7 +381,7 @@ function endStroke() {
   const e = ed.edit; if (!e) return; e.seen = null;
   if (e.tool === "line") {
     const path = ed.path; ed.path = null;
-    if (path.length > 3) { const c = document.createElement("canvas"); c.width = ed.w; c.height = ed.h; const x = c.getContext("2d"); x.beginPath(); path.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.fill(); const d = x.getImageData(0, 0, ed.w, ed.h).data, m = new Uint8Array(e.m.length); for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3] > 127 ? 1 : 0; mark(m); }
+    if (path.length > 3) mark(inLoop(path));
   }
   changed();
 }
@@ -313,6 +402,7 @@ function limitAt(p) {
   if (!inside(p)) return false; const i = p.py * ed.w + p.px, a = sch().areas.filter((x) => !x.free && ed.masks.get(x.id)?.m[i]).sort((x, y) => ed.masks.get(x.id).n - ed.masks.get(y.id).n)[0];
   if (a) return ed.masks.get(a.id).soft;
   if (ed.parts.subject && !ed.parts.subject[i]) return false;
+  const shown = shownAt(ed, p); if (shown) return soften(full(ed, shown), ed.w, ed.h);
   const { levels, at } = partAt(ed.parts, p.px, p.py, ed.view.k, ed.find); return levels.length ? soften(maskOf(ed.parts, levels[at]), ed.w, ed.h) : false;
 }
 /** The layer this paint and brush go on: the one being worked on if it matches, or a new one on top. */
@@ -458,7 +548,7 @@ function panel() {
 }
 function mainPanel() {
   const s = sch();
-  return `${modes(false)}${brushCard()}<p class="lead tip">${held.p ? "Tap a part of the model to paint it. Tap an area you already made to add this on top." : s.areas.length ? "Tap an area to see its paints, or a bare part to make a new area." : "You can also tap a part first and choose its paint after."}</p>
+  return `${modes(false)}${brushCard()}<p class="lead tip">${held.p ? "Tap a part of the model to paint it. Tap an area you already made to add this on top." : s.areas.length ? "Tap an area to see its paints, or a bare part to make a new area." : "You can also tap a part first and choose its paint after."}${ed.sees ? " Hold to light a part up before you pick it." : ""}</p>${everyButton()}
 ${s.areas.length ? `<ul class="rows">${s.areas.map((a) => { const cs = s.coats.filter((c) => c.area === a.id); return `<li class="row"><button class="rmain" data-act="sc-area" data-id="${a.id}"><span class="rt"><strong>${esc(a.name || "Unnamed area")}</strong><small>${cs.length ? esc(cs.map((c) => C.paint(c.p).n + (a.free && c.cov !== "base" ? `, ${COV[c.cov][1].toLowerCase()}` : "")).join(", ")) : "No paint yet"}</small></span><span class="seam">${cs.length ? cs.map((c) => `<i style="background:${finish(C.paint(c.p))}"></i>`).join("") : `<i class="gap"></i>`}</span>${icon("next")}</button></li>`; }).join("")}</ul>` : ""}
 <div class="btns"><button class="btn" data-act="sc-start">${icon("plus")}New area</button><button class="btn" data-act="sc-whole">Whole model</button></div>
 <details class="more2"><summary>Photo and primer</summary><label class="f"><span>Primer in this photo</span><select data-ch="sc-primer">${[["auto", "Work it out from the photo"], ["white", "White or light"], ["grey", "Grey"], ["black", "Black or dark"]].map(([k, l]) => `<option value="${k}" ${s.set.primer === k ? "selected" : ""}>${l}</option>`).join("")}</select></label><p class="covsay">Contrast and washes are see-through, so the primer changes how bright they look.</p>
@@ -474,13 +564,15 @@ ${cs.length ? `<p class="covsay">Painted in this order, first coat at the top.</
 <ol class="coats">${cs.map((c, i) => { const q = C.paint(c.p); return `<li class="coat ${c.off ? "isoff" : ""}"><div class="holding"><button class="hold1" data-act="sc-paints" data-id="${c.id}" aria-label="Change ${esc(q.n)} to another paint">${chip(q)}<span class="rt"><strong>${esc(q.n)}</strong><small>${esc(q.b)}</small><small class="swap">Change paint</small></span></button><button class="ib" data-act="sc-up" data-id="${c.id}" aria-label="Move ${esc(q.n)} earlier" ${i ? "" : "disabled"}>${icon("up")}</button><button class="ib" data-act="sc-hide" data-id="${c.id}" aria-pressed="${!c.off}" aria-label="Show ${esc(q.n)}">${icon(c.off ? "hidden" : "eye")}</button><button class="ib" data-act="sc-x" data-id="${c.id}" aria-label="Remove ${esc(q.n)}">${icon("trash")}</button></div>${fxButton(c.cov, c.id)}${c.cov === "blend" ? dirPick(c.dir || "top", c.id) : ""}<label class="amt"><span>${COV[c.cov][3]}</span><input type="range" min="0" max="1" step="0.01" value="${c.amt}" data-in="sc-amt" data-id="${c.id}"></label></li>`; }).join("")}</ol>
 <div class="btns">${can ? `<button class="btn pri" data-act="sc-again">${chip(p)}Add ${esc(p.n)}</button>` : ""}<button class="btn ${can ? "" : "pri"}" data-act="sc-paints">${icon("plus")}${can ? "Another paint" : "Add a paint"}</button></div>`;
 }
+/** The switch that lights up every part, and what the selection network is up to. */
+const everyButton = () => (ed.eye && ed.sees !== false ? `<div class="btns"><button class="btn" data-act="sc-every" aria-pressed="${!!ed.showAll}" ${ed.sees ? "" : "disabled"}>${icon("parts")}${ed.sees ? (ed.showAll ? (ed.hunting ? "Finding the parts…" : "Hide the parts") : "Show all parts") : "Getting sharper selection ready…"}</button></div>` : "");
 function editPanel() {
   const e = ed.edit, t = e.tap, any = e.m.some(Boolean), c = sch().coats.filter((x) => x.area === e.id).at(-1), p = c && C.paint(c.p);
   return `<div class="holdbox using">${p ? `<div class="holding"><button class="hold1" data-act="sc-paints">${chip(p)}<span class="rt"><small>Paint on this area</small><strong>${esc(p.n)}</strong></span><span class="swap">Change</span></button></div>` : `<button class="hold1" data-act="sc-paints"><span class="chip none"></span><span class="rt"><strong>Pick a paint</strong><small>For this area</small></span>${icon("next")}</button>`}</div><div class="tools4" role="group" aria-label="How to select">${TOOLS.map(([k, l, i]) => `<button data-act="sc-tool" data-v="${k}" aria-pressed="${e.tool === k}">${icon(i)}${l}</button>`).join("")}</div>
 <div class="seg" role="group" aria-label="Add or remove"><button data-act="sc-side" data-v="" aria-pressed="${!e.minus}">${icon("plus")}Add</button><button data-act="sc-side" data-v="1" aria-pressed="${e.minus}">${icon("minus")}Remove</button></div>
-${e.tool === "tap" ? `<div class="fit"><button class="btn" data-act="sc-step" data-v="-1" ${t && t.at > 0 ? "" : "disabled"}>Smaller</button><span>${t ? "Last tap" : "Tap the model"}</span><button class="btn" data-act="sc-step" data-v="1" ${t && t.at < t.levels.length - 1 ? "" : "disabled"}>Bigger</button></div>` : e.tool === "brush" ? `<label class="amt"><span>Brush size</span><input type="range" min="4" max="90" value="${e.size}" data-in="sc-size"></label>` : ""}
+${e.tool === "tap" ? `<div class="seg" role="group" aria-label="What a drag draws"><button data-act="sc-drag" data-v="box" aria-pressed="${drag === "box"}">${icon("frame")}Drag a box</button><button data-act="sc-drag" data-v="loop" aria-pressed="${drag === "loop"}">${icon("lasso")}Draw a loop</button></div><div class="fit"><button class="btn" data-act="sc-step" data-v="-1" ${t && t.at > 0 ? "" : "disabled"}>Smaller</button><span>${t ? "Last tap" : "Tap the model"}</span><button class="btn" data-act="sc-step" data-v="1" ${t && t.at < t.levels.length - 1 ? "" : "disabled"}>Bigger</button></div>` : e.tool === "brush" ? `<label class="amt"><span>Brush size</span><input type="range" min="4" max="90" value="${e.size}" data-in="sc-size"></label>` : ""}
 <div class="btns"><button class="btn" data-act="sc-back" ${e.past.length ? "" : "disabled"}>${icon("undo")}Undo</button><button class="btn" data-act="sc-all">Whole model</button><button class="btn pri grow" data-act="sc-done">Done</button></div>
-<p class="lead tip">${e.tool === "tap" && any ? "Tap more parts to add them to this area." : TOOLS.find((x) => x[0] === e.tool)[3]} Pinch or scroll to zoom in.</p>`;
+<p class="lead tip">${TOOLS.find((x) => x[0] === e.tool)[3]} ${e.tool === "tap" && any ? "Each pick adds to this area. " : ""}Two fingers zoom and move the photo.</p>${everyButton()}`;
 }
 export function brushSize(v) { ed.brush = ed.edit.size = +v; }
 
