@@ -226,7 +226,8 @@ function onSearch(q) {
 // ---------- files ----------
 // On a computer the file window hides HEIC and RAW unless they're named. Phones already offer every photo, and an iPhone turns HEIC into JPG only when it isn't named.
 if (matchMedia("(pointer:fine)").matches && !/iPhone|iPad/.test(navigator.userAgent)) for (const f of ["#file", "#files"]) $(f).accept = "image/*,.heic,.heif,.dng,.cr2,.cr3,.nef,.arw,.raf,.orf,.rw2";
-const pick = (id) => new Promise((ok) => { const f = $(id); f.value = ""; f.onchange = () => ok([...f.files]); f.click(); });
+let picking = false; // the camera or photo list is open over the app
+const pick = (id) => new Promise((ok) => { const f = $(id); f.value = ""; picking = true; f.onchange = () => { picking = false; ok([...f.files]); }; f.oncancel = () => { picking = false; }; f.click(); });
 async function addPhotos(id, edit = St.editPalette) {
   const fs = await pick("#files"); if (!fs.length) return;
   toast(fs.length > 1 ? "Adding photos…" : "Adding photo…");
@@ -456,7 +457,6 @@ Object.assign(act, Cp.act, Fg.act, Bn.act, Ar.act, Rc.act, Yr.act, Rk.act, Ro.ac
   "text-size": ({ v }) => { try { localStorage.setItem(SIZE, v); } catch { /* just for now, then */ } prime(); render(); },
   "home-on": ({ v }) => { const h = Pn.homeOrder(); S().set.home = h.includes(v) ? h.filter((x) => x !== v) : [...h, v]; St.save(); },
   "home-up": ({ v }) => { const h = [...Pn.homeOrder()], i = h.indexOf(v); if (i > 0) h.splice(i - 1, 0, ...h.splice(i, 1)); S().set.home = h; St.save(); $(`[data-act=home-up][data-v="${v}"]`)?.focus({ preventScroll: true }); },
-  "start-on": ({ v }) => { S().set.start = v; St.save(); },
 });
 const INPUT = { ...Cp.input, ...Fg.input, ...Ar.input, ...Ga.input, ...Mo.input, ...Fi.input }, CHANGE = { ...Fg.changed, ...Ar.changed }, SUBMIT = { ...Ar.submit, ...Rc.submit, ...Rk.submit, ...Gm.submit, ...Kt.submit };
 Object.assign(app, { go, render, undoable, pick, hand, startEdit, editModel(id) { go(`#/model/${id}`); setTimeout(() => { Md.mv.edit = true; render(); $('[data-in="m-name"]')?.focus(); }, 0); } });
@@ -605,6 +605,16 @@ document.addEventListener("focusout", () => setTimeout(() => { if (waiting && !t
 addEventListener("hashchange", () => { waiting = false; });
 addEventListener("storage", () => { if (St.catchUp()) arrived(); });
 
+// Coming back to the app on a phone after a minute away is opening it again, so it shows Home.
+// It stays put when you left in the middle of something: taking a photo, filling in a form, or painting mode.
+const LEFT = "painting-plastic-left", AWAY = 60000;
+const busy = () => picking || typing() || !!$("dialog[open]") || !!$("form:not(#scanForm)", main) || route()[0] === "bench";
+function wasAway() { let t = 0; try { t = +sessionStorage.getItem(LEFT); sessionStorage.removeItem(LEFT); } catch { /* not kept */ } return t > 0 && Date.now() - t > AWAY; }
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { try { if (matchMedia("(pointer:coarse)").matches && !busy()) sessionStorage.setItem(LEFT, Date.now()); else sessionStorage.removeItem(LEFT); } catch { /* not kept */ } return; }
+  picking = false; if (wasAway() && route()[0]) go("#/");
+});
+
 // The setting picked in Settings. A paint's own page takes on a little of that paint's color.
 let worn = null;
 function prime() { document.documentElement.dataset.look = S().set.look || "scifi"; wear(worn || "", true); }
@@ -633,11 +643,8 @@ if (["url", "text", "title"].some((k) => sent.get(k))) {
   Gd.resetNew({ url, name: (sent.get("title") || titleFrom(url)).slice(0, 120), touched: !!sent.get("title") });
   history.replaceState(null, "", location.pathname + "#/new-guide");
 }
-// Opening the app goes to the project you were last on, with Home one step back. Reloading stays where you are.
-if (!route()[0] && S().set.start !== "home" && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
-  const x = St.lastProject();
-  if (x) { history.replaceState(null, "", "#/"); history.pushState(null, "", `#/${S().models[x.id] ? "model" : "palette"}/${x.id}`); }
-}
+// The app opens on Home. A phone that closed it in the background reopens the old screen, so that counts as coming back.
+if (route()[0] && (document.wasDiscarded || performance.getEntriesByType("navigation")[0]?.type === "back_forward") && wasAway()) history.replaceState(null, "", "#/");
 C.loadCatalog().then((ok) => { render(); Rc.cheer(); if (!ok) toast("Some paint lists didn't load. Reopen the app when you're online."); St.sweepPhotos().catch(() => {});
   let told = false;
   Sy.start({ onArrive: arrived, onStatus: (s) => { const el = $("#syncNow"); if (el) el.innerHTML = T.syncLine(); if (s.state === "bad" && !told) { told = true; if (!el) toast("Syncing has stopped. Open Settings to see why."); } if (s.state === "ok") told = false; } });
