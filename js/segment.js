@@ -122,7 +122,7 @@ function facts({ tw, th, k, left, up, w, h, whole, line, busy, open, uw, uh }, p
     let edge = false, e = line[i]; if (x && !(p[i - 1] > 0)) { edge = true; e = Math.max(e, line[i - 1]); } if (x < W - 1 && !(p[i + 1] > 0)) { edge = true; e = Math.max(e, line[i + 1]); } if (y && !(p[i - W] > 0)) { edge = true; e = Math.max(e, line[i - W]); } if (y < H - 1 && !(p[i + W] > 0)) { edge = true; e = Math.max(e, line[i + W]); }
     if (edge) { rim++; on += e; } else { deep++; in_ += busy[i]; }
   }
-  return { p, box, w: W, h: H, k, left, up, pw: w, ph: h, whole: !!whole, rank, sure, n: n * (4 / k) ** 2, crisp: hi / Math.max(1, lo), line: rim ? on / rim / 255 : 0, calm: deep ? in_ / deep / 255 : 0, cut: Math.max(...open.map((o, i) => (o ? ends[i] / (i < 2 ? uh : uw) : 0))) };
+  return { p, box, w: W, h: H, k, left, up, pw: w, ph: h, whole: !!whole, rank, sure, n: n * (4 / k) ** 2, crisp: hi / Math.max(1, lo), line: rim ? on / rim / 255 : 0, calm: deep ? in_ / deep / 255 : 0, lost: Math.max(...open.map((o, i) => (o ? ends[i] / (i < 2 ? uh : uw) : 0))) };
 }
 /** How much two answers from different views have in common, from 0 to 1, measured on the finer one's squares. Large ones are sampled. */
 export function alike(a, b) {
@@ -146,7 +146,7 @@ export function closest(list, [x, y], [x1, y1] = [x, y]) {
 export function ranked(all, box = null) {
   for (const a of all) {
     let same = 0; for (const b of all) if (b.whole !== a.whole) same = Math.max(same, alike(a, b));
-    a.score = a.n ? 0.849 * Math.log(Math.max(0.02, a.sure)) + [-0.589, 2.357, 0][a.rank] + 1.911 * Math.log(0.1 + same) - 2.941 * a.cut + 0.563 * Math.log(Math.max(0.05, a.crisp)) + 3.511 * Math.log(0.05 + a.line) - 8.889 * a.calm : -1e9;
+    a.score = a.n ? 0.849 * Math.log(Math.max(0.02, a.sure)) + [-0.589, 2.357, 0][a.rank] + 1.911 * Math.log(0.1 + same) - 2.941 * a.lost + 0.563 * Math.log(Math.max(0.05, a.crisp)) + 3.511 * Math.log(0.05 + a.line) - 8.889 * a.calm : -1e9;
     if (a.n && box) { let on = 0, n = 0; const [[x0, y0], [x1, y1]] = box, s = 4 / a.k; for (let y = a.box[1]; y <= a.box[3]; y++) for (let x = a.box[0]; x <= a.box[2]; x++) if (a.p[y * a.w + x] > 0) { const u = (x + 0.5) * s + a.left, v = (y + 0.5) * s + a.up; n++; if (u >= x0 && u <= x1 && v >= y0 && v <= y1) on++; } a.score += 3 * Math.log(on / n + 0.01); }
   } return all.sort((a, b) => b.score - a.score);
 }

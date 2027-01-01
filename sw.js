@@ -1,6 +1,6 @@
 // Painting Plastic: keeps the app and the paint lists on the phone so it works in the garage with no signal.
 // Shop photos are kept once you've seen them, up to a limit. Extra brands, shop carts and the barcode reader are kept after their first use.
-const VERSION = "32";
+const VERSION = "33";
 const POTS = "5"; // change this when photos already on the site are replaced, or phones keep the old ones
 const CACHE = "painting-plastic-paints-" + VERSION, PHOTOS = "painting-plastic-pots-" + POTS, BRAIN = "painting-plastic-selection"; // the 10 MB selection network, which comes down once and outlives updates of the app
 const MAX_PHOTOS = 1500;
