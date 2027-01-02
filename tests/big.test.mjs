@@ -106,6 +106,10 @@ test("a picture's colors find different paints, and a figure wears them all", as
   const Mo = await import("../js/mood.js"), { FIGURES } = await import("../js/forge-gl.js"), C = await import("../js/catalog.js");
   const mk = (id, h, t = "standard") => ({ id, n: id, b: "X", r: "", h, t }), ps = [mk("red", "#B01010"), mk("red2", "#B41414"), mk("blue", "#1030A0"), mk("wash", "#B01011", "wash")];
   assert.deepEqual(Mo.matchAll(["#B01010", "#B11111", "#1030A0"], ps).map((x) => x.p.id), ["red", "red2", "blue"]);
+  assert.equal(Mo.matchAll(["#B01010"], ps, new Set(["red"]))[0].p.id, "red2", "a paint already picked isn't offered twice");
+  const im = { width: 9, height: 9, data: new Uint8ClampedArray(9 * 9 * 4).fill(255) }; for (let y = 0; y < 9; y++) for (let x = 0; x < 4; x++) im.data.set([176, 16, 16], (y * 9 + x) * 4); im.data.set([0, 255, 0], (4 * 9 + 1) * 4);
+  assert.deepEqual([Mo.colorAt(im, 0.15, 0.5), Mo.colorAt(im, 0.999, 0), Mo.colorAt(im, 0, 0)], ["#B01010", "#FFFFFF", "#B01010"], "one stray pixel doesn't count, and the edges work");
+  assert.deepEqual(Mo.spotOf(im, "#00FF00"), [1.5 / 9, 0.5]);
   for (const f of Object.keys(FIGURES)) assert.equal(Object.keys(Mo.dress(f, ps.slice(0, 3))).length, 9, f);
   assert.ok(C);
 });

@@ -14,8 +14,8 @@ export const pv = { status: "", q: "", edit: false };
 
 export function gallery() {
   const all = palettes();
-  let h = head("Palettes", { right: `<button class="ib" data-act="new-palette" aria-label="New palette">${icon("plus")}</button>` });
-  if (!all.length) return h + empty("Start with a model you're proud of", "Add its photo, then list the paints for each part: armour, cloth, skin, base. Next time you paint that army, the recipe is here.", `<button class="btn pri" data-act="new-palette">Make a palette</button>`);
+  let h = head("Palettes", { right: `<a class="ib" href="#/mood" aria-label="New palette from a picture">${icon("camera")}</a><button class="ib" data-act="new-palette" aria-label="New palette">${icon("plus")}</button>` });
+  if (!all.length) return h + empty("Start with a model you're proud of", "Add its photo, then list the paints for each part: armour, cloth, skin, base. Next time you paint that army, the recipe is here.", `<button class="btn pri" data-act="new-palette">Make a palette</button><a class="btn" href="#/mood">${icon("camera")}Pick colors from a picture</a>`);
   if (all.length > 5) h += searchBox("Search palettes and the paints in them", pv.q);
   h += `<div class="pills">${[["", "All"], ...STATUS].map(([k, l]) => `<button data-act="p-status" data-v="${k}" aria-pressed="${pv.status === k}">${l} <small>${k ? all.filter((p) => p.status === k).length : all.length}</small></button>`).join("")}</div>`;
   return h + `<div id="list">${galleryList()}</div>`;

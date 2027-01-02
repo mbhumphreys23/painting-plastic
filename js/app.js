@@ -138,6 +138,7 @@ const turnTo = Sw.swiping(main, {
 function ready(r) {
   Fg.fill(main); Rc.scrollCal();
   if (r[0] === "test") Fg.mount(r[1]);
+  if (r[0] === "mood") Mo.mount();
   if (r[0] === "tests") Fg.demos();
   if (r[0] === "t") Fg.open(r[1] || "");
   if (r[0] === "bench") Bn.mount();
