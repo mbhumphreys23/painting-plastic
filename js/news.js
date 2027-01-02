@@ -7,7 +7,7 @@ const REV = 1; // raise this when the list changes enough to show the card on Ho
 export const TOUR = [
   ["Plan a paint job", [
     ["test", "forge", "Paint a test model", "Turn a 3D miniature around and paint it with your own paints, before you open a pot.", "#/tests", /^tests?\b/],
-    ["mood", "picture", "Palette from a picture", "Pick a film still or box art. Get the closest paints you own.", "#/mood", /^mood/],
+    ["mood", "picture", "Palette from a picture", "Tap the colors you like in any photo. Get the closest paints you own.", "#/mood", /^mood/],
     ["session", "clock", "How long have you got?", "Say 20 minutes or all evening, and get a plan from your own pile.", "#/session", /^session/],
     ["roll", "dice", "Roll for it", "Can't choose what's next? Throw a die at the pile.", "#/roll", /^roll/],
   ]],
